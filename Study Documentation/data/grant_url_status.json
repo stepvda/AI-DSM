@@ -1,0 +1,1293 @@
+{
+ "checked_on": "2026-09-13",
+ "results": {
+  "https://coefficientgiving.org/": {
+   "status": 200,
+   "final": "https://coefficientgiving.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://survivalandflourishing.fund/": {
+   "status": 200,
+   "final": "https://survivalandflourishing.fund/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.lightconecommons.com/": {
+   "status": 200,
+   "final": "https://www.lightconecommons.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://funds.effectivealtruism.org/funds/transformative-ai": {
+   "status": 200,
+   "final": "https://funds.effectivealtruism.org/funds/transformative-ai",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.aialignmentfoundation.org/approach/apply": {
+   "status": 200,
+   "final": "https://www.aialignmentfoundation.org/approach/apply",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.paradigm3.org/research/fund": {
+   "status": 200,
+   "final": "https://www.paradigm3.org/research/fund",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.iliad.ac/opportunity/2026-request-for-proposals": {
+   "status": 200,
+   "final": "https://www.iliad.ac/opportunity/2026-request-for-proposals",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.iliad.ac/opportunity/open-call-fund-your-bet": {
+   "status": 200,
+   "final": "https://www.iliad.ac/opportunity/open-call-fund-your-bet",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://corrigibilityresearch.org/": {
+   "status": 200,
+   "final": "https://corrigibilityresearch.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://foresight.org/grants/ai-science-safety-nodes-rfp/": {
+   "status": 200,
+   "final": "https://foresight.org/grants/ai-science-safety-nodes-rfp/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://schmidtsciences.org/trustworthy-ai/": {
+   "status": 200,
+   "final": "https://www.schmidtsciences.org/trustworthy-ai/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.schmidtsciences.org/trustworthy-ai/": {
+   "status": 200,
+   "final": "https://www.schmidtsciences.org/trustworthy-ai/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.aria.org.uk/funding-opportunities": {
+   "status": 200,
+   "final": "https://aria.org.uk/funding-opportunities",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.aisi.gov.uk/grants": {
+   "status": 200,
+   "final": "https://www.aisi.gov.uk/grants",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.frontiermodelforum.org/ai-safety-fund/": {
+   "status": 200,
+   "final": "https://www.frontiermodelforum.org/ai-safety-fund/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://openaifoundation.org/": {
+   "status": 200,
+   "final": "https://openaifoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/": {
+   "status": 200,
+   "final": "https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.cooperativeai.com/foundation": {
+   "status": 200,
+   "final": "https://www.cooperativeai.com/foundation",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.cooperativeai.com/phd-fellowship/2026": {
+   "status": 200,
+   "final": "https://www.cooperativeai.com/phd-fellowship/2026",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.longview.org/": {
+   "status": 200,
+   "final": "https://www.longview.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://astralisfoundation.org/": {
+   "status": 200,
+   "final": "https://astralisfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://halcyonfutures.org/": {
+   "status": 200,
+   "final": "https://halcyonfutures.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://macroscopic.org/about": {
+   "status": 200,
+   "final": "https://macroscopic.org/about",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://longtermrisk.org/grantmaking/": {
+   "status": 200,
+   "final": "https://longtermrisk.org/grantmaking/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.gtr-foundation.org/": {
+   "status": 200,
+   "final": "https://www.gtr-foundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://ai2050.schmidtsciences.org/": {
+   "status": 200,
+   "final": "https://ai2050.schmidtsciences.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://futureoflife.org/our-work/grantmaking-work/": {
+   "status": 200,
+   "final": "https://futureoflife.org/our-work/grantmaking-work/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://futureoflife.org/project/digital-media-accelerator/": {
+   "status": 200,
+   "final": "https://futureoflife.org/project/digital-media-accelerator/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://dreamery.org/": {
+   "status": 200,
+   "final": "https://dreamery.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.navigation.org/": {
+   "status": 200,
+   "final": "https://www.navigation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.goodventures.org/": {
+   "status": 200,
+   "final": "https://goodventures.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://metaplanet.com/": {
+   "status": 200,
+   "final": "https://metaplanet.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "http://shfhs.org/": {
+   "status": 200,
+   "final": "http://shfhs.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://laidirfoundation.org/": {
+   "status": 200,
+   "final": "https://laidirfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://ergoimpact.org/": {
+   "status": 200,
+   "final": "https://ergoimpact.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://bluedot.org/grants/rapid": {
+   "status": 200,
+   "final": "https://bluedot.org/grants/rapid",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://bluedot.org/grants/career-transition": {
+   "status": 200,
+   "final": "https://bluedot.org/grants/career-transition",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://docs.google.com/document/d/10zAp2bXTkZgiPreIm4crp38TFco4KleFN14Kw5BprAs/edit": {
+   "status": 200,
+   "final": "https://docs.google.com/document/d/10zAp2bXTkZgiPreIm4crp38TFco4KleFN14Kw5BprAs/edit",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://ifp.org/rfp-launch/": {
+   "status": 200,
+   "final": "https://ifp.org/rfp-launch/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://manifund.org/": {
+   "status": 200,
+   "final": "https://manifund.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.grantmaking.ai/": {
+   "status": 200,
+   "final": "https://www.grantmaking.ai/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://manifund.org/JueYan": {
+   "status": 200,
+   "final": "https://manifund.org/JueYan",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.airiskfund.com/": {
+   "status": 200,
+   "final": "https://www.airiskfund.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://funds.effectivealtruism.org/funds/ea-community": {
+   "status": 200,
+   "final": "https://funds.effectivealtruism.org/funds/ea-community",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.founderspledge.com/requests-for-funding": {
+   "status": 200,
+   "final": "https://www.founderspledge.com/requests-for-funding",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.givingwhatwecan.org/": {
+   "status": 200,
+   "final": "https://www.givingwhatwecan.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.super-linear.org/": {
+   "status": 200,
+   "final": "https://www.super-linear.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://lightspeedgrants.org/": {
+   "status": 200,
+   "final": "https://lightspeedgrants.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://astera.org/foundation/": {
+   "status": 200,
+   "final": "https://astera.org/foundation/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nsf.gov/funding/": {
+   "status": 200,
+   "final": "https://www.nsf.gov/funding",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/cluster-4-digital-industry-and-space_en": {
+   "status": 200,
+   "final": "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/cluster-4-digital-industry-and-space_en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home": {
+   "status": 200,
+   "final": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pathfinder_en": {
+   "status": 200,
+   "final": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pathfinder_en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en": {
+   "status": 200,
+   "final": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://erc.europa.eu/apply-grant/starting-grant": {
+   "status": 200,
+   "final": "https://erc.europa.eu/apply-grant/starting-grant",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://erc.europa.eu/apply-grant/consolidator-grant": {
+   "status": 200,
+   "final": "https://erc.europa.eu/apply-grant/consolidator-grant",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://erc.europa.eu/apply-grant/advanced-grant": {
+   "status": 200,
+   "final": "https://erc.europa.eu/apply-grant/advanced-grant",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://erc.europa.eu/apply-grant/proof-concept": {
+   "status": 200,
+   "final": "https://erc.europa.eu/apply-grant/proof-concept",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks": {
+   "status": 200,
+   "final": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships": {
+   "status": 200,
+   "final": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/staff-exchanges": {
+   "status": 200,
+   "final": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/staff-exchanges",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://digital-strategy.ec.europa.eu/en/activities/digital-programme": {
+   "status": 200,
+   "final": "https://digital-strategy.ec.europa.eu/en/activities/digital-programme",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://digital-strategy.ec.europa.eu/en/policies/ai-office": {
+   "status": 200,
+   "final": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.eurekanetwork.org/programmes/eurostars/": {
+   "status": 200,
+   "final": "https://www.eurekanetwork.org/programmes-and-calls/eurostars/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.cost.eu/cost-actions/": {
+   "status": 200,
+   "final": "https://www.cost.eu/cost-actions-event/browse-actions/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en": {
+   "status": 200,
+   "final": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://erasmus-plus.ec.europa.eu/": {
+   "status": 200,
+   "final": "https://erasmus-plus.ec.europa.eu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.eitdigital.eu/": {
+   "status": 200,
+   "final": "https://28digital.eu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf_en": {
+   "status": 200,
+   "final": "https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf-official-webpage-european-commission_en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://investeu.europa.eu/": {
+   "status": 200,
+   "final": "https://investeu.europa.eu/select-language?destination=/node/1",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.eurohpc-ju.europa.eu/": {
+   "status": 200,
+   "final": "https://www.eurohpc-ju.europa.eu/select-language?destination=/node/1",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://digital-strategy.ec.europa.eu/en/policies/ai-factories": {
+   "status": 200,
+   "final": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.fwo.be/en/": {
+   "status": 200,
+   "final": "https://www.fwo.be/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.frs-fnrs.be/en/": {
+   "status": 200,
+   "final": "https://www.frs-fnrs.be/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.vlaio.be/en": {
+   "status": 403,
+   "final": "https://www.vlaio.be/en",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://innoviris.brussels/": {
+   "status": 200,
+   "final": "https://www.innoviris.brussels/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.belspo.be/belspo/index_en.stm": {
+   "status": 404,
+   "final": "https://www.belspo.be/belspo/index_en.stm",
+   "ok": false,
+   "method": "HEAD"
+  },
+  "https://www.nwo.nl/en": {
+   "status": 200,
+   "final": "https://www.nwo.nl/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.dfg.de/en/research-funding": {
+   "status": 200,
+   "final": "https://www.dfg.de/en/research-funding",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.bmbf.de/": {
+   "status": 200,
+   "final": "https://www.bmftr.bund.de/DE/Home/home_node.html",
+   "ok": true,
+   "method": "GET"
+  },
+  "https://www.volkswagenstiftung.de/en": {
+   "status": 200,
+   "final": "https://www.volkswagenstiftung.de/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://anr.fr/en/": {
+   "status": 200,
+   "final": "https://anr.fr/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.cnrs.fr/en": {
+   "status": 200,
+   "final": "https://www.cnrs.fr/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.ukri.org/what-we-do/funding/": {
+   "status": 404,
+   "final": "https://www.ukri.org/what-we-do/funding/",
+   "ok": false,
+   "method": "HEAD"
+  },
+  "https://www.gov.uk/government/organisations/innovate-uk": {
+   "status": 200,
+   "final": "https://www.gov.uk/government/organisations/innovate-uk",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.snf.ch/en": {
+   "status": 200,
+   "final": "https://www.snf.ch/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.vr.se/english/": {
+   "status": 200,
+   "final": "https://www.vr.se/english/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://wasp-sweden.org/": {
+   "status": 200,
+   "final": "https://wasp-sweden.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://dff.dk/en": {
+   "status": 200,
+   "final": "https://dff.dk/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.forskningsradet.no/en/": {
+   "status": 200,
+   "final": "https://www.forskningsradet.no/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.aka.fi/en/": {
+   "status": 200,
+   "final": "https://www.aka.fi/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.fwf.ac.at/en/": {
+   "status": 200,
+   "final": "https://www.fwf.ac.at/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://researchireland.ie/": {
+   "status": 200,
+   "final": "https://www.researchireland.ie/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.mur.gov.it/": {
+   "status": 403,
+   "final": "https://www.mur.gov.it/",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://www.aei.gob.es/en": {
+   "status": null,
+   "final": "https://www.aei.gob.es/en",
+   "ok": false,
+   "method": "GET",
+   "error": "URLError"
+  },
+  "https://www.fct.pt/en/": {
+   "status": 200,
+   "final": "https://www.fct.pt/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://ncn.gov.pl/?language=en": {
+   "status": 302,
+   "final": "https://ncn.gov.pl/?language=en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://gacr.cz/en/": {
+   "status": 200,
+   "final": "https://gacr.cz/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://nairrpilot.org/": {
+   "status": 200,
+   "final": "https://nairrpilot.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.darpa.mil/research/programs": {
+   "status": 200,
+   "final": "https://www.darpa.mil/research/programs",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.darpa.mil/news/2026/ai-forge-accelerating-ai-breakthroughs-national-security": {
+   "status": 200,
+   "final": "https://www.darpa.mil/news/2026/ai-forge-accelerating-ai-breakthroughs-national-security",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.afosr.af.mil/": {
+   "status": null,
+   "final": "https://www.afosr.af.mil/",
+   "ok": false,
+   "method": "GET",
+   "error": "URLError"
+  },
+  "https://sloan.org/programs": {
+   "status": 200,
+   "final": "https://sloan.org/programs",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nih.gov/grants-funding": {
+   "status": 403,
+   "final": "https://www.nih.gov/grants-funding",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://www.nserc-crsng.gc.ca/": {
+   "status": 200,
+   "final": "https://nserc-crsng.canada.ca/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://frq.gouv.qc.ca/en/": {
+   "status": 200,
+   "final": "https://frq.gouv.qc.ca/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.arc.gov.au/": {
+   "status": null,
+   "final": "https://www.arc.gov.au/",
+   "ok": false,
+   "method": "GET",
+   "error": "TimeoutError"
+  },
+  "https://www.jsps.go.jp/english/": {
+   "status": 200,
+   "final": "https://www.jsps.go.jp/english/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nrf.re.kr/": {
+   "status": 200,
+   "final": "https://www.nrf.re.kr/",
+   "ok": true,
+   "method": "GET"
+  },
+  "https://www.nrf.gov.sg/": {
+   "status": 200,
+   "final": "https://www.nrf.gov.sg/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://innovationisrael.org.il/en/": {
+   "status": 200,
+   "final": "https://innovationisrael.org.il/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://anrfonline.in/": {
+   "status": 200,
+   "final": "https://anrfonline.in/ANRF/HomePage",
+   "ok": true,
+   "method": "GET"
+  },
+  "https://www.templeton.org/funding-areas": {
+   "status": 200,
+   "final": "https://www.templeton.org/funding-areas",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.templetonworldcharity.org/": {
+   "status": 200,
+   "final": "https://www.templetonworldcharity.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.mcgovern.org/": {
+   "status": 200,
+   "final": "https://www.mcgovern.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://foundation.mozilla.org/en/what-we-fund/": {
+   "status": 200,
+   "final": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.fordfoundation.org/work/our-grants/": {
+   "status": 200,
+   "final": "https://www.fordfoundation.org/work/our-grants/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://knightfoundation.org/programs/": {
+   "status": 200,
+   "final": "https://knightfoundation.org/programs/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://omidyar.com/": {
+   "status": 200,
+   "final": "https://omidyar.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.luminategroup.com/": {
+   "status": 200,
+   "final": "https://luminategroup.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.opensocietyfoundations.org/": {
+   "status": 200,
+   "final": "https://www.opensocietyfoundations.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://hewlett.org/grants/": {
+   "status": 200,
+   "final": "https://hewlett.org/grants/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.macfound.org/grants": {
+   "status": 200,
+   "final": "https://www.macfound.org/grants/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.rockefellerfoundation.org/": {
+   "status": 200,
+   "final": "https://www.rockefellerfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://wellcome.org/grant-funding": {
+   "status": 202,
+   "final": "https://wellcome.org/grant-funding",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.mellon.org/grant-programs": {
+   "status": 200,
+   "final": "https://www.mellon.org/grant-programs",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://kavlifoundation.org/": {
+   "status": 200,
+   "final": "https://www.kavlifoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.simonsfoundation.org/funding-opportunities/": {
+   "status": 200,
+   "final": "https://www.simonsfoundation.org/funding-opportunities/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.moore.org/grants": {
+   "status": 200,
+   "final": "https://www.moore.org/grants",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://gruber.yale.edu/": {
+   "status": 200,
+   "final": "https://gruber.yale.edu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.tides.org/fiscal-sponsorship/": {
+   "status": 200,
+   "final": "https://www.tides.org/what-we-do/fiscal-sponsorship/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://europeanaifund.org/": {
+   "status": 200,
+   "final": "https://europeanaifund.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.bertelsmann-stiftung.de/en/": {
+   "status": 200,
+   "final": "https://www.bertelsmann-stiftung.de/en/home",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.stiftung-mercator.de/en/": {
+   "status": 200,
+   "final": "https://www.stiftung-mercator.de/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://koerber-stiftung.de/en/": {
+   "status": 200,
+   "final": "https://koerber-stiftung.de/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.compagniadisanpaolo.it/en/": {
+   "status": 200,
+   "final": "https://www.compagniadisanpaolo.it/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.fbbva.es/en/": {
+   "status": 200,
+   "final": "https://www.fbbva.es/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://gulbenkian.pt/en/": {
+   "status": 200,
+   "final": "https://gulbenkian.pt/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.rj.se/en/": {
+   "status": 200,
+   "final": "https://www.rj.se/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://wallenberg.org/": {
+   "status": 200,
+   "final": "https://wallenberg.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://lundbeckfonden.com/": {
+   "status": 200,
+   "final": "https://lundbeckfonden.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://novonordiskfonden.dk/en/": {
+   "status": 200,
+   "final": "https://novonordiskfonden.dk/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.swissrefoundation.org/": {
+   "status": 200,
+   "final": "https://www.swissrefoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.vontobel-stiftung.ch/": {
+   "status": 200,
+   "final": "https://www.vontobel-stiftung.ch/de-ch/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://koneensaatio.fi/en/": {
+   "status": 200,
+   "final": "https://koneensaatio.fi/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://fetzer.org/": {
+   "status": 200,
+   "final": "https://fetzer.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.porticus.com/": {
+   "status": 200,
+   "final": "https://www.porticus.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.laudesfoundation.org/": {
+   "status": 200,
+   "final": "https://www.laudesfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.growfund.org/": {
+   "status": 200,
+   "final": "https://www.growfund.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.theengineroom.org/": {
+   "status": 200,
+   "final": "https://www.theengineroom.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.ariadne-network.eu/": {
+   "status": 200,
+   "final": "https://www.ariadne-network.eu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://philea.eu/": {
+   "status": 200,
+   "final": "https://philea.eu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.ashgro.org/": {
+   "status": 200,
+   "final": "https://www.ashgro.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nordicinnovation.org/": {
+   "status": 200,
+   "final": "https://www.nordicinnovation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.kulturstiftung-des-bundes.de/en/": {
+   "status": 200,
+   "final": "https://www.kulturstiftung-des-bundes.de/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.google.org/": {
+   "status": 200,
+   "final": "https://www.google.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://research.google/programs-and-events/research-scholar-program/": {
+   "status": 200,
+   "final": "https://research.google/programs-and-events/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://research.google/outreach/": {
+   "status": 200,
+   "final": "https://research.google/programs-and-events/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.microsoft.com/en-us/ai/ai-for-good": {
+   "status": 200,
+   "final": "https://www.microsoft.com/en-us/research/group/ai-for-good-research-lab/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.microsoft.com/en-us/research/academic-programs/": {
+   "status": 200,
+   "final": "https://www.microsoft.com/en-us/research/academic-programs/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.amazon.science/research-awards": {
+   "status": 200,
+   "final": "https://www.amazon.science/research-awards",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://aws.amazon.com/research-credits/": {
+   "status": 200,
+   "final": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nvidia.com/en-us/research/": {
+   "status": 200,
+   "final": "https://www.nvidia.com/en-us/research/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.amd.com/en/corporate/university-programs": {
+   "status": 200,
+   "final": "https://www.amd.com/fr.html",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.intel.com/content/www/us/en/research/overview.html": {
+   "status": 403,
+   "final": "https://www.intel.com/content/www/us/en/research/overview.html",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://research.ibm.com/": {
+   "status": 200,
+   "final": "https://research.ibm.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.salesforce.com/company/impact/": {
+   "status": 200,
+   "final": "https://www.salesforce.com/company/impact/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.sap.com/about/csr.html": {
+   "status": 403,
+   "final": "https://www.sap.com/about/csr.html",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://www.bosch-stiftung.de/en": {
+   "status": 200,
+   "final": "https://bosch-stiftung.de/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.siemens-stiftung.org/en/": {
+   "status": 200,
+   "final": "https://www.siemens-stiftung.org/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://research.facebook.com/": {
+   "status": 400,
+   "final": "https://research.facebook.com/",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://cohere.com/research": {
+   "status": 200,
+   "final": "https://cohere.com/research",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://huggingface.co/": {
+   "status": 200,
+   "final": "https://huggingface.co/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.databricks.com/": {
+   "status": 200,
+   "final": "https://www.databricks.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://scale.com/research": {
+   "status": 200,
+   "final": "https://labs.scale.com/papers",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.tuv.com/world/en/": {
+   "status": 200,
+   "final": "https://www.tuv.com/world/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://lrfoundation.org.uk/grants": {
+   "status": null,
+   "final": "https://lrfoundation.org.uk/grants",
+   "ok": false,
+   "method": "GET",
+   "error": "URLError"
+  },
+  "https://www.zurich.com/en/sustainability": {
+   "status": 200,
+   "final": "https://www.zurich.com/en/sustainability",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.axa-research.org/": {
+   "status": 200,
+   "final": "https://axafoundation.org/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.munichre-foundation.org/": {
+   "status": 200,
+   "final": "https://www.munichre-foundation.org/en.html",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.anthropic.com/research": {
+   "status": 200,
+   "final": "https://www.anthropic.com/research",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://openai.com/research/": {
+   "status": 200,
+   "final": "https://openai.com/research/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://deepmind.google/about/": {
+   "status": 200,
+   "final": "https://deepmind.google/about/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.alignmentawards.com/": {
+   "status": 401,
+   "final": "https://www.alignmentawards.com/",
+   "ok": false,
+   "method": "HEAD"
+  },
+  "https://www.kaggle.com/competitions": {
+   "status": 404,
+   "final": "https://www.kaggle.com/competitions",
+   "ok": false,
+   "method": "HEAD"
+  },
+  "https://www.xprize.org/": {
+   "status": 200,
+   "final": "https://www.xprize.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://aiforgood.itu.int/": {
+   "status": 200,
+   "final": "https://aiforgood.itu.int/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.ffwd.org/": {
+   "status": 200,
+   "final": "https://www.ffwd.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://echoinggreen.org/": {
+   "status": 200,
+   "final": "https://echoinggreen.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://roddenberryfoundation.org/": {
+   "status": 200,
+   "final": "https://roddenberryfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://thielfoundation.org/": {
+   "status": 200,
+   "final": "https://www.thielfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.shuttleworthfoundation.org/": {
+   "status": 200,
+   "final": "https://www.shuttleworthfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://berggruen.org/": {
+   "status": 200,
+   "final": "https://berggruen.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://foresight.org/": {
+   "status": 200,
+   "final": "https://foresight.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.every.org/": {
+   "status": 429,
+   "final": "https://www.every.org/",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://www.gitcoin.co/": {
+   "status": 200,
+   "final": "https://gitcoin.co/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://opencollective.com/": {
+   "status": 200,
+   "final": "https://opencollective.com/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://wikimediafoundation.org/": {
+   "status": 200,
+   "final": "https://wikimediafoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://nlnet.nl/": {
+   "status": 200,
+   "final": "https://nlnet.nl/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://sloan.org/programs/digital-technology": {
+   "status": 200,
+   "final": "https://sloan.org/programs/digital-technology",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://chanzuckerberg.com/science/": {
+   "status": 200,
+   "final": "https://chanzuckerberg.com/science/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://schmidtfutures.org/": {
+   "status": 200,
+   "final": "https://www.schmidtsciences.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.renaissancephilanthropy.org/": {
+   "status": 200,
+   "final": "https://www.renaissancephilanthropy.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://nucleate.org/": {
+   "status": 200,
+   "final": "https://nucleate.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://aisafety.camp/": {
+   "status": 200,
+   "final": "https://www.aisafety.camp/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.schmidtsciences.org/": {
+   "status": 200,
+   "final": "https://www.schmidtsciences.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.packard.org/what-we-fund/science/": {
+   "status": 200,
+   "final": "https://www.packard.org/approach/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://villumfonden.dk/en": {
+   "status": 200,
+   "final": "https://villumfonden.dk/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.carlsbergfondet.dk/en": {
+   "status": 200,
+   "final": "https://www.carlsbergfondet.dk/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://kaw.wallenberg.org/en": {
+   "status": 200,
+   "final": "https://kaw.wallenberg.org/en",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.gustafssonsstiftelser.se/": {
+   "status": 200,
+   "final": "https://gustafssonsstiftelser.se/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://etag.ee/en/": {
+   "status": 200,
+   "final": "https://etag.ee/en/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://lmt.lrv.lt/en/": {
+   "status": 403,
+   "final": "https://lmt.lrv.lt/en/",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://www.fni.bg/?lang=en": {
+   "status": 200,
+   "final": "https://www.fni.bg/?lang=en",
+   "ok": true,
+   "method": "HEAD"
+  }
+ }
+}
