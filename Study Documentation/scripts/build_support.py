@@ -567,10 +567,11 @@ def trait_full_table(b, detailed=False, group=None, compact=False, codes=None):
 
 
 def milestone_table(b):
+    # Keyed by milestone name, not by list position: see the note on
+    # data_model.MILESTONE_EVIDENCE for what the positional version got wrong.
     b.table(["Milestone", "Target", "Gate / evidence"],
-            [[m[0], m[1].strftime("%b %Y"),
-              dm.GATES[i][3] if i < len(dm.GATES) else "Sign-off by oversight board"]
-             for i, m in enumerate(dm.MILESTONES)],
+            [[m[0], m[1].strftime("%b %Y"), dm.milestone_evidence(m[0])]
+             for m in dm.MILESTONES],
             widths=[7.6, 2.6, 5.8], size=7.8)
 
 
@@ -718,8 +719,9 @@ def exec_summary_blocks(b):
         "profiling can be run at all, on seven complete runs out of eleven attempted; "
         "this study supplies what neither yet has: measurement validity, causal "
         "evidence, treatment verification, prevention standards, and certification.")
-    b.p("The programme runs five years across nine workstreams behind five stage "
-        "gates. It will (1) validate the SCT-2.0 instrument psychometrically; "
+    b.p("The programme runs three to five years depending on scenario \u2014 four in the "
+        "recommended Core plan, five only in the Full scenario \u2014 across nine "
+        "workstreams behind five stage gates. It will (1) validate the SCT-2.0 instrument psychometrically; "
         "(2) test the ninety-entry catalogue against a pre-registered threshold, "
         "merging, retiring or recording as untested where the data demand; "
         "(3) create contained model organisms to establish causal "

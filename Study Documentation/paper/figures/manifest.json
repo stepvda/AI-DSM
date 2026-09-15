@@ -1,0 +1,72 @@
+{
+ "fig01_output": {
+  "aspect": 1.7857,
+  "px": [
+   3800,
+   2128
+  ]
+ },
+ "fig02_safetylag": {
+  "aspect": 4.5192,
+  "px": [
+   3800,
+   840
+  ]
+ },
+ "fig03_coverage": {
+  "aspect": 1.3559,
+  "px": [
+   3800,
+   2802
+  ]
+ },
+ "fig04_catalogue": {
+  "aspect": 2.4031,
+  "px": [
+   3800,
+   1582
+  ]
+ },
+ "fig05_method": {
+  "aspect": 4.5192,
+  "px": [
+   3800,
+   840
+  ]
+ },
+ "fig06_heatmap": {
+  "aspect": 2.5764,
+  "px": [
+   3800,
+   1474
+  ]
+ },
+ "fig06b_ranking": {
+  "aspect": 2.7836,
+  "px": [
+   3800,
+   1366
+  ]
+ },
+ "fig07_layers": {
+  "aspect": 1.1194,
+  "px": [
+   3800,
+   3394
+  ]
+ },
+ "fig08_chain": {
+  "aspect": 5.5952,
+  "px": [
+   3800,
+   680
+  ]
+ },
+ "fig09_cost": {
+  "aspect": 5.3409,
+  "px": [
+   3800,
+   712
+  ]
+ }
+}

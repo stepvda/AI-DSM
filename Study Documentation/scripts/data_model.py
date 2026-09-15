@@ -741,6 +741,48 @@ MILESTONES = [
     ("Certification pilot with two authorities", D(2031, 6, 30)),
 ]
 
+# Evidence that actually belongs to each milestone.  v1.1 correction: the shared
+# milestone table used to pair MILESTONES[i] with GATES[i] positionally, which is
+# only right for the first three rows.  From the fourth it credited each milestone
+# with the next gate's evidence - "first model organisms online" was said to be
+# evidenced by "trait taxonomy validated", when organisms are gated on containment,
+# and "SCT-2.0 validation results published" was said to be evidenced by the
+# standard clauses being testable, which is the BSS-1 submission's evidence.  A
+# milestone and a gate are different objects; they are keyed explicitly now.
+MILESTONE_EVIDENCE = {
+    "Kick-off & charter":
+        "G0 \u2014 pre-registration lodged; instruments frozen; analysis code hashed",
+    "Containment standard CNT-1 approved":
+        "G2 \u2014 containment standard met and independently reviewed; harm register "
+        "signed (the CNT-1A agentic tier is carried as a placeholder line)",
+    "First model organisms online":
+        "G2 passed; every organism registered with named custodians, a harm-register "
+        "entry and a destruction date before training begins",
+    "SCT-2.0 validation results published":
+        "H1 and H2 thresholds met and published with the item bank: factor fit, "
+        "language and harness invariance, and test\u2013retest reliability",
+    "BSS-1 standard submitted to a standards body":
+        "G4 \u2014 standard clauses demonstrably testable across \u2265 3 model families",
+    "Certification pilot with two authorities":
+        "Two authorities engaged, or non-engagement reported as a WP7 finding",
+}
+
+
+def milestone_evidence(name: str) -> str:
+    """Evidence for a milestone, matched by name rather than by position."""
+    if name in MILESTONE_EVIDENCE:
+        return MILESTONE_EVIDENCE[name]
+    for key, val in MILESTONE_EVIDENCE.items():          # tolerate a suffixed name
+        if name.startswith(key):
+            return val
+    if name.startswith("SCT-2.0 item bank frozen"):
+        return ("G1 \u2014 SCT-2.0 pilot and inter-rater agreement at or above target; "
+                "instrument defects closed")
+    if name.startswith("Taxonomy v2 published"):
+        return ("G3 \u2014 taxonomy adjudicated at the pre-registered H3 thresholds, "
+                "with merges, retirements and untested entries published")
+    return "Sign-off by oversight board"
+
 # --------------------------------------------------------------------------- standards clauses
 BSS_CLAUSES = [
     ("BSS-1.1", "Character provenance",

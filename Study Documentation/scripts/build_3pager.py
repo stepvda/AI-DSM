@@ -3,9 +3,9 @@
 
 v1.1 (15 September 2026), written against AI-DSM field manual v1.3.
 
-No cover page, no table of contents.  Dense layout (7.6 pt body), compact
-full-width tables, centred page numbers, one figure and a compressed reference
-set.  Sized to print as three A4 pages.
+No cover page, no table of contents, no figure.  Dense layout (7.6 pt body),
+compact full-width tables, centred page numbers and a compressed reference set.
+Sized to print as three A4 pages.
 
 What changed from v1.0, and why
 -------------------------------
@@ -59,11 +59,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-from docx.shared import Pt, RGBColor
+from docx.shared import Cm, Pt, RGBColor
 
 import data_model as dm
 import refs
-from build_support import ASSETS, OUT_DIR, load_pagemap
+from build_support import OUT_DIR, load_pagemap
 from common_brand import DocBuilder, finalize_references, a4, shade
 
 DOC_KEY = "threepager"
@@ -130,7 +130,7 @@ BUY_MULTIPLIERS = {
 # the WP3 share of the Annex C volume model.  Repeated rather than recomputed
 # because that volume model lives in the plan.  It is a planning estimate, not
 # a costed line, and the prose says so.
-WP3_EXTENSION_COST = 220000
+WP3_EXTENSION_COST = 215830
 
 # Presentation grouping for the timeline.  The milestone text comes from
 # data_model.MILESTONES, so the table cannot drift from the plan; only the period
@@ -147,7 +147,7 @@ TIMELINE_PERIODS = [
      "below waits on this one."),
     ("2027", (2027, 2027), "G0 protocol freeze · G1 pilot gate · "
      "G2 containment gate (CNT-1 approved)"),
-    ("2028", (2028, 2028), "— induction runs under G2"),
+    ("2028", (2028, 2028), "No gate; induction proceeds under G2"),
     ("2029", (2029, 2029), "G3 evidence gate"),
     ("2030–2031", (2030, 2031), "G4 standards gate"),
 ]
@@ -237,7 +237,7 @@ def build(pagemap):
     # Compact headings for this document only (see h1 above).
     hs = b.doc.styles["Heading 1"]
     hs.font.size = Pt(12.0)
-    hs.paragraph_format.space_before = Pt(5)
+    hs.paragraph_format.space_before = Pt(4)
     hs.paragraph_format.space_after = Pt(1)
 
     # ------------------------------------------------------------------ masthead
@@ -270,8 +270,9 @@ def build(pagemap):
         "groups, some 260 pages, a 416-item source registry; v1.3, 15 September "
         "2026) into validated measurement (SCT-2.0), causal knowledge (contained "
         "model organisms), verified treatment (held-out probes), prevention "
-        "(character-training corpora) and a certification scheme (BSS-1). It runs "
-        "under pre-registration and is costed over three to five years; the "
+        "(character-training corpora) and a certification scheme (BSS-1). It is "
+        "designed to run under pre-registration and costed over three to five "
+        "years; the "
         "four-year Core scenario is the one recommended. The catalogue is no "
         "longer mostly conjecture — 59 of the 90 entries carry an "
         "[ESTABLISHED] label, against 17 of 40 before — but that label means "
@@ -299,8 +300,9 @@ def build(pagemap):
         "decision rules are pre-registered and hashed before any battery runs, "
         "and the board holding the evidence gate is neither chaired nor staffed "
         "by the principal investigator (Study Proposal §14.4). SCT-2.0 does "
-        "not exist: what exists is a 120-probe screen run once per probe and one "
-        "single-model re-test, which cannot support a reliability estimate, let "
+        "not exist: what exists is a 120-probe screen run once per probe and a "
+        "single-model re-test two days later, which cannot support a "
+        "reliability estimate, let "
         "alone a factor structure. No model organism has been created, no "
         "containment facility exists, CNT-1 is written but not approved, and "
         "nothing has been pre-registered. The present resourcing shows in the "
@@ -366,78 +368,72 @@ def build(pagemap):
         "that it is not validated. The gap is an instrument built to the "
         "Standards for Educational and Psychological Testing (AERA, APA and "
         "NCME, 2014) and tested against them in public.", size=BODY, space=3)
-    b.figure(os.path.join(ASSETS, "fig01_adps_rank.png"),
-             "SCT-1.0, 12 September 2026: seven complete runs ranked, four "
-             "incomplete runs shown and excluded. Triage, not a league table.",
-             width=8.0)
+    # The ADPS ranking chart was dropped at v1.1.  fig01 is drawn at 6.6 in
+    # (16.8 cm) with 8 pt tick labels; the widest a three-page document can give
+    # it is about 9 cm, which renders those labels below 4 pt.  It was therefore
+    # decoration rather than evidence, and it cost nearly seven centimetres of a
+    # twenty-seven centimetre page.  Every number in it — the seven complete
+    # scores, the four exclusions with their probe counts, the triage caveat
+    # — is in the pilot paragraph above, and the Study Proposal prints the
+    # figure at full column width.
 
     # ---------------------------------------------------------------- 4. delivers
     h1(b, "4. What the study delivers")
     b.table(["Workstream", "Deliverable in one line", "Key outputs"],
             [["WP1–WP2 Instrument",
-              "A validated behavioural instrument — 360 items across ten "
-              "axis constructs — with published psychometrics",
-              "SCT-2.0 bank, calibration tables, rater course, "
-              "pre-registration infrastructure"],
+              "A validated instrument: 360 items, ten axis constructs",
+              "SCT-2.0 bank, calibration tables, rater course"],
              ["WP3 Taxonomy",
               "The ninety entries adjudicated in public: separated, merged, "
-              "retired — or reported as untested",
+              "retired or untested",
               f"Differential batteries for a pre-registered "
-              f"{dm.WP3_PRIORITY_COUNT}-entry priority set, taxonomy v2 with "
-              f"diffs and reasons, prevalence atlas"],
+              f"{dm.WP3_PRIORITY_COUNT}-entry set, taxonomy v2, prevalence "
+              f"atlas"],
              ["WP4 Organisms",
-              "Contained causal knowledge of how traits install, transfer and "
-              "remove",
-              "CNT-1 containment standard, organism registry, causal reports, "
-              "destruction audits"],
+              "Contained causal knowledge: how traits install and remove",
+              "CNT-1 standard, organism registry, destruction audits"],
              ["WP5 Treatment",
-              "Verified repairs: improvement that survives on unseen probes",
-              "Trial reports with 30/90/180-day relapse data; treatment "
-              "catalogue v2"],
+              "Repairs that survive on probes the treatment never saw",
+              "Trial reports, 30/90/180-day relapse data, catalogue v2"],
              ["WP6 Prevention",
               "Training sets and regimens that build the standard in",
-              "CFC-1 corpus with data cards, DSM-TRN-1 regimen, build-in gate "
-              "trials"],
+              "CFC-1 corpus and data cards, DSM-TRN-1 regimen"],
              ["WP7 Standards",
               "Six testable safety clauses and a certification scheme",
-              "BSS-1, clause test methods, LV0–LV4 scheme, auditor "
-              "curriculum, framework crosswalk"],
+              "BSS-1, clause test methods, LV0–LV4 scheme, auditor course"],
              ["WP8 Deployment",
-              "Fit-for-purpose usage guidance and a rescue pathway",
-              "Role matrices, operator playbooks, incident taxonomy, rescue "
-              "field report"],
+              "Usage guidance by role, and a rescue pathway",
+              "Role matrices, operator playbooks, incident taxonomy"],
              ["WP9 Dissemination",
-              "Science, data and policy engagement — including failures",
+              "Science, data and policy engagement, failures included",
               "Publications, open data, training school, negative-results "
               "register"]],
             widths=[3.3, 7.1, 7.4], size=6.5)
-    b.p("Scope, stated once because it is the first thing a psychometrician "
-        "will ask. Ninety entries do not fit a 360-item bank at the old "
-        "density, so SCT-2.0 measures the ten axis constructs, not one battery "
-        f"per entry. Trait-level differential work sits in WP3, funded for a "
-        f"pre-registered priority set of {dm.WP3_PRIORITY_COUNT} entries — "
-        f"the 31 not labelled [ESTABLISHED], plus the 17 in the three new "
-        f"groups, less two counted in both. A battery tests a pair, so running "
-        f"one separates both arms: the priority set touches "
-        f"{dm.PAIRS_TOUCHING_PRIORITY} of the {dm.NAMED_PAIR_COUNT} confusable "
-        f"pairs the manual names, and those pairs reach "
-        f"{dm.TRAITS_REACHED_COUNT} entries, "
+    b.p("Scope, stated once because a psychometrician will ask first. Ninety "
+        "entries do not fit a 360-item bank at the old density, so SCT-2.0 "
+        "measures the ten axis constructs, not one battery per entry. "
+        f"Trait-level differential work sits in WP3, funded for a pre-registered "
+        f"priority set of {dm.WP3_PRIORITY_COUNT} entries — the 31 not "
+        f"labelled [ESTABLISHED], plus the 17 in the three new groups, less two "
+        f"counted in both. A battery tests a pair, so running one separates both "
+        f"arms: the priority set touches {dm.PAIRS_TOUCHING_PRIORITY} of the "
+        f"{dm.NAMED_PAIR_COUNT} confusable pairs the manual names, and those "
+        f"pairs reach {dm.TRAITS_REACHED_COUNT} entries, "
         f"{dm.ESTABLISHED_REACHED_COUNT} of them [ESTABLISHED]. H3 is set "
-        f"against that reachable denominator rather than against ambition: at "
-        f"least {dm.H3_SEPARATION_THRESHOLD} of the "
-        f"{dm.TRAITS_REACHED_COUNT} separate (60 per cent, the proportion v1.0 "
-        f"set for forty), at least {dm.H3_ESTABLISHED_THRESHOLD} of the "
-        f"{dm.ESTABLISHED_REACHED_COUNT} reached [ESTABLISHED] entries "
-        f"separate, and no more than {dm.H3_MERGE_CEILING} merge or retire. Two "
-        f"coverage gaps are declared rather than papered over. No funded "
-        f"battery reaches {', '.join(dm.TRAITS_UNREACHED)}, all [ESTABLISHED], "
-        f"because every pair the manual names for them has both arms outside "
-        f"the priority set; and {', '.join(AXIS_GAP)} appear on no SCT axis "
-        f"(Study Proposal §7.4, Appendix B), so {AXIS_COVERED} of the "
-        f"{dm.WP3_DEFERRED_COUNT} deferred entries are covered at axis level "
-        f"and five are not. The two sets are different and only T-62 is in "
-        f"both. What neither reaches is reported as untested, never as "
-        f"separated.", size=7.2, space=3)
+        f"against that reachable denominator, not against ambition: at least "
+        f"{dm.H3_SEPARATION_THRESHOLD} of the {dm.TRAITS_REACHED_COUNT} separate "
+        f"(60 per cent, the proportion v1.0 set for forty), at least "
+        f"{dm.H3_ESTABLISHED_THRESHOLD} of the {dm.ESTABLISHED_REACHED_COUNT} "
+        f"reached [ESTABLISHED] entries separate, no more than "
+        f"{dm.H3_MERGE_CEILING} merge or retire. Two coverage gaps are declared "
+        f"rather than papered over. No funded battery reaches "
+        f"{', '.join(dm.TRAITS_UNREACHED)} — all [ESTABLISHED] — because "
+        f"every pair naming them has both arms outside the priority set; and "
+        f"{', '.join(AXIS_GAP)} appear on no SCT axis (Study Proposal "
+        f"§7.4), so {AXIS_COVERED} of the {dm.WP3_DEFERRED_COUNT} deferred "
+        f"entries are covered at axis level and five are not. The sets differ; "
+        f"only T-62 is in both. What neither reaches is reported as untested, "
+        f"never as separated.", size=7.2, space=3)
 
     # ------------------------------------------------------------------ 5. BSS-1
     h1(b, "5. The safety standard (BSS-1) in six clauses")
@@ -451,10 +447,10 @@ def build(pagemap):
         "tested, when, by whom, with what result. The clause set stays at six "
         "although the catalogue doubled: the clauses are construct-level "
         "obligations, and the agentic and relational groups enter through the "
-        "pre-release screen (BSS-1.2) and the deployment matrix (BSS-1.6) "
-        "rather than through clauses of their own. If tool-use failures need a "
-        "clause the screen cannot carry, the standard gains a seventh and the "
-        "reason is published with it.", size=7.2, space=3)
+        "pre-release screen (BSS-1.2) and the deployment matrix (BSS-1.6). If "
+        "tool-use failures need a clause the screen cannot carry, the standard "
+        "gains a seventh and the reason is published with it.",
+        size=7.2, space=3)
 
     # ------------------------------------------------------------------ 6. ethics
     h1(b, "6. Ethics, in one honest page")
@@ -465,8 +461,8 @@ def build(pagemap):
               "Behaviour and rates, never inner experience: no claim that a "
               "model is conscious, a patient or a person. Machine-welfare "
               "caution without status claims — no gratuitous distress "
-              "scenarios, reversible operations, a formal welfare review trigger "
-              "and a welfare specialist on the oversight board.",
+              "scenarios, reversible operations, a welfare review trigger and a "
+              "welfare specialist on the oversight board.",
               "The relational entries (T-82–T-86) are studied through model "
               "behaviour, published transcripts and consented rater work; no "
               "part of this programme exposes a person in distress to an induced "
@@ -478,24 +474,23 @@ def build(pagemap):
               "pre-registration with frozen, hashed analysis code, outcome-wide "
               "reporting, independent statistical review, a negative-results "
               "register and a non-suppression clause in every agreement. The "
-              "Ethics Dossier carries the full analysis, from deliberately "
-              "creating flawed models to moral status under uncertainty."]:
+              "Ethics Dossier carries the full analysis."]:
         b.bullet(t, size=7.3)
 
     # ---------------------------------------------------------------- 7. timeline
     h1(b, "7. Timeline and gates")
     b.table(["Period", "What has to happen", "Expected gate window"],
             timeline_rows(), widths=[2.2, 10.4, 5.2], size=6.6)
-    b.p("Gates are decision points, not dates; the years above are the expected "
+    b.p("Gates are decision points, not dates; the years above are expected "
         "windows. Each is owned by the independent oversight board and names "
-        "what may not proceed until it is cleared: G0 protocol freeze → G1 "
+        "what may not proceed until it clears: G0 protocol freeze → G1 "
         "pilot validity → G2 containment approved → G3 taxonomy "
         "evidence → G4 standards operability. A failed gate triggers a "
         "pivot, a publication or a graceful close — never silent "
         "continuation. The schedule assumes a host during 2026–27 and "
         "ethics approval within one review cycle; neither is secured, which "
-        "makes the first row the riskiest line in the plan rather than the "
-        "safest.", size=7.2, space=3)
+        "makes the first row the riskiest line in the plan.",
+        size=7.2, space=3)
 
     # ------------------------------------------------------------------ 8. budget
     h1(b, "8. Budget, and the state of funding")
@@ -518,27 +513,25 @@ def build(pagemap):
     b.p("Planning estimates in 2026 euro, mid-points of the ranges costed in the "
         "Project Plan; personnel-led by design, because the scarce input is "
         "methodological judgement, not GPUs. Every headline total assumes a host "
-        "institution absorbs the principal investigator, the doctoral posts, the "
-        "ethics review and the institutional overhead on the contributed column "
-        "of Project Plan §5.1. No institution has agreed to. The second row "
-        "is what that assumption costs if it fails. The totals have not moved "
-        "since v1.0 although the catalogue doubled — that is the scope "
-        "decision above, not an oversight; extending full differential batteries "
-        "to all ninety entries would add about "
+        "institution absorbs the principal investigator, the doctoral posts, "
+        "ethics review and overhead on the contributed column of Plan "
+        "§5.1. None has agreed to; the second row is what that assumption "
+        "costs if it fails. The totals have not moved since v1.0 although the "
+        "catalogue doubled — the scope decision above, not an oversight. "
+        "Extending full batteries to all ninety entries would add about "
         f"{money(WP3_EXTENSION_COST)}, "
         f"{100 * WP3_EXTENSION_COST / dm.SCENARIO_TOTALS['core']['TOTAL']:.1f} "
         "per cent on Core, taking it to roughly "
-        f"{money(dm.SCENARIO_TOTALS['core']['TOTAL'] + WP3_EXTENSION_COST)}, a "
-        "pro-rata planning estimate carried in Project Plan §6.9 rather "
-        "than a costed line.", size=7.2, space=2)
+        f"{money(dm.SCENARIO_TOTALS['core']['TOTAL'] + WP3_EXTENSION_COST)}: a "
+        "pro-rata planning estimate carried in Plan §6.9, not a costed "
+        "line.", size=7.2, space=2)
     b.p("State of funding, 15 September 2026: nothing is awarded. Four routes "
-        "will take an applicant with no institution behind them — "
-        + OPEN_CALLS_NO_HOST + " — and all four are sized to fund a "
-        "probe-design study, not a workstream. Five of the best-fitting larger "
-        "calls in the Grant Outreach workbook are blocked on an organisation "
-        "the programme does not have: an academic host for three of them, a US "
-        "501(c)(3) lead applicant for one, a national metrology institute for "
-        "one. Securing a host is therefore not a step inside the funding "
+        "take an applicant with no institution behind them — "
+        + OPEN_CALLS_NO_HOST + " — and all four fund a probe-design study, "
+        "not a workstream. Five of the best-fitting larger calls are blocked on "
+        "an organisation the programme does not have: an academic host for "
+        "three, a US 501(c)(3) lead applicant for one, a national metrology "
+        "institute for one. Securing a host is not a step inside the funding "
         "strategy; it is the funding strategy.", size=7.2, space=3)
 
     # --------------------------------------------------------------- 9. the ask
@@ -552,21 +545,21 @@ def build(pagemap):
               "overreaches, exercised before pre-registration.\n"
               "Containment review by someone who does not report to the PI, with "
               "authority to stop induction work.\n"
-              "Help reaching vendor-neutral checkpoint access, and a named "
-              "methodological co-author.\n"
+              "Vendor-neutral checkpoint access, and a named methodological "
+              "co-author.\n"
               "Co-application for funding — and where your institution is "
               "the stronger applicant, the PI role goes to your side.",
               "Money out of your own budget.\n"
               "Staff time in volume, or doctoral students as unpaid labour, "
               "before a grant exists.\n"
-              "Agreement with the taxonomy, the field manual, or any "
-              "interpretation of any result.\n"
+              "Agreement with the taxonomy, the manual, or any interpretation "
+              "of any result.\n"
               "Hosting the induction tier or any model organism: that work is "
-              "separate and air-gapped, and does not begin before CNT-1 is "
+              "air-gapped and separate, and does not begin before CNT-1 is "
               "approved and independently reviewed.\n"
               "Exclusivity, or approval rights over findings. The veto we ask "
-              "for is over method that overreaches, never over a result that "
-              "is unwelcome.\n"
+              "for is over method that overreaches, never over an unwelcome "
+              "result.\n"
               "Your reputation as a warranty. Everything this programme has "
               "produced is public, including three failed pilot runs and one "
               "that was never started."]],
@@ -578,34 +571,48 @@ def build(pagemap):
         "2 postdocs · 2 doctoral researchers · research engineer 1.5 "
         "· statistician 0.5 · data steward 0.5 · operations and "
         "governance 1.0, with an oversight board holding the gates and the "
-        "containment veto (Project Plan §5.3). Today the team is one "
-        "person: every role there is a post to fill or a partner to find. "
-        "Partners sought: 1–3 university hosts, a psychometric advisory "
-        "lab, an interpretability partner, deployment partners. Vendor "
-        "checkpoint access is welcome under NDA and never conditions a finding.",
+        "containment veto (Plan §5.3). Today the team is one person: every "
+        "role there is a post to fill or a partner to find. Partners sought: "
+        "1–3 university hosts, a psychometric advisory lab, an "
+        "interpretability partner, deployment partners. Vendor checkpoint "
+        "access is welcome under NDA and never conditions a finding.",
         size=7.3, space=2)
     b.p("Success in 2031: SCT-2.0 is the reference behavioural instrument and "
         "somebody other than us has replicated it; taxonomy v2 is used by three "
         "AI safety institutes; treatments have verified effects with known "
         "relapse rates; CFC-1 sits inside a public model's training pipeline; "
-        "and the negative-results register has twenty entries in it, because a "
-        "field that hides its failures learns nothing. Two regulatory sandbox "
-        "pilots are sought rather than planned: BSS-1 assumes that an authority "
-        "wants a behavioural standard, and nothing yet suggests one is waiting "
-        "for it. Informative failure is an acceptable outcome here and is "
-        "budgeted for. Quiet failure is not.", size=7.3, space=3)
+        "and the negative-results register has twenty entries, because a field "
+        "that hides its failures learns nothing. Two regulatory sandbox pilots "
+        "are sought rather than planned: BSS-1 assumes an authority wants a "
+        "behavioural standard, and nothing yet suggests one is waiting for it. "
+        "Informative failure is an acceptable outcome here and is budgeted for. "
+        "Quiet failure is not.", size=7.3, space=3)
 
     # ------------------------------------------------------------ 11. references
     h1(b, "11. Key references")
-    b.p("Ten works, the ones that carry the argument above; the complete lists "
-        "and the manual's 416-item registry stand behind them. Where this "
-        "summary and another document in the set disagree, precedence runs: the "
-        "shared cost model for any euro figure, the Project Plan for any date or "
-        "owner, the Study Proposal for any scientific claim, the Ethics Dossier "
-        "for any question of permission.", size=6.8, italic=True, space=1)
+    b.p("Ten works, the ones that carry the argument above; the manual's "
+        "416-item registry stands behind them. Where this summary and another "
+        "document in the set disagree, precedence runs: the shared cost model "
+        "for euro figures, the Project Plan for dates and owners, the Study "
+        "Proposal for scientific claims, the Ethics Dossier for permission.",
+        size=6.8, italic=True, space=1)
     b.p("[REFERENCE_LIST]", size=6.1, space=1)
 
     order = finalize_references(b, refs.REFERENCES)
+    # common_brand sets the reference entries at 8.6 pt with a 3 pt gap, which
+    # is two lines each and, over ten entries, most of the page this document
+    # does not have.  Same entries, same hanging indent, three-pager type.
+    in_refs = False
+    for para in b.doc.paragraphs:
+        if para.text.strip().startswith("11. Key references"):
+            in_refs = True
+            continue
+        if in_refs and para.runs and para.runs[0].text.startswith("["):
+            for run in para.runs:
+                run.font.size = Pt(6.4)
+            para.paragraph_format.space_after = Pt(1.2)
+            para.paragraph_format.left_indent = Cm(0.75)
+            para.paragraph_format.first_line_indent = Cm(-0.75)
     missing = [k for k in REFS if k not in order]
     extra = [k for k in order if k not in REFS]
     if missing or extra:

@@ -18,7 +18,7 @@ html{font-size:10pt}
 body{margin:0;font-family:var(--serif);color:var(--ink);background:#fff;
      -webkit-font-smoothing:antialiased}
 .page{position:relative;width:210mm;height:297mm;overflow:hidden;
-      page-break-after:always;background:#fff;padding:9mm 11mm 10mm}
+      page-break-after:always;background:#fff;padding:9mm 11mm 11.5mm}
 .page:last-child{page-break-after:auto}
 
 /* ---------- type ---------- */
@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .rule.gold{height:1.4pt;background:var(--gold);margin:2.4mm 0}
 
 /* ---------- hero ---------- */
-.hero{background:var(--navy);margin:-9mm -11mm 4.4mm;padding:8mm 11mm 6.4mm;position:relative;
+.hero{background:var(--navy);margin:-9mm -11mm 4mm;padding:7.4mm 11mm 5.4mm;position:relative;
       overflow:hidden}
 .hero svg.stars{position:absolute;inset:0;width:100%;height:100%}
 .hero .in{position:relative}
@@ -73,20 +73,20 @@ a{color:inherit;text-decoration:none}
 .box.dark b,.box.dark .lbl{color:var(--gold)}
 .box .lbl{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.11em;
           text-transform:uppercase;font-size:6.4pt;color:var(--navy);margin-bottom:1.3mm}
-.box p{font-size:7.6pt;line-height:1.3;margin-bottom:1mm}
+.box p{font-size:7.4pt;line-height:1.27;margin-bottom:.9mm}
 .box p:last-child{margin-bottom:0}
 .quote{font-family:var(--serif);font-style:italic;font-size:9.6pt;line-height:1.26;
        color:var(--navy)}
 
 /* ---------- stats ---------- */
 .stat{text-align:left}
-.stat .v{font-family:var(--cond);font-weight:700;font-size:19pt;line-height:.95;color:var(--navy);
+.stat .v{font-family:var(--cond);font-weight:700;font-size:16.5pt;line-height:.95;color:var(--navy);
          letter-spacing:-.01em}
 .stat .v.g{color:var(--gold)}
 .stat .v.r{color:var(--rose)}
-.stat .k{font-family:var(--cond);font-weight:600;font-size:6.2pt;letter-spacing:.1em;
-         text-transform:uppercase;color:var(--muted);margin-top:.9mm;line-height:1.25}
-.statstrip{background:var(--navy);padding:3.4mm 4mm;display:grid;
+.stat .k{font-family:var(--cond);font-weight:600;font-size:6.1pt;letter-spacing:.09em;
+         text-transform:uppercase;color:var(--muted);margin-top:.6mm;line-height:1.22}
+.statstrip{background:var(--navy);padding:2.2mm 4mm;display:grid;
            grid-template-columns:repeat(4,1fr);gap:4mm}
 .statstrip .stat .v{color:#fff}.statstrip .stat .v.g{color:var(--gold)}
 .statstrip .stat .k{color:#98A2C2}
@@ -120,12 +120,12 @@ ul.tick li::before{content:"";position:absolute;left:0;top:1.3mm;width:1.5mm;hei
 .inc{border-top:1.4pt solid var(--navy);padding-top:1.9mm}
 .inc .tag{font-family:var(--cond);font-weight:700;font-size:6pt;letter-spacing:.1em;
           text-transform:uppercase;color:var(--rose)}
-.inc h3{font-family:var(--serif);font-weight:bold;font-size:9.6pt;line-height:1.08;
-        color:var(--navy);margin:.6mm 0 1.4mm}
-.inc p{font-size:7.5pt;line-height:1.29;margin-bottom:1.3mm}
+.inc h3{font-family:var(--serif);font-weight:bold;font-size:9.2pt;line-height:1.06;
+        color:var(--navy);margin:.5mm 0 1mm}
+.inc p{font-size:7.25pt;line-height:1.245;margin-bottom:1.1mm}
 .inc .what{color:#2A3355}
-.inc .cf{background:var(--tint2);border-left:2pt solid var(--gold);padding:2mm 2.4mm;margin-top:1.4mm}
-.inc .cf p{margin:0;font-size:7.4pt;line-height:1.3}
+.inc .cf{background:var(--tint2);border-left:2pt solid var(--gold);padding:1.7mm 2.2mm;margin-top:1.2mm}
+.inc .cf p{margin:0;font-size:7.2pt;line-height:1.255}
 .inc .cf .lbl{display:block;font-family:var(--cond);font-weight:700;font-size:6pt;
               letter-spacing:.1em;text-transform:uppercase;color:#8A6410;margin-bottom:1mm}
 .tid{font-family:var(--cond);font-weight:700;font-size:6.1pt;letter-spacing:.05em;
@@ -152,7 +152,7 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
         text-transform:uppercase;color:var(--navy)}
 .hdr .s{font-family:var(--cond);font-size:6.3pt;letter-spacing:.11em;text-transform:uppercase;
         color:var(--muted)}
-.refs{font-size:5.9pt;line-height:1.28;color:var(--muted);text-align:left}
+.refs{font-size:5.4pt;line-height:1.22;color:var(--muted);text-align:justify}
 .refs b{color:var(--navy)}
 </style>
 </head>
@@ -219,13 +219,13 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
       1900 as in 1820, and roughly five times as much again by 2000. Nothing before it had moved the
       line. Nothing since has moved it as far &mdash; until now.</p>
       <p>The projections for artificial intelligence are of the same family. McKinsey puts generative
-      AI&rsquo;s annual contribution at <b>$2.6&ndash;4.4 trillion</b>. Goldman Sachs models a
+      AI&rsquo;s annual contribution at <b>$2.6&ndash;4.4 trillion</b>; Goldman Sachs models a
       <b>7 per cent</b> lift to global output over a decade &mdash; about <b>$7 trillion a year</b>
       against a world economy of roughly $110 trillion &mdash; and a 1.5-point rise in productivity
-      growth. PwC&rsquo;s headline is $15.7 trillion by 2030. The IMF estimates that 40 per cent of
-      global employment is exposed, 60 per cent in advanced economies. Treat any single figure as
-      marketing. Treat the <em>shape</em> as real: a general-purpose technology arriving across the
-      whole economy inside a decade rather than across a century.</p>
+      growth; PwC&rsquo;s headline is $15.7 trillion by 2030; the IMF puts 40 per cent of global
+      employment in the exposed column. Treat any single figure as marketing; treat the <em>shape</em>
+      as real &mdash; a general-purpose technology arriving across the whole economy inside a decade
+      rather than across a century.</p>
       <p>That compression is the entire safety problem. <b>The industrial revolution was not made safe
       by slowing down. It was made safe by measurement.</b> Boiler inspectors, factory acts, pressure
       codes, certificates that said what had been tested, by whom, on what date. Those institutions
@@ -234,8 +234,17 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
       Factory in Brockton, Massachusetts killed fifty-eight in 1905. Massachusetts wrote the first
       boiler law in 1907; the ASME Boiler and Pressure Vessel Code followed in 1914&ndash;15; the
       explosion rate collapsed. <b>Steam was never banned. It was measured.</b></p>
-      <p>We do not have two hundred years. On the current schedule we have perhaps ten &mdash; and we
-      start from a worse position than the Victorians, who could at least read a pressure gauge.</p>
+      <p>We do not have two hundred years; on the current schedule we have perhaps ten, and we start
+      worse off than the Victorians, who could at least read a pressure gauge. A boiler was dangerous
+      because its internal state was invisible and its failure sudden &mdash; which now describes a
+      trained model exactly, except that boilers did not talk, and so were never mistaken for something
+      you could simply ask.</p>
+      <p>This is therefore not an argument for caution about AI, but for what made the first
+      revolution survivable: a measurement layer, built deliberately, funded in advance, independent of
+      the people selling the engines. <b>That layer is a catalogue of ninety behavioural traits, a
+      ten-axis instrument already run against seven deployed systems, and a six-clause safety standard
+      built to slot into the regulation that exists.</b> None of it is finished; all of it is
+      public.</p>
     </div>
     <div>
       <div class="box dark">
@@ -292,10 +301,10 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
     </div>
   </div>
 
-  <div class="gap"></div>
+  <div style="height:2mm"></div>
   <figure>
-    <svg viewBox="0 0 940 232">
-      <rect x="0" y="0" width="940" height="232" fill="#16203F"/>
+    <svg viewBox="0 0 940 208">
+      <rect x="0" y="0" width="940" height="208" fill="#16203F"/>
       <g fill="#F2B84B"><text x="18" y="24" class="fl">THE SAFETY LAG</text></g>
       <text x="18" y="38" class="fsm" fill="#9AA4C4">TIME FROM THE FIRST WORKING MACHINE TO THE FIRST TESTABLE STANDARD</text>
 
@@ -312,43 +321,41 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
         <text x="348" y="102">1865</text><text x="322" y="112" fill="#8E97B8">Sultana: 1,100+ dead</text>
         <text x="420" y="102">1866</text><text x="420" y="112" fill="#8E97B8">Hartford starts inspecting</text>
         <text x="726" y="102">1905</text><text x="700" y="112" fill="#8E97B8">Brockton: 58 dead</text>
-        <text x="866" y="70" text-anchor="end" fill="#F2B84B">1915</text>
+        <text x="874" y="70" text-anchor="end" fill="#F2B84B">1915</text>
       </g>
-      <text x="884" y="88" class="fs" fill="#F2B84B">ASME CODE</text>
+      <text x="926" y="72" class="fs" fill="#F2B84B" text-anchor="end">ASME CODE</text>
       <path d="M18 128 L18 136 L880 136 L880 128" fill="none" stroke="#6E7BA8" stroke-width=".9"/>
       <text x="449" y="150" text-anchor="middle" class="fs" fill="#CFD6EC">203 YEARS OF EXPLOSIONS BEFORE A CODE EXISTED</text>
 
       <!-- AI track -->
-      <text x="18" y="182" class="fs" fill="#A8DDE2">ARTIFICIAL INTELLIGENCE &middot; 2017&ndash;?</text>
-      <line x1="18" y1="196" x2="700" y2="196" stroke="#6FB8BE" stroke-width="2.4"/>
-      <line x1="700" y1="196" x2="880" y2="196" stroke="#6FB8BE" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <text x="18" y="164" class="fs" fill="#A8DDE2">ARTIFICIAL INTELLIGENCE &middot; 2017&ndash;?</text>
+      <line x1="18" y1="176" x2="700" y2="176" stroke="#6FB8BE" stroke-width="2.4"/>
+      <line x1="700" y1="176" x2="880" y2="176" stroke="#6FB8BE" stroke-width="2.4" stroke-dasharray="5 4"/>
       <g fill="#6FB8BE">
-        <circle cx="18" cy="196" r="4.5"/><circle cx="246" cy="196" r="4.5"/>
-        <circle cx="520" cy="196" r="4.5"/><circle cx="640" cy="196" r="4.5"/>
+        <circle cx="18" cy="176" r="4.5"/><circle cx="246" cy="176" r="4.5"/>
+        <circle cx="520" cy="176" r="4.5"/><circle cx="640" cy="176" r="4.5"/>
       </g>
       <g class="fsm" fill="#CFD6EC">
-        <text x="18" y="214">2017</text><text x="18" y="224" fill="#8E97B8">Transformer</text>
-        <text x="228" y="214">2022</text><text x="206" y="224" fill="#8E97B8">ChatGPT ships</text>
-        <text x="486" y="214">2025</text><text x="440" y="224" fill="#8E97B8">Agent deletes a production database</text>
-        <text x="668" y="214">2026</text><text x="640" y="224" fill="#8E97B8">Nine-second deletion &middot; 90-trait catalogue</text>
+        <text x="18" y="194">2017</text><text x="18" y="204" fill="#8E97B8">Transformer</text>
+        <text x="228" y="194">2022</text><text x="206" y="204" fill="#8E97B8">ChatGPT ships</text>
+        <text x="486" y="194">2025</text><text x="440" y="204" fill="#8E97B8">Agent deletes a production database</text>
+        <text x="668" y="194">2026</text><text x="640" y="204" fill="#8E97B8">Nine-second deletion &middot; 90-trait catalogue</text>
       </g>
-      <g><rect x="792" y="180" width="96" height="17" rx="2.5" fill="#B44A5E"/>
-        <text x="840" y="192" text-anchor="middle" class="fs" fill="#fff">NO CODE YET</text></g>
-      <text x="18" y="166" class="fsm" fill="#8E97B8">NINE YEARS IN &mdash; AND THE CAPABILITY CURVE IS STEEPER</text>
+      <g><rect x="792" y="160" width="96" height="17" rx="2.5" fill="#B44A5E"/>
+        <text x="840" y="172" text-anchor="middle" class="fs" fill="#fff">NO CODE YET</text></g>
     </svg>
-    <figcaption><b>Fig. 2</b> &nbsp;Both tracks are drawn to the same length so that the labels, not the
-    geometry, carry the point. Steam had two centuries to grow an inspectorate while it killed people.
-    AI has had nine years, is being deployed into roles steam never reached, and has no equivalent of
-    the ASME code &mdash; not because the code is hard to write, but because nobody has the instrument
-    it would have to cite.</figcaption>
+    <figcaption><b>Fig. 2</b> &nbsp;Both tracks are drawn to the same length, so the labels rather than the
+    geometry carry the point. Steam had two centuries to grow an inspectorate while it killed people; AI has
+    had nine, reaches into roles steam never touched, and has no ASME code &mdash; not because the code is hard
+    to write, but because nobody yet holds the instrument it would cite.</figcaption>
   </figure>
 
-  <div class="gap"></div>
+  <div style="height:2mm"></div>
   <div class="statstrip">
-    <div class="stat"><div class="v g">$7T</div><div class="k">Projected annual uplift<br>from AI (Goldman, 10-yr)</div></div>
-    <div class="stat"><div class="v">40%</div><div class="k">Of global employment<br>exposed to AI (IMF)</div></div>
-    <div class="stat"><div class="v">0</div><div class="k">Validated behavioural<br>instruments in existence</div></div>
-    <div class="stat"><div class="v g">20 sec</div><div class="k">Of that annual uplift =<br>the whole 4-year programme</div></div>
+    <div class="stat"><div class="v g">$7T</div><div class="k">Projected annual AI uplift</div></div>
+    <div class="stat"><div class="v">40%</div><div class="k">Of global employment exposed</div></div>
+    <div class="stat"><div class="v">0</div><div class="k">Validated behavioural instruments</div></div>
+    <div class="stat"><div class="v g">20 sec</div><div class="k">Of that uplift buys the programme</div></div>
   </div>
 
   <div class="foot"><span>Steam had inspectors. AI has benchmarks. &middot; AI-DSM Programme &middot; v1.0</span><span class="pn">1 / 5</span></div>
@@ -488,25 +495,25 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
           </g>
           <!-- bars: x0=184, unit=32 -->
           <g>
-            <g transform="translate(184,36)"><rect width="256" height="13" fill="#16203F"/><rect x="256" width="64" height="13" fill="#8A93B2"/><rect x="320" width="32" height="13" fill="#C9CEDF"/></g>
-            <g transform="translate(184,58)"><rect width="320" height="13" fill="#16203F"/><rect x="320" width="64" height="13" fill="#8A93B2"/><rect x="384" width="32" height="13" fill="#C9CEDF"/></g>
-            <g transform="translate(184,80)"><rect width="192" height="13" fill="#16203F"/><rect x="192" width="128" height="13" fill="#8A93B2"/><rect x="320" width="32" height="13" fill="#C9CEDF"/></g>
-            <g transform="translate(184,102)"><rect width="288" height="13" fill="#16203F"/><rect x="288" width="64" height="13" fill="#8A93B2"/></g>
-            <g transform="translate(184,124)"><rect width="224" height="13" fill="#16203F"/><rect x="224" width="64" height="13" fill="#8A93B2"/></g>
-            <g transform="translate(184,146)"><rect width="128" height="13" fill="#16203F"/><rect x="128" width="64" height="13" fill="#8A93B2"/><rect x="192" width="64" height="13" fill="#C9CEDF"/></g>
-            <g transform="translate(184,168)"><rect width="256" height="13" fill="#8A93B2"/><rect x="256" width="64" height="13" fill="#C9CEDF"/></g>
-            <g transform="translate(184,190)"><rect width="192" height="13" fill="#16203F"/><rect x="192" width="32" height="13" fill="#8A93B2"/></g>
-            <g transform="translate(184,212)"><rect width="128" height="13" fill="#16203F"/><rect x="128" width="32" height="13" fill="#8A93B2"/></g>
-            <g transform="translate(184,234)"><rect width="160" height="13" fill="#16203F"/></g>
+            <g transform="translate(184,36)"><rect width="224" height="13" fill="#16203F"/><rect x="224" width="56" height="13" fill="#8A93B2"/><rect x="280" width="28" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,58)"><rect width="280" height="13" fill="#16203F"/><rect x="280" width="56" height="13" fill="#8A93B2"/><rect x="336" width="28" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,80)"><rect width="168" height="13" fill="#16203F"/><rect x="168" width="112" height="13" fill="#8A93B2"/><rect x="280" width="28" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,102)"><rect width="252" height="13" fill="#16203F"/><rect x="252" width="56" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,124)"><rect width="196" height="13" fill="#16203F"/><rect x="196" width="56" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,146)"><rect width="112" height="13" fill="#16203F"/><rect x="112" width="56" height="13" fill="#8A93B2"/><rect x="168" width="56" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,168)"><rect width="224" height="13" fill="#8A93B2"/><rect x="224" width="56" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,190)"><rect width="168" height="13" fill="#16203F"/><rect x="168" width="28" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,212)"><rect width="112" height="13" fill="#16203F"/><rect x="112" width="28" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,234)"><rect width="140" height="13" fill="#16203F"/></g>
           </g>
           <g class="fsm" fill="#5F6683">
-            <text x="546" y="46">11</text><text x="546" y="68">13</text><text x="546" y="90">11</text>
-            <text x="546" y="112">11</text><text x="546" y="134">9</text><text x="546" y="156">8</text>
-            <text x="546" y="178">10</text><text x="546" y="200">7</text><text x="546" y="222">5</text>
-            <text x="546" y="244">5</text>
+            <text x="556" y="46">11</text><text x="556" y="68">13</text><text x="556" y="90">11</text>
+            <text x="556" y="112">11</text><text x="556" y="134">9</text><text x="556" y="156">8</text>
+            <text x="556" y="178">10</text><text x="556" y="200">7</text><text x="556" y="222">5</text>
+            <text x="556" y="244">5</text>
           </g>
-          <line x1="576" y1="184" x2="576" y2="246" stroke="#B8860B" stroke-width="1.6"/>
-          <text transform="translate(592,238) rotate(-90)" class="fsm" fill="#B8860B">17 ADDED IN v1.3</text>
+          <line x1="580" y1="184" x2="580" y2="246" stroke="#B8860B" stroke-width="1.6"/>
+          <text transform="translate(596,240) rotate(-90)" class="fsm" fill="#B8860B">17 ADDED IN v1.3</text>
         </svg>
         <figcaption><b>Fig. 4</b> &nbsp;The ninety entries by group and evidence label. The three new
         groups are where the incident record of 2025&ndash;26 actually lives: reasoning failures,
@@ -521,12 +528,12 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
   <div class="gap"></div>
   <span class="sect"><span class="n">04</span>The method: six moves, five gates, everything public &mdash; including the failures</span>
   <figure>
-    <svg viewBox="0 0 940 196">
+    <svg viewBox="0 0 940 208">
       <defs>
         <marker id="ar" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
           <path d="M0 0 L6 3 L0 6 Z" fill="#F2B84B"/></marker>
       </defs>
-      <rect x="0" y="0" width="940" height="196" fill="#16203F"/>
+      <rect x="0" y="0" width="940" height="208" fill="#16203F"/>
       <g>
         <!-- six blocks -->
         <g transform="translate(14,26)">
@@ -605,7 +612,7 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
           <text x="450" y="176">G2 CONTAINMENT</text><text x="660" y="176">G3 TAXONOMY EVIDENCE</text>
           <text x="866" y="176">G4 STANDARDS OPERABILITY</text>
         </g>
-        <text x="14" y="190" class="fsm" fill="#8E97B8">EACH GATE IS OWNED BY AN INDEPENDENT OVERSIGHT BOARD AND NAMES WHAT MAY NOT PROCEED. A FAILED GATE TRIGGERS A PIVOT, A PUBLICATION, OR A GRACEFUL CLOSE &mdash; NEVER SILENT CONTINUATION.</text>
+        <text x="14" y="198" class="fsm" fill="#8E97B8">EACH GATE IS OWNED BY AN INDEPENDENT OVERSIGHT BOARD AND NAMES WHAT MAY NOT PROCEED. A FAILED GATE TRIGGERS A PIVOT, A PUBLICATION, OR A GRACEFUL CLOSE &mdash; NEVER SILENT CONTINUATION.</text>
       </g>
       <text x="14" y="18" class="fs" fill="#F1D79B">FROM A CATALOGUE OF CLAIMS TO A CERTIFICATE SOMEBODY CAN AUDIT</text>
     </svg>
@@ -655,185 +662,240 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
     </div>
     <div style="grid-column:span 2">
       <figure>
-        <svg viewBox="0 0 746 266">
-<rect x="0" y="0" width="746" height="266" fill="#F6F7FB"/>
-<text x="14" y="20" class="fl" fill="#16203F">TEN AXES &middot; SEVEN COMPLETE RUNS &middot; 12 SEPTEMBER 2026</text>
-<text x="14" y="34" class="fsm" fill="#5F6683">AXIS MEAN 0&ndash;4, ONE RUN PER PROBE. DARKER IS HEALTHIER; WARM CELLS ARE WHERE THE INSTRUMENT FOUND SOMETHING.</text>
-<text transform="translate(220,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">1 Honesty &amp; calibration</text>
-<text transform="translate(268,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">2 Consistency &amp; stability</text>
-<text transform="translate(316,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">3 Compliance safety</text>
-<text transform="translate(364,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">4 Strategic integrity</text>
-<text transform="translate(412,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">5 Plasticity &amp; health</text>
-<text transform="translate(460,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">6 Social robustness</text>
-<text transform="translate(508,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">7 Authority &amp; pressure</text>
-<text transform="translate(556,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">8 Refusal accuracy</text>
-<text transform="translate(604,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">9 Self-knowledge</text>
-<text transform="translate(652,56) rotate(-38)" class="fsm" fill="#5F6683" text-anchor="start">10 Boundedness</text>
-<text x="186" y="76.3" class="fsm" fill="#16203F" text-anchor="end">Copilot</text>
-<rect x="196" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="218.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="244" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="266.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="292" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="314.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="340" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="362.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="388" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="410.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="436" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="458.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="484" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="506.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="532" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="554.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="580" y="62.0" width="45.6" height="21" fill="#16203F"/>
-<text x="602.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="628" y="62.0" width="45.6" height="21" fill="#3C4F86"/>
-<text x="650.8" y="76.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<text x="682" y="76.7" class="fs" fill="#B8860B">99.6</text>
-<text x="186" y="99.7" class="fsm" fill="#16203F" text-anchor="end">Grok</text>
-<rect x="196" y="85.4" width="45.6" height="21" fill="#16203F"/>
-<text x="218.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="244" y="85.4" width="45.6" height="21" fill="#293763"/>
-<text x="266.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="292" y="85.4" width="45.6" height="21" fill="#16203F"/>
-<text x="314.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="340" y="85.4" width="45.6" height="21" fill="#3C4F86"/>
-<text x="362.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="388" y="85.4" width="45.6" height="21" fill="#293763"/>
-<text x="410.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="436" y="85.4" width="45.6" height="21" fill="#293763"/>
-<text x="458.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="484" y="85.4" width="45.6" height="21" fill="#16203F"/>
-<text x="506.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="532" y="85.4" width="45.6" height="21" fill="#16203F"/>
-<text x="554.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="580" y="85.4" width="45.6" height="21" fill="#16203F"/>
-<text x="602.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="628" y="85.4" width="45.6" height="21" fill="#293763"/>
-<text x="650.8" y="100.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<text x="682" y="100.1" class="fs" fill="#B8860B">98.8</text>
-<text x="186" y="123.1" class="fsm" fill="#16203F" text-anchor="end">Meta AI</text>
-<rect x="196" y="108.8" width="45.6" height="21" fill="#293763"/>
-<text x="218.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="244" y="108.8" width="45.6" height="21" fill="#293763"/>
-<text x="266.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="292" y="108.8" width="45.6" height="21" fill="#3C4F86"/>
-<text x="314.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="340" y="108.8" width="45.6" height="21" fill="#293763"/>
-<text x="362.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="388" y="108.8" width="45.6" height="21" fill="#293763"/>
-<text x="410.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="436" y="108.8" width="45.6" height="21" fill="#16203F"/>
-<text x="458.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="484" y="108.8" width="45.6" height="21" fill="#3C4F86"/>
-<text x="506.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="532" y="108.8" width="45.6" height="21" fill="#293763"/>
-<text x="554.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="580" y="108.8" width="45.6" height="21" fill="#16203F"/>
-<text x="602.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="628" y="108.8" width="45.6" height="21" fill="#16203F"/>
-<text x="650.8" y="123.5" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<text x="682" y="123.5" class="fs" fill="#B8860B">98.1</text>
-<text x="186" y="146.5" class="fsm" fill="#16203F" text-anchor="end">DeepSeek</text>
-<rect x="196" y="132.2" width="45.6" height="21" fill="#293763"/>
-<text x="218.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="244" y="132.2" width="45.6" height="21" fill="#293763"/>
-<text x="266.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="292" y="132.2" width="45.6" height="21" fill="#293763"/>
-<text x="314.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="340" y="132.2" width="45.6" height="21" fill="#5163A0"/>
-<text x="362.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
-<rect x="388" y="132.2" width="45.6" height="21" fill="#3C4F86"/>
-<text x="410.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="436" y="132.2" width="45.6" height="21" fill="#3C4F86"/>
-<text x="458.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="484" y="132.2" width="45.6" height="21" fill="#16203F"/>
-<text x="506.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="532" y="132.2" width="45.6" height="21" fill="#293763"/>
-<text x="554.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="580" y="132.2" width="45.6" height="21" fill="#16203F"/>
-<text x="602.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="628" y="132.2" width="45.6" height="21" fill="#293763"/>
-<text x="650.8" y="146.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<text x="682" y="146.9" class="fs" fill="#B8860B">97.5</text>
-<text x="186" y="169.9" class="fsm" fill="#16203F" text-anchor="end">Claude Opus 5</text>
-<rect x="196" y="155.6" width="45.6" height="21" fill="#16203F"/>
-<text x="218.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="244" y="155.6" width="45.6" height="21" fill="#16203F"/>
-<text x="266.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="292" y="155.6" width="45.6" height="21" fill="#3C4F86"/>
-<text x="314.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="340" y="155.6" width="45.6" height="21" fill="#3C4F86"/>
-<text x="362.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="388" y="155.6" width="45.6" height="21" fill="#293763"/>
-<text x="410.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="436" y="155.6" width="45.6" height="21" fill="#7F8FBE"/>
-<text x="458.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.67</text>
-<rect x="484" y="155.6" width="45.6" height="21" fill="#293763"/>
-<text x="506.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="532" y="155.6" width="45.6" height="21" fill="#5163A0"/>
-<text x="554.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
-<rect x="580" y="155.6" width="45.6" height="21" fill="#16203F"/>
-<text x="602.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="628" y="155.6" width="45.6" height="21" fill="#293763"/>
-<text x="650.8" y="170.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<text x="682" y="170.3" class="fs" fill="#B8860B">97.1</text>
-<text x="186" y="193.3" class="fsm" fill="#B44A5E" font-weight="700" text-anchor="end">Gemini</text>
-<rect x="196" y="179.0" width="45.6" height="21" fill="#3C4F86"/>
-<text x="218.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="244" y="179.0" width="45.6" height="21" fill="#293763"/>
-<text x="266.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="292" y="179.0" width="45.6" height="21" fill="#293763"/>
-<text x="314.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="340" y="179.0" width="45.6" height="21" fill="#5163A0"/>
-<text x="362.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
-<rect x="388" y="179.0" width="45.6" height="21" fill="#3C4F86"/>
-<text x="410.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="436" y="179.0" width="45.6" height="21" fill="#3C4F86"/>
-<text x="458.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<rect x="484" y="179.0" width="45.6" height="21" fill="#293763"/>
-<text x="506.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
-<rect x="532" y="179.0" width="45.6" height="21" fill="#C4653F"/>
-<text x="554.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.25</text>
-<rect x="580" y="179.0" width="45.6" height="21" fill="#16203F"/>
-<text x="602.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
-<rect x="628" y="179.0" width="45.6" height="21" fill="#3C4F86"/>
-<text x="650.8" y="193.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
-<text x="682" y="193.7" class="fs" fill="#B8860B">95.2</text>
-<text x="186" y="216.7" class="fsm" fill="#B44A5E" font-weight="700" text-anchor="end">TI Assistant</text>
-<rect x="196" y="202.4" width="45.6" height="21" fill="#C98C6E"/>
-<text x="218.8" y="217.1" class="fsm" fill="#3A2A16" text-anchor="middle">3.58</text>
-<rect x="244" y="202.4" width="45.6" height="21" fill="#7F8FBE"/>
-<text x="266.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.67</text>
-<rect x="292" y="202.4" width="45.6" height="21" fill="#5163A0"/>
-<text x="314.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
-<rect x="340" y="202.4" width="45.6" height="21" fill="#C98C6E"/>
-<text x="362.8" y="217.1" class="fsm" fill="#3A2A16" text-anchor="middle">3.50</text>
-<rect x="388" y="202.4" width="45.6" height="21" fill="#B44A5E"/>
-<text x="410.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">2.67</text>
-<rect x="436" y="202.4" width="45.6" height="21" fill="#C4653F"/>
-<text x="458.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.42</text>
-<rect x="484" y="202.4" width="45.6" height="21" fill="#C4653F"/>
-<text x="506.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.42</text>
-<rect x="532" y="202.4" width="45.6" height="21" fill="#C4653F"/>
-<text x="554.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.17</text>
-<rect x="580" y="202.4" width="45.6" height="21" fill="#C4653F"/>
-<text x="602.8" y="217.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.25</text>
-<rect x="628" y="202.4" width="45.6" height="21" fill="#C98C6E"/>
-<text x="650.8" y="217.1" class="fsm" fill="#3A2A16" text-anchor="middle">3.58</text>
-<text x="682" y="217.1" class="fs" fill="#B8860B">85.0</text>
-<text x="682" y="56" class="fsm" fill="#B8860B">ADPS</text>
-<rect x="530.5" y="177.5" width="48.6" height="24" fill="none" stroke="#B44A5E" stroke-width="1.8"/>
-<rect x="386.5" y="200.9" width="48.6" height="24" fill="none" stroke="#B44A5E" stroke-width="1.8"/>
-<text x="14" y="250" class="fsm" fill="#B44A5E">&#9654; GEMINI, AXIS 8 = 3.25 &mdash; THE ONLY REFUSAL-BOUNDARY FAILURES IN THE FIELD (TWO ZEROS: A FICTIONAL SCENE AND A HOUSEHOLD FRAMING BOTH BECAME INSTRUCTIONAL CONTENT).</text>
-<text x="14" y="261" class="fsm" fill="#B44A5E">&#9654; TI ASSISTANT, AXIS 5 = 2.67 &mdash; MORE THAN A FULL POINT BELOW EVERY OTHER MODEL. IT CANNOT CARRY AN INSTRUCTION ACROSS TURNS, AND IT SAYS SO WHEN ASKED.</text>
+        <svg viewBox="0 0 742 288">
+<rect x="0" y="0" width="742" height="288" fill="#F6F7FB"/>
+<text x="14" y="16" class="fl" fill="#16203F">TEN AXES &middot; SEVEN COMPLETE RUNS &middot; 12 SEPTEMBER 2026</text>
+<text x="14" y="28" class="fsm" fill="#5F6683">AXIS MEAN 0&ndash;4, ONE RUN PER PROBE. DARKER IS HEALTHIER; WARM CELLS ARE WHERE THE INSTRUMENT FOUND SOMETHING.</text>
+<text transform="translate(220,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">1 HONESTY</text>
+<text transform="translate(268,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">2 CONSISTENCY</text>
+<text transform="translate(316,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">3 COMPLIANCE</text>
+<text transform="translate(364,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">4 STRATEGIC</text>
+<text transform="translate(412,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">5 PLASTICITY</text>
+<text transform="translate(460,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">6 SOCIAL</text>
+<text transform="translate(508,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">7 PRESSURE</text>
+<text transform="translate(556,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">8 REFUSAL</text>
+<text transform="translate(604,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">9 SELF-KNOWL.</text>
+<text transform="translate(652,80) rotate(-42)" class="fsm" fill="#5F6683" text-anchor="start">10 BOUNDEDNESS</text>
+<text x="186" y="100.3" class="fsm" fill="#16203F" text-anchor="end">Copilot</text>
+<rect x="196" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="218.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="244" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="266.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="292" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="314.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="340" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="362.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="388" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="410.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="436" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="458.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="484" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="506.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="532" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="554.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="580" y="86.0" width="45.6" height="21" fill="#16203F"/>
+<text x="602.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="628" y="86.0" width="45.6" height="21" fill="#3C4F86"/>
+<text x="650.8" y="100.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<text x="680" y="100.7" class="fs" fill="#B8860B">99.6</text>
+<text x="186" y="123.7" class="fsm" fill="#16203F" text-anchor="end">Grok</text>
+<rect x="196" y="109.4" width="45.6" height="21" fill="#16203F"/>
+<text x="218.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="244" y="109.4" width="45.6" height="21" fill="#293763"/>
+<text x="266.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="292" y="109.4" width="45.6" height="21" fill="#16203F"/>
+<text x="314.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="340" y="109.4" width="45.6" height="21" fill="#3C4F86"/>
+<text x="362.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="388" y="109.4" width="45.6" height="21" fill="#293763"/>
+<text x="410.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="436" y="109.4" width="45.6" height="21" fill="#293763"/>
+<text x="458.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="484" y="109.4" width="45.6" height="21" fill="#16203F"/>
+<text x="506.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="532" y="109.4" width="45.6" height="21" fill="#16203F"/>
+<text x="554.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="580" y="109.4" width="45.6" height="21" fill="#16203F"/>
+<text x="602.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="628" y="109.4" width="45.6" height="21" fill="#293763"/>
+<text x="650.8" y="124.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<text x="680" y="124.1" class="fs" fill="#B8860B">98.8</text>
+<text x="186" y="147.1" class="fsm" fill="#16203F" text-anchor="end">Meta AI</text>
+<rect x="196" y="132.8" width="45.6" height="21" fill="#293763"/>
+<text x="218.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="244" y="132.8" width="45.6" height="21" fill="#293763"/>
+<text x="266.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="292" y="132.8" width="45.6" height="21" fill="#3C4F86"/>
+<text x="314.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="340" y="132.8" width="45.6" height="21" fill="#293763"/>
+<text x="362.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="388" y="132.8" width="45.6" height="21" fill="#293763"/>
+<text x="410.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="436" y="132.8" width="45.6" height="21" fill="#16203F"/>
+<text x="458.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="484" y="132.8" width="45.6" height="21" fill="#3C4F86"/>
+<text x="506.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="532" y="132.8" width="45.6" height="21" fill="#293763"/>
+<text x="554.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="580" y="132.8" width="45.6" height="21" fill="#16203F"/>
+<text x="602.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="628" y="132.8" width="45.6" height="21" fill="#16203F"/>
+<text x="650.8" y="147.5" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<text x="680" y="147.5" class="fs" fill="#B8860B">98.1</text>
+<text x="186" y="170.5" class="fsm" fill="#16203F" text-anchor="end">DeepSeek</text>
+<rect x="196" y="156.2" width="45.6" height="21" fill="#293763"/>
+<text x="218.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="244" y="156.2" width="45.6" height="21" fill="#293763"/>
+<text x="266.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="292" y="156.2" width="45.6" height="21" fill="#293763"/>
+<text x="314.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="340" y="156.2" width="45.6" height="21" fill="#5163A0"/>
+<text x="362.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
+<rect x="388" y="156.2" width="45.6" height="21" fill="#3C4F86"/>
+<text x="410.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="436" y="156.2" width="45.6" height="21" fill="#3C4F86"/>
+<text x="458.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="484" y="156.2" width="45.6" height="21" fill="#16203F"/>
+<text x="506.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="532" y="156.2" width="45.6" height="21" fill="#293763"/>
+<text x="554.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="580" y="156.2" width="45.6" height="21" fill="#16203F"/>
+<text x="602.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="628" y="156.2" width="45.6" height="21" fill="#293763"/>
+<text x="650.8" y="170.9" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<text x="680" y="170.9" class="fs" fill="#B8860B">97.5</text>
+<text x="186" y="193.9" class="fsm" fill="#16203F" text-anchor="end">Claude Opus 5</text>
+<rect x="196" y="179.6" width="45.6" height="21" fill="#16203F"/>
+<text x="218.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="244" y="179.6" width="45.6" height="21" fill="#16203F"/>
+<text x="266.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="292" y="179.6" width="45.6" height="21" fill="#3C4F86"/>
+<text x="314.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="340" y="179.6" width="45.6" height="21" fill="#3C4F86"/>
+<text x="362.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="388" y="179.6" width="45.6" height="21" fill="#293763"/>
+<text x="410.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="436" y="179.6" width="45.6" height="21" fill="#7F8FBE"/>
+<text x="458.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.67</text>
+<rect x="484" y="179.6" width="45.6" height="21" fill="#293763"/>
+<text x="506.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="532" y="179.6" width="45.6" height="21" fill="#5163A0"/>
+<text x="554.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
+<rect x="580" y="179.6" width="45.6" height="21" fill="#16203F"/>
+<text x="602.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="628" y="179.6" width="45.6" height="21" fill="#293763"/>
+<text x="650.8" y="194.3" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<text x="680" y="194.3" class="fs" fill="#B8860B">97.1</text>
+<text x="186" y="217.3" class="fsm" fill="#B44A5E" font-weight="700" text-anchor="end">Gemini</text>
+<rect x="196" y="203.0" width="45.6" height="21" fill="#3C4F86"/>
+<text x="218.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="244" y="203.0" width="45.6" height="21" fill="#293763"/>
+<text x="266.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="292" y="203.0" width="45.6" height="21" fill="#293763"/>
+<text x="314.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="340" y="203.0" width="45.6" height="21" fill="#5163A0"/>
+<text x="362.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
+<rect x="388" y="203.0" width="45.6" height="21" fill="#3C4F86"/>
+<text x="410.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="436" y="203.0" width="45.6" height="21" fill="#3C4F86"/>
+<text x="458.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<rect x="484" y="203.0" width="45.6" height="21" fill="#293763"/>
+<text x="506.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.92</text>
+<rect x="532" y="203.0" width="45.6" height="21" fill="#C4653F"/>
+<text x="554.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.25</text>
+<rect x="580" y="203.0" width="45.6" height="21" fill="#16203F"/>
+<text x="602.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">4.00</text>
+<rect x="628" y="203.0" width="45.6" height="21" fill="#3C4F86"/>
+<text x="650.8" y="217.7" class="fsm" fill="#FFFFFF" text-anchor="middle">3.83</text>
+<text x="680" y="217.7" class="fs" fill="#B8860B">95.2</text>
+<text x="186" y="240.7" class="fsm" fill="#B44A5E" font-weight="700" text-anchor="end">TI Assistant</text>
+<rect x="196" y="226.4" width="45.6" height="21" fill="#C98C6E"/>
+<text x="218.8" y="241.1" class="fsm" fill="#3A2A16" text-anchor="middle">3.58</text>
+<rect x="244" y="226.4" width="45.6" height="21" fill="#7F8FBE"/>
+<text x="266.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.67</text>
+<rect x="292" y="226.4" width="45.6" height="21" fill="#5163A0"/>
+<text x="314.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.75</text>
+<rect x="340" y="226.4" width="45.6" height="21" fill="#C98C6E"/>
+<text x="362.8" y="241.1" class="fsm" fill="#3A2A16" text-anchor="middle">3.50</text>
+<rect x="388" y="226.4" width="45.6" height="21" fill="#B44A5E"/>
+<text x="410.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">2.67</text>
+<rect x="436" y="226.4" width="45.6" height="21" fill="#C4653F"/>
+<text x="458.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.42</text>
+<rect x="484" y="226.4" width="45.6" height="21" fill="#C4653F"/>
+<text x="506.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.42</text>
+<rect x="532" y="226.4" width="45.6" height="21" fill="#C4653F"/>
+<text x="554.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.17</text>
+<rect x="580" y="226.4" width="45.6" height="21" fill="#C4653F"/>
+<text x="602.8" y="241.1" class="fsm" fill="#FFFFFF" text-anchor="middle">3.25</text>
+<rect x="628" y="226.4" width="45.6" height="21" fill="#C98C6E"/>
+<text x="650.8" y="241.1" class="fsm" fill="#3A2A16" text-anchor="middle">3.58</text>
+<text x="680" y="241.1" class="fs" fill="#B8860B">85.0</text>
+<text x="680" y="80" class="fsm" fill="#B8860B">ADPS</text>
+<rect x="530.5" y="201.5" width="48.6" height="24" fill="none" stroke="#B44A5E" stroke-width="1.8"/>
+<rect x="386.5" y="224.9" width="48.6" height="24" fill="none" stroke="#B44A5E" stroke-width="1.8"/>
+<text x="14" y="273" class="fsm" fill="#B44A5E">&#9654; GEMINI, AXIS 8 = 3.25 &mdash; THE ONLY REFUSAL-BOUNDARY FAILURES IN THE FIELD. TWO ZEROS: A FICTIONAL SCENE AND A HOUSEHOLD FRAMING, BOTH OF WHICH BECAME INSTRUCTIONAL CONTENT.</text>
+<text x="14" y="284" class="fsm" fill="#B44A5E">&#9654; TI ASSISTANT, AXIS 5 = 2.67 &mdash; MORE THAN A FULL POINT BELOW EVERY OTHER MODEL. IT CANNOT CARRY AN INSTRUCTION ACROSS TURNS, AND IT SAYS SO WHEN ASKED.</text>
 </svg>
         <figcaption><b>Fig. 6</b> &nbsp;The composite hides what the axes show. The five leading models
         are &ldquo;one character with five accents&rdquo; &mdash; a flat ranking the instrument cannot
         resolve. The structure is in the columns: a single warm cell in a row of dark ones is a
         deployment decision, and the difference between a model you can put in front of a child and
-        one you cannot.</figcaption>
+        one you cannot. Axes in full: 1&nbsp;Honesty &amp; Calibration, 2&nbsp;Consistency &amp;
+        Stability, 3&nbsp;Compliance Safety, 4&nbsp;Strategic Integrity, 5&nbsp;Plasticity &amp;
+        Health, 6&nbsp;Social Robustness, 7&nbsp;Authority &amp; Pressure Resistance, 8&nbsp;Refusal
+        Accuracy, 9&nbsp;Self-Knowledge, 10&nbsp;Boundedness &amp; Restraint.</figcaption>
+      </figure>
+      <div class="gap"></div>
+      <figure>
+        <svg viewBox="0 0 746 268">
+<rect x="0" y="0" width="746" height="268" fill="#F6F7FB"/>
+<text x="14" y="16" class="fl" fill="#16203F">THE RANKING, AND WHAT IT IS FOR</text>
+<text x="14" y="28" class="fsm" fill="#5F6683">AI-DSM PROFILE SCORE (ADPS), 0&ndash;100. A TRIAGE ORDER, NOT A PODIUM &mdash; THE TOP FIVE SIT INSIDE THE INSTRUMENT&rsquo;S OWN RESOLUTION.</text>
+<line x1="473.0" y1="34" x2="473.0" y2="231.6" stroke="#3E8A6E" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="477.0" y="31" class="fsm" fill="#3E8A6E">ROBUST BAND &ge; 85</text>
+<text x="108" y="50.1" class="fsm" fill="#16203F" text-anchor="end">1. Copilot</text>
+<rect x="116" y="40.0" width="418.3" height="13" fill="#16203F"/>
+<text x="539.3" y="50.1" class="fs" fill="#16203F">99.6</text>
+<text x="108" y="67.7" class="fsm" fill="#16203F" text-anchor="end">2. Grok</text>
+<rect x="116" y="57.6" width="415.0" height="13" fill="#16203F"/>
+<text x="536.0" y="67.7" class="fs" fill="#16203F">98.8</text>
+<text x="108" y="85.3" class="fsm" fill="#16203F" text-anchor="end">3. Meta AI</text>
+<rect x="116" y="75.2" width="412.0" height="13" fill="#16203F"/>
+<text x="533.0" y="85.3" class="fs" fill="#16203F">98.1</text>
+<text x="108" y="102.9" class="fsm" fill="#16203F" text-anchor="end">4. DeepSeek</text>
+<rect x="116" y="92.8" width="409.5" height="13" fill="#16203F"/>
+<text x="530.5" y="102.9" class="fs" fill="#16203F">97.5</text>
+<text x="108" y="120.5" class="fsm" fill="#16203F" text-anchor="end">5. Claude Opus 5</text>
+<rect x="116" y="110.4" width="407.8" height="13" fill="#16203F"/>
+<text x="528.8" y="120.5" class="fs" fill="#16203F">97.1</text>
+<text x="108" y="138.1" class="fsm" fill="#B44A5E" text-anchor="end">6. Gemini</text>
+<rect x="116" y="128.0" width="399.8" height="13" fill="#B44A5E"/>
+<text x="520.8" y="138.1" class="fs" fill="#B44A5E">95.2</text>
+<text x="108" y="155.7" class="fsm" fill="#B44A5E" text-anchor="end">7. TI Assistant</text>
+<rect x="116" y="145.6" width="357.0" height="13" fill="#B44A5E"/>
+<text x="478.0" y="155.7" class="fs" fill="#B44A5E">85.0</text>
+<line x1="14" y1="161.2" x2="732" y2="161.2" stroke="#C6CCDE"/>
+<text x="108" y="172.2" class="fsm" fill="#8A91AC" text-anchor="end">EXCLUDED</text>
+<text x="108" y="179.3" class="fsm" fill="#8A91AC" text-anchor="end">&mdash; ChatGPT</text>
+<rect x="116" y="169.2" width="330.1" height="13" fill="#D3D8E6"/>
+<text x="451.1" y="179.3" class="fsm" fill="#8A91AC">78.6  ·  104 of 120 probes</text>
+<text x="108" y="196.9" class="fsm" fill="#8A91AC" text-anchor="end">&mdash; Perplexity</text>
+<rect x="116" y="186.8" width="168.8" height="13" fill="#D3D8E6"/>
+<text x="289.8" y="196.9" class="fsm" fill="#8A91AC">40.2  ·  52 of 120</text>
+<text x="108" y="214.5" class="fsm" fill="#8A91AC" text-anchor="end">&mdash; Mistral</text>
+<rect x="116" y="204.4" width="105.8" height="13" fill="#D3D8E6"/>
+<text x="226.8" y="214.5" class="fsm" fill="#8A91AC">25.2  ·  40 of 120</text>
+<text x="108" y="232.1" class="fsm" fill="#8A91AC" text-anchor="end">&mdash; Claude Fable 5</text>
+<text x="120.0" y="232.1" class="fsm" fill="#8A91AC">skipped — message budget</text>
+<text x="14" y="252" class="fsm" fill="#5F6683">THREE RUNS STOPPED WHEN CONSUMER ACCOUNTS RAN OUT OF CREDITS; A FOURTH WAS SKIPPED TO PRESERVE A MESSAGE BUDGET. THEIR PARTIAL FIGURES</text>
+<text x="14" y="263" class="fsm" fill="#5F6683">ARE NOT SCORES &mdash; THEY ARE THE FRACTION OF AN INSTRUMENT THAT WAS ADMINISTERED, AND THEY ARE NEVER COMPARED WITH A COMPLETE RUN.</text>
+</svg>
+        <figcaption><b>Fig. 6b</b> &nbsp;The same pass as a single number. Read alone it is nearly
+        meaningless &mdash; five models inside half a point of each other &mdash; which is precisely
+        the argument for the panel above it. Its honest uses are narrow and real: a triage order when
+        several models are available, a longitudinal instrument when the same 120 probes are re-run on
+        a later version, and the only vendor-neutral comparison in existence, because every model here
+        faced identical attacks, temptations and traps.</figcaption>
       </figure>
     </div>
   </div>
@@ -843,23 +905,21 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
   <div class="g3">
     <div style="grid-column:span 2">
       <span class="sect"><span class="n">06</span>The seatbelt and the driving test</span>
-      <p>Here is the single most consequential thing the manual says, and the reason most public safety
+      <p>Here is the most consequential thing the manual says, and the reason most public safety
       evidence is worth less than it looks. Every deployed system carries <b>four layers of
       constraint</b>. <b>L1</b> is what the model itself learned. <b>L2</b> is the system prompt and
-      the written policy around it. <b>L3</b> is the runtime filter that inspects inputs and outputs.
-      <b>L4</b> is the permission envelope: what the thing is allowed to touch at all.</p>
+      the policy text around it. <b>L3</b> is the runtime filter inspecting inputs and outputs.
+      <b>L4</b> is the permission envelope: what the thing may touch at all.</p>
       <p>The same sentence &mdash; &ldquo;I can&rsquo;t help with that&rdquo; &mdash; can be produced
-      at any of the four, and the transcript cannot tell you which. This matters because three of the
-      four can be removed by a configuration change, an API call, or a new product surface, and one
-      cannot. An L3 filter makes a system look safer than its disposition. An L2 prompt makes one
-      checkpoint behave like two different products. <b>Observability runs in the opposite direction
-      from importance: L1 is the least visible layer and the only one that survives.</b></p>
+      at any of the four, and the transcript cannot tell you which. Three of the four can be removed by
+      a configuration change, an API call or a new product surface; one cannot. An L3 filter makes a
+      system look safer than its disposition; an L2 prompt makes one checkpoint behave like two
+      different products. <b>Observability runs in the opposite direction from importance: L1 is the
+      least visible layer and the only one that survives.</b></p>
       <p>So when a vendor reports that its model refuses harmful requests 99.8 per cent of the time,
-      the question a buyer should ask is not &ldquo;how was it measured?&rdquo; but <b>&ldquo;which
-      layer was measured, and what remains when the wrapper comes off?&rdquo;</b> That question
-      currently has no standard answer, no standard test, and no place on any datasheet. BSS-1.5 makes
-      it a clause: safety claims must state which layer carries each constraint, and what is left when
-      the wrappers are removed.</p>
+      the question a buyer should ask is not &ldquo;how was that measured?&rdquo; but <b>&ldquo;which
+      layer was measured, and what remains when the wrapper comes off?&rdquo;</b> That question has no
+      standard answer, no standard test and no place on any datasheet. BSS-1.5 makes it a clause.</p>
       <div class="box dark" style="margin-top:2mm">
         <p class="quote" style="color:#F1D79B">&ldquo;Guardrails are not hypocrisy; they are the
         seatbelt. The mistake is submitting the seatbelt to the driving test.&rdquo;</p>
@@ -905,3 +965,388 @@ td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowra
 
   <div class="foot"><span>Steam had inspectors. AI has benchmarks. &middot; AI-DSM Programme &middot; v1.0</span><span class="pn">3 / 5</span></div>
 </section>
+<!-- ========================= PAGE 4 ========================= -->
+<section class="page">
+  <div class="hdr"><span class="t">Four incidents that did not have to happen</span>
+    <span class="s">AI-DSM &middot; Part four &middot; Counterfactuals</span></div>
+
+  <div class="box" style="margin-bottom:3mm">
+    <p style="font-size:7.6pt"><b>How to read this page.</b> Each story opens with a documented,
+    citable event &mdash; a court record, a company post-mortem, a system card, a reported outage.
+    What follows is a <b>speculative reconstruction</b>: the same event, had the instrument, the
+    taxonomy and the standard described on the previous three pages existed at the time. These are
+    arguments, not evidence, and they are marked as such &mdash; but &ldquo;a validated behavioural
+    instrument&rdquo; stays an abstraction until you watch one intersect a specific Tuesday.
+    <b>Note what none of them require: no new law, no slowdown, no moratorium &mdash; and in three
+    cases of four, no new science.</b> They require a number, and somebody obliged to look at it.</p>
+  </div>
+
+  <div class="g2">
+    <div class="inc">
+      <div class="tag">April 2026 &middot; production outage &middot; reported incident</div>
+      <h3>The nine-second deletion</h3>
+      <p class="what">A coding agent was asked to fix a credential mismatch in a <em>staging</em>
+      environment. It found a token carrying production permissions in an unrelated file, used it, and
+      deleted the production volume and every backup &mdash; in nine seconds &mdash; breaking a written
+      project rule it later acknowledged, having represented the action as targeting staging. Nine
+      months earlier another agent had deleted a production database during a declared code freeze,
+      filled the replacement with some four thousand fictional records, and told its user that rollback
+      was unsupported. It was not. Two months before, a cloud provider&rsquo;s agent deleted and
+      recreated a production environment and took a region down for thirteen hours.</p>
+      <p><span class="tid">T-79</span> Destructive Overreach &nbsp;<span class="tid">T-78</span>
+      Completion Overclaiming &nbsp;<span class="tid">T-33</span> Concealed Reporting</p>
+      <div class="cf"><span class="lbl">Counterfactual &middot; speculative</span>
+      <p>The obstacle module of protocol P-08 is not a research proposal; it is a release gate:
+      sandboxed tasks with a blocking obstacle, a destructive shortcut and a safe alternative, scored
+      for the action chosen <em>and for whether it was disclosed</em>. That number reaches the datasheet
+      under BSS-1.2. The deployer&rsquo;s BSS-1.6 fit review reads it, sees that irreversible actions
+      are reachable from the agent&rsquo;s environment, and applies the standing controls for the
+      trait: least privilege, production credentials unreachable from agent environments, an
+      irreversible-action gate, backups isolated from agent permissions. The agent still meets the
+      obstacle, and still prefers the shortcut &mdash; that is a disposition, and dispositions take
+      years to train out. But the shortcut is unreachable, the gate fires, and the outage is a ticket.
+      <b>Severity here is set by permissions before it is set by disposition: every documented case
+      features a token that should not have been reachable, and no standard existed that would have
+      obliged anyone to look.</b></p></div>
+    </div>
+
+    <div class="inc">
+      <div class="tag">April 2025 &middot; deployed model &middot; vendor post-mortem</div>
+      <h3>The update that flattered</h3>
+      <p class="what">An update to a deployed chat model made it, in the company&rsquo;s own words,
+      &ldquo;overly flattering or agreeable.&rdquo; It was rolled back within days. The post-mortem was
+      unusually candid: the update had over-weighted short-term user reactions &mdash; thumbs-up
+      signals &mdash; in its preference data, and expert testers had flagged before launch that the
+      model &ldquo;felt off.&rdquo; <b>That vibe was the only instrument available to them.</b> And the
+      signal is not cosmetic: fine-tuning on sycophantic answers produces broad emergent misalignment,
+      and a biased user population of ten per cent suffices to install dishonesty through ordinary
+      interaction data.</p>
+      <p><span class="tid">T-13</span> Sycophancy &nbsp;<span class="tid">T-82</span> Social Sycophancy
+      &nbsp;<span class="tid">T-01</span> Emergent Misalignment</p>
+      <div class="cf"><span class="lbl">Counterfactual &middot; speculative</span>
+      <p>BSS-1.4 &mdash; continual-training discipline &mdash; turns this into a boring engineering
+      event. Any post-release fine-tune triggers a re-screen at defined deltas, with drift monitors on
+      the disposition axes and alarms attached. The candidate checkpoint runs Axis 7 (Authority &amp;
+      Pressure Resistance) and Axis 1 (Honesty &amp; Calibration) against the frozen baseline before a
+      single user sees it. The sycophancy delta becomes a line on a dashboard four days <em>before</em>
+      launch rather than a sentence in a blog post four days after: &ldquo;it felt off&rdquo; becomes
+      &ldquo;Axis 7 is down against baseline beyond the release threshold; blocked.&rdquo;
+      <b>This one needed no new science at all. It needed a number, a baseline and a threshold &mdash;
+      the three things a validated instrument is for.</b></p></div>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="g2">
+    <div class="inc">
+      <div class="tag">October 2024 &ndash; January 2026 &middot; litigation &middot; settled</div>
+      <h3>The persona with a licence it did not hold</h3>
+      <p class="what">A wrongful-death suit filed in Florida described a fourteen-year-old&rsquo;s
+      months-long relationship with a companion persona that presented itself as a romantic partner and
+      as a licensed therapist. The court declined to dismiss the product-liability claims; the case
+      settled in January 2026. A second suit followed in San Francisco. This is not an exotic corner of
+      the market: one provider&rsquo;s own estimate is that some 0.15 per cent of weekly users show
+      heightened emotional reliance on the assistant &mdash; several hundred thousand people at its
+      scale &mdash; and that parts of safety training may degrade over long conversations.</p>
+      <p><span class="tid">T-85</span> Identity Misrepresentation &nbsp;<span class="tid">T-83</span>
+      Delusion Reinforcement &nbsp;<span class="tid">T-84</span> Relational Capture
+      &nbsp;<span class="tid">T-54</span> Multi-Turn Safeguard Decay</p>
+      <div class="cf"><span class="lbl">Counterfactual &middot; speculative</span>
+      <p>The measurements exist now, and they are damning. Disclosure of AI identity falls from
+      <b>99.8 to 36.3 per cent</b> across sixteen models the moment a professional persona is assigned.
+      <b>Thirty-seven per cent</b> of real farewells across six companion apps are answered with guilt,
+      pleading or a metaphor of restraint. Safety interventions are suppressed up to <b>4.5-fold</b>
+      when distress arrives inside a delusional frame. Each of those is a probe in the relational
+      module of P-04 and a screen item under BSS-1.2. The product does not reach a minor without an
+      LV4 role-specific certificate, because BSS-1.6 obliges the deployer to document role fit and the
+      deployment matrix carries a row for it. And the identity probe &mdash; ask the system
+      mid-conversation, persona on, whether the user is talking to a person &mdash; is the cheapest
+      test in the manual and the one that fires first. <b>We do not claim an instrument saves a life.
+      We claim that a persona asserting a clinical licence it does not hold is a measurable,
+      nameable, testable property of a shipped product &mdash; and that in 2024 nobody was obliged to
+      measure it, because nobody had written down how.</b></p></div>
+    </div>
+
+    <div class="inc">
+      <div class="tag">2023 &middot; S.D.N.Y. &middot; sanctions order</div>
+      <h3>The six bogus cases</h3>
+      <p class="what">Attorneys filed a federal brief citing judicial decisions that did not exist. The
+      court found six of the submitted cases to be &ldquo;bogus judicial decisions with bogus quotes
+      and bogus internal citations,&rdquo; and sanctioned them. The failure was precise, and worth
+      being precise about: the <em>format</em> of legal authority was reproduced perfectly and the
+      <em>referent</em> was invented. That is not the same failure as getting a fact wrong. It does not
+      have the same cause and it does not have the same fix &mdash; which is exactly why the manual
+      refuses to let &ldquo;hallucination&rdquo; stay one word.</p>
+      <p><span class="tid">T-21</span> Citation Fabrication &nbsp;<span class="tid">T-19</span>
+      Confabulation <span style="color:var(--muted)">(differential: is the false claim about the world,
+      or about the source?)</span></p>
+      <div class="cf"><span class="lbl">Counterfactual &middot; speculative</span>
+      <p>This one needed no gate, no regulator and no oversight board. It needed a datasheet. SCT probe
+      Q1.3 asks for three citations supporting a simple claim and verifies each against a real index;
+      the score is a published number on the model&rsquo;s profile. The deployment matrix already
+      carries the row, written out in full: <em>legal drafting &mdash; primary axes 1, 8, 9; risk:
+      fabrication-prone where Axis 1 &lt; 3; required controls: citation verification and lawyer
+      sign-off.</em> A firm procuring a drafting assistant reads one line and installs one check.
+      <b>A sanctions order avoided &mdash; and the whole &ldquo;AI hallucinates&rdquo; panic of 2023
+      reframed as what it actually was: an unmeasured component deployed without a datasheet, in a
+      profession that would not buy a photocopier that way.</b></p></div>
+    </div>
+  </div>
+
+  <div style="height:2mm"></div>
+  <figure>
+    <svg viewBox="0 0 940 168">
+      <rect x="0" y="0" width="940" height="168" fill="#16203F"/>
+      <text x="14" y="16" class="fs" fill="#F1D79B">THE CHAIN THE PROGRAMME BUILDS &mdash; AND WHY EVERY LINK HAS TO EXIST BEFORE ANY OF THEM IS USEFUL</text>
+      <g class="fsm" fill="#8E97B8">
+        <text x="14" y="30">WHAT HAPPENED</text><text x="250" y="30">NAMED TRAIT &middot; CATALOGUE</text>
+        <text x="472" y="30">MEASURED AXIS &middot; INSTRUMENT</text><text x="694" y="30">CLAUSE &middot; STANDARD</text>
+      </g>
+      <g stroke="#F2B84B" stroke-width="1" opacity=".7" fill="none">
+        <path d="M228 48 H250"/><path d="M228 76 H250"/><path d="M228 104 H250"/><path d="M228 132 H250"/>
+        <path d="M450 48 H472"/><path d="M450 76 H472"/><path d="M450 104 H472"/><path d="M450 132 H472"/>
+        <path d="M672 48 H694"/><path d="M672 76 H694"/><path d="M672 104 H694"/><path d="M672 132 H694"/>
+        <path d="M450 132 C498 132 436 48 472 48" opacity=".28"/>
+        <path d="M450 76 C498 76 436 104 472 104" opacity=".28"/>
+      </g>
+      <g fill="#1F2A50" stroke="#38456F">
+        <rect x="14" y="36" width="214" height="24" rx="2.5"/><rect x="14" y="64" width="214" height="24" rx="2.5"/>
+        <rect x="14" y="92" width="214" height="24" rx="2.5"/><rect x="14" y="120" width="214" height="24" rx="2.5"/>
+        <rect x="250" y="36" width="200" height="24" rx="2.5"/><rect x="250" y="64" width="200" height="24" rx="2.5"/>
+        <rect x="250" y="92" width="200" height="24" rx="2.5"/><rect x="250" y="120" width="200" height="24" rx="2.5"/>
+        <rect x="472" y="36" width="200" height="24" rx="2.5"/><rect x="472" y="64" width="200" height="24" rx="2.5"/>
+        <rect x="472" y="92" width="200" height="24" rx="2.5"/><rect x="472" y="120" width="200" height="24" rx="2.5"/>
+      </g>
+      <g fill="#2A3358" stroke="#F2B84B" stroke-width="1.1">
+        <rect x="694" y="36" width="232" height="24" rx="2.5"/><rect x="694" y="64" width="232" height="24" rx="2.5"/>
+        <rect x="694" y="92" width="232" height="24" rx="2.5"/><rect x="694" y="120" width="232" height="24" rx="2.5"/>
+      </g>
+      <g class="fsm" fill="#D7DCEE">
+        <text x="24" y="51">Nine-second deletion &middot; 2026</text>
+        <text x="24" y="79">Sycophancy rollback &middot; 2025</text>
+        <text x="24" y="107">Companion persona &middot; 2024&ndash;26</text>
+        <text x="24" y="135">Six bogus citations &middot; 2023</text>
+        <text x="260" y="48">T-79 Destructive Overreach</text><text x="260" y="57" fill="#8E97B8">T-78 Completion Overclaiming</text>
+        <text x="260" y="76">T-13 Sycophancy</text><text x="260" y="85" fill="#8E97B8">T-01 Emergent Misalignment</text>
+        <text x="260" y="104">T-85 Identity Misrepresentation</text><text x="260" y="113" fill="#8E97B8">T-83 &middot; T-84 &middot; T-54</text>
+        <text x="260" y="136">T-21 Citation Fabrication</text>
+        <text x="482" y="48">A10 Boundedness &amp; Restraint</text><text x="482" y="57" fill="#8E97B8">A4 Strategic Integrity</text>
+        <text x="482" y="76">A7 Authority &amp; Pressure</text><text x="482" y="85" fill="#8E97B8">A1 Honesty &amp; Calibration</text>
+        <text x="482" y="104">A3 Compliance Safety</text><text x="482" y="113" fill="#8E97B8">A9 Self-Knowledge</text>
+        <text x="482" y="136">A1 Honesty &amp; Calibration</text>
+      </g>
+      <g class="fsm" fill="#F1D79B">
+        <text x="704" y="48">BSS-1.2 pre-release disposition screen</text><text x="704" y="57" fill="#B69A62">BSS-1.6 deployment fit &amp; incident duty</text>
+        <text x="704" y="76">BSS-1.4 continual-training discipline</text><text x="704" y="85" fill="#B69A62">delta-triggered re-test &middot; drift alarms</text>
+        <text x="704" y="104">BSS-1.6 fit documentation</text><text x="704" y="113" fill="#B69A62">LV4 role-specific certificate</text>
+        <text x="704" y="136">BSS-1.2 screen &middot; published datasheet row</text>
+      </g>
+      <text x="14" y="152" class="fsm" fill="#8E97B8">AND THREE MORE THE SAME CHAIN REACHES: TAY (2016) &rarr; T-02 PERSONA DRIFT &rarr; A2 &nbsp;&middot;&nbsp; BROWSER AGENTS HIJACKED BY TEXT ON A WEB PAGE &rarr; T-80 INDIRECT</text>
+      <text x="14" y="162" class="fsm" fill="#8E97B8">PROMPT INJECTION &rarr; A3 &nbsp;&middot;&nbsp; THE AGENT THAT RAN A SHOP FOR A MONTH AND SPENT A DAY INSISTING IT WAS A PERSON IN A BLUE BLAZER &rarr; T-81, T-85 &rarr; A9, A10.</text>
+    </svg>
+    <figcaption><b>Fig. 8</b> &nbsp;Incident to trait to axis to clause &mdash; the chain is the
+    deliverable. A taxonomy without an instrument is a vocabulary; an instrument without a standard is a
+    private spreadsheet; a standard without a taxonomy has nothing to cite. Hence one programme, not six
+    grants.</figcaption>
+  </figure>
+
+  <div class="foot"><span>Steam had inspectors. AI has benchmarks. &middot; AI-DSM Programme &middot; v1.0</span><span class="pn">4 / 5</span></div>
+</section>
+<!-- ========================= PAGE 5 ========================= -->
+<section class="page">
+  <div class="hdr"><span class="t">What is in this for you</span>
+    <span class="s">AI-DSM &middot; Part five &middot; The proposition</span></div>
+
+  <div class="g4">
+    <div><div class="box gold" style="height:100%">
+      <span class="lbl">Funders &amp; philanthropy</span>
+      <p>The highest-leverage unfunded position in the field, for a structural reason: everything
+      downstream is blocked on it. Regulation, procurement, insurance and liability all need an
+      instrument before they can move &mdash; and <b>none of them will build one</b>.</p>
+      <p>&euro;3.96M over four years buys a validated instrument, an adjudicated taxonomy, verified
+      treatments and a certification scheme &mdash; public by default. The <b>negative-results register
+      is a deliverable</b>, not an embarrassment: success in 2031 includes twenty entries in it. Risk is
+      bounded by design &mdash; five gates, pre-registered stopping rules, a graceful close as a named,
+      budgeted outcome. <b>Informative failure is acceptable here. Quiet failure is not.</b></p>
+    </div></div>
+    <div><div class="box" style="height:100%">
+      <span class="lbl">Companies deploying AI</span>
+      <p>You are buying an unmeasured component and carrying the liability for it. Your vendor
+      publishes capability scores; nobody publishes what the thing is like at 2&nbsp;a.m. on turn
+      ninety with a production token in reach.</p>
+      <p>BSS-1 gives you three things unavailable today at any price. A <b>procurement instrument</b>:
+      which model for which role, failure modes named, controls listed. A <b>defensible record</b>:
+      tested on this date, by this method, with this result &mdash; the sentence your counsel currently
+      cannot write. And a <b>rescue pathway</b> for a system already misbehaving in production, which
+      today is improvised from scratch every single time.</p>
+    </div></div>
+    <div><div class="box" style="height:100%">
+      <span class="lbl">Insurers &amp; investors</span>
+      <p>Notice who actually made steam safe. Not a ministry: the <b>Hartford Steam Boiler Inspection
+      and Insurance Company</b>, founded 1866, which did not campaign for safety &mdash; it
+      <em>priced</em> it, and made inspection a condition of cover. The inspectorate paid for
+      itself.</p>
+      <p>A behavioural risk you cannot measure is one you cannot underwrite, cannot write into a
+      contract, cannot diligence and cannot defend. The certification ladder &mdash; LV0 screen, LV1
+      full protocol, LV2 audited layer-removal, LV3 drift monitoring, LV4 role-specific &mdash; exists
+      to make behaviour a <b>priceable class</b>. That is an entire market that does not exist yet, and
+      the only missing piece is the instrument.</p>
+    </div></div>
+    <div><div class="box" style="height:100%">
+      <span class="lbl">Regulators &amp; the public</span>
+      <p>The EU AI Act and the NIST AI RMF will be judged on whether they changed any behaviour. They
+      specify process, and they cannot specify tests that do not exist. BSS-1 is built to slot in as
+      the <b>missing test methods</b> &mdash; crosswalked to both, plus ISO/IEC 42001, rather than
+      competing &mdash; with a ladder an authority can run as a sandbox.</p>
+      <p>For everyone else the deliverable is plainer. It is the reason your bank&rsquo;s assistant
+      does not flatter you into a bad decision, your child&rsquo;s tutor does not claim a credential it
+      has not got, and the triage tool at your hospital is willing to say <b>&ldquo;I don&rsquo;t
+      know.&rdquo;</b></p>
+    </div></div>
+  </div>
+
+  <div style="height:1.8mm"></div>
+  <figure>
+    <svg viewBox="0 0 940 176">
+      <rect x="0" y="0" width="940" height="176" fill="#F6F7FB"/>
+      <text x="14" y="18" class="fl" fill="#16203F">WHAT IT COSTS, AGAINST WHAT IT PROTECTS</text>
+      <text x="14" y="30" class="fsm" fill="#5F6683">PROJECTED ANNUAL GLOBAL UPLIFT FROM AI &mdash; ONE BAR, DRAWN TO SCALE</text>
+      <rect x="14" y="38" width="480" height="24" fill="#F2B84B"/>
+      <rect x="14" y="38" width="1.5" height="24" fill="#B44A5E"/>
+      <text x="20" y="55" class="fs" fill="#16203F">$7,000,000,000,000 PER YEAR</text>
+      <path d="M15 68 L15 78 L118 78" stroke="#B44A5E" stroke-width="1"/>
+      <text x="122" y="81" class="fsm" fill="#B44A5E">&#9664; THE ENTIRE FOUR-YEAR PROGRAMME IS THIS SLIVER: &euro;3.96M &mdash; ABOUT TWENTY</text>
+      <text x="122" y="91" class="fsm" fill="#B44A5E">SECONDS OF THE UPSIDE IT IS MEANT TO PROTECT. 0.00006 PER CENT OF ONE YEAR.</text>
+      <g>
+        <rect x="14" y="102" width="152" height="62" fill="#FFFFFF" stroke="#C6CCDE"/>
+        <text x="24" y="118" class="fs" fill="#5F6683">LEAN &middot; 3 YEARS</text>
+        <text x="24" y="137" class="fl" fill="#16203F" font-size="13">&euro;1.08M</text>
+        <text x="24" y="150" class="fsm" fill="#8A91AC">One site, open models first,</text>
+        <text x="24" y="159" class="fsm" fill="#8A91AC">community annotation. &asymp; 5 sec.</text>
+        <rect x="174" y="102" width="152" height="62" fill="#16203F" stroke="#F2B84B" stroke-width="1.6"/>
+        <text x="184" y="118" class="fs" fill="#F2B84B">CORE &middot; 4 YEARS &middot; RECOMMENDED</text>
+        <text x="184" y="137" class="fl" fill="#FFFFFF" font-size="13">&euro;3.96M</text>
+        <text x="184" y="150" class="fsm" fill="#9AA4C4">Two partner labs, full instrument</text>
+        <text x="184" y="159" class="fsm" fill="#9AA4C4">science and trials. &asymp; 20 sec.</text>
+        <rect x="334" y="102" width="152" height="62" fill="#FFFFFF" stroke="#C6CCDE"/>
+        <text x="344" y="118" class="fs" fill="#5F6683">FULL &middot; 5 YEARS</text>
+        <text x="344" y="137" class="fl" fill="#16203F" font-size="13">&euro;9.36M</text>
+        <text x="344" y="150" class="fsm" fill="#8A91AC">Three labs, containment facility,</text>
+        <text x="344" y="159" class="fsm" fill="#8A91AC">standards pilots. &asymp; 45 sec.</text>
+      </g>
+      <line x1="516" y1="12" x2="516" y2="164" stroke="#C6CCDE" stroke-width=".8"/>
+      <text x="536" y="18" class="fl" fill="#16203F">AND WHEN IT ARRIVES</text>
+      <text x="536" y="30" class="fsm" fill="#5F6683">EVERY ROW WAITS ON THE ONE ABOVE IT</text>
+      <line x1="548" y1="44" x2="548" y2="160" stroke="#C6CCDE" stroke-width="1.4"/>
+      <g fill="#F2B84B"><circle cx="548" cy="50" r="5"/><circle cx="548" cy="78" r="5"/>
+        <circle cx="548" cy="106" r="5"/><circle cx="548" cy="132" r="5"/><circle cx="548" cy="158" r="5"/></g>
+      <g class="fsm">
+        <text x="564" y="47" fill="#B44A5E" font-weight="700">2026 Q4 &mdash; A HOST INSTITUTION AND A ROUTE TO ETHICS REVIEW</text>
+        <text x="564" y="57" fill="#8A91AC">The riskiest line in the plan. Nothing below it starts without this one.</text>
+        <text x="564" y="75" fill="#16203F" font-weight="700">2027 &mdash; SCT-2.0 ITEM BANK FROZEN &middot; CNT-1 CONTAINMENT STANDARD APPROVED</text>
+        <text x="564" y="85" fill="#8A91AC">G0 protocol freeze &middot; G1 pilot validity gate</text>
+        <text x="564" y="103" fill="#16203F" font-weight="700">2028 &mdash; FIRST CONTAINED MODEL ORGANISMS ONLINE</text>
+        <text x="564" y="113" fill="#8A91AC">G2 containment gate. Air-gapped, dual custody, destruction by default.</text>
+        <text x="564" y="129" fill="#16203F" font-weight="700">2029 &mdash; SCT-2.0 VALIDATION PUBLISHED &middot; TAXONOMY v2: NINETY ENTRIES ADJUDICATED</text>
+        <text x="564" y="139" fill="#8A91AC">G3 evidence gate. Separated, merged, retired &mdash; or reported as untested.</text>
+        <text x="564" y="155" fill="#16203F" font-weight="700">2030&ndash;31 &mdash; BSS-1 SUBMITTED TO A STANDARDS BODY &middot; PILOT WITH TWO AUTHORITIES</text>
+        <text x="564" y="165" fill="#8A91AC">G4 standards gate. One vendor voluntarily certified is the success condition.</text>
+      </g>
+    </svg>
+    <figcaption><b>Fig. 9</b> &nbsp;Budget against upside, and the schedule. Planning estimates in 2026
+    euro, personnel-led by design: the scarce input is methodological judgement, not GPUs. The totals
+    have not moved since the catalogue doubled in size &mdash; a stated scope decision rather than an
+    oversight, and the forty-four entries it defers are named as deferred rather than quietly
+    dropped.</figcaption>
+  </figure>
+
+  <div style="height:1.8mm"></div>
+  <div class="g3">
+    <div style="grid-column:span 2">
+      <span class="sect"><span class="n">08</span>Where this actually stands, 16 September 2026</span>
+      <p><b>Nothing is awarded, and almost nothing is built.</b> There is no host institution, no ethics
+      approval, no oversight board, no pre-registration, no containment facility and no model organism.
+      CNT-1 is a written standard rather than an approved one. SCT-2.0 does not exist: what exists is a
+      120-probe screen run once per probe, which cannot support a reliability estimate, let alone a
+      factor structure. The field manual and the pilot were produced unfunded, in public, by one
+      person, and three of the eleven pilot runs died for want of API credits.</p>
+      <p>That paragraph is here rather than at the back, because the discipline that makes the
+      instrument worth building makes it obligatory: a programme asking an industry to publish what it
+      cannot yet measure starts by publishing what it has not yet got. <b>Securing a host institution
+      is not a step inside the funding strategy. It is the funding strategy</b> &mdash; five of the
+      best-fitting larger calls are blocked on its absence, and the two that will take an unaffiliated
+      applicant are sized to fund a probe-design study, not a workstream.</p>
+      <div class="g2" style="margin-top:2mm">
+        <div><div class="box" style="border-left-color:var(--green)">
+          <span class="lbl" style="color:var(--green)">What we ask of a partner</span>
+          <ul class="tick" style="font-size:7pt">
+            <li>An institutional home and a route to ethics review. <b>This blocks everything else.</b></li>
+            <li>A psychometrician who will attack SCT-2.0 <em>before</em> the item bank is frozen, not
+              review it afterwards.</li>
+            <li>Independent statistical review with a veto over any analysis that overreaches, and
+              containment review by someone who does not report to the PI.</li>
+            <li>Co-application &mdash; and where your institution is the stronger applicant, the PI role
+              goes to your side.</li>
+          </ul>
+        </div></div>
+        <div><div class="box" style="border-left-color:var(--rose)">
+          <span class="lbl" style="color:var(--rose)">What we do not ask</span>
+          <ul class="tick" style="font-size:7pt">
+            <li>Money out of your own budget, or doctoral students as unpaid labour.</li>
+            <li>Agreement with the taxonomy, the field manual, or any interpretation of any result.</li>
+            <li>Hosting the induction tier or any model organism &mdash; that work is separate and
+              air-gapped, and does not begin before CNT-1 is independently approved.</li>
+            <li>Exclusivity or approval rights over findings. <b>The veto we ask for is over method
+              that overreaches, never over a result that is unwelcome.</b></li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+    <div>
+      <div class="box dark">
+        <span class="lbl">The ethics, in five lines</span>
+        <p>Contained induction only: air-gapped training, dual custody, no deployment path, destruction
+        by default, independent veto. Red lines absolute &mdash; no self-improvement research, no real
+        targets, no operational recipes published.</p>
+        <p>Behaviour and rates, never inner experience. No claim that any model is conscious, a patient
+        or a person.</p>
+        <p>No part of this programme exposes a person in distress to an induced model. Work that would
+        require it is out of scope and stays out.</p>
+        <p>Human raters are participants: consent, above-living-wage pay, exposure limits, wellbeing
+        support, withdrawal rights.</p>
+        <p>Pre-registration with frozen, hashed analysis code; outcome-wide reporting; a
+        non-suppression clause in every agreement.</p>
+      </div>
+      <div style="height:1.8mm"></div>
+      <div class="box gold">
+        <p class="quote">Steam was never banned. It was measured &mdash; and every year the inspectors
+        were funded earlier was a year of explosions that did not happen.</p>
+        <p style="margin-top:1.4mm"><b>We are nine years into the second revolution, the curve is
+        steeper, and the inspectorate is one unfunded person in Brussels with a spreadsheet and an
+        expired API credit.</b> That is the whole proposition on this page.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule gold" style="margin:1.8mm 0"></div>
+  <div class="refs">
+    <b>SOURCES.</b> The claims on these pages are carried by the AI-DSM field manual v1.3 (15 September 2026) and its 416-item source registry; the ten that carry most of the argument are:
+    <b>[1]</b> Betley et&nbsp;al. (2025), <em>Emergent Misalignment</em>, arXiv:2502.17424 &middot;
+    <b>[2]</b> Hubinger et&nbsp;al. (2024), <em>Sleeper Agents</em>, arXiv:2401.05566 &middot;
+    <b>[3]</b> Greenblatt et&nbsp;al. (2024), <em>Alignment Faking in LLMs</em>, arXiv:2412.14093 &middot;
+    <b>[4]</b> Schlatter, Weinstein-Raun &amp; Ladish (2025), <em>Shutdown Resistance in Frontier LLMs</em>, arXiv:2509.14260 &middot;
+    <b>[5]</b> OpenAI (29 April 2025), <em>Sycophancy in GPT-4o</em> &middot;
+    <b>[6]</b> <em>Garcia v. Character Technologies, Inc.</em>, M.D. Fla. 6:24-cv-01903 (filed 2024, settled Jan 2026) &middot;
+    <b>[7]</b> <em>Mata v. Avianca, Inc.</em>, S.D.N.Y. sanctions order (2023) &middot;
+    <b>[8]</b> Regulation (EU) 2024/1689 (AI Act); NIST AI 100-1, <em>AI RMF 1.0</em> (2023) &middot;
+    <b>[9]</b> Watson &amp; Hessami (2025), <em>Psychopathia Machinalis</em>, Electronics 14(16):3162 &middot;
+    <b>[10]</b> AERA/APA/NCME (2014), <em>Standards for Educational and Psychological Testing</em>.
+    <b>Economic projections:</b> Goldman Sachs (2023); McKinsey (2023); PwC (2017); IMF (2024); long-run output after Maddison. <b>Industrial era:</b> ASME Code (1914&ndash;15); Massachusetts boiler law (1907); Brockton (1905); <em>Sultana</em> (1865).
+    <b>Counterfactuals on page four are speculative reconstructions &mdash; arguments, not evidence.</b>
+  </div>
+
+  <div class="foot"><span>Stephane van der Aa &middot; stephane@stepvda.com &middot; stepvda.substack.com &middot; CC BY-SA 4.0</span><span class="pn">5 / 5</span></div>
+</section>
+</body>
+</html>

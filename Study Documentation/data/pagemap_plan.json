@@ -3,207 +3,307 @@
 [
 1,
 "1. How to read this plan",
-2
-],
-[
-1,
-"2. Project statement",
-2
-],
-[
-2,
-"2.1 Scope",
-2
-],
-[
-2,
-"2.2 Out of scope",
-2
-],
-[
-2,
-"2.3 Success criteria",
-2
-],
-[
-1,
-"3. Deliverable catalogue",
-2
-],
-[
-1,
-"4. Schedule",
 3
 ],
 [
 2,
+"1.1 What changed in v1.1",
+3
+],
+[
+2,
+"1.2 How to read a number in this plan",
+4
+],
+[
+2,
+"1.3 The pilot data the programme actually holds",
+4
+],
+[
+1,
+"2. Project statement",
+4
+],
+[
+2,
+"2.1 Scope",
+4
+],
+[
+2,
+"2.2 Out of scope",
+5
+],
+[
+2,
+"2.3 Success criteria",
+5
+],
+[
+1,
+"3. Deliverable catalogue",
+6
+],
+[
+2,
+"3.1 New work in v1.1 and the deliverables that carry it",
+7
+],
+[
+1,
+"4. Schedule",
+9
+],
+[
+2,
 "4.1 Scenario timelines",
-4
-],
-[
-2,
-"4.2 Critical path",
-4
-],
-[
-2,
-"4.3 Task schedule by workstream (Core scenario)",
-4
-],
-[
-1,
-"5. Team, rates and resources",
-8
-],
-[
-2,
-"5.1 Roles and rates",
-8
-],
-[
-2,
-"5.2 Resource model by scenario",
-8
-],
-[
-2,
-"5.3 Staffing plan (FTE by year, Core scenario)",
-8
-],
-[
-1,
-"6. Cost estimation",
-8
-],
-[
-2,
-"6.1 Scenario totals",
 9
 ],
 [
 2,
-"6.2 Cost lines \u2014 Lean scenario",
-9
-],
-[
-2,
-"6.3 Cost lines \u2014 Core scenario (recommended)",
-9
-],
-[
-2,
-"6.4 Cost lines \u2014 Full scenario",
+"4.2 Critical path and what blocks what",
 10
 ],
 [
 2,
-"6.5 Cost by category and structure",
+"4.3 The earliest date this programme could start",
 11
 ],
 [
 2,
-"6.6 Cost by year",
-11
+"4.4 Task schedule by workstream (Core scenario)",
+12
+],
+[
+2,
+"4.5 What a reviewer will ask about the schedule",
+16
+],
+[
+1,
+"5. Team, rates and resources",
+17
+],
+[
+2,
+"5.1 Roles and rates",
+17
+],
+[
+2,
+"5.2 Resource model by scenario",
+17
+],
+[
+2,
+"5.3 Staffing plan (FTE by year, Core scenario)",
+18
+],
+[
+2,
+"5.4 Reconciliation: what each cost line implies per FTE-year",
+18
+],
+[
+1,
+"6. Cost estimation",
+19
+],
+[
+2,
+"6.1 Scenario totals",
+19
+],
+[
+2,
+"6.2 The status of every number in this plan",
+19
+],
+[
+2,
+"6.3 Cost lines \u2014 Lean scenario",
+20
+],
+[
+2,
+"6.4 Cost lines \u2014 Core scenario (recommended)",
+21
+],
+[
+2,
+"6.5 Cost lines \u2014 Full scenario",
+21
+],
+[
+2,
+"6.6 Cost by category and structure",
+22
+],
+[
+2,
+"6.7 Cost by year",
+22
 ],
 [
 3,
 "Lean scenario \u2014 cost by year (2027\u20132029, 3 years)",
-11
+22
 ],
 [
 3,
 "Core scenario \u2014 cost by year (2027\u20132030, 4 years)",
-11
+23
 ],
 [
 3,
 "Full scenario \u2014 cost by year (2027\u20132031, 5 years)",
-12
+23
+],
+[
+2,
+"6.8 What the programme costs if nothing is contributed",
+23
+],
+[
+2,
+"6.9 The ninety-entry catalogue: what it changes and what it would cost to do properly",
+24
+],
+[
+2,
+"6.10 Sensitivity: which lines move most",
+24
+],
+[
+2,
+"6.11 What a reviewer will ask about the costs",
+25
 ],
 [
 1,
 "7. Funding strategy",
-12
+25
 ],
 [
 2,
 "7.1 Target mix",
-12
+26
 ],
 [
 2,
 "7.2 Pipeline discipline",
-12
+26
 ],
 [
 2,
 "7.3 Phasing and stop-go",
-12
+26
 ],
 [
 1,
 "8. Governance and reporting",
-12
+26
 ],
 [
 1,
 "9. Quality management",
-13
+27
 ],
 [
 1,
 "10. Procurement, legal and data operations",
-13
+27
 ],
 [
 1,
 "11. Risk management (project view)",
-13
+28
+],
+[
+2,
+"11.1 The register",
+28
+],
+[
+2,
+"11.2 The three risks that actually govern this programme",
+29
+],
+[
+2,
+"11.3 What a reviewer will ask about the risks",
+30
 ],
 [
 1,
 "12. KPIs and milestone reviews",
-14
+30
 ],
 [
 1,
 "13. Sustainability and exit",
-14
+31
+],
+[
+1,
+"14. Where this plan is still weak",
+31
 ],
 [
 1,
 "Annex A. Cost lines in full (all scenarios)",
-15
+33
 ],
 [
 1,
 "Annex B. Staffing plans (Lean and Full)",
-15
+33
 ],
 [
 3,
 "Lean scenario (3 years)",
-15
+33
 ],
 [
 3,
 "Full scenario (5 years)",
-15
+34
 ],
 [
 1,
 "Annex C. Compute and annotation estimation",
-16
+34
+],
+[
+3,
+"C.1 The generation volume model (Core scenario)",
+34
+],
+[
+3,
+"C.2 What the volume costs, and what is a placeholder",
+35
+],
+[
+3,
+"C.3 Annotation",
+35
 ],
 [
 1,
 "Annex D. WBS export",
-16
+36
+],
+[
+1,
+"Annex E. Open items and who closes them",
+36
 ],
 [
 1,
 "References",
-16
+38
 ]
 ]
 }
