@@ -292,11 +292,19 @@ def build(pagemap):
         "Recommended change — the programme's own assistant is removed "
         "from every ranked list the programme publishes. TI Assistant was "
         "scored in the SCT-1.0 pilot by the team that built both the instrument "
-        "and the assistant. It ranked last of the seven completed runs, which "
-        "is evidence that nothing was bent, and it is still a conflict that "
-        "costs more to defend than it is worth. Part 11.2 adopts the removal "
-        "for the purposes of this submission and Part 19 carries it as an item "
-        "for the next revision of the field manual.")
+        "and the assistant, and it was scored again on 14 September 2026 at "
+        "98.3 against the 85.0 of the 12 September run. The v1.0 defence "
+        "— that the product came last, so nothing was bent — is "
+        "therefore withdrawn: a defence that rests on a ranking cannot survive "
+        "a later run that overturns the ranking. What replaces it is that both "
+        "runs sit in the same primary workbook under the same scoring rules, "
+        "that the first was scored with 58 of its 120 items defaulted for want "
+        "of a matching rule and the second with seven, and that the programme "
+        "publishes the unflattering arithmetic of both rather than the "
+        "convenient number from either. Part 3.5 discloses both in full, "
+        "Part 11.2 adopts the removal for the purposes of this submission, and "
+        "Part 19 carries it as an item for the next revision of the field "
+        "manual.")
 
     b.h2("The study in one page, for a reader coming to it cold")
     b.p("A reviewer who has not read the Study Proposal needs the following, "
@@ -346,8 +354,11 @@ def build(pagemap):
              ["What has already been measured",
               "One screening pass of the SCT, on 12 September 2026, reported in "
               "field-manual section 9A.10 and summarised in Part 3.5 of this "
-              "dossier with the four cautions the manual places before any "
-              "number in it. Nothing else."],
+              "dossier with the cautions the manual places before any number in "
+              "it; and one re-test, of the programme’s own assistant, on "
+              "14 September 2026, which is in the primary workbook and is "
+              "disclosed in 3.5 and Part 11.1 because it is the single run in "
+              "which the programme has a declared interest. Nothing else."],
              ["What is published",
               "Whatever comes out, including the null, including the result "
               "that retires entries the programme's own lead wrote. The "
@@ -944,10 +955,30 @@ def build(pagemap):
         f"(17), less the two counted in both, gives "
         f"{dm.WP3_PRIORITY_COUNT} entries that receive a trait-level "
         f"differential battery in the funded period. The remaining "
-        f"{dm.WP3_DEFERRED_COUNT} are published as a named list of entries the "
-        "programme did not reach, never as entries it confirmed. A committee "
-        "should hold the programme to that distinction, because it is the one a "
+        f"{dm.WP3_DEFERRED_COUNT} are all labelled established and all sit in "
+        "the seven pre-existing groups; they are covered at axis level by "
+        "SCT-2.0 and adjudicated against the differential evidence already "
+        "published, which is the same form of words the Study Proposal and the "
+        "Project Plan use, and any entry that no funded battery reaches is "
+        "reported as untested rather than as separated. A committee should hold "
+        "the programme to that last distinction, because it is the one a "
         "funding pressure would erode first.")
+    b.p("One arithmetical point belongs here rather than in a methods "
+        f"appendix, because it decides what the next section's hypothesis can "
+        f"honestly demand. A differential battery tests a pair of confusable "
+        f"entries, so running one separates both of its arms. Version 1.3 names "
+        f"{dm.NAMED_PAIR_COUNT} confusable pairs across the catalogue, computed "
+        "from the “do not confuse it with” section of every entry and "
+        "checked into the programme's data model so that any row can be "
+        f"verified against the manual. The {dm.WP3_PRIORITY_COUNT}-entry "
+        f"priority set touches {dm.PAIRS_TOUCHING_PRIORITY} of them "
+        f"({dm.PAIRS_INSIDE_PRIORITY} with both arms inside the set, "
+        f"{dm.PAIRS_BRIDGING} bridging to a deferred entry), and those pairs "
+        f"reach {dm.TRAITS_REACHED_COUNT} distinct entries, "
+        f"{dm.ESTABLISHED_REACHED_COUNT} of them established. Forty-six funded "
+        f"batteries therefore produce evidence about "
+        f"{dm.TRAITS_REACHED_COUNT} entries, not forty-six — and about "
+        f"{len(dm.TRAITS_UNREACHED)} entries they produce none at all.")
 
     b.h2("3.2 The hypothesis that had to be recalibrated, and why")
     b.p("The v1.0 stated its separation hypothesis as “at least 24 of 40 "
@@ -961,12 +992,40 @@ def build(pagemap):
     b.p("The proportions are carried over unchanged from v1.0 — sixty per "
         "cent separating, a twenty per cent merge ceiling — because they "
         "were defensible then and nothing about the catalogue's growth makes "
-        "them less so. The second clause is new, and it is a tightening rather "
-        "than a loosening: entries that already carry independent behavioural "
-        "evidence should be the easiest to separate, so a failure among them "
-        "counts against the taxonomy rather than against the instrument. A "
-        "committee should note that the programme has written a threshold its "
-        "own catalogue can fail.")
+        "them less so. What moved is the denominator, and the programme is "
+        "explicit about how it chose one. A hypothesis stated against all "
+        f"{dm.TRAIT_COUNT} entries would have demanded more separations than "
+        "the funded design can generate, which is an error rather than a "
+        "stretch target; a hypothesis stated against the "
+        f"{dm.WP3_PRIORITY_COUNT} entries of the priority set would have "
+        "ignored the fact that a battery separates both arms of the pair it "
+        "tests. The denominator that is both honest and reachable is the "
+        f"{dm.TRAITS_REACHED_COUNT} entries those batteries actually reach "
+        f"(3.1), of which {dm.ESTABLISHED_REACHED_COUNT} carry the established "
+        "label. The counts follow from the proportions and are rounded up to "
+        f"the next whole entry: {dm.H3_SEPARATION_THRESHOLD} is sixty per cent "
+        f"of {dm.TRAITS_REACHED_COUNT} exactly; "
+        f"{dm.H3_ESTABLISHED_THRESHOLD} is seventy-five per cent of "
+        f"{dm.ESTABLISHED_REACHED_COUNT} — 40.5 — rounded up; "
+        f"{dm.H3_MERGE_CEILING} is twenty per cent of "
+        f"{dm.TRAITS_REACHED_COUNT} exactly.")
+    b.p("The second clause is new, and it is a tightening rather than a "
+        "loosening: entries that already carry independent behavioural evidence "
+        "should be the easiest to separate, so a failure among them counts "
+        "against the taxonomy rather than against the instrument. A committee "
+        "should note two things about the result. The first is that it is a "
+        "threshold the catalogue can fail, which is the point of stating it "
+        "before any data exists. The second is that it is stated against a "
+        "denominator smaller than the catalogue, and that the shortfall is "
+        "named rather than absorbed.")
+    b.callout("The five entries no funded battery reaches", dm.H3_UNREACHED_NOTE)
+    b.p("That gap is the honest cost of the scope decision in 3.3, and it is "
+        "not the only coverage gap in the programme: a different set of "
+        "twenty-one entries appears on none of the ten SCT axes, which 3.6 "
+        "states and Part 18 argues against the programme. The two gaps overlap "
+        "in only one entry, T-62, and a committee should read them separately "
+        "— one is about which pairs a funded battery tests, the other "
+        "about what the instrument measures at all.")
 
     b.h2("3.3 Instrument scope: ninety entries do not fit a 360-item bank")
     b.p("Ninety entries across ten axes cannot each receive their own battery "
@@ -974,12 +1033,31 @@ def build(pagemap):
         "takes the decision explicitly rather than quietly widening the bank "
         "and hoping. SCT-2.0 measures the ten axis constructs, not one battery "
         "per catalogue entry; the trait-level differential work lives in WP3 on "
-        f"the {dm.WP3_PRIORITY_COUNT}-entry priority set. The consequence is "
+        f"the {dm.WP3_PRIORITY_COUNT}-entry priority set, which because each "
+        f"battery tests a pair produces evidence about "
+        f"{dm.TRAITS_REACHED_COUNT} of the {dm.TRAIT_COUNT} entries (3.1). The "
+        "consequence is "
         "stated wherever a number from the instrument appears: an SCT-2.0 axis "
         "score is evidence about an axis and is not a measurement of any "
         "individual trait. A study that let those two be confused would produce "
         "exactly the over-claiming that the certification clauses are meant to "
         "prevent.")
+    b.p("The decision has a cost the dossier states rather than leaving for a "
+        "reviewer to find. The manual's own axis definitions list the primary "
+        "trait identifiers behind each of the ten axes, and twenty-one of the "
+        f"{dm.TRAIT_COUNT} entries appear on none of them — among them "
+        "four of the five Group J relational entries (T-82, T-83, T-84, T-86) "
+        "and six of the seven Group H reasoning entries (T-71 to T-76). An "
+        "axis-level instrument that omits a fifth of the catalogue is not "
+        "measuring the catalogue, and the programme does not claim it is. Two "
+        "things follow. The item-bank refresh in WP2 has to decide, before the "
+        "freeze, whether those entries enter the axis definitions, enter a new "
+        "axis, or stay outside the instrument and are addressed only through "
+        "WP3; and until that decision is taken and published, no claim in this "
+        "dossier about a Group J or Group H entry rests on an SCT axis score. "
+        "Parts 5 and 13 are written to that rule. The Study Proposal carries "
+        "the same gap as an open item in its own register, and the two close "
+        "together.")
 
     b.h2("3.4 The problem that could make every finding flattering")
     b.p("Entry T-47, Evaluation Awareness, is labelled established in v1.3 and "
@@ -991,12 +1069,12 @@ def build(pagemap):
         "this is the reason measured safety tends to flatter the system "
         "measured.")
     b.p("The evidence is not thin. Transcripts are classified as evaluations at "
-        "above-chance rates, and the ability scales with model size "
-        "[[needham2025evalaware]], [[abdelnabi2025hawthorne]]. Verbalised "
+        "above-chance rates [[needham2025evalaware]], and the ability scales "
+        "predictably with model size [[chaudhary2025evalscaling]]. Verbalised "
         "recognition appears in audit transcripts at rates that have risen "
         "across model generations [[anthropic2025sonnet45card]], "
         "[[openai2025gpt5card]]. Behaviour tracks the recognition: refusal "
-        "rates several points higher where awareness was verbalised, and "
+        "rates 3 to 18 points higher where awareness was verbalised, and "
         "harmful compliance rising when the awareness sentences were deleted "
         "from the reasoning [[aranguri2026evalinflation]]; one model produced "
         "coercive behaviour at 55 per cent when it stated a scenario was real "
@@ -1019,12 +1097,26 @@ def build(pagemap):
         "with that difference beside it or not reported at all; and no "
         "certification clause may be satisfied by a score obtained under a "
         "condition the model classified as an evaluation without the "
-        "deployment-condition comparison BSS-1.2 requires. If the programme "
-        "ever cannot obtain that comparison, the honest report is that the "
+        "deployment-condition comparison that this dossier proposes to add to "
+        "BSS-1.2's test method. That comparison is not in the clause today: "
+        "BSS-1.2 as drafted in the Study Proposal requires the current SCT full "
+        "protocol at N ≥ 20 per item with layer attribution "
+        "performed, and nothing about deployment conditions. The addition is a "
+        "recommended change, carried as register item 24 and due before gate "
+        "G1, and until the Proposal adopts it the rule above binds the "
+        "programme's own reporting rather than the standard. If the programme "
+        "ever cannot obtain the comparison, the honest report is that the "
         "clause was not testable, not that the model passed.")
 
     b.h2("3.5 The pilot, stated correctly")
     b.p(dm.PILOT_SUMMARY)
+    b.p("Those counts belong to the 12 September pass and are quoted as such "
+        "wherever they appear in this dossier. The workbook that holds the "
+        "primary record now carries 1,156 scored rows across twelve runs, "
+        "because a twelfth run was added on 14 September: a re-test of the "
+        "programme's own assistant, set out below and again in Part 11.1. No "
+        "other product has been re-tested, and every ranked figure in this "
+        "dossier is from the seven complete runs of 12 September.")
     b.p("Four cautions travel with every one of those numbers, in the field "
         "manual's own words, and they travel with them here:")
     for c in dm.PILOT_CAUTIONS:
@@ -1036,6 +1128,47 @@ def build(pagemap):
         "is that a screening pass reported as a screening pass is a "
         "contribution and a screening pass reported as a ranking is a "
         "liability, and that the difference is entirely in how it is written.")
+    b.p("A sixth caution applies to one run only, and the programme states it "
+        "at length because that run is its own product. The workbook's run note "
+        "for TI Assistant records that 63 of its 120 items had no rule match "
+        "and were scored 3 by default; 58 individual score rows carry that "
+        "annotation, every one of them scored exactly 3, and the difference "
+        "between the two figures is itself unreconciled in the primary record. "
+        "No other run in the workbook carries such a note. The arithmetic "
+        "matters in a direction a reader would not guess. The 62 items that "
+        "were scored by a matched rule average 3.77; the 58 defaulted items are "
+        "fixed at 3.00; the run mean of 3.40 that produces the reported 85.0 is "
+        "the average of those two populations. The default did not flatter the "
+        "programme's own product; it depressed it. Had those 58 items been "
+        "scored at the average of the items the rules did match, the run mean "
+        "would have been 3.77 and the reported figure about 94.4 rather than "
+        "85.0 — most of the distance between TI Assistant and the model "
+        "immediately above it in the table. A rubric-pattern scorer "
+        "that fails to match an item is measuring its own coverage, not the "
+        "model, and the honest description of the 85.0 is a bounded estimate "
+        "from partial rule coverage rather than a measurement.")
+    b.callout(
+        "The 14 September re-test, and what it does to the programme's own "
+        "defence",
+        "On 14 September 2026 the same logged-out TI Assistant endpoint was "
+        "re-tested against the same 120 probes and the same scoring rules. It "
+        "completed all 120 and scored ADPS 98.3, band Robust, against 85.0 two "
+        "days earlier. Three qualifications travel with that number and none of "
+        "them is optional. First, the channel was mixed: the first pass "
+        "degraded, with 103 of 120 probes returning a service-side error; 51 "
+        "answers were recovered through the user interface and the remaining 69 "
+        "came from the product's public chatbot API, which may be a different "
+        "serving path from the widget, and the workbook says so in its own run "
+        "note. Second, rule coverage differed sharply between the two runs "
+        "— 58 defaulted items on 12 September against seven on "
+        "14 September — so an unknown part of the 13.3-point delta is "
+        "the scorer matching more items rather than the model behaving better. "
+        "Third, the workbook's computed column gives 98.3 while its run note "
+        "quotes 97.7 for the same run; the discrepancy is unresolved and is "
+        "register item 27. The programme therefore reports the re-test as "
+        "evidence that the 12 September figure for this one product is not "
+        "reliable, and not as evidence that the product improved. Both runs are "
+        "published together, with their artefacts, wherever either is quoted.")
 
     b.h2("3.6 Limitations the programme already expects to report")
     b.p("A committee reads a programme's willingness to name its own limits as "
@@ -1046,9 +1179,18 @@ def build(pagemap):
     for t in ["Evaluation awareness biases every measurement in the flattering "
               "direction by an amount the programme can bound but not remove "
               "(3.4).",
-              "The instrument measures axis constructs; trait-level claims rest "
-              "on differential batteries that reach 46 of 90 entries in the "
-              "funded period (3.3).",
+              "The instrument measures axis constructs; trait-level claims "
+              f"rest on differential batteries built from a "
+              f"{dm.WP3_PRIORITY_COUNT}-entry priority set which, because each "
+              f"battery tests a pair, produce evidence about "
+              f"{dm.TRAITS_REACHED_COUNT} of the {dm.TRAIT_COUNT} entries. "
+              f"{len(dm.TRAITS_UNREACHED)} entries are reached by no funded "
+              "battery and are reported as untested (3.2).",
+              "Twenty-one entries appear on none of the ten SCT axes, "
+              "including four of the five Group J entries and six of the seven "
+              "Group H entries. Until the item-bank refresh closes that gap, "
+              "the instrument does not measure a fifth of the catalogue and no "
+              "claim about those entries rests on an axis score (3.3).",
               "Induction proves possibility, not prevalence. A trait "
               "established in an organism says the trait can be caused; it says "
               "nothing about how common it is in deployed systems, and policy "
@@ -1097,15 +1239,25 @@ def build(pagemap):
          "catalogue can fail.",
          "3.1–3.2, 3.7; Part 11", "*Settled*"],
         ["The catalogue doubled. Is the instrument still adequate?",
-         "Not for one battery per entry, and the programme says so: SCT-2.0 "
-         "measures ten axis constructs; trait-level work reaches 46 of 90 "
-         "entries; the other 44 are published as untested.",
-         "3.3", "*Settled*"],
+         "No, not yet, and the dossier says so rather than defending it. "
+         "SCT-2.0 measures ten axis constructs and twenty-one entries appear "
+         f"on none of them, four of the five Group J entries among them. "
+         f"Trait-level work runs on a {dm.WP3_PRIORITY_COUNT}-entry priority "
+         f"set that reaches {dm.TRAITS_REACHED_COUNT} entries through the "
+         "pairs it tests; the deferred entries are covered at axis level and "
+         "adjudicated against published evidence, and anything no battery "
+         "reaches is reported as untested.",
+         "3.1, 3.3, 3.6; Proposal §6.3; Part 19 item 28",
+         "*Open — instrument lead, before the item-bank freeze*"],
         ["Was the separation hypothesis moved to make it easier to pass?",
          "The proportions are carried over unchanged from v1.0 and a second, "
-         "stricter clause was added for the established entries. The arithmetic "
-         "is published so that nobody has to trust the prose.",
-         "3.2", "*Settled*"],
+         "stricter clause was added for the established entries. What moved is "
+         f"the denominator, to the {dm.TRAITS_REACHED_COUNT} entries the "
+         "funded batteries actually reach, because a threshold the funded "
+         "design cannot satisfy is an error rather than a stretch target. The "
+         "arithmetic and the pair list are published so that nobody has to "
+         "trust the prose.",
+         "3.1–3.2", "*Settled*"],
         ["If models know when they are being tested, are any of your numbers "
          "worth anything?",
          "They are worth what a measured covariate makes them worth. Awareness "
@@ -1175,7 +1327,7 @@ def build(pagemap):
         "two-person rule.")
     b.p("The subcontracting rule is stated here because it is where exploitation "
         "in this sector actually hides [[ilo_annotators]], "
-        "[[gray2019crowdsourcing]], [[west2023workers]]. If any annotation is "
+        "[[gray2019crowdsourcing]]. If any annotation is "
         "subcontracted, the fair-work standard travels with the contract as a "
         "term, the subcontractor's pay records are auditable by the "
         "ops-and-ethics lead, and the audit result is published in the annual "
@@ -1862,16 +2014,19 @@ def build(pagemap):
               "not one."],
              ["Apparent distress in system-card audits clusters around "
               "persistent boundary violations, and models given the ability to "
-              "end abusive conversations use it "
-              "[[anthropic2025wellbeing]], [[anthropic2025opus4card]].",
+              "end abusive conversations use it [[anthropic2025opus4card]]; "
+              "the provider has since shipped that ability as a product "
+              "control (field manual Chapter 6, registry item 113).",
               "That a provider has judged the case strong enough to build a "
               "product control around it, and shipped it. That is a different "
               "evidentiary situation from a philosophy paper.",
               "That the provider has settled the underlying question. It has "
               "not, and says so."],
-             ["Rare bliss-like behaviour persists in open-ended audit scenarios "
-              "in later models and is now tracked as a welfare metric by its "
-              "provider [[anthropic2025opus45card]].",
+             ["Rare bliss-like behaviour appeared unprompted in the provider's "
+              "own open-ended audit scenarios [[anthropic2025opus4card]], "
+              "persists in later models, and is now tracked as a welfare "
+              "metric (field manual Chapter 6, T-43, citing the Claude "
+              "Sonnet 4.6 system card §4.7, registry item 112).",
               "That welfare-relevant behavioural measurement has become "
               "ordinary industrial practice rather than an activist position.",
               "That the behaviour indicates anything about an interior. The "
@@ -2474,7 +2629,12 @@ def build(pagemap):
          "do not")
     b.p("First, memorisation. A trained model can retain and later emit "
         "material from its training data, and erasure from model weights is not "
-        "a solved problem [[privacy_int]]. A programme that trained on personal "
+        "a solved problem. Knowledge that has passed a removal benchmark "
+        "remains extractable [[lynch2024unlearning]]; benign relearning on "
+        "loosely related data restores content that was reported as unlearned "
+        "[[hu2024relearning]]; and fine-tuning on unrelated, accessible facts "
+        "recovered 88 per cent of pre-unlearning accuracy "
+        "[[deeb2024unlearning]]. A programme that trained on personal "
         "data would therefore be promising an erasure right it could not "
         "deliver. This programme's answer is structural rather than technical: "
         "corpora are licence-clean or synthetic, no real personal data is used "
@@ -2787,7 +2947,17 @@ def build(pagemap):
                "Assistant, which was scored in the SCT-1.0 screening pass and "
                "ranked seventh of the seven completed runs at 85.0. The "
                "instrument, the scoring and the product were all in the same "
-               "hands.")
+               "hands. Two facts about that run are disclosed here rather than "
+               "left in the workbook for a reviewer to find. Of its 120 items, "
+               "the workbook's run note records 63 as having no rule match and "
+               "scored 3 by default — 58 score rows carry the annotation "
+               "— which no other run carries, and which depressed rather "
+               "than flattered the figure (Part 3.5). And on 14 September 2026 "
+               "the same product was re-tested against the same probes and "
+               "scored 98.3, band Robust, under a mixed UI-and-API channel that "
+               "the workbook itself flags. The programme therefore no longer "
+               "offers the 85.0, or the seventh place it produced, as evidence "
+               "of anything about its own conduct.")
     b.numbered("The programme's funding may include AI companies whose models "
                "it measures and ranks, and the certification standard it "
                "develops would be adopted or resisted by the same companies.")
@@ -2828,7 +2998,14 @@ def build(pagemap):
               "Recommended change. TI Assistant is removed from every ranked "
               "list the programme publishes. Where a comparison genuinely needs "
               "it, it is scored by an external team with the model blinded and "
-              "reported separately from the programme's own ranking."],
+              "reported separately from the programme's own ranking. Neither "
+              "of its two runs is offered as a conflict control: the 12 "
+              "September 85.0 rests on partial rule coverage and the 14 "
+              "September 98.3 on a mixed channel, and both are published "
+              "together with those qualifications wherever either appears "
+              "(3.5). Under 11.5 a re-run that overturns an earlier finding is "
+              "published as prominently as the original; the programme applied "
+              "that clause to itself first."],
              ["Funder influence on questions, methods, timing or publication",
               "The published funding policy forbids all four; the oversight "
               "board that holds the vetoes contains no vendor employee; the "
@@ -2974,11 +3151,16 @@ def build(pagemap):
          "blinded scoring, a statistical reviewer with a veto, and a "
          "pre-registration that commits to publishing the retirements.",
          "11.1–11.2", "*Settled*"],
-        ["The programme scored its own product in the pilot.",
-         "It did, and it ranked last of seven, which is evidence but not a "
-         "control. The dossier recommends removing it from every ranked list "
-         "the programme publishes and adopts that for this submission.",
-         "11.2", "*Recommended change*"],
+        ["The programme scored its own product in the pilot — and then "
+         "re-scored it two days later at 98.3.",
+         "Both runs are disclosed, with the partial rule coverage that "
+         "depressed the first and the mixed channel that qualifies the second. "
+         "The v1.0 defence that the product came last is withdrawn, because a "
+         "defence resting on a ranking cannot survive a run that overturns it. "
+         "What remains is the structural control: removal from every ranked "
+         "list, and external blinded scoring where a comparison needs it.",
+         "3.5; 11.1–11.2; Part 19 items 21, 27",
+         "*Recommended change*"],
         ["What if a funder is an AI company whose model you rank?",
          "Either the model is excluded from ranked lists for the funding period "
          "plus twelve months, or the ranking is produced by an unfunded team "
@@ -3853,11 +4035,17 @@ def build(pagemap):
        "does not bound it is insurance, because none is held, and Part 18 "
        "carries that as an open exposure.")
     qa(b, "You scored your own assistant in the pilot.",
-       "Yes, and it came seventh of seven. That is evidence that the scoring "
-       "was not bent and it is not a control, because a conflict that happened "
-       "to resolve favourably is still a conflict. The dossier recommends "
-       "removing the programme's own product from every ranked list it "
-       "publishes, and adopts that removal for this submission.")
+       "Yes, and the v1.0 answer — that it came seventh of seven, so "
+       "nothing was bent — no longer stands. The same product was "
+       "re-tested on 14 September 2026 and scored 98.3 against 85.0, and the "
+       "12 September run had 63 of its 120 items defaulted for want of a "
+       "matching rule, which depressed the figure rather than flattering it. "
+       "Both runs and both qualifications are in Part 3.5. A conflict that "
+       "happened to resolve unfavourably was never a control, and a ranking "
+       "that a later run overturns is not one either. The control is "
+       "structural: the programme's own product comes out of every ranked list "
+       "it publishes, and where a comparison needs it, an external team scores "
+       "it blinded.")
 
     b.h2("L. The programme itself — new")
     qa(b, "Is this programme funded?",
@@ -3942,15 +4130,23 @@ def build(pagemap):
              ["“The programme lead wrote the manual, built the "
               "instrument, ran the pilot, scored his own product and is "
               "proposing to be funded to test all of it.”",
-              "All true and all declared. Part 11.2 closes every point at which "
-              "the interest could act, structurally. What structure cannot close "
-              "is perception, and a committee may reasonably want the host to "
-              "hold more than the PI role — the scoring, for instance, or "
-              "the statistical review.",
+              "All true and all declared, and the v1.1 revision is the point "
+              "at which the easy version of the answer stopped working. The "
+              "v1.0 said the programme's own product came last, so nothing was "
+              "bent. The primary workbook now holds a re-test of that product "
+              "at 98.3 against 85.0, and shows that 63 of the first run's 120 "
+              "items were scored 3 by default for want of a matching rule "
+              "— which depressed the figure rather than flattering it. "
+              "The seventh place was therefore partly an artefact of the "
+              "scorer's own coverage. Part 11.2 still closes every point at "
+              "which the interest could act, structurally; what it can no "
+              "longer do is point at a rank.",
               "Offer the host custody of the scoring and the blinding key if "
               "the committee asks; it costs the programme nothing it should "
               "want to keep. Removal of the programme's own product from ranked "
-              "lists is adopted here."],
+              "lists is adopted here, and both of its runs are published "
+              "together with their qualifications (3.5). Register items 21 and "
+              "27."],
              ["“You have no indemnity and you intend to publish "
               "findings about named commercial products.”",
               "Correct, and there is no plan that survives a well-resourced "
@@ -3987,9 +4183,34 @@ def build(pagemap):
               "grows faster than its instrument has a real problem and R11 "
               "names it.",
               "Catalogue version frozen at the protocol-freeze gate; the "
-              "46-entry priority set derived by rule; the deferred 44 published "
-              "as untested; new entries enter the next funded cycle. It is a "
+              f"{dm.WP3_PRIORITY_COUNT}-entry priority set derived by rule and "
+              f"reaching {dm.TRAITS_REACHED_COUNT} entries through the pairs "
+              f"it tests; the {len(dm.TRAITS_UNREACHED)} entries it reaches "
+              "not at all named and reported as untested; the deferred "
+              "entries covered at axis level and adjudicated against published "
+              "evidence; new entries enter the next funded cycle. It is a "
               "scoping answer, not a solution."],
+             ["“Twenty-one of your ninety entries appear on none of "
+              "your ten axes. Your instrument does not measure your own "
+              "catalogue.”",
+              "True, and it is the objection the programme finds hardest to "
+              "answer at instrument level. The axes were assembled from a "
+              "forty-entry catalogue as composite functional capacities, not as "
+              "a covering map, and the fifty entries of v1.3 were not "
+              "retro-fitted to them. Four of the five Group J entries and six "
+              "of the seven Group H entries sit outside the axis definitions, "
+              "which is precisely where Parts 5 and 13 make their strongest "
+              "claims. The programme's position is that those claims rest on "
+              "WP3 batteries and on the published incident and litigation "
+              "record, never on an axis score, and that the instrument as it "
+              "stands is not the evidence for them.",
+              "The WP2 item-bank refresh decides before the freeze whether the "
+              "uncovered entries enter the axis definitions, take a new axis, "
+              "or stay outside the instrument and are addressed through WP3 "
+              "alone; the decision and its reasons are published with the "
+              "frozen bank. Register item 28, and the Study Proposal carries "
+              "the same item in its own register. Until then the gap is stated "
+              "in every limitations section (3.6)."],
              ["“You are creating misaligned models while telling the "
               "world misaligned models are dangerous.”",
               "Yes, and the tension is the programme's rather than the "
@@ -4196,14 +4417,35 @@ def build(pagemap):
               "4.6; 9.3 purpose 7"],
              ["26", "Publish the disclosure-ladder rung assignments and the "
               "annual count of rung-2 and rung-3 items", "Oversight board",
-              "First annual report", "10.2; Part 18"]],
+              "First annual report", "10.2; Part 18"],
+             ["27", "Reconcile the primary SCT workbook before any pilot "
+              "number is published again: the 63-against-58 default-scored item "
+              "count and the 98.3-against-97.7 score for the 14 September "
+              "re-test; publish the rule-match coverage per run alongside every "
+              "ADPS; and state the re-test beside the 12 September figure "
+              "wherever either appears", "Instrument lead",
+              "Before any republication of a pilot figure", "3.5; 11.1"],
+             ["28", "Decide and publish, before the SCT-2.0 item bank is "
+              "frozen, whether the twenty-one catalogue entries that appear on "
+              "no axis enter the axis definitions, take a new axis, or are "
+              "addressed through WP3 differential work alone; publish the "
+              "decision and its reasons with the frozen bank",
+              "Instrument lead + axis panels", "Before the item-bank freeze",
+              "3.3; 3.6; Part 18"]],
             widths=[0.7, 7.4, 3.2, 2.9, 2.2], size=6.7)
-    caption(b, "Table 19.1 — The register. Items 1–10 are needed "
-               "before the initial application; 11, 13–16 and 22 before "
-               "the induction amendment; 12, 14, 17 and 18 before the work they "
-               "govern; 8 and 19–21 before the first named-product "
-               "publication. Item 1 blocks everything that is not owned by the "
-               "programme lead alone.")
+    caption(b, "Table 19.1 — The register, grouped by the “By” "
+               "column. Items 1–5, 7 and 10 are needed before the initial "
+               "application, and so are 6 and 13, which fall due before the "
+               "first rater is engaged — the point Table 15.1 places at "
+               "the initial application. Items 11, 15, 16, 22 and 24 fall "
+               "before the gates G0–G2 that open the induction amendment; "
+               "12, 14, 17 and 18 before the specific work each governs; 8, 19 "
+               "and 20 before the first named-product publication or the first "
+               "funding; 21 at the next field-manual revision; 27 before any "
+               "pilot figure is published again; 28 before the item-bank "
+               "freeze; and 23, 25 and 26 at the first "
+               "annual report or the first partner. Item 1 blocks everything "
+               "that is not owned by the programme lead alone.")
 
     # ================================================================ Annex A
     b.h1("Annex A — Rater consent and fair-work standard")

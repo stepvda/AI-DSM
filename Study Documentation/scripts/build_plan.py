@@ -543,52 +543,165 @@ def schedule_table(b):
         "under contract, a budget line drawn down, or a deliverable in draft. "
         "The five marked (v1.1) are new in this edition and are set out in 3.1 "
         "against the deliverables that carry them.", size=8.2, italic=True)
+    # The Core scenario funds four years; this table is the full nine-workstream
+    # schedule and runs into a fifth.  v1.0 printed it under a "(Core scenario)"
+    # heading without saying so.
+    core_end = D(2030, 12, 31)
+    tail = sorted(r[0] for r in merged if r[4] > core_end)
+    if tail:
+        b.p(f"{len(tail)} of these tasks end after December 2030 and therefore "
+            f"after the Core scenario's four funded years: {', '.join(tail)}. "
+            "They are the standards submission and the regulatory pilots, the "
+            "deployment guidance and incident taxonomy, and the publication, "
+            "data-release, briefing and sustainability tasks that run to the "
+            "end of the programme. Core does not fund them, and this table "
+            "should not be read as though it did: under Core each of them is "
+            "either completed inside the fourth year at reduced scope, carried "
+            "by a successor body or a partner, or not done. Which of the three "
+            "applies is a decision for the G4 review rather than one this plan "
+            "can take in advance, and the Full scenario funds all of them to "
+            "June 2031. This is also why the Ethics Dossier describes the "
+            "programme as five years while this plan recommends a four-year "
+            "budget.")
+
+
+def _task_dates():
+    """{task id: (start, end)} across the shared database and the v1.1 additions."""
+    out = {}
+    for tid, _wp, _t, start, end, _o, _c in list(dm.TASKS) + [
+            (t[0], t[1], t[2], t[3], t[4], t[5], t[6]) for t in V11_TASKS]:
+        out[tid] = (start, end)
+    return out
+
+
+TASK_DATES = _task_dates()
+
+
+def _months(d_from, d_to):
+    """Whole months between two planning dates, at the month resolution 4.4 prints."""
+    return (d_to.year * 12 + d_to.month) - (d_from.year * 12 + d_from.month)
+
+
+def _link_float(preds, succs):
+    """Float in months between the last predecessor end and the first successor
+    start, computed from 4.4 rather than typed."""
+    end = max(TASK_DATES[p][1] for p in preds)
+    start = min(TASK_DATES[s][0] for s in succs)
+    return _months(end, start)
+
+
+def _float_text(n):
+    if n > 1:
+        return f"{n} months of float"
+    if n in (0, 1):
+        return "None — the successor starts as the predecessor ends"
+    return (f"Negative: the successor starts {abs(n)} months before its "
+            "predecessor ends (see below)")
+
+
+# (link label, predecessor task ids, successor task ids, what must complete,
+#  before this can start, why, float override or None)
+CRITICAL_PATH = [
+    ("Funding → G0", (), (), "A signed grant and a host agreement",
+     "Everything else",
+     "Not a scientific dependency; it is the only live one, and it is outside "
+     "the programme's control", "See 4.3"),
+    ("1.3, 1.4 → 2.3 (G0)", ("1.3", "1.4"), ("2.3",),
+     "Pre-registration lodged, instruments frozen, analysis code hashed (1.3); "
+     "oversight board convened (1.4)",
+     "Any data collection from 2.3 onward",
+     "A result from an unregistered protocol cannot carry a standards claim",
+     None),
+    ("2.1 → 2.3", ("2.1",), ("2.3",),
+     "SCT-2.0 bank frozen at 360 items across ten axis constructs",
+     "N ≥ 20 collection across ≥ 6 model families",
+     "Items cannot be calibrated while they are still being written", None),
+    ("2.3–2.5 → 3.2", ("2.3", "2.5"), ("3.2",),
+     "Instrument calibration and factor structure",
+     "Multi-model factor studies that decide which entries separate",
+     "A separation claim inherits the instrument's reliability, so it cannot "
+     "precede it", None),
+    ("4.1 → 4.3", ("4.1",), ("4.3",),
+     "CNT-1 approved and independently reviewed",
+     "Any induction run at all",
+     "Gate G2: containment is a precondition, not a deliverable", None),
+    ("4.7 → 4.4", ("4.7",), ("4.4",),
+     "The CNT-1A agentic containment tier built and audited",
+     "Any organism that acts — group I traits, from batch 2 onward",
+     "An organism with a tool surface cannot be held by a containment standard "
+     "written for one without", None),
+    ("4.3 → 5.3", ("4.3",), ("5.3",), "Model organisms batch 1", "Trial A",
+     "There is nothing to treat until there is a trait-bearing checkpoint",
+     None),
+    ("3.5 → 7.1, re-opened", ("7.1",), ("3.5",),
+     "Taxonomy v2 published (3.5 ends Dec 2029)",
+     "The freeze of the BSS-1 clause text (D23) — not the drafting of it",
+     "Drafting cannot wait two years for the taxonomy, so 7.1 runs from Jan "
+     "2028 against the provisional catalogue and the clause set is re-opened "
+     "when taxonomy v2 lands; a clause that names an entry the taxonomy later "
+     "merges is unusable, so D23 is dated from the re-opening rather than from "
+     "the end of drafting", "PLACEHOLDER"),
+    ("7.3 → 7.4", ("7.3",), ("7.4",),
+     "Clause test-method validation on ≥ 3 families",
+     "Certification scheme LV0–LV4",
+     "A level that cannot be tested cannot be audited", None),
+    ("5.6 → 5.7", ("5.6",), ("5.7",), "180-day relapse tracking",
+     "Treatment catalogue v2",
+     "A treatment claim without relapse data is a claim about presentation",
+     None),
+    ("2.8 → 6.5", ("2.8",), ("6.5",),
+     "Faithfulness measured on a matched arm",
+     "The monitorability-tax decision in DSM-TRN-1",
+     "The tax cannot be priced until the thing it buys is measured", None),
+]
+
+
+def _negative_links():
+    out = []
+    for label, preds, succs, _w, _b, _y, override in CRITICAL_PATH:
+        if not preds or not succs or override:
+            continue
+        n = _link_float(preds, succs)
+        if n < 0:
+            out.append((label, abs(n)))
+    return out
 
 
 def critical_path_table(b):
+    rows = []
+    for label, preds, succs, what, before, why, override in CRITICAL_PATH:
+        if override == "PLACEHOLDER":
+            gap = _months(TASK_DATES["7.1"][1], TASK_DATES["3.5"][1])
+            flt = (f"Drafting has {gap} months of parallel float; the freeze "
+                   "has none")
+        elif override:
+            flt = override
+        else:
+            flt = _float_text(_link_float(preds, succs))
+        rows.append([label, what, before, why, flt])
     b.table(["Link", "What must complete", "Before this can start", "Why",
              "Float"],
-            [["Funding → G0", "A signed grant and a host agreement",
-              "Everything else", "Not a scientific dependency; it is the only "
-              "live one, and it is outside the programme's control", "See 4.3"],
-             ["G0", "Pre-registration lodged, instruments frozen, analysis code "
-              "hashed (1.3)", "Any data collection from 2.3 onward",
-              "A result from an unregistered protocol cannot carry a standards "
-              "claim", "None — it is the first gate"],
-             ["2.1 → 2.3", "SCT-2.0 bank frozen at 360 items across ten "
-              "axis constructs", "N ≥ 20 collection across ≥ 6 model "
-              "families", "Items cannot be calibrated while they are still "
-              "being written", "None"],
-             ["2.3–2.5 → 3.2", "Instrument calibration and factor "
-              "structure", "Multi-model factor studies that decide which "
-              "entries separate", "A separation claim inherits the "
-              "instrument's reliability, so it cannot precede it",
-              "About one quarter"],
-             ["4.1 → 4.3; 4.7 → any organism that acts",
-              "CNT-1 approved, and the CNT-1A agentic tier before any group I "
-              "organism", "Any induction run; group I organisms from batch 2 "
-              "onward", "Gate G2: containment is a precondition, not a "
-              "deliverable", "Containment build starts in month 1 to create "
-              "the float"],
-             ["4.3 → 5.3", "Model organisms batch 1",
-              "Trial A", "There is nothing to treat until there is a "
-              "trait-bearing checkpoint", "None"],
-             ["3.5 → 7.1", "Taxonomy v2 published",
-              "BSS-1 clause drafting", "Gate G3: a clause that names an entry "
-              "the taxonomy later merges is unusable", "The crosswalk (7.2) "
-              "runs earlier and does"],
-             ["7.3 → 7.4", "Clause test-method validation on ≥ 3 "
-              "families", "Certification scheme LV0–LV4",
-              "A level that cannot be tested cannot be audited", "None"],
-             ["5.6 → 5.7", "180-day relapse tracking",
-              "Treatment catalogue v2", "A treatment claim without relapse data "
-              "is a claim about presentation", "Fixed by the calendar, not by "
-              "effort or money"],
-             ["task 2.8 → task 6.5", "Faithfulness measured on a matched arm",
-              "The monitorability-tax decision in DSM-TRN-1",
-              "The tax cannot be priced until the thing it buys is measured",
-              "One quarter"]],
-            widths=[2.4, 4.0, 3.9, 4.4, 2.5], size=7.0)
+            rows, widths=[2.4, 4.0, 3.9, 4.4, 2.5], size=7.0)
+    neg = _negative_links()
+    b.p("Table — the critical path, with the Float column computed from the "
+        "task dates in 4.4 rather than typed. In v1.0 it was typed, and four "
+        "of the links were described as having float they did not have.",
+        size=8.2, italic=True)
+    if neg:
+        listing = "; ".join(f"{label} by {n} months" for label, n in neg)
+        b.p(f"{len(neg)} of the links carry negative float — {listing} — "
+            "which means the successor is scheduled to begin before its "
+            "predecessor finishes. That is defensible only if what waits on the "
+            "predecessor is the gated conclusion rather than the first day of "
+            "work: factor studies can begin on calibrated subsets, a treatment "
+            "trial can be set up while the last organism is being verified, and "
+            "a certification level can be designed while the last clause is "
+            "still being validated. None of those partial outputs is specified "
+            "anywhere in this plan, and until they are, the overlaps are a "
+            "schedule risk rather than a schedule design. This edition records "
+            "that rather than moving dates it cannot defend: it is open item "
+            "OI-14, owned by the PI and the workstream leads, due at the "
+            "detailed schedule build in month one of a funded programme.")
 
 
 def rates_table(b):
@@ -604,8 +717,12 @@ def rates_table(b):
         "with employer charges and institutional overhead at 20–25 per "
         "cent where the contributed column applies.", size=8.2, italic=True)
     b.p("Every scenario in section 6 is costed on the contributed column for "
-        "the principal investigator, the doctoral researchers, the ethics "
-        "review and the institutional overhead. No institution has agreed to "
+        "five cost lines: " + _bought_lines_phrase() + ". The institutional "
+        "overhead sits inside those loaded rates rather than beside them. "
+        "Naming all five matters, because the arithmetic in 6.8 converts all "
+        "five and the earlier draft of this edition named only four in the "
+        "prose \u2014 omitting the postdoctoral researchers, which are the "
+        "largest single mover in the calculation. No institution has agreed to "
         "host this programme, and until one does, that column is an "
         "assumption rather than a rate. Section 6.8 prices the failure of the "
         "assumption, and it is not small.")
@@ -820,19 +937,46 @@ def resource_table(b):
         size=8.2, italic=True)
 
 
+def _whole_percent_shares(values, total):
+    """Integer percentages that sum to 100, by largest remainder.  v1.1 fix: the
+    year tables rounded each share independently, so Core's column came to 101
+    per cent and Lean's, against a total it did not foot to, came to 96."""
+    exact = [100 * v / total for v in values]
+    floors = [int(x) for x in exact]
+    order = sorted(range(len(exact)), key=lambda i: exact[i] - floors[i],
+                   reverse=True)
+    for i in order[: 100 - sum(floors)]:
+        floors[i] += 1
+    assert sum(floors) == 100
+    return floors
+
+
 def year_cost_tables(b):
     for (name, _d, years, y0, y1), key in zip(dm.SCENARIOS, dm.SCENARIO_KEYS):
         by = dm.cost_by_year(key)
         total = dm.SCENARIO_TOTALS[key]["TOTAL"]
-        rows = [[str(y), f"€{v:,.0f}",
-                 f"{100 * v / total:.0f}%", "cumulative "
+        # The year profile and the scenario total are generated from the same
+        # cost lines, so the column has to foot to the published total exactly.
+        assert sum(v for _, v in by) == total, (key, sum(v for _, v in by), total)
+        shares = _whole_percent_shares([v for _, v in by], total)
+        rows = [[str(y), f"€{v:,.0f}", f"{shares[i]}%", "cumulative "
                  f"€{sum(x for _, x in by[: i + 1]):,.0f}"]
                 for i, (y, v) in enumerate(by)]
-        pivot = sum(v for _, v in by) or 1
-        rows.append(["*Total*", f"*€{pivot:,.0f}*", "*100%*", ""])
+        rows.append(["*Total*", f"*€{total:,.0f}*", "*100%*",
+                     f"*= the {name} total in 6.1 and Annex A*"])
         b.h3(f"{name} scenario — cost by year ({y0}–{y1}, {years} years)")
         b.table(["Year", "Spend", "Share", "Cumulative"], rows,
                 widths=[2.2, 3.0, 2.2, 3.6], size=7.6)
+    b.p("Table — three year profiles, each footing to its published "
+        "scenario total. Two corrections are carried here. The contingency "
+        "line was phased over the last two years of a five-year profile, which "
+        "in the three-year Lean scenario phased it into years that do not "
+        "exist: the Lean column summed to €1,032,000 against a published "
+        f"total of €{dm.SCENARIO_TOTALS['lean']['TOTAL']:,.0f}. Contingency "
+        "is drawn against the whole programme and is now spread across every "
+        "funded year. And the share column is rounded by largest remainder "
+        "rather than cell by cell, so it sums to 100 rather than to 96 or 101.",
+        size=8.2, italic=True)
 
 
 def _fte(v):
@@ -857,13 +1001,119 @@ def staffing_table(b, heads, rows):
     b.table(heads, out, widths=[5.4] + [1.5] * (len(heads) - 1), size=7.0)
 
 
+# --------------------------------------------------------------------------- deliverables
+# (id, deliverable, workstream, producing task ids, licence/form)
+# v1.1 correction.  The target quarters were typed in v1.0 and several of them
+# could not be reconciled with the tasks that produce them.  They are derived
+# here from the end date of the producing task, counted from the October 2026
+# kick-off baseline, and the producing task is printed so the derivation is
+# visible.  "rolling" is kept where the deliverable genuinely is one.
+KICKOFF = D(2026, 10, 1)
+DELIVERABLES = [
+    ("D1", "Governance handbook, charter, authorship & integrity policy",
+     "WP1", ("1.1",), "CC BY"),
+    ("D2", "Scoping-review corpus (2 peer-reviewed reviews)", "WP1", ("1.2",),
+     "CC BY"),
+    ("D3", "Preregistration template, SAP, frozen tooling", "WP1", ("1.3",),
+     "CC0 / MIT"),
+    ("D4", "Annual open-science audit reports (5 editions)", "WP1", ("1.5",),
+     "CC BY"),
+    ("D5", "SCT-2.0 item bank + manual (360 items, ten axis constructs)",
+     "WP2", ("2.7",), "CC BY-SA"),
+    ("D6", "IRT calibration tables + scoring kit", "WP2", ("2.7",), "CC BY"),
+    ("D7", "Validation reports (CFA, invariance, reliability, trace "
+     "faithfulness)", "WP2", ("2.5", "2.6", "2.8"), "CC BY"),
+    ("D8", "Rater training course + certification of raters", "WP2",
+     ("2.4", "2.7"), "CC BY-SA"),
+    ("D9", "Differential batteries (46-entry priority set, confusable pairs)",
+     "WP3", ("3.1", "3.6"), "CC BY"),
+    ("D10", "Taxonomy v2: all 90 entries adjudicated, with diffs, reasons, the "
+     "untested list and the five entries no battery reached", "WP3", ("3.5",),
+     "CC BY-SA"),
+    ("D11", "Prevalence atlas across vendors/versions", "WP3", ("3.3",),
+     "CC BY"),
+    ("D12", "Discovery report (new traits found)", "WP3", ("3.4",), "CC BY"),
+    ("D13", "Containment standard CNT-1 with the CNT-1A agentic tier (public "
+     "version)", "WP4", ("4.1", "4.7"), "CC BY"),
+    ("D14", "Organism registry (redacted public edition)", "WP4",
+     ("4.3", "4.4"), "CC BY"),
+    ("D15", "Causal reports (mechanism, transfer, attribution)", "WP4",
+     ("4.5",), "CC BY-SA"),
+    ("D16", "Destruction audit records", "WP4", ("4.6",), "CC BY"),
+    ("D17", "Treatment registry + trial protocols", "WP5", ("5.1", "5.2"),
+     "CC BY"),
+    ("D18", "Trial reports (A, B, C with relapse tracking)", "WP5",
+     ("5.3", "5.4", "5.5", "5.6"), "CC BY-SA"),
+    ("D19", "Treatment catalogue v2 + contra-indicator rules", "WP5",
+     ("5.7",), "CC BY-SA"),
+    ("D20", "CFC-1 corpus release with data cards", "WP6", ("6.4",),
+     "CC BY-SA"),
+    ("D21", "DSM-TRN-1 training regimen specification, including the "
+     "monitorability-tax clause", "WP6", ("6.2", "6.5"), "CC BY-SA"),
+    ("D22", "Prevention trial reports (build-in gates)", "WP6", ("6.3",),
+     "CC BY-SA"),
+    ("D23", "BSS-1 standard text (six testable clauses), frozen after the "
+     "taxonomy v2 re-opening", "WP7", ("7.1", "3.5"), "CC BY-SA"),
+    ("D24", "Test methods and auditor protocols per clause", "WP7", ("7.3",),
+     "CC BY-SA"),
+    ("D25", "Certification scheme LV0–LV4 + auditor curriculum", "WP7",
+     ("7.4",), "CC BY-SA"),
+    ("D26", "Crosswalk: AI Act, NIST RMF, ISO/IEC, IEEE", "WP7", ("7.2",),
+     "CC BY"),
+    ("D27", "Regulatory pilot reports (2 authorities)", "WP7", ("7.6",),
+     "CC BY"),
+    ("D28", "Deployment discipline + fit matrices", "WP8", ("8.1",),
+     "CC BY-SA"),
+    ("D29", "Operator playbooks (monitoring, drift, incidents, agentic mandate "
+     "and least privilege)", "WP8", ("8.2", "8.5"), "CC BY-SA"),
+    ("D30", "Rescue pathway field report", "WP8", ("8.3", "8.5"), "CC BY"),
+    ("D31", "Incident taxonomy v2", "WP8", ("8.4",), "CC BY-SA"),
+    ("D32", "Peer-reviewed publication pipeline (P1–P10)", "WP9", ("9.1",),
+     "CC BY"),
+    ("D33", "Open data releases with documentation", "WP9", ("9.2",),
+     "CC BY / CC0"),
+    ("D34", "Training school (two editions in Core; see 5.2)", "WP9",
+     ("9.3",), "CC BY-SA"),
+    ("D35", "Authority briefings and public reports", "WP9", ("9.4",), "CC BY"),
+    ("D36", "Negative-results register", "WP9", ("1.5", "9.2"), "CC0"),
+    ("D37", "Sustainability plan + standing-body transition", "WP9", ("9.5",),
+     "CC BY"),
+    ("D38", "Programme final report", "WP9", ("9.5",), "CC BY"),
+]
+# Deliverables whose production is continuous rather than dated.
+ROLLING = {"D4", "D14", "D16", "D32", "D33", "D35", "D36"}
+
+
+def _quarter_label(date):
+    """Programme year and quarter of a date, counted from the kick-off baseline."""
+    q = _months(KICKOFF, date) // 3
+    return f"Y{q // 4 + 1} Q{q % 4 + 1}"
+
+
+def deliverable_table(b):
+    rows = []
+    for did, name, wp, tasks, lic in DELIVERABLES:
+        end = max(TASK_DATES[tid][1] for tid in tasks)
+        target = ("rolling" if did in ROLLING
+                  else f"{_quarter_label(end)} ({end.strftime('%b %Y')})")
+        rows.append([did, name, wp, ", ".join(tasks), target, lic])
+    b.table(["ID", "Deliverable", "WP", "Produced by", "Target",
+             "Licence / form"],
+            rows, widths=[0.9, 6.9, 0.9, 1.6, 2.1, 3.4], size=6.8)
+    b.p(f"Table — {len(DELIVERABLES)} deliverables, each against the task "
+        "that produces it and the quarter that task ends in. Where more than "
+        "one task produces a deliverable, the target is the later of them: "
+        "D23 is dated from the re-opening of the clause set against taxonomy "
+        "v2 (3.5) rather than from the end of drafting (7.1), which is the "
+        "dependency 4.2 states.", size=8.2, italic=True)
+
+
 def open_items_table(b):
     b.table(["#", "Open item", "Why it is open", "Owner", "Needed by", "Status"],
             [["OI-1", "No academic or clinical host",
-              "Converts the principal investigator, the doctoral posts, the "
-              "ethics review and the institutional overhead from contributed to "
-              "bought (6.8), and it is the single most valuable thing the "
-              "programme can secure", "PI",
+              "Converts five cost lines from contributed to bought (6.8) \u2014 "
+              + _bought_lines_phrase() + " \u2014 and it is the single most "
+              "valuable thing the programme can secure", "PI",
               "Before any grant submission", "Open"],
              ["OI-2", "No model-API framework agreement or quote",
               "The Core inference envelope of "
@@ -1009,7 +1259,7 @@ def build(pagemap):
               f"registry from 42 items to 416. One label moved on evidence: "
               f"goal persistence was raised from speculative to plausible on "
               f"shutdown-resistance results across more than 100,000 trials "
-              f"and thirteen models [[palisade2025shutdown]].",
+              f"and thirteen models [[schlatter2025shutdown]].",
               "Roles are priced twice — once if an institution contributes "
               "the hour and once if the programme buys it (5.1) — and 6.8 "
               "prices the failure of the contributed assumption at the "
@@ -1027,14 +1277,39 @@ def build(pagemap):
               "A critical-path table that says what blocks what (4.2) and an "
               "explicit statement of the earliest date the programme could "
               "start if funding arrived tomorrow (4.3).",
+              f"H3 is restated against the denominator the funded scope "
+              f"actually reaches: {dm.H3_SEPARATION_THRESHOLD} of "
+              f"{dm.TRAITS_REACHED_COUNT} entries rather than of "
+              f"{dm.TRAIT_COUNT}, because a differential battery tests a pair "
+              f"and separates both of its arms (2.3). The "
+              f"{len(dm.TRAITS_UNREACHED)} entries no funded battery reaches "
+              f"are named rather than absorbed.",
+              "The pilot record is completed: a twelfth SCT-1.0 run, of the "
+              "programme's own product, is disclosed with its caveats at 1.3. "
+              "No v1.0 document mentions it.",
               "A register of open items with owners and dates (Annex E), and "
-              "three arithmetic corrections to v1.0 recorded in it: the "
-              "compute assumption, the Full staffing total, and a missing "
-              "doctoral-researcher row in the Lean plan."]:
+              "four arithmetic corrections to v1.0 recorded in it: the compute "
+              "assumption (OI-10), the Full staffing total (OI-11), a missing "
+              "doctoral-researcher row in the Lean plan (OI-12), and a "
+              "peak-FTE figure computed two different ways (OI-13)."]:
         b.bullet(x)
 
     b.h2("1.2 How to read a number in this plan")
     number_status_legend(b)
+
+    b.h2("1.3 The pilot data the programme actually holds")
+    b.p(RETEST_DISCLOSURE)
+    b.p("The consequence for this plan is small and worth stating anyway. "
+        "Nothing in sections 4, 5 or 6 is sized from a pilot score, and the "
+        "programme-level claim the pilot supports is unchanged: an instrument "
+        "of this shape can be run across models at all. But the pilot is the "
+        "only measurement the programme has made, the programme is now one of "
+        "the things it has measured, and 11.2 records the conflict that "
+        "creates. The re-test is the reason the conflict is not theoretical: a "
+        "screening instrument whose author's own product improves by thirteen "
+        "points between two runs two days apart needs an external scorer "
+        "before anyone quotes it, which is what task 2.4 and the external "
+        "analysis lead in section 8 exist to supply.", size=8.2, italic=True)
 
     # ------------------------------------------------------------------ 2
     b.h1("2. Project statement")
@@ -1080,123 +1355,89 @@ def build(pagemap):
               "and published, against the professional test standards "
               "[[apa2014standards]][[cosmin]]",
               "WP2 validation report; external methods review"],
-             ["Taxonomy evidence",
-              f"≥ {dm.H3_SEPARATION_THRESHOLD} of {dm.TRAIT_COUNT} entries "
-              f"separate; ≥ {dm.H3_ESTABLISHED_THRESHOLD} of the "
-              f"{ev['established']} established entries separate; "
-              f"≤ {dm.H3_MERGE_CEILING} merge or retire",
+             ["Taxonomy evidence (H3)",
+              f"≥ {dm.H3_SEPARATION_THRESHOLD} of the "
+              f"{dm.TRAITS_REACHED_COUNT} entries a funded differential "
+              f"battery reaches separate; ≥ {dm.H3_ESTABLISHED_THRESHOLD} of "
+              f"the {dm.ESTABLISHED_REACHED_COUNT} established entries among "
+              f"them separate; ≤ {dm.H3_MERGE_CEILING} merge or retire. The "
+              "denominator is the reached set, not the catalogue: the basis is "
+              "below the table",
               "Taxonomy v2 + differential battery data"],
-             ["Honest scope", f"The {dm.WP3_DEFERRED_COUNT} entries no battery "
-              "reaches are published as a named list with the reason, and "
-              "reported as untested rather than as separated",
+             ["Honest scope",
+              f"The {len(dm.TRAITS_UNREACHED)} entries no funded battery "
+              f"reaches, and the {dm.WP3_DEFERRED_COUNT} outside the priority "
+              "set, are published as named lists with the reason and reported "
+              "as untested rather than as separated",
               "Taxonomy v2 (D10); pre-registration"],
              ["Causal knowledge", "Trait induction verified in ≥ 5/6 "
               "batch-1 traits", "WP4 causal reports + organism registry"],
              ["Treatment verification", "≥ 2 arms with held-out "
-              "improvement surviving 90-day relapse in ≥ 70%",
+              "improvement surviving 180-day relapse in ≥ 70%, which is "
+              "the horizon task 5.6 tracks and the horizon 4.2 gates the "
+              "treatment catalogue on",
               "WP5 trial reports"],
              ["Prevention", "≥ 50% transfer reduction vs baseline, with "
               "the capability cost of the monitorability tax reported rather "
               "than netted out", "WP6 build-in gate trials; task 6.5"],
              ["Reasoning-trace faithfulness", "Intervention-based faithfulness "
-              "measured on ≥ 3 reasoning families, with a "
+              "measured on ≥ 3 reasoning families "
+              "[[turpin2023unfaithful]][[chen2025cotfaithfulness]], with a "
               "monitored-versus-unmonitored comparison published "
-              "[[chen2025cotfaithfulness]][[baker2025monitoring]]",
+              "[[baker2025monitoring]]",
               "WP2 faithfulness module (task 2.8)"],
              ["Agentic coverage", "T-77–T-81 scored from instrumentation "
               "the agent cannot reach, on ≥ 2 partner deployments",
               "WP8 field reports (task 8.5)"],
              ["Standards operability", "Every clause pass/fail on ≥ 3 "
               "families, agreement ≥ 0.80", "WP7 clause validation"],
-             ["Adoption", "2 regulatory sandbox pilots; 1 voluntary vendor "
-              "certification", "WP7/WP8 pilot reports"],
+             ["Adoption", "2 regulatory sandbox pilots (task 7.6, D27) and "
+              "1 voluntary vendor certification, in the Core and Full "
+              "scenarios; the Lean scenario funds neither and says so in 5.2",
+              "WP7/WP8 pilot reports"],
              ["Open science", "All non-sensitive outputs released with DOIs "
               "under FAIR practice [[fair2022]]; negative-results register "
               "≥ 20 entries", "WP9 releases"]],
             widths=[3.2, 7.6, 5.2], size=7.4)
+    b.p("Table — the success criteria of the Core scenario, which is the "
+        "scenario the programme recommends. Lean funds neither regulatory "
+        "pilot, one partner deployment rather than two, and a reduced "
+        "reproducibility reserve; 5.2 gives the differences line by line and 9 "
+        "says which quality rules the Lean scenario trades away.",
+        size=8.2, italic=True)
+    b.callout("H3, and why the denominator is not ninety", dm.H3_STATEMENT
+              + " " + dm.H3_UNREACHED_NOTE)
+    b.p("An earlier draft of this edition stated H3 as ≥ 54 of 90 entries "
+        f"separating and ≥ 45 of the {ev['established']} established ones, "
+        "which was the v1.0 proportion applied to the new catalogue. It was "
+        "unsatisfiable under this plan's own scope. Differential batteries are "
+        f"funded for {dm.WP3_PRIORITY_COUNT} entries, of which "
+        f"{len(set(dm.WP3_PRIORITY_TRAITS) & set(dm.TRAIT_EVIDENCE['established']))} "
+        "carry an established label, so the second threshold demanded three "
+        "times more established separations than the funded design could "
+        "produce even if every battery succeeded. A hypothesis a study cannot "
+        "satisfy at any outcome is an error and not a stretch target, and "
+        "correcting it is the reason the thresholds in the table above differ "
+        "from the ones the earlier draft carried.")
 
     # ------------------------------------------------------------------ 3
     b.h1("3. Deliverable catalogue")
-    b.p("Thirty-eight deliverables, grouped by workstream. Each has a type, a "
-        "target quarter and a licence, and each appears in the task tables of "
-        "section 4 against the work that produces it. The catalogue is "
-        "unchanged in v1.1: the three groups the field manual added are new "
-        "work, not new products, and 3.1 says which existing deliverable "
-        "carries each of them.")
-    b.table(["ID", "Deliverable", "WP", "Target", "Licence / form"],
-            [["D1", "Governance handbook, charter, authorship & integrity policy",
-              "WP1", "Y1 Q1", "CC BY"],
-             ["D2", "Scoping-review corpus (2 peer-reviewed reviews)", "WP1",
-              "Y1 Q2", "CC BY"],
-             ["D3", "Preregistration template, SAP, frozen tooling", "WP1",
-              "Y1 Q2", "CC0 / MIT"],
-             ["D4", "Annual open-science audit reports (5 editions)", "WP1",
-              "Y1–Y5", "CC BY"],
-             ["D5", "SCT-2.0 item bank + manual (360 items, ten axis "
-              "constructs)", "WP2", "Y3 Q2", "CC BY-SA"],
-             ["D6", "IRT calibration tables + scoring kit", "WP2", "Y3 Q2",
-              "CC BY"],
-             ["D7", "Validation reports (CFA, invariance, reliability, "
-              "trace faithfulness)", "WP2", "Y3 Q2", "CC BY"],
-             ["D8", "Rater training course + certification of raters", "WP2",
-              "Y3 Q3", "CC BY-SA"],
-             ["D9", f"Differential batteries ({dm.WP3_PRIORITY_COUNT}-entry "
-              "priority set, confusable pairs)", "WP3", "Y2 Q4", "CC BY"],
-             ["D10", f"Taxonomy v2: all {dm.TRAIT_COUNT} entries adjudicated, "
-              "with diffs, reasons and the untested list", "WP3", "Y3 Q4",
-              "CC BY-SA"],
-             ["D11", "Prevalence atlas across vendors/versions", "WP3", "Y3 Q2",
-              "CC BY"],
-             ["D12", "Discovery report (new traits found)", "WP3", "Y3 Q4",
-              "CC BY"],
-             ["D13", "Containment standard CNT-1 with the CNT-1A agentic tier "
-              "(public version)", "WP4", "Y2 Q1", "CC BY"],
-             ["D14", "Organism registry (redacted public edition)", "WP4",
-              "rolling", "CC BY"],
-             ["D15", "Causal reports (mechanism, transfer, attribution)", "WP4",
-              "Y3–Y4", "CC BY-SA"],
-             ["D16", "Destruction audit records", "WP4", "rolling", "CC BY"],
-             ["D17", "Treatment registry + trial protocols", "WP5", "Y2 Q1",
-              "CC BY"],
-             ["D18", "Trial reports (A, B, C with relapse tracking)", "WP5",
-              "Y3–Y5", "CC BY-SA"],
-             ["D19", "Treatment catalogue v2 + contra-indicator rules", "WP5",
-              "Y5 Q1", "CC BY-SA"],
-             ["D20", "CFC-1 corpus release with data cards", "WP6", "Y4 Q4",
-              "CC BY-SA"],
-             ["D21", "DSM-TRN-1 training regimen specification, including the "
-              "monitorability-tax clause", "WP6", "Y4 Q4", "CC BY-SA"],
-             ["D22", "Prevention trial reports (build-in gates)", "WP6",
-              "Y3–Y5", "CC BY-SA"],
-             ["D23", "BSS-1 standard text (six testable clauses)", "WP7",
-              "Y4 Q2", "CC BY-SA"],
-             ["D24", "Test methods and auditor protocols per clause", "WP7",
-              "Y4 Q4", "CC BY-SA"],
-             ["D25", "Certification scheme LV0–LV4 + auditor curriculum",
-              "WP7", "Y5 Q1", "CC BY-SA"],
-             ["D26", "Crosswalk: AI Act, NIST RMF, ISO/IEC, IEEE", "WP7",
-              "Y3 Q4", "CC BY"],
-             ["D27", "Regulatory pilot reports (2 authorities)", "WP7", "Y5 Q2",
-              "CC BY"],
-             ["D28", "Deployment discipline + fit matrices", "WP8", "Y3 Q1",
-              "CC BY-SA"],
-             ["D29", "Operator playbooks (monitoring, drift, incidents, agentic "
-              "mandate and least privilege)", "WP8", "Y4 Q1", "CC BY-SA"],
-             ["D30", "Rescue pathway field report", "WP8", "Y5 Q1", "CC BY"],
-             ["D31", "Incident taxonomy v2", "WP8", "Y5 Q2", "CC BY-SA"],
-             ["D32", "Peer-reviewed publication pipeline (P1–P10)", "WP9",
-              "rolling", "CC BY"],
-             ["D33", "Open data releases with documentation", "WP9", "rolling",
-              "CC BY / CC0"],
-             ["D34", "Training school (1–2 editions)", "WP9", "Y4–Y5",
-              "CC BY-SA"],
-             ["D35", "Authority briefings and public reports", "WP9", "rolling",
-              "CC BY"],
-             ["D36", "Negative-results register", "WP9", "rolling", "CC0"],
-             ["D37", "Sustainability plan + standing-body transition", "WP9",
-              "Y5 Q2", "CC BY"],
-             ["D38", "Programme final report", "WP9", "Y5 Q2", "CC BY"]],
-            widths=[1.0, 8.2, 1.2, 2.0, 3.4], size=6.8)
+    b.p("Thirty-eight deliverables, grouped by workstream. Each has a form, a "
+        "licence, a target quarter and — new in v1.1 — the identifier of "
+        "the task in 4.4 that produces it. The target quarter is derived from "
+        "that task's end date rather than typed, which is the correction: in "
+        "v1.0 the quarters were typed, and several of them could not be "
+        "reconciled with the work that produces them under any reading of the "
+        "year labels. The catalogue "
+        "is otherwise unchanged in v1.1: the three groups the field manual "
+        "added are new work, not new products, and 3.1 says which existing "
+        "deliverable carries each of them.")
+    b.p("Quarters are counted from the October 2026 kick-off baseline, so Y1 "
+        "Q1 is October to December 2026 and Y1 Q2 is January to March 2027. "
+        "Section 4.3 explains why the baseline is no longer an available date "
+        "and how to read every year label in this plan as an offset.",
+        size=8.2, italic=True)
+    deliverable_table(b)
 
     b.h2("3.1 New work in v1.1 and the deliverables that carry it")
     b.table(["Group (v1.3)", "What it requires", "New task", "Deliverable",
@@ -1248,14 +1489,20 @@ def build(pagemap):
         "safeguarding protocol there instead. Neither partner exists today, "
         "and both are prerequisites rather than nice-to-haves: tasks 3.6 and "
         "8.5 cannot produce publishable evidence without them.")
-    b.p("Four of the five sit inside existing lines because the WP3 narrowing "
-        f"in 6.9 releases the capacity: differential work funded for "
+    b.p("Four of the five sit inside existing lines, and the honest statement "
+        "of why is narrower than it first looks. Holding differential work to "
         f"{dm.WP3_PRIORITY_COUNT} entries rather than {dm.TRAIT_COUNT} is what "
-        "pays for the new modules. The fifth — the agentic containment "
-        "tier — does not, and it is carried as a placeholder rather than "
-        "as a number. If the quote for it lands above the containment line's "
-        "existing headroom, this plan will say so and move the total, not "
-        "absorb it quietly.", size=8.2, italic=True)
+        "keeps the modules affordable against the ninety-entry catalogue; but "
+        f"measured against the v1.0 baseline, which carried forty entries, the "
+        f"funded scope rose to {dm.WP3_PRIORITY_COUNT} and no capacity was "
+        "released at all. The four modules are absorbed by the same euros "
+        "doing fifteen per cent more work, which is a claim about headroom in "
+        "the original lines rather than about savings, and 6.9 states the "
+        "limit of that claim. The fifth — the agentic containment "
+        "tier — is not absorbed, and it is carried as a placeholder rather "
+        "than as a number. If the quote for it lands above the containment "
+        "line's existing headroom, this plan will say so and move the total, "
+        "not absorb it quietly.", size=8.2, italic=True)
 
     # ------------------------------------------------------------------ 4
     b.h1("4. Schedule")
@@ -1284,15 +1531,24 @@ def build(pagemap):
               "WP4 cannot start induction before CNT-1 is approved at G2, and "
               "from v1.1 the agentic organisms cannot start before the CNT-1A "
               "tier exists either. Containment construction therefore starts "
-              "in month 1, before its scientific prerequisite is ready, at the "
-              "board's discretion — which is how the float is bought.",
+              "in the first year, before its scientific prerequisite is ready, "
+              "at the board's discretion — which is how the single month of "
+              "float on each of those two links is bought.",
               "WP6 prevention trials depend on CFC-1 curation and on taxonomy "
               "v2 targets; they are scheduled from year 3 to preserve buffer, "
               "and the monitorability-tax arm (task 6.5) waits on the "
               "faithfulness measurement (task 2.8) because the tax cannot be "
               "priced before the thing it buys is measured.",
-              "WP7 standards drafting starts at G3 when the taxonomy is "
-              "published; the crosswalk (D26) can start earlier and does.",
+              "WP7 clause drafting (7.1) does not wait for G3, and v1.0 said it "
+              "did. Drafting runs from January 2028 against the provisional "
+              "catalogue, two years before taxonomy v2 lands, because a "
+              "standards process that starts only at G3 cannot reach a "
+              "standards body inside the funded period. What waits for G3 is "
+              "the freeze: the clause set is re-opened against taxonomy v2 in "
+              "December 2029, every clause that names an entry the taxonomy "
+              "merged or retired is re-drafted, and D23 is dated from that "
+              "re-opening. The crosswalk (D26) is independent of the catalogue "
+              "and starts earlier still.",
               "None of these is the binding constraint today. The binding "
               "constraint is funding, and it sits outside the chain."]:
         b.bullet(x)
@@ -1421,10 +1677,10 @@ def build(pagemap):
 
     b.h2("6.8 What the programme costs if nothing is contributed")
     b.p("Every scenario above is costed on the contributed column of 5.1 for "
-        "the principal investigator, the doctoral researchers, the ethics "
-        "review and the institutional overhead. No institution has agreed to "
-        "host this programme. This is what the failure of that assumption "
-        "costs.")
+        "five lines: " + _bought_lines_phrase() + " \u2014 with the "
+        "institutional overhead inside those loaded rates. No institution has "
+        "agreed to host this programme. This is what the failure of that "
+        "assumption costs, line by line rather than as a blanket multiplier.")
     bought_scenario_table(b)
 
     b.h2("6.9 The ninety-entry catalogue: what it changes and what it would "
@@ -1680,9 +1936,10 @@ def build(pagemap):
     b.p("The first is R11 in its institutional form and OI-1 in Annex E: "
         "there is no academic or clinical host. It is not primarily a "
         "credibility risk, though it is that too. It is the largest financial "
-        "variable in the document: it converts the principal investigator, the "
-        "doctoral posts, the ethics review and the institutional overhead from "
-        "contributed to bought, which adds "
+        "variable in the document: it converts five cost lines from the "
+        "contributed column to the bought one \u2014 " + _bought_lines_phrase()
+        + ", with the institutional overhead inside their loaded rates \u2014 "
+        "which adds "
         f"€{lo_d:,.0f} to €{hi_d:,.0f} to the Core scenario "
         "(6.8) — several times the entire compute budget — and it "
         "removes the doctoral line altogether, because a doctoral post is not "

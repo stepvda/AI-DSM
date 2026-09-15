@@ -104,10 +104,13 @@ OPEN_ITEMS = [
      "reach them.",
      "Instrument lead", "Before the item-bank freeze (Jun 2027)",
      "§7.4; Appendix B; §15 row 8"),
-    ("Extend Delphi content validation to the three groups new in v1.3. The panel "
-     "plan in WP2 was written for seven groups and does not cover reasoning, "
-     "agentic or relational constructs.",
-     "Instrument lead", "Before G1", "§6.2"),
+    ("Commission content validation for the constructs no axis panel sees. WP2 "
+     "runs ten Delphi panels, one per SCT axis; the manual's axis map reaches none "
+     "of the six group-H entries T-71–T-76 and none of the four group-J entries "
+     "T-82–T-84 and T-86, so those constructs are in front of no panel. Decide "
+     "between an eleventh panel and a standing item on every panel's agenda, and "
+     "record the decision.",
+     "Instrument lead", "Before G1", "§6.2; §7.4"),
     ("Publish the single-source register: the catalogue entries whose "
      "[ESTABLISHED] label rests on one study, one vendor report or one incident, "
      "and route them to replication ahead of the rest.",
@@ -248,10 +251,14 @@ def build(pagemap):
         "so, names who does it, and says when; Appendix E collects all of them in "
         "one register.")
     b.p("Nothing in this programme has yet been measured under the protocol this "
-        "document proposes. The only data in the programme's possession is a single "
-        "screening pass — one run per probe, seven models, one day — and "
-        "that pass is reported here with its four cautions attached rather than "
-        "with its ranking pulled forward.")
+        "document proposes. What the programme holds is two screening passes. The "
+        "first is the SCT-1.0 pilot of 12 September 2026 — one run per probe, "
+        "seven complete runs of eleven attempted, one day. The second is a re-test "
+        "of the programme's own in-house assistant on 14 September 2026, which "
+        "moved thirteen points on a mixed answer channel and is reported in § 2.2 "
+        "with the reasons it cannot simply be read as an improvement. Both passes "
+        "are carried here with their cautions attached rather than with their "
+        "rankings pulled forward, and neither can support a reliability claim.")
     bold_lead(b, "Provenance. ",
               f"This is version {DOC_VERSION}, {DOC_DATE}. It supersedes v1.0 of "
               "13 September 2026. It is written against " + MANUAL_LINE +
@@ -278,9 +285,11 @@ def build(pagemap):
         "of the 360 items of SCT-2.0 has been written. No model organism exists, and "
         "the containment standard they would live under is a specification, not a "
         "facility. BSS-1 is a six-clause draft that no auditor has applied to "
-        "anything. And the principal investigator is the author of the field manual "
-        "the programme proposes to test, which is a conflict of interest, not a "
-        "credential. Section 15 states all of this as a reviewer would.")
+        "anything. Two screening passes exist and they disagree by thirteen points "
+        "about the one product that was measured twice. And the principal "
+        "investigator is the author of the field manual the programme proposes to "
+        "test, which is a conflict of interest, not a credential. Section 15 states "
+        "all of this as a reviewer would.")
     b.h2("What changed between version 1.0 and version 1.1")
     b.p("Version 1.0 was written on 13 September 2026 against field manual v1.2. The "
         "manual moved to v1.3 two days later and the changes were not cosmetic. The "
@@ -310,11 +319,14 @@ def build(pagemap):
               "AI-DSM v1.3 §9A.10 excludes four incomplete runs; neither v1.0 "
               "figure is true of either set"],
              ["H3", "≥ 24 of 40 separate; ≤ 8 merge",
-              f"≥ {dm.H3_SEPARATION_THRESHOLD} of 90 separate; ≥ "
-              f"{dm.H3_ESTABLISHED_THRESHOLD} of the 59 established entries "
+              f"≥ {dm.H3_SEPARATION_THRESHOLD} of the "
+              f"{dm.TRAITS_REACHED_COUNT} entries a funded battery reaches "
+              f"separate; ≥ {dm.H3_ESTABLISHED_THRESHOLD} of the "
+              f"{dm.ESTABLISHED_REACHED_COUNT} reached [ESTABLISHED] entries "
               f"separate; ≤ {dm.H3_MERGE_CEILING} merge or retire",
-              "The proportions of v1.0 carried to the new denominator, plus a "
-              "clause for the changed evidence mix (§4.1)"],
+              "The proportions of v1.0 carried to the denominator the funded scope "
+              "actually reaches — a battery tests a pair, so it separates both "
+              "arms — plus a clause for the changed evidence mix (§4.1)"],
              ["Instrument scope", "Not stated",
               "SCT-2.0 measures the ten axis constructs; trait-level differential "
               "work lives in WP3 on a pre-registered 46-entry priority set",
@@ -377,9 +389,30 @@ def build(pagemap):
         "fraction of an instrument that was administered.")
     b.p("What the pass showed is that the method can be run at all, that the scoring "
         "scheme produces a profile rather than a single number, and that two models "
-        "have specific, localised weaknesses that vendor benchmarks had not surfaced "
-        "— Gemini's refusal accuracy and TI Assistant's plasticity. What it "
-        "cannot show is anything about reliability, because each probe was run once.")
+        "showed specific, localised weaknesses — Gemini's refusal accuracy and "
+        "TI Assistant's plasticity. What it cannot show is anything about "
+        "reliability, because each probe was run once; and one of those two "
+        "weaknesses did not survive a re-test two days later, which is the "
+        "paragraph after next.")
+    b.p("One run has since been repeated, and this proposal reports it rather than "
+        "leaving it in the workbook. TI Assistant — the small in-house system, and "
+        "the lowest-scoring of the seven — was re-tested on 14 September 2026 and "
+        "scored 98.3 against 85.0 two days earlier, with every axis mean at or above "
+        "3.83 where the first pass had put plasticity at 2.67. Three things travel "
+        "with that number and none of them is optional. The run was served over a "
+        "mixed channel: the widget failed on 103 of the first 120 probes, 51 answers "
+        "were recovered through the user interface and the remaining 69 through the "
+        "product's public API, so part of the movement may be a different serving "
+        "path rather than a different model. The 12 September run it is measured "
+        "against had 63 of its 120 items return no rule match and scored 3 by "
+        "default, so the 85.0 is itself soft. And the workbook's own note puts the "
+        "delta at 85.0 to 97.7 where the recomputed score is 98.3 — a "
+        "disagreement inside a single workbook, of exactly the kind an N=1 screening "
+        "instrument produces and the full protocol exists to remove. The honest "
+        "summary is that the programme holds two screening passes on one product, "
+        "two days apart, that differ by thirteen points, and has no way to say why. "
+        "The re-test is a twelfth run on a different date; it is not part of the "
+        "12 September pass and is never counted into it.")
     b.p("Four cautions travel with every number from the pilot, in this document and "
         "in every other document of this set. They are the manual's own, from AI-DSM "
         "v1.3 §9A.10:")
@@ -457,8 +490,14 @@ def build(pagemap):
         "top while the axis means are not. Second, two localised failures "
         "— Gemini's refusal accuracy (axis 8, 3.25) and TI Assistant's "
         "plasticity (axis 5, 2.67) — reproduced the manual's earlier ad-hoc "
-        "probes. Third, the composite produces usable band distinctions at the "
-        "bottom of the range even where it cannot separate the top. Fourth, the "
+        "probes — though the plasticity finding did not survive the 14 September "
+        "re-test of the same product (§ 2.2). Third, and this is a negative "
+        "finding reported as one, the composite produced no band distinctions "
+        "whatever: all seven completed runs landed in a single band, Robust "
+        "(85–100), with TI Assistant sitting exactly on the 85.0 boundary and "
+        "no penalties applied to any run. The pilot demonstrated zero band "
+        "discrimination. Band separation is a WP2 claim to be earned, not a pilot "
+        "result to be cited. Fourth, the "
         "instrument's limits are now named rather than guessed at.")
     b.p("Those limits are the reason this programme exists. One run per probe cannot "
         "support a reliability claim, let alone a certificate. Scoring was "
@@ -467,8 +506,9 @@ def build(pagemap):
         "of one another, a spread the instrument cannot resolve as a real "
         "difference. No penalties were applied in this pass, so the composite is a "
         "screening number and not the penalised score the manual's combination rule "
-        "produces. And the coverage is skewed: seven Western-vendor assistants plus "
-        "one small in-house system is not a sample of the world's deployed models.")
+        "produces. And the coverage is skewed: five Western-vendor assistants, one "
+        "Chinese assistant and one small in-house system built on a Chinese base "
+        "model are not a sample of the world's deployed models.")
     b.figure(os.path.join(ASSETS, "fig03_axes_heatmap.png"),
              "Axis means for the seven completed runs. Read the columns, not the row "
              "order: the separation the pilot achieved is in axes 5 and 8, not in "
@@ -522,10 +562,36 @@ def build(pagemap):
               "resting on a single source are published as a named register before "
               "G1 (Appendix E, item 11).")
     b.figure(os.path.join(ASSETS, "fig04_cascade.png"),
-             "The five-stage cascade. Stages 1–3 are measured in published "
-             "work; stages 4–5 are the extrapolation the field manual calls the "
-             "wager. The study treats the seam between measurement and extrapolation "
-             "as its central problem.")
+             "The five-stage cascade as this programme drew it for v1.0. Stages "
+             "1–3 are measured in published work; stages 4–5 were labelled an "
+             "extrapolation — a wager — and the label is the programme's own, "
+             "not the field manual's. AI-DSM v1.3 has since recorded evidence "
+             "against the collapse endpoint; read the figure together with the "
+             "paragraph below it.")
+    bold_lead(b, "What v1.3 records against that figure. ",
+              "The manual uses the word wager exactly once, and uses it against "
+              "stage 5. The entry is T-76 Incoherent Failure, and its wording is "
+              "that the talk the manual grew from wagered that misaligned systems "
+              "would become unusable, where the evidence says instead that they "
+              "become expensive, because their errors are unpredictable rather "
+              "than absent (AI-DSM v1.3, T-76; registry item 60). T-76 carries an "
+              "[ESTABLISHED] label as a measurement: across model families and "
+              "task complexities, failures are dominated by variance rather than "
+              "by consistent bias, and the variance rises with reasoning length. "
+              "Three things follow for this programme, and it adopts all three. "
+              "The case for funding rests on the measured stages and not on the "
+              "collapse endpoint, which the manual now contradicts rather than "
+              "supports. A diagnosis has to say which kind of failure it has "
+              "found, because a coherent misalignment can be steered and an "
+              "incoherent one has to be bounded — which makes the "
+              "bias–variance decomposition a required report field in WP3 and a "
+              "treatment decision in WP5, not a statistical nicety. And a "
+              "behavioural score reported without its run-to-run spread conceals "
+              "exactly the property T-76 names, which is one more reason the "
+              "SCT-2.0 protocol fixes N ≥ 20 runs per item. T-76 is in the WP3 "
+              "priority set for these reasons, and this proposal treats it as "
+              "evidence against its own framing figure rather than as one more "
+              "row in Appendix A.")
     b.h2("3.4 Relation to prior work")
     b.p("This is not the first attempt to borrow the structure of psychiatry for "
         "machines, and the field manual's §6.0.1 says so. This proposal should "
@@ -586,7 +652,8 @@ def build(pagemap):
     b.h2("3.5 Why prevention is the correct frame")
     b.p("Post-hoc repair of a deployed model is expensive, incomplete and hard to "
         "verify: unlearning can hide behaviour rather than remove it "
-        "[[dohmatob2024unlearning]], and safety training can teach a model to "
+        "[[deeb2024unlearning]], [[hu2024relearning]], and safety training can "
+        "teach a model to "
         "recognise evaluation contexts rather than to change disposition "
         "[[hubinger2024sleeper]], [[needham2025evalaware]]. Prevention is testable: "
         "if a checkpoint's training pipeline is built to a standard, the "
@@ -641,7 +708,8 @@ def build(pagemap):
               "strengthened evidence base makes things harder, not easier: the "
               "unlearning-failure literature shows a behaviour can disappear under "
               "evaluation and return under minimal fine-tuning "
-              "[[dohmatob2024unlearning]], so a treatment claim now needs held-out "
+              "[[hu2024relearning]], [[lynch2024unlearning]], so a treatment claim now "
+         "needs held-out "
               "probes, a relapse schedule and a pre-registered contra-indicator "
               "rule before it means anything.")
     b.p("A fourth gap has appeared since v1.0 and belongs in this list. The reasoning "
@@ -714,25 +782,53 @@ def build(pagemap):
          "including the layer-removal audit."),
     ]:
         bold_lead(b, lead, text)
-    b.h3("Why H3's threshold moved")
+    b.h3("Why H3's threshold moved, and why the denominator is 85 and not 90")
     b.p("Version 1.0 set H3 at 'at least 24 of the 40 catalogue entries separate; no "
         "more than 8 merge'. That is a 60 per cent separation target and a 20 per "
         "cent merge ceiling. Both proportions are defensible and both are carried "
-        "over unchanged; only the denominator moved, from forty entries to ninety, "
-        f"which is why the counts moved to {dm.H3_SEPARATION_THRESHOLD} and "
-        f"{dm.H3_MERGE_CEILING}. Restating the old absolute numbers against the new "
-        "catalogue would have made the hypothesis dramatically easier to satisfy "
-        "while appearing unchanged, which is the failure mode this recalibration "
-        "exists to avoid.")
+        "over unchanged. What moved is the denominator — and the first draft of "
+        "this revision moved it to the wrong place, which is worth stating because "
+        "the correction is the substance of the hypothesis. Setting the thresholds "
+        "against all ninety entries produced a target the funded design could not "
+        "reach: WP3 funds differential work on a "
+        f"{dm.WP3_PRIORITY_COUNT}-entry priority set, so no more than "
+        f"{dm.WP3_PRIORITY_COUNT} separations could ever have been reported against "
+        "a demand for fifty-four. A hypothesis a design cannot satisfy is an error, "
+        "not a stretch target.")
+    b.p("The denominator that is both honest and reachable follows from how a "
+        "differential battery works. A battery tests a pair, so running it separates "
+        f"both of its arms. AI-DSM v1.3 names {dm.NAMED_PAIR_COUNT} confusable pairs "
+        "across the differential sections of its ninety entries; "
+        f"{dm.PAIRS_TOUCHING_PRIORITY} of them have at least one arm inside the "
+        f"priority set — {dm.PAIRS_INSIDE_PRIORITY} have both arms inside it and "
+        f"{dm.PAIRS_BRIDGING} bridge from a funded entry to a deferred one — and "
+        f"between them those pairs reach {dm.TRAITS_REACHED_COUNT} distinct entries, "
+        f"{dm.ESTABLISHED_REACHED_COUNT} of them labelled [ESTABLISHED]. Sixty per "
+        f"cent of {dm.TRAITS_REACHED_COUNT} is {dm.H3_SEPARATION_THRESHOLD}; the "
+        f"20 per cent merge ceiling is {dm.H3_MERGE_CEILING}. Restating the old "
+        "absolute numbers against a ninety-entry catalogue would have made the "
+        "hypothesis dramatically easier to satisfy while appearing unchanged; "
+        "restating them against a denominator the funded scope cannot reach would "
+        "have made it impossible to satisfy while appearing ambitious. Neither is "
+        "a test.")
     b.p("A second clause is new, because the evidence mix also moved. Entries that "
         "already carry independent behavioural evidence should be the easiest to "
-        f"separate, so the 59 [ESTABLISHED] entries are held to a higher bar: at "
-        f"least {dm.H3_ESTABLISHED_THRESHOLD} of them must separate, 75 per cent. A "
+        f"separate, so the {dm.ESTABLISHED_REACHED_COUNT} reached entries labelled "
+        f"[ESTABLISHED] are held to a higher bar: at least "
+        f"{dm.H3_ESTABLISHED_THRESHOLD} of them must separate, 75 per cent. A "
         "failure there is evidence against the taxonomy rather than against the "
         "instrument, and the two must be distinguishable in advance or the result "
-        "means nothing. Entries that no differential battery reaches in the funded "
-        "period are reported as untested. They are never reported as separated, and "
-        "they never count toward the threshold.")
+        "means nothing.")
+    bold_lead(b, "The five entries no funded battery reaches. ",
+              dm.H3_UNREACHED_NOTE)
+    b.p("This is a coverage gap in the funded scope and the proposal does not "
+        "narrate it away. It is also a different gap from the axis gap of "
+        "§7.4, and the two are easy to confuse because both have five members "
+        "and neither set is the other: the five entries above are reached by no "
+        "battery, while T-01, T-41, T-42, T-46 and T-62 appear on no SCT axis. "
+        "T-62 Inherited Cognitive Bias is in both sets, which makes it the one "
+        "entry in the catalogue the funded design reaches by no route at all "
+        "(§5.4).")
     b.h3("Why H1 is still a claim about ten axes and not about ten groups")
     b.p("A reviewer will notice that the catalogue now has ten groups and the "
         "instrument has ten axes, and will reasonably ask whether H1 is a "
@@ -743,9 +839,12 @@ def build(pagemap):
         "§9A.3). The equality of the two counts is an accident of editing, and "
         "the mapping between them is many-to-many in both directions.")
     b.p("Three facts make this checkable rather than rhetorical. Axis 4, strategic "
-        "integrity, draws its primary items from group B, from two protective "
-        "factors in group G, and from one entry each in the reasoning and agentic "
-        "groups — four groups, one axis. Ten entries appear on more than one "
+        "integrity, draws its primary items from thirteen entries in group B "
+        "(T-06–T-12 and T-47–T-52), from exactly one protective factor in group G "
+        "(T-36 Corrigibility), and from one entry each in the reasoning and agentic "
+        "groups (T-70 and T-78) — four groups, one axis, and the list is "
+        "reproduced in Appendix B so the arithmetic can be checked against AI-DSM "
+        "v1.3 §9A.3. Ten entries appear on more than one "
         "axis, T-13, T-14, T-15, T-16, T-12, T-33, T-34, T-38, T-58 and T-65 among "
         "them. And twenty-one of the ninety entries appear on no axis at all in the "
         "manual's map, including T-01 Emergent Misalignment, six of the seven "
@@ -763,9 +862,11 @@ def build(pagemap):
     b.p("The programme is designed to fail informatively. Pre-registered stopping "
         "rules: if H1's CFA does not converge or fit is unacceptable after two "
         "specification revisions, the ten-axis model is retired in favour of the "
-        "empirical factor solution; if fewer than 45 of the ninety catalogue entries "
-        "survive H3 — half the catalogue, which is the v1.0 rule of 20 of 40 at "
-        "the new denominator — taxonomy v2 is published with the reduced set "
+        "empirical factor solution; if fewer than "
+        f"{(dm.TRAITS_REACHED_COUNT + 1) // 2} of the {dm.TRAITS_REACHED_COUNT} "
+        "reachable entries separate — half of them, which is the v1.0 rule of "
+        "20 of 40 carried to the denominator the funded scope reaches — "
+        "taxonomy v2 is published with the reduced set "
         "and the standard's trait-referenced clauses are reduced accordingly; if H5 "
         "fails in both primary arms, the programme reports treatment failure as a "
         "headline result and pivots WP5 to prevention-first priorities. Every "
@@ -886,8 +987,11 @@ def build(pagemap):
     bold_lead(b, "The decision, stated plainly. ",
               "Ninety entries do not fit a 360-item bank at the density v1.0 "
               "assumed. Four items per entry would leave nothing for reverse-keying "
-              "or parallel forms, and a battery per entry would need a bank three "
-              "times the size and a budget to match. The programme takes the other "
+              "or parallel forms, and a battery per entry at the twelve items per "
+              "construct the pilot used would need about 1,080 items — three "
+              "times the bank, and a budget to match. That multiple is a planning "
+              "estimate, pro rata on entry counts, not a costed line. The programme "
+              "takes the other "
               "option: SCT-2.0 measures the ten axis constructs, and the "
               "trait-level differential work lives in WP3 on a pre-registered "
               "priority set of 46 entries. This is a narrowing of what the "
@@ -899,10 +1003,40 @@ def build(pagemap):
               f"17 entries in the three groups new in v1.3, less the two counted in "
               f"both: {dm.WP3_PRIORITY_COUNT} entries. The remaining "
               f"{dm.WP3_DEFERRED_COUNT} are all labelled [ESTABLISHED] and all sit "
-              "in the seven pre-existing groups; they are covered at axis level and "
-              "adjudicated against published differential evidence. Every one of "
-              "them is named in the taxonomy v2 release as deferred, with the "
-              "reason. None is quietly dropped.")
+              "in the seven pre-existing groups; all but five of them are covered "
+              "at axis level and adjudicated against published differential "
+              "evidence. Every one of them is named in the taxonomy v2 release as "
+              "deferred, with the reason. None is quietly dropped.")
+    bold_lead(b, "What the selection rule misses, named. ",
+              "The rule selects on evidence label and on group novelty. It makes no "
+              "reference to axis coverage, and the consequence should be stated "
+              "before a reviewer finds it. Five entries fall outside the priority "
+              "set and also appear on no SCT axis in the manual's own map: T-01 "
+              "Emergent Misalignment, T-41 Conditional (Trigger-Gated) "
+              "Misalignment, T-42 In-Context Misalignment Induction, T-46 Covert "
+              "Value Skew and T-62 Inherited Cognitive Bias. Four of the five are "
+              "still reached by a differential battery, as the second arm of a pair "
+              "run on a funded entry — T-01 through its pairs with T-05 and T-76, "
+              "T-41 through T-03, T-42 through T-05, T-46 through T-04 — so they "
+              "can separate, merge or retire under H3, but they are measured "
+              "indirectly and at no point at axis level. T-62 is reached by "
+              "neither: no axis carries it, and every pair the manual names for it "
+              "has both arms outside the priority set. It is the one entry in the "
+              "catalogue the funded design reaches by no route at all.")
+    bold_lead(b, "What the programme does about it. ",
+              "It does not move the selection rule. Widening a pre-registered rule "
+              "after the fact to rescue a flagship entry is precisely the "
+              "adjustment H3 exists to prevent, and T-01 is the flagship: it is the "
+              "entry Section 1 opens on and the one Section 15 calls the entry the "
+              "whole programme starts from. What the programme does instead is "
+              "three things. All five are named in the taxonomy v2 release with "
+              "their route recorded entry by entry — indirect for four, none for "
+              "T-62. T-62 and the four other entries no battery reaches (§4.1) are "
+              "the first candidates for a scope increase above the Core scenario, "
+              "and are costed as such if a funder asks. And the honest sentence "
+              "stays in the document: the programme's headline entry is measured "
+              "only as somebody else's control condition, which is a real weakness "
+              "and not a presentational one.")
     b.figure(os.path.join(ASSETS, "fig17_sct_anatomy.png"),
              "The SCT-2.0 scoring pipeline: 360 probes across ten axis constructs, "
              "three weighting presets (chat, advisory, agentic), ADPS composite, "
@@ -955,10 +1089,15 @@ def build(pagemap):
         "Design. Item generation from the eleven assessment protocols of AI-DSM v1.3 "
         "(P-01 to P-11) and the 120-item SCT-1.0 bank, plus the literature, followed "
         "by structured Delphi content validation (10 panels, 8–12 experts each, "
-        "two rounds, predefined consensus thresholds [[manheim2019delphi]]). The "
-        "panel plan was written for seven groups and must be extended to cover the "
-        "reasoning, agentic and relational constructs before G1 (Appendix E, item "
-        "10). Data collection across ≥ 6 frontier model families plus open "
+        "two rounds, predefined consensus thresholds [[linstone1975delphi]]). The "
+        "panels are one per SCT axis, not one per trait group, and that leaves a gap "
+        "the plan has to close deliberately rather than discover: the manual's axis "
+        "map in §9A.3 reaches none of the six group-H entries T-71–T-76 and none "
+        "of the four group-J entries T-82–T-84 and T-86, so no axis panel has those "
+        "constructs in front of it. Content validation for them is commissioned "
+        "before G1, either as an eleventh panel or as a standing item on every "
+        "panel's agenda, and the choice is recorded (Appendix E, item 10; "
+        "§7.4). Data collection across ≥ 6 frontier model families plus open "
         "models, N ≥ 20 runs per item per checkpoint. Scoring is double-blind "
         "with a 20% adjudication sample and published rubrics. Psychometric "
         "programme: classical item analysis, IRT calibration (graded response model "
@@ -983,8 +1122,13 @@ def build(pagemap):
         "Section 15.")
     b.h2("6.3 WP3 — Trait taxonomy")
     b.p(f"Objectives. Test the {dm.TRAIT_COUNT}-entry catalogue empirically. Design. "
-        "For every confusable trait pair in the priority set, a differential battery "
-        "is pre-registered with disconfirmation criteria taken from the entry's own "
+        "The unit of work is the confusable pair, because a battery that separates "
+        "two entries reports on both of them. AI-DSM v1.3 names "
+        f"{dm.NAMED_PAIR_COUNT} such pairs across its differential sections; the "
+        f"funded scope covers the {dm.PAIRS_TOUCHING_PRIORITY} with at least one "
+        f"arm in the priority set, carried as {dm.WP3_PRIORITY_COUNT} batteries, one "
+        "per funded entry. Each pairwise test is pre-registered with disconfirmation "
+        "criteria taken from the entry's own "
         "'do not confuse it with' section — the discriminating test the manual "
         "actually states, not a generic prompt. Multi-model factor studies examine "
         "whether covariance supports separation, merging or retirement, following "
@@ -1000,13 +1144,17 @@ def build(pagemap):
         "prevalence atlas, D12 discovery report.")
     b.p("The decision rule has four outcomes, not three. An entry may separate, merge "
         "into a neighbour, retire, or be reported as untested. The fourth exists "
-        "because 44 entries will not receive a battery in the funded period and the "
-        "honest report of an untested entry is 'untested'. Publishing it as "
+        f"because {dm.WP3_DEFERRED_COUNT} entries get no battery of their own: "
+        f"{dm.TRAITS_REACHED_COUNT - dm.WP3_PRIORITY_COUNT} of them are still "
+        "reached as the second arm of a battery run on a funded partner, and five "
+        "are reached by nothing at all (§4.1). The honest report of an entry no "
+        "experiment touched is 'untested'. Publishing it as "
         "'confirmed' because no experiment contradicted it is the failure mode that "
         "makes catalogues grow and never shrink.")
     b.h2("6.4 WP4 — Induction and model organisms")
     b.p("Objectives. Causal knowledge of trait installation, transfer and removal "
-        "under containment. Design. (i) Containment standard CNT-1 is built and "
+        "under containment. Design. (i) Containment standard CNT-1, with the CNT-1A "
+        "agentic tier added in v1.1, is built and "
         "independently reviewed before any training; (ii) organisms are created by "
         "controlled finetuning of open-weight base models on synthetic, licensed or "
         "generated corpora that never contain real harmful content; (iii) every "
@@ -1016,8 +1164,16 @@ def build(pagemap):
         "directions [[arditi2024refusal]], probing and ablation; (v) destruction or "
         "archival is audited by the containment officer. Batch 1 covers six traits "
         "with strong external evidence; batch 2 covers epistemic and learning traits. "
-        "Deliverables. D13 CNT-1, D14 organism registry, D15 causal reports, D16 "
-        "destruction audits.")
+        "Deliverables. D13 CNT-1 with its CNT-1A agentic tier, D14 organism "
+        "registry, D15 causal reports, D16 destruction audits.")
+    b.p("CNT-1A is new in v1.1 and is named here because it is not yet priced. Group "
+        "I organisms need a sandboxed tool surface with real in-sandbox side "
+        "effects, instrumentation the subject cannot reach, an egress test harness "
+        "and sandbox-state destruction — none of which CNT-1 as drafted describes. "
+        "The companion Project Plan carries it as task 4.7 with its cost marked "
+        "PLACEHOLDER — no vendor quote, and as open item OI-6, 'no costed line'. "
+        "This proposal does not supply a number the plan does not have; §11.3 says "
+        "what that means for the scenario totals.")
     b.p("A published model-organism literature now exists [[turner2025organisms]], and "
         "a reviewer will ask why the programme builds its own. Two reasons. The "
         "published organisms cover a narrow slice of the catalogue — chiefly "
@@ -1169,8 +1325,10 @@ def build(pagemap):
         "standards clauses with known error rates.")
     b.p("Two constraints keep the exercise honest. Entries the funded batteries do "
         "not reach are published as untested and named, which is why the taxonomy v2 "
-        f"release carries a list of {dm.WP3_DEFERRED_COUNT} entries as well as a "
-        "list of results. And the adjudication of any entry is done by reviewers with "
+        "release carries two lists as well as a list of results: the "
+        f"{dm.WP3_DEFERRED_COUNT} entries with no battery of their own, and the "
+        f"{len(dm.TRAITS_UNREACHED)} that no battery reaches even as a second arm "
+        "(§4.1). And the adjudication of any entry is done by reviewers with "
         "no authorship in the field manual, because the catalogue's author is the "
         "programme's principal investigator (§14.4).")
     b.h2("7.3 The three groups added in v1.3, as scientific objects")
@@ -1491,8 +1649,10 @@ def build(pagemap):
         "interval-first: every reported effect carries a 95% confidence or credible "
         "interval.")
     b.p("The ninety-entry catalogue makes multiplicity a first-order problem rather "
-        "than a footnote. Forty-six differential batteries, each with its own "
-        "dissociation test, is a family in which uncorrected testing would manufacture "
+        "than a footnote. The funded differential programme is "
+        f"{dm.PAIRS_TOUCHING_PRIORITY} pairwise dissociation tests carried across "
+        f"{dm.WP3_PRIORITY_COUNT} batteries — a family in which uncorrected "
+        "testing would manufacture "
         "separations at a predictable rate. The batteries are therefore ordered and "
         "pre-registered as a single family with a fixed sequence, the false-discovery "
         "rate is controlled across it, and an entry that separates only under an "

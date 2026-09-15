@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160.00" height="160.00" viewBox="0 0 160.00 160.00">
+<circle cx="80.0" cy="80.0" r="80.0" fill="#0C1027"/><g transform="translate(26.000,26.000) scale(0.843750)">
+<path d="M 64.00,12.00 L 94.56,21.93 L 113.45,47.93 L 113.45,80.07 L 94.56,106.07 L 64.00,116.00 L 33.44,106.07 L 14.55,80.07 L 14.55,47.93 L 33.44,21.93 Z" fill="none" stroke="#8FD3D0" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="64.00" cy="12.00" r="4.6" fill="#8FD3D0"/>
+<circle cx="94.56" cy="21.93" r="4.6" fill="#8FD3D0"/>
+<circle cx="113.45" cy="47.93" r="4.6" fill="#8FD3D0"/>
+<circle cx="113.45" cy="80.07" r="4.6" fill="#8FD3D0"/>
+<circle cx="94.56" cy="106.07" r="4.6" fill="#8FD3D0"/>
+<circle cx="64.00" cy="116.00" r="4.6" fill="#8FD3D0"/>
+<circle cx="33.44" cy="106.07" r="4.6" fill="#8FD3D0"/>
+<circle cx="14.55" cy="80.07" r="4.6" fill="#8FD3D0"/>
+<circle cx="14.55" cy="47.93" r="4.6" fill="#8FD3D0"/>
+<circle cx="33.44" cy="21.93" r="4.6" fill="#8FD3D0"/>
+<path d="M 64.00,27.90 L 84.74,35.45 L 83.67,57.61 L 97.95,75.03 L 85.93,94.19 L 64.00,88.34 L 44.69,90.58 L 25.43,76.53 L 44.71,57.73 L 44.45,37.09 Z" fill="#F2B84B" stroke="#F2B84B" stroke-width="3.0" stroke-linejoin="round"/>
+</g>
+</svg>
