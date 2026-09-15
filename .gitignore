@@ -1,5 +1,7 @@
-# Large media
+# Files over 90 MB - kept out of git, archived as 50 MiB zip parts in large_files/
 Emergent_Misalignment_and_AI_Psychology_v2.mp4
+sct_work/profile_ti/component_crx_cache/f081de18a604e95a175eaf4dd91b35b7f17ad4de24ee2f20eeb034c979bbcccb
+sct_work/profile_ti/ProvenanceData/2025.10.7.5/vti-b-p32-visual.quant.ort
 
 # Browser automation profiles (huge, contains session/cookie data)
 sct_work/profile_ti/
