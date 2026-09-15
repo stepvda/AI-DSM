@@ -1,1 +1,15 @@
+# Large media
 Emergent_Misalignment_and_AI_Psychology_v2.mp4
+
+# Browser automation profiles (huge, contains session/cookie data)
+sct_work/profile_ti/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+sct_work/venv/
+
+# macOS
+.DS_Store
