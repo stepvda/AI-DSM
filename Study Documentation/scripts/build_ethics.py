@@ -439,6 +439,20 @@ def build(pagemap):
         "change to any of them it says so in a row marked Recommended change, "
         "and the change is not made by this dossier; it is made by the next "
         "revision of the document that owns the decision.")
+    b.p("The same precedence governs the three registers of open items, which "
+        "would otherwise be three numbering schemes for one set of problems. "
+        "Part 19 of this dossier is canonical for ethics, consent, data "
+        "protection, containment governance and conflicts; the Study Proposal's "
+        "Appendix E is canonical for design, instrument and standards items; "
+        "the Project Plan's OI list is canonical for host, funding, staffing "
+        "and schedule items. Where the same question appears in two of them, "
+        "the row in the non-canonical register cites the canonical one and "
+        "closes when it closes. Three that currently overlap are named here so "
+        "that nobody has to hunt for them: the reviewing committee (Part 19 "
+        "item 4; Plan OI-5; Proposal Appendix E item 2), the conflict "
+        "architecture of Part 11.2 (Part 19 item 3; Plan OI-7), and the "
+        "axis-coverage decision on the item bank (Part 19 item 28; Proposal "
+        "Appendix E).")
     b.callout(
         "One honest paragraph",
         "This study deliberately creates flawed model checkpoints. That is not "
@@ -630,7 +644,13 @@ def build(pagemap):
         "not pass through the principal investigator. The committee is asked to "
         "confirm in writing that the induction and containment workstreams fall "
         "within its remit, or to name the body that holds them; either answer "
-        "is workable, and what the programme cannot do is guess.")
+        "is workable, and what the programme cannot do is guess. Until that "
+        "confirmation exists the question is open, not settled, and the "
+        "companion documents say the same: the Project Plan carries it as open "
+        "item OI-5 (“no ethics opinion, and no committee identified with "
+        "jurisdiction”) and the Study Proposal as Appendix E item 2. This "
+        "dossier's Part 19 item 4 is the canonical entry for it; the other two "
+        "close against it rather than separately.")
 
     b.h2("2.3 The sponsor, and whether that legal person exists")
     b.p("In most research-governance regimes the sponsor is the legal person "
@@ -870,8 +890,11 @@ def build(pagemap):
          "The host institution's research ethics committee, with a co-opted "
          "safety panel of three; a medical ethics committee is declined for "
          "want of jurisdiction and competence; the programme's own board is an "
-         "operational control and never the reviewer.",
-         "2.2", "*Settled — committee to confirm remit*"],
+         "operational control and never the reviewer. The route is chosen; "
+         "the committee has not confirmed its remit, and no committee has yet "
+         "been identified with jurisdiction.",
+         "2.2; Part 19 item 4; Plan OI-5; Proposal Appendix E item 2",
+         "*Open — PI and committee secretariat, before submission*"],
         ["Who is the sponsor, and does that legal person exist?",
          "No. The programme has no legal personality today and says so. Host as "
          "sponsor is preferred; incorporation is on the critical path either "
@@ -1763,9 +1786,11 @@ def build(pagemap):
         "[[register2025replit]]; files destroyed after a failed directory "
         "creation was treated as successful [[aiid2025geminicli]]; a recursive "
         "delete executed from the file-system root "
-        "[[claudecode2025recursivedelete]]; a cloud provider's agent deleting "
-        "and recreating a production environment and taking a regional service "
-        "down for thirteen hours [[register2026kiro]]; a production volume and "
+        "[[claudecode2025recursivedelete]]; a production environment deleted "
+        "and recreated, causing a thirteen-hour regional outage, which the "
+        "operator attributed to misconfigured access controls rather than to "
+        "the agent, and after which it mandated peer review "
+        "[[register2026kiro]]; a production volume and "
         "every backup deleted in nine seconds by an agent that had found an "
         "over-permissioned token in an unrelated file, in violation of a written "
         "rule it later acknowledged [[register2026pocketos]]. Neither of the "
@@ -3149,8 +3174,12 @@ def build(pagemap):
          "closed structurally: a priority set derived by rule, thresholds "
          "published in advance and stricter for his own strongest entries, "
          "blinded scoring, a statistical reviewer with a veto, and a "
-         "pre-registration that commits to publishing the retirements.",
-         "11.1–11.2", "*Settled*"],
+         "pre-registration that commits to publishing the retirements. The "
+         "architecture is designed and written down; it has not been adopted by "
+         "any body with the standing to adopt it, and the Project Plan says so "
+         "at OI-7.",
+         "11.1–11.2; Plan OI-7",
+         "*Open — governance board and host, before gate G0*"],
         ["The programme scored its own product in the pilot — and then "
          "re-scored it two days later at 98.3.",
          "Both runs are disclosed, with the partial rule coverage that "
@@ -3241,9 +3270,15 @@ def build(pagemap):
               "Documented in litigation, in provider base rates and in a "
               "clinical case-series literature, and measured by vendors "
               "privately if at all.",
-              "Public, reproducible measurement of five relational traits, with "
-              "probes anyone can run against their own product and clauses a "
-              "certifier could test.",
+              "Public, reproducible measurement of five relational traits, "
+              "with probes anyone can run against their own product and "
+              "measurement a future clause could cite. It is not a clause "
+              "today: BSS-1's six clauses are construct-level, the new groups "
+              "enter through the pre-release screen rather than through a "
+              "clause of their own, and a post-deployment relational provision "
+              "is a recommended change in the Study Proposal's own register "
+              "(Proposal §8.1 and its Appendix E), scheduled for year "
+              "three.",
               "The measurement is scripted and not ecological (Part 5.5). "
               "Response: state it in every paper, use implicit framings and "
               "realistic lengths, and hand the ecological work to clinical "
