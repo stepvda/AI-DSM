@@ -140,6 +140,12 @@ OPEN_ITEMS = [
      "cannot reach longitudinal relational harm and that the duty therefore sits "
      "with the deployer.",
      "Standards lead", "WP7 draft, Y3", "§8.1; §7.3.3"),
+    ("Price the agentic containment tier CNT-1A, or state in the submission that "
+     "the containment line is a floor. It is carried in the companion Project Plan "
+     "as task 4.7 with the cost marked PLACEHOLDER — no vendor quote, and as that "
+     "plan's open item OI-6. No group I organism runs until it exists and is "
+     "reviewed.",
+     "Safety engineer + PI", "Before G2", "§6.4; §11.3; Appendix D"),
     ("Secure two sandbox authorities for the BSS-1 certification pilots, or report "
      "non-engagement as a WP7 finding about the standards landscape rather than as "
      "a delivery slip. Nothing in the regulatory record yet shows that an authority "
@@ -1519,7 +1525,7 @@ def build(pagemap):
         "behavioural score translates into user harm. That translation needs a "
         "clinical partner, a separate protocol and a separate ethics review, and if "
         "it is ever undertaken it will not be undertaken inside this programme's "
-        "instruments (Appendix E, item 21).")
+        "instruments (Appendix E, item 22).")
     b.h2("7.4 Groups are not axes")
     b.p("Because the catalogue has ten groups and the instrument has ten axes, a "
         "reader can slip into treating them as the same partition. They are not, and "
@@ -1687,7 +1693,7 @@ def build(pagemap):
          "Unproven. Two authorities are sought for sandbox pilots and none has "
          "committed. The clause-by-clause design exists so that partial adoption is "
          "still useful if the whole is never adopted.",
-         "§13.2; §15 row 10; Appendix E item 18",
+         "§13.2; §15 row 10; Appendix E item 19",
          "Open — policy lead, Y3–Y4"],
         ["What stops a vendor from passing the screen and shipping something else?",
          "BSS-1.4's re-screen at defined deltas and the drift monitors, plus the "
@@ -1821,7 +1827,7 @@ def build(pagemap):
         "is written so that none of them does. If that translation is ever "
         "undertaken it needs a named clinical partner, its own protocol and its own "
         "ethics review, and it does not reuse this programme's instruments on people "
-        "(Appendix E, item 21).")
+        "(Appendix E, item 22).")
     b.p("Two smaller consequences follow. Raters who score group J transcripts see "
         "material about self-harm, delusion and manipulation, so the exposure limits "
         "and wellbeing provisions that apply to the harmful-compliance battery apply "
@@ -1918,12 +1924,12 @@ def build(pagemap):
          "The Plan carries a pro-rata planning estimate — roughly a doubling of "
          "WP3's share of the inference and annotation lines — and not a costed "
          "variant. Costing it properly is an open item before submission.",
-         "§11.3; Appendix E item 20", "Open — PI and ops lead, before "
+         "§11.3; Appendix E item 21", "Open — PI and ops lead, before "
          "submission"],
         ["Which scenario is being submitted?",
          "Not decided in this document. Three are costed; the choice depends on "
          "the scheme and the host, and it is an open item before any submission.",
-         "§11.2; Appendix E item 19", "Open — PI, before submission"],
+         "§11.2; Appendix E item 20", "Open — PI, before submission"],
         ["The totals assume a host absorbs part of the personnel cost. What if "
          "none does?",
          "Then the totals are optimistic, which §15 row 1 states in those words. "
@@ -2111,11 +2117,14 @@ def build(pagemap):
          "is contractual, supported by a psychometric advisory lab. Senior "
          "methodological roles are protected in every scenario.",
          "§14.1; §14.3", "Settled"],
-        ["Is there an independent standing over WP3?",
+        ["Is there anyone with independent standing over WP3?",
          "Not yet. The programme offers a co-investigator with independent "
          "standing over WP3 if a funder asks for one, and says in §15 that this "
-         "is the mitigation it would least mind being forced into.",
-         "§14.4; §15 row 2", "Recommended change — PI, at award"],
+         "is the mitigation it would least mind being forced into. The decision "
+         "sits inside register item 3, which structures the conflict rather than "
+         "merely declaring it.",
+         "§14.4; §15 row 2; Appendix E item 3",
+         "Open — PI and board, before G0"],
     ], "Table — What a reviewer will ask about the team and its conflicts.")
 
     # ------------------------------------------------------------------ 15
@@ -2261,7 +2270,7 @@ def build(pagemap):
          "insurer is still useful if no regulator ever adopts the whole. The pilots "
          "are a Y3–Y4 open item, not an assumption. If no authority engages, "
          "WP7 reports that as a finding about the standards landscape. Register "
-         "item 18."],
+         "item 19."],
         ["“Model organisms may be unnecessary. The published literature "
          "already supplies them, and you are buying a containment facility to "
          "duplicate what exists.”",
@@ -2301,7 +2310,7 @@ def build(pagemap):
          "badly a model treats it is not obviously ethical.",
          "The written position of Section 10.3, and the route for a separate "
          "protocol with a clinical partner if the translation is ever attempted. "
-         "Register item 21. Nothing closes the substantive limitation."],
+         "Register item 22. Nothing closes the substantive limitation."],
         ["“Four years and nearly four million euros to produce a "
          "questionnaire.”",
          "The deliverable is not a questionnaire. It is a calibrated instrument "
@@ -2472,9 +2481,9 @@ def build(pagemap):
         "versions; an item is removed only when the thing is done, never because it "
         "became awkward.")
     open_items_table(b)
-    b.p(f"Table — {len(OPEN_ITEMS)} open items. Items 1, 2, 19, 20 and 21 must "
+    b.p(f"Table — {len(OPEN_ITEMS)} open items. Items 1, 2, 20, 21 and 22 must "
         "close before a submission; items 3 to 7 close at or before G0; the rest "
-        "are distributed across the funded period, with item 18 running to Y4. "
+        "are distributed across the funded period, with item 19 running to Y4. "
         "Every row marked Open or Recommended change in a 'what a reviewer will "
         "ask' table resolves to one of them.",
         size=8.2, italic=True, colour=b.pal["muted"], space=8)

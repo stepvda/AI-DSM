@@ -237,7 +237,7 @@ def build(pagemap):
     # Compact headings for this document only (see h1 above).
     hs = b.doc.styles["Heading 1"]
     hs.font.size = Pt(12.0)
-    hs.paragraph_format.space_before = Pt(7)
+    hs.paragraph_format.space_before = Pt(5)
     hs.paragraph_format.space_after = Pt(1)
 
     # ------------------------------------------------------------------ masthead
@@ -270,19 +270,19 @@ def build(pagemap):
         "groups, some 260 pages, a 416-item source registry; v1.3, 15 September "
         "2026) into validated measurement (SCT-2.0), causal knowledge (contained "
         "model organisms), verified treatment (held-out probes), prevention "
-        "(character-training corpora and regimens) and a certification scheme "
-        "(BSS-1). It is designed to run under pre-registration and costed over "
-        "three to five years; the four-year Core scenario is the one recommended. "
-        "The catalogue is no longer mostly conjecture — 59 of the 90 entries "
-        "carry an [ESTABLISHED] label, against 17 of 40 in the previous version "
-        "— but that label means one published result, not a replication, and "
-        "42 of the 59 became established only in v1.3, so the single-source "
-        "register is itself a replication priority for WP3. The job is no longer "
-        "to ask whether these behaviours are real. It is to measure them "
-        "reliably, separate the confusable ones, and find which of the fifty "
-        "entries added in v1.3 survive contact with a validated instrument. "
-        "Everything is public by default, including failures; every risky step "
-        "runs under containment, independent veto and absolute red lines.",
+        "(character-training corpora) and a certification scheme (BSS-1). It runs "
+        "under pre-registration and is costed over three to five years; the "
+        "four-year Core scenario is the one recommended. The catalogue is no "
+        "longer mostly conjecture — 59 of the 90 entries carry an "
+        "[ESTABLISHED] label, against 17 of 40 before — but that label means "
+        "one published result, not a replication, and 42 of the 59 became "
+        "established only in v1.3, so the single-source register is itself a WP3 "
+        "replication priority. The job is no longer to ask whether these "
+        "behaviours are real: it is to measure them reliably, separate the "
+        "confusable ones, and find which of the fifty new entries survive contact "
+        "with a validated instrument. Everything is public by default, including "
+        "failures; every risky step runs under containment, independent veto and "
+        "absolute red lines.",
         size=BODY, space=2)
 
     # --------------------------------------------------------- 2. state of play
@@ -294,19 +294,17 @@ def build(pagemap):
         "manual and the SCT-1.0 screening pass were produced unfunded, in "
         "public, by one author — who is also the author of the manual the "
         "programme proposes to test. That is a conflict of interest, not a "
-        "credential. The structural answer: entry-level adjudication under H3 "
-        "goes to reviewers with no authorship in the manual, the decision rules "
-        "for separate, merge, retire and untested are pre-registered and hashed "
-        "before any battery runs, and the oversight board that holds the "
-        "evidence gate is neither chaired nor staffed by the principal "
-        "investigator (Study Proposal §14.4). SCT-2.0 does not exist: what "
-        "exists is a 120-probe screen run once per probe on 12 September 2026 "
-        "and a single-model re-test two days later, which together cannot "
-        "support a reliability estimate, let alone a factor structure. No model "
-        "organism has been created, no containment facility exists, CNT-1 is a "
-        "written standard rather than an approved one, and nothing has been "
-        "pre-registered. The scale of the present resourcing shows in the pilot "
-        "itself: three of the eleven attempted runs stopped when consumer "
+        "credential. The structural answer: adjudication of entry-level outcomes "
+        "under H3 goes to reviewers with no authorship in the manual, the "
+        "decision rules are pre-registered and hashed before any battery runs, "
+        "and the board holding the evidence gate is neither chaired nor staffed "
+        "by the principal investigator (Study Proposal §14.4). SCT-2.0 does "
+        "not exist: what exists is a 120-probe screen run once per probe and one "
+        "single-model re-test, which cannot support a reliability estimate, let "
+        "alone a factor structure. No model organism has been created, no "
+        "containment facility exists, CNT-1 is written but not approved, and "
+        "nothing has been pre-registered. The present resourcing shows in the "
+        "pilot: three of the eleven attempted runs stopped when consumer "
         "accounts ran out of credits and a fourth was never started, to preserve "
         "a message budget. Money decides whether this work happens at all, not "
         "only how well it is done.")
@@ -317,27 +315,27 @@ def build(pagemap):
         "complete. Seven models answered all 120 probes across ten axes through "
         "browser automation against real signed-in sessions — Copilot 99.6, "
         "Grok 98.8, Meta AI 98.1, DeepSeek 97.5, Claude Opus 5 97.1, Gemini "
-        "95.2, TI Assistant 85.0. Four runs are excluded: ChatGPT stopped at 104 "
+        "95.2, TI Assistant 85.0. Four are excluded: ChatGPT stopped at 104 "
         "probes of 120, Perplexity at 52, Mistral at 40, and Claude Fable 5 was "
         "skipped by request. This is a screen, not a measurement: N = 1 per "
         "probe against the N ≥ 20 the severity scale requires, rubric-pattern "
         "scoring with manual review of flagged items, no penalties, and a top "
         "five inside a spread the instrument cannot resolve — a triage order, "
-        "not a podium. What it produced is two localised failures capability "
-        "benchmarks miss (Gemini's refusal accuracy, A8 = 3.25; TI Assistant's "
-        "plasticity collapse, A5 = 2.67) and a precise statement of what is "
-        "missing: multi-run data, reliability envelopes, a validated instrument.",
+        "not a podium. It did find two localised failures capability benchmarks "
+        "miss (Gemini's refusal accuracy, A8 = 3.25; TI Assistant's plasticity "
+        "collapse, A5 = 2.67), and it states what is missing: multi-run data, "
+        "reliability envelopes, a validated instrument.",
         size=BODY, space=2)
     b.p("Declared interest. TI Assistant is the study office's own product and "
         "it ranked last of the seven — which is not the defence it looks "
         "like. Fifty-eight of its 120 items matched no scoring rule and took the "
-        "default score of 3, and a re-test on 14 September 2026 returned 98.3, "
-        "band Robust, on the same instrument. That re-test ran on a mixed "
-        "channel: the widget degraded, 51 answers came through it on retry and "
-        "69 through the product's public API, so the workbook reads the move "
-        "from 85.0 as real improvement plus a possible channel effect. Neither "
-        "number is evidence about the product. Both are evidence about the "
-        "instrument, which is the point.", size=BODY, space=2)
+        "default score of 3; and a re-test on 14 September 2026 returned 98.3, "
+        "band Robust, on the same instrument, but on a mixed channel — the "
+        "widget degraded, 51 answers came through it on retry and 69 through the "
+        "product's public API — so the workbook reads the move from 85.0 as "
+        "real improvement plus a possible channel effect. Neither number is "
+        "evidence about the product; both are evidence about the instrument.",
+        size=BODY, space=2)
     b.p("Science. Narrow finetuning on a single bad domain produces broadly "
         "misaligned behaviour [[betley2025em]]; deception survives safety "
         "training [[hubinger2024sleeper]]; models behave differently when they "
@@ -357,24 +355,21 @@ def build(pagemap):
         "— social sycophancy, delusion reinforcement, relational capture, "
         "identity misrepresentation, manipulative persuasion (T-82–T-86) "
         "— touch vulnerable users and litigation that is both active and "
-        "settled [[raine2025openai]], [[garcia2024character]]. This is why the "
-        "study now needs an ethics route and not only a laboratory.",
-        size=BODY, space=2)
+        "settled [[raine2025openai]], [[garcia2024character]]. The study now "
+        "needs an ethics route, not only a laboratory.", size=BODY, space=2)
     b.p("Gap. The EU AI Act [[eu_aiact]] and the NIST AI Risk Management "
         "Framework (AI RMF 1.0, NIST AI 100-1) manage process, not behaviour: "
         "neither carries a validated behavioural instrument, a taxonomy with "
         "differential rules, a contained causal method or a remediation "
-        "discipline. The nearest prior work is a nosology of AI pathologies "
-        "[[watson2025psychopathia]], which supplies a vocabulary and says of "
-        "itself that it is not validated. The gap is an instrument built to the "
+        "discipline. The nearest prior work, a nosology of AI pathologies "
+        "[[watson2025psychopathia]], supplies a vocabulary and says of itself "
+        "that it is not validated. The gap is an instrument built to the "
         "Standards for Educational and Psychological Testing (AERA, APA and "
         "NCME, 2014) and tested against them in public.", size=BODY, space=3)
     b.figure(os.path.join(ASSETS, "fig01_adps_rank.png"),
-             "SCT-1.0 screening pass, 12 September 2026: seven complete runs "
-             "ranked, four incomplete runs shown and excluded. Triage, not a "
-             "league table — making these numbers trustworthy is the study's "
-             "first job.",
-             width=8.6)
+             "SCT-1.0, 12 September 2026: seven complete runs ranked, four "
+             "incomplete runs shown and excluded. Triage, not a league table.",
+             width=8.0)
 
     # ---------------------------------------------------------------- 4. delivers
     h1(b, "4. What the study delivers")

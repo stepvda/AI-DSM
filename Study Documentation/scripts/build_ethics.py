@@ -1948,8 +1948,8 @@ def build(pagemap):
          "Not as written. CNT-1 Rev A was designed for a chat interface; the "
          "agentic annex adds twelve controls and no agentic session runs until "
          "it is reviewed and signed.",
-         "6.2–6.3; Annex C", "*Open — containment officer, before "
-         "G2*"],
+         "6.2–6.3; Annex C; Part 19 item 12",
+         "*Open — containment officer, before gate G2*"],
         ["Why does the agent need a shell at all?",
          "Because destructive overreach and fabricated execution are behaviours "
          "of an agent that can act, and a tool that does nothing measures "
@@ -3011,7 +3011,10 @@ def build(pagemap):
               "The separation proportions are carried over unchanged from v1.0 "
               "and published before any data exists; the second clause is "
               "stricter than the first and applies to the entries the author "
-              "has most invested in."],
+              "has most invested in; and the denominator is the set of entries "
+              "a funded battery actually reaches, with the five it reaches not "
+              "at all named and reported as untested rather than counted as "
+              "passes (3.2)."],
              ["Scoring",
               "Blinded where the harness allows; model identity hidden from "
               "scorers; three independent scoring teams on at least a 20 per "
@@ -3221,8 +3224,9 @@ def build(pagemap):
          "phrasing, evidence labels and published error envelopes are the "
          "controls; no indemnity is held and the residual exposure is named "
          "rather than mitigated.",
-         "11.6; Part 18", "*Open — sponsor and legal, before first "
-         "named publication*"],
+         "11.6; Part 18; Part 19 item 8",
+         "*Open — sponsor and legal, before the first named-product "
+         "publication*"],
     ])
 
     # ================================================================ Part 12
@@ -4494,15 +4498,16 @@ def build(pagemap):
                "column. Items 1–5, 7 and 10 are needed before the initial "
                "application, and so are 6 and 13, which fall due before the "
                "first rater is engaged — the point Table 15.1 places at "
-               "the initial application. Items 11, 15, 16, 22 and 24 fall "
+               "the initial application. Items 11, 15, 16, 17, 22 and 24 fall "
                "before the gates G0–G2 that open the induction amendment; "
-               "12, 14, 17 and 18 before the specific work each governs; 8, 19 "
+               "12, 14 and 18 before the specific work each governs; 8, 19 "
                "and 20 before the first named-product publication or the first "
-               "funding; 21 at the next field-manual revision; 27 before any "
-               "pilot figure is published again; 28 before the item-bank "
-               "freeze; and 23, 25 and 26 at the first "
-               "annual report or the first partner. Item 1 blocks everything "
-               "that is not owned by the programme lead alone.")
+               "funding; 9 and 28 before SCT-2.0 collection and the item-bank "
+               "freeze that precedes it; 27 before any pilot figure is "
+               "published again; 21 at the next field-manual revision; and 23, "
+               "25 and 26 at the first annual report or the first partner. "
+               "Item 1 blocks everything that is not owned by the programme "
+               "lead alone.")
 
     # ================================================================ Annex A
     b.h1("Annex A — Rater consent and fair-work standard")

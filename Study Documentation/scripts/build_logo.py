@@ -325,41 +325,42 @@ def build():
     if bal > 0.5:
         print(f"warning: profile centroid is {bal:.2f} units off centre — the mark will "
               f"look like it is sliding out of its frame")
-    made = []
+
     for way, (frame, prof, word, desc) in WAYS.items():
-        made.append(_write(f"aidsm-lockup-horizontal-{way}",
-                           lockup_horizontal(frame, prof, word, desc)))
-        made.append(_write(f"aidsm-lockup-horizontal-long-{way}",
-                           lockup_horizontal(frame, prof, word, desc,
-                                             descriptor=DESC_LONG.upper())))
-        made.append(_write(f"aidsm-lockup-stacked-{way}",
-                           lockup_stacked(frame, prof, word, desc)))
-        made.append(_write(f"aidsm-lockup-compact-{way}",
-                           lockup_compact(frame, prof, word)))
-        made.append(_write(f"aidsm-mark-{way}", mark_only(frame, prof)))
-        # PNGs at the sizes the documents actually use.
+        _write(f"aidsm-lockup-horizontal-{way}",
+               lockup_horizontal(frame, prof, word, desc))
+        _write(f"aidsm-lockup-horizontal-long-{way}",
+               lockup_horizontal(frame, prof, word, desc, descriptor=DESC_LONG.upper()))
+        _write(f"aidsm-lockup-stacked-{way}",
+               lockup_stacked(frame, prof, word, desc))
+        _write(f"aidsm-lockup-compact-{way}",
+               lockup_compact(frame, prof, word))
+        _write(f"aidsm-mark-{way}", mark_only(frame, prof))
+        # PNGs at the sizes the documents actually use, transparent behind.
         _render(f"aidsm-lockup-horizontal-{way}", 1200)
         _render(f"aidsm-lockup-horizontal-long-{way}", 1600)
         _render(f"aidsm-lockup-stacked-{way}", 1200)
         _render(f"aidsm-lockup-compact-{way}", 900)
         _render(f"aidsm-mark-{way}", 512)
 
-    # Badges and favicons: the mark in a disc, both grounds.
-    made.append(_write("aidsm-badge-navy", mark_badge(TEAL, GOLD, DEEP)))
-    made.append(_write("aidsm-badge-gold", mark_badge(DEEP, DEEP, GOLD)))
+    # Badges and favicons: the mark in a disc, for round-crop contexts.
+    _write("aidsm-badge-navy", mark_badge(TEAL, GOLD, DEEP))
+    _write("aidsm-badge-gold", mark_badge(DEEP, DEEP, GOLD))
     for px in (512, 256, 128, 64, 32):
         _render("aidsm-badge-navy", px)
         os.rename(os.path.join(OUT, "aidsm-badge-navy.png"),
                   os.path.join(OUT, f"aidsm-badge-navy-{px}.png"))
     _render("aidsm-badge-gold", 512)
 
-    # Print-ready vector for Word and InDesign.
+    # Print-ready vector, for Word and for anyone placing this in InDesign.
     for way in ("on-dark", "on-light", "mono-ink"):
         for form in ("lockup-horizontal", "lockup-stacked", "lockup-compact"):
             src = os.path.join(OUT, f"aidsm-{form}-{way}.svg")
             subprocess.run(["rsvg-convert", "-f", "pdf", "-o",
                             os.path.join(OUT, f"aidsm-{form}-{way}.pdf"), src], check=True)
-    print(f"wrote {len(os.listdir(OUT))} files to {OUT}")
+
+    print(f"wrote {len(os.listdir(OUT))} files to {OUT} "
+          f"(profile centroid {bal:.3f} units off centre)")
 
 
 if __name__ == "__main__":

@@ -1201,6 +1201,133 @@ def deliverable_table(b):
         "dependency 4.2 states.", size=8.2, italic=True)
 
 
+def reviewer_table(b, rows):
+    """The EEG-standard 'what the committee will ask' table: the question as a
+    sceptical reviewer would put it, the answer, where it is carried, and a
+    status that is meant literally."""
+    b.table(["The question, as a reviewer would put it", "The answer",
+             "Where it is carried", "Status"],
+            rows, widths=[4.4, 6.6, 2.4, 2.4], size=7.0)
+    b.p("Table \u2014 four statuses, meant literally. Settled: the document "
+        "answers it and no further work is needed. Settled \u2014 needs "
+        "wording: the answer is right and the text is not yet. Open: nobody has "
+        "done the work, and the row names who must and by when. Recommended "
+        "change: the fix belongs to an artefact this plan does not own.",
+        size=8.2, italic=True)
+
+
+WEAKNESSES = [
+    ("\u2018Your Core task table runs to June 2031 and you are asking for four "
+     "years of money.\u2019",
+     "Correct, and it is the objection most likely to cost a review cycle. Nine "
+     "tasks end after December 2030. Core funds the science; the standards "
+     "submission, the regulatory pilots, the incident taxonomy and the "
+     "sustainability transition sit in the fifth year and Core does not pay for "
+     "them. 4.4 now names them.",
+     "A G4 decision, taken on the record, that either completes each of the "
+     "nine inside year four at reduced scope, hands it to a successor body, or "
+     "drops it. Or the Full scenario, which funds all nine."),
+    ("\u2018Your own success criterion cannot be met by your own scope.\u2019",
+     "That was true of the first v1.1 draft and is the reason H3 was restated. "
+     "It is not fully closed even now: the corrected denominator counts an "
+     "entry as reachable when a funded battery names it as the other arm of a "
+     "pair, which assumes a pair battery discriminates symmetrically. For most "
+     "pairs it will; for a pair where one arm is rare it may separate one arm "
+     "and leave the other unresolved.",
+     "Pre-registering the symmetry assumption as a testable one, and reporting "
+     "any entry whose separation rests only on the far arm of a bridging "
+     "battery as a weaker class of evidence than an entry with a battery of "
+     "its own."),
+    ("\u2018You human-score a tenth of your data and call the rest scored.\u2019",
+     "The annotation line funds dual scoring with adjudication for about a "
+     "tenth of the Core generation volume; the rest is rubric-pattern scored. "
+     "Annex C.3 now writes the arithmetic out. The programme\u2019s own pilot is "
+     "the evidence that rubric-pattern scoring has limits: in one run 63 of 120 "
+     "items matched no rule and took a default score.",
+     "A measured rule-match rate and a measured minutes-per-item from the first "
+     "instrument study, and a published policy that no standards claim rests on "
+     "an item scored by default."),
+    ("\u2018Nothing in this budget is a quote.\u2019",
+     "Nothing is, and the largest single number in the compute line \u2014 the "
+     "cluster and training residual \u2014 is the one with no supplier behind "
+     "it at all. The plan states this rather than implying otherwise, but "
+     "stating it does not make the total more reliable.",
+     "One model-API framework agreement and one GPU-hour quote (OI-2). Those "
+     "two documents would move more of this plan from modelled to quoted than "
+     "anything else the programme could obtain."),
+    ("\u2018Your critical path has work starting before the work it depends on "
+     "has finished.\u2019",
+     "On four links, yes. The float column is now computed from the task dates "
+     "rather than typed, which is how the overlaps became visible. The "
+     "defensible reading is that the successor starts on partial output; the "
+     "plan does not yet specify what that partial output is on any of the four.",
+     "The detailed schedule build in month one of a funded programme, "
+     "specifying the partial outputs or moving the dates (OI-14)."),
+    ("\u2018The programme validates its principal investigator\u2019s own "
+     "catalogue, and the only measurements it has made are of its own "
+     "product.\u2019",
+     "Both are true and neither is resolved by the mitigations. R13 delegates "
+     "adjudication to an external analysis lead who has not been appointed. The "
+     "pilot measured the programme\u2019s own assistant twice in three days and "
+     "the second measurement was thirteen points higher, on a partly different "
+     "serving channel, scored by the programme (1.3).",
+     "An appointed external analysis lead with a contract, and an external "
+     "scorer for any pilot figure the programme quotes. Until both exist, "
+     "pilot numbers are illustrative and the plan says so."),
+    ("\u2018Your contingency says ten per cent and carries under nine.\u2019",
+     "The label in the shared cost model rounds and the amounts were set in "
+     "v1.0. This edition corrects the description rather than the number, "
+     "because moving the number moves every published total in the set \u2014 "
+     "which is a reason, not a justification.",
+     "The next revision of the shared cost model, applying the stated "
+     "percentages or relabelling the line (OI-16)."),
+    ("\u2018Your bought-price case is a range, so the real number is somewhere "
+     "in it.\u2019",
+     "No: it is a floor. Contingency, institutional infrastructure and the "
+     "ethics review are all excluded from the conversion and all rise with it. "
+     "6.8 says so, and a reader who takes the top of the range as the worst "
+     "case is reading it wrong.",
+     "A host agreement, which removes the question (OI-1); or a costed "
+     "bought-column budget, which is a week of work nobody has funded."),
+    ("\u2018Five entries in the catalogue are reached by nothing you fund.\u2019",
+     "Correct, and all five carry an established label. Every confusable pair "
+     "the manual names for them has both arms outside the priority set, so no "
+     "funded battery touches them. They are reported as untested and never as "
+     "separated.",
+     "A scope increase above Core, or a rule change at G3 that admits an entry "
+     "to the priority set on the basis of the pairs it is named in rather than "
+     "on its evidence label alone (OI-15)."),
+    ("\u2018Your Lean scenario breaks two of your own rules.\u2019",
+     "It does. Lean can be funded by a single funder at up to the whole of it, "
+     "against a concentration rule of 15 per cent, and it reserves five per "
+     "cent of compute for re-runs against a stated floor of ten. Both are "
+     "stated where they occur (7.2, section 9) rather than left for a reviewer "
+     "to find.",
+     "Not funding Lean, which is the honest recommendation, or accepting it as "
+     "a survival configuration with its trade-offs written into the grant "
+     "agreement."),
+    ("\u2018Five of your tasks are not in the task database the other documents "
+     "use.\u2019",
+     "True. Tasks 2.8, 3.6, 4.7, 6.5 and 8.5 are carried in this plan because "
+     "the plan owns the schedule and the shared database is still the v1.0 set. "
+     "Until it is revised, two documents in this set can quote different task "
+     "counts.",
+     "Folding the five into the shared task database at its next revision "
+     "(Annex D)."),
+]
+
+
+def weaknesses_table(b):
+    b.table(["The objection, as a hostile reviewer would put it",
+             "The honest position", "What closes it"],
+            [list(r) for r in WEAKNESSES], widths=[4.6, 7.4, 4.8], size=7.0)
+    b.p(f"Table \u2014 {len(WEAKNESSES)} objections, ordered by how likely each "
+        "is to cost a review cycle rather than by how uncomfortable it is. None "
+        "of them is hypothetical: every one is either a defect this edition "
+        "found in the previous one or a limit the plan cannot design its way "
+        "out of at this budget.", size=8.2, italic=True)
+
+
 def open_items_table(b):
     b.table(["#", "Open item", "Why it is open", "Owner", "Needed by", "Status"],
             [["OI-1", "No academic or clinical host",
