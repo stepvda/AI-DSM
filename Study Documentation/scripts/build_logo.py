@@ -45,12 +45,15 @@ MUTED = _P["muted"]      # #5A6180 — the descriptor, on light grounds
 WHITE = "#FFFFFF"
 
 # --------------------------------------------------------------------------- mark
-# Ten axis readings, clockwise from the top.  Not random and not arbitrary: three
-# valleys on a three-axis rhythm give the silhouette a rhythm the eye can learn, and
-# the amplitudes are solved so the polygon's area centroid sits on the frame's centre
-# (offset 0.002 units).  A profile that hangs to one side drags the whole lockup with
-# it, and no amount of nudging the mark afterwards fixes that.
-PROFILE = [0.89, 0.87, 0.51, 0.88, 0.92, 0.60, 0.81, 1.00, 0.50, 0.82]
+# Ten axis readings, clockwise from the top.  Solved, not sketched, against three
+# constraints that pull against each other:
+#   * the polygon's area centroid sits on the frame's centre (0.04 units off), so the
+#     reading does not hang to one side and drag the lockup with it;
+#   * it is not mirror-symmetric about any axis — a symmetric reading looks like an
+#     object (a bell, a shield) instead of a measurement;
+#   * three notches, four readings at or above 0.84, so the silhouette is faceted
+#     enough to learn and still legible as one shape at favicon size.
+PROFILE = [0.92, 0.49, 1.00, 0.92, 0.55, 0.66, 0.99, 0.88, 0.52, 0.89]
 
 BOX = 128.0            # the mark's native square
 CENTRE = BOX / 2
@@ -220,6 +223,27 @@ def lockup_horizontal(frame, profile, word, desc_col, bg=None, descriptor=DESC_S
     return _svg(w, BOX, "\n".join(body), bg)
 
 
+def lockup_compact(frame, profile, word, desc_col=None, bg=None, wm_size=76.0, rule=False):
+    """Mark and wordmark only — for anything below the descriptor's legible size.
+
+    The two-line lockup needs ~16 mm of mark height before the descriptor drops under
+    6 pt; under that this is the form to use.  Slide corners, favicons with a label,
+    running headers, email signatures.
+    """
+    gap = 34.0
+    wm_cap = cap_height() * wm_size
+    wm_base = CENTRE + wm_cap / 2
+    tx = BOX + gap + (20.0 if rule else 0.0)
+    wm_w = text_width(WORDMARK, wm_size, tracking=WM_TRACK)
+    body = [mark_svg(frame, profile)]
+    if rule:
+        body.append(f'<line x1="{BOX + gap - 10:.2f}" y1="{CENTRE - wm_cap / 2 - 4:.2f}" '
+                    f'x2="{BOX + gap - 10:.2f}" y2="{CENTRE + wm_cap / 2 + 4:.2f}" '
+                    f'stroke="{frame}" stroke-width="2" opacity="0.55"/>')
+    body.append(text_svg(WORDMARK, tx, wm_base, wm_size, word, tracking=WM_TRACK))
+    return _svg(tx + wm_w + 6.0, BOX, "\n".join(body), bg)
+
+
 def lockup_stacked(frame, profile, word, desc_col, bg=None, descriptor=DESC_LONG):
     """Mark over wordmark over a rule over a serif line — the cover-page form."""
     m = 176.0
@@ -310,11 +334,14 @@ def build():
                                              descriptor=DESC_LONG.upper())))
         made.append(_write(f"aidsm-lockup-stacked-{way}",
                            lockup_stacked(frame, prof, word, desc)))
+        made.append(_write(f"aidsm-lockup-compact-{way}",
+                           lockup_compact(frame, prof, word)))
         made.append(_write(f"aidsm-mark-{way}", mark_only(frame, prof)))
         # PNGs at the sizes the documents actually use.
         _render(f"aidsm-lockup-horizontal-{way}", 1200)
         _render(f"aidsm-lockup-horizontal-long-{way}", 1600)
         _render(f"aidsm-lockup-stacked-{way}", 1200)
+        _render(f"aidsm-lockup-compact-{way}", 900)
         _render(f"aidsm-mark-{way}", 512)
 
     # Badges and favicons: the mark in a disc, both grounds.
@@ -328,7 +355,7 @@ def build():
 
     # Print-ready vector for Word and InDesign.
     for way in ("on-dark", "on-light", "mono-ink"):
-        for form in ("lockup-horizontal", "lockup-stacked"):
+        for form in ("lockup-horizontal", "lockup-stacked", "lockup-compact"):
             src = os.path.join(OUT, f"aidsm-{form}-{way}.svg")
             subprocess.run(["rsvg-convert", "-f", "pdf", "-o",
                             os.path.join(OUT, f"aidsm-{form}-{way}.pdf"), src], check=True)

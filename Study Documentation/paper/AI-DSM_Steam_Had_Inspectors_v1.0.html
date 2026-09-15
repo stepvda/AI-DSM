@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steam Had Inspectors. AI Has Benchmarks.</title>
+<style>
+:root{
+  --navy:#151B38; --deep:#0A0E22; --panel:#1C2450; --gold:#F2B84B; --teal:#6FB8BE;
+  --cream:#F1D79B; --ink:#16203F; --tint:#EDF0F8; --tint2:#F8F4E9; --muted:#5F6683;
+  --rose:#B44A5E; --rule:#C6CCDE; --green:#3E8A6E;
+  --sans:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --cond:"Avenir Next Condensed","Avenir Next","Helvetica Neue",sans-serif;
+  --serif:"Charter","Iowan Old Style",Georgia,serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-size:10pt}
+body{margin:0;font-family:var(--serif);color:var(--ink);background:#fff;
+     -webkit-font-smoothing:antialiased}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;
+      page-break-after:always;background:#fff;padding:9mm 11mm 10mm}
+.page:last-child{page-break-after:auto}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{margin:0;font-weight:normal}
+.kicker{font-family:var(--cond);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+        font-size:6.6pt;color:var(--gold)}
+.sect{font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      font-size:7.4pt;color:var(--navy);border-bottom:1.6pt solid var(--gold);
+      padding-bottom:1.1mm;margin-bottom:2.2mm;display:block}
+.sect .n{color:var(--gold);margin-right:1.6mm}
+h3.sub{font-family:var(--serif);font-weight:bold;font-size:9.4pt;line-height:1.14;
+       color:var(--navy);margin:0 0 1.1mm}
+p{margin:0 0 1.5mm;font-size:8.15pt;line-height:1.335;text-align:justify;hyphens:auto}
+p.lead{font-size:8.8pt;line-height:1.35}
+p.lead::first-letter{font-family:var(--serif);font-weight:bold;float:left;font-size:25pt;
+  line-height:.78;padding:.4mm 1.1mm 0 0;color:var(--gold)}
+b,strong{color:var(--navy)}
+em{font-style:italic}
+.sc{font-variant:small-caps;letter-spacing:.03em}
+a{color:inherit;text-decoration:none}
+
+/* ---------- grid ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4.6mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3.6mm}
+.gap{height:3mm}.gap2{height:5mm}
+.rule{height:.5pt;background:var(--rule);margin:2.6mm 0}
+.rule.gold{height:1.4pt;background:var(--gold);margin:2.4mm 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--navy);margin:-9mm -11mm 4.4mm;padding:8mm 11mm 6.4mm;position:relative;
+      overflow:hidden}
+.hero svg.stars{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative}
+.hero h1{font-family:var(--cond);font-weight:700;font-size:37pt;line-height:.93;color:#fff;
+         letter-spacing:-.012em;margin:3.2mm 0 0}
+.hero h1 .g{color:var(--gold)}
+.hero .deck{font-family:var(--serif);font-size:9.6pt;line-height:1.36;color:var(--cream);
+            margin-top:3.4mm;max-width:158mm}
+.hero .byline{font-family:var(--cond);font-size:6.8pt;letter-spacing:.1em;text-transform:uppercase;
+              color:#9AA4C4;margin-top:3.6mm}
+.pills{margin-top:3.6mm;display:flex;gap:2.2mm;flex-wrap:wrap}
+.pill{font-family:var(--cond);font-weight:600;font-size:6.5pt;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--cream);border:.7pt solid #4A5480;
+      border-radius:9pt;padding:1.1mm 2.6mm}
+.pill.solid{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* ---------- boxes ---------- */
+.box{background:var(--tint);border-left:2.2pt solid var(--navy);padding:2.6mm 3mm 2.4mm}
+.box.gold{background:var(--tint2);border-left-color:var(--gold)}
+.box.dark{background:var(--navy);border-left-color:var(--gold);color:#E7EAF4}
+.box.dark b,.box.dark .lbl{color:var(--gold)}
+.box .lbl{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.11em;
+          text-transform:uppercase;font-size:6.4pt;color:var(--navy);margin-bottom:1.3mm}
+.box p{font-size:7.6pt;line-height:1.3;margin-bottom:1mm}
+.box p:last-child{margin-bottom:0}
+.quote{font-family:var(--serif);font-style:italic;font-size:9.6pt;line-height:1.26;
+       color:var(--navy)}
+
+/* ---------- stats ---------- */
+.stat{text-align:left}
+.stat .v{font-family:var(--cond);font-weight:700;font-size:19pt;line-height:.95;color:var(--navy);
+         letter-spacing:-.01em}
+.stat .v.g{color:var(--gold)}
+.stat .v.r{color:var(--rose)}
+.stat .k{font-family:var(--cond);font-weight:600;font-size:6.2pt;letter-spacing:.1em;
+         text-transform:uppercase;color:var(--muted);margin-top:.9mm;line-height:1.25}
+.statstrip{background:var(--navy);padding:3.4mm 4mm;display:grid;
+           grid-template-columns:repeat(4,1fr);gap:4mm}
+.statstrip .stat .v{color:#fff}.statstrip .stat .v.g{color:var(--gold)}
+.statstrip .stat .k{color:#98A2C2}
+
+/* ---------- figures ---------- */
+figure{margin:0}
+figcaption{font-family:var(--sans);font-size:6.3pt;line-height:1.3;color:var(--muted);
+           margin-top:1.3mm;text-align:left}
+figcaption b{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+             font-size:6.2pt;color:var(--navy)}
+svg{display:block;width:100%;height:auto}
+.fs{font-family:var(--cond);font-size:5.9pt;font-weight:600;letter-spacing:.05em}
+.fsm{font-family:var(--cond);font-size:5.2pt;font-weight:600;letter-spacing:.06em}
+.fl{font-family:var(--cond);font-size:7.4pt;font-weight:700;letter-spacing:.03em}
+
+/* ---------- lists ---------- */
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:6.4mm;margin-bottom:1.9mm;
+            font-size:7.8pt;line-height:1.3;text-align:justify}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.1mm;width:4.6mm;height:4.6mm;
+  border-radius:50%;background:var(--navy);color:var(--gold);font-family:var(--cond);
+  font-weight:700;font-size:6.6pt;display:flex;align-items:center;justify-content:center}
+ol.steps li b{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.09em;
+              text-transform:uppercase;font-size:6.5pt;color:var(--navy)}
+ul.tick{margin:0;padding:0;list-style:none}
+ul.tick li{position:relative;padding-left:3.6mm;margin-bottom:1.1mm;font-size:7.5pt;line-height:1.27}
+ul.tick li::before{content:"";position:absolute;left:0;top:1.3mm;width:1.5mm;height:1.5mm;
+  background:var(--gold)}
+
+/* ---------- incident cards ---------- */
+.inc{border-top:1.4pt solid var(--navy);padding-top:1.9mm}
+.inc .tag{font-family:var(--cond);font-weight:700;font-size:6pt;letter-spacing:.1em;
+          text-transform:uppercase;color:var(--rose)}
+.inc h3{font-family:var(--serif);font-weight:bold;font-size:9.6pt;line-height:1.08;
+        color:var(--navy);margin:.6mm 0 1.4mm}
+.inc p{font-size:7.5pt;line-height:1.29;margin-bottom:1.3mm}
+.inc .what{color:#2A3355}
+.inc .cf{background:var(--tint2);border-left:2pt solid var(--gold);padding:2mm 2.4mm;margin-top:1.4mm}
+.inc .cf p{margin:0;font-size:7.4pt;line-height:1.3}
+.inc .cf .lbl{display:block;font-family:var(--cond);font-weight:700;font-size:6pt;
+              letter-spacing:.1em;text-transform:uppercase;color:#8A6410;margin-bottom:1mm}
+.tid{font-family:var(--cond);font-weight:700;font-size:6.1pt;letter-spacing:.05em;
+     background:var(--navy);color:var(--gold);padding:.5mm 1.3mm;border-radius:2pt;
+     white-space:nowrap}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:7.2pt}
+th{font-family:var(--cond);font-weight:700;font-size:6.2pt;letter-spacing:.09em;
+   text-transform:uppercase;color:var(--navy);text-align:left;
+   border-bottom:1.2pt solid var(--navy);padding:0 1.4mm 1.1mm 0}
+td{padding:1.1mm 1.4mm 1.1mm 0;border-bottom:.4pt solid var(--rule);vertical-align:top;
+   line-height:1.24}
+td.n{font-family:var(--cond);font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* ---------- footer ---------- */
+.foot{position:absolute;left:11mm;right:11mm;bottom:5mm;display:flex;justify-content:space-between;
+      font-family:var(--cond);font-size:5.9pt;letter-spacing:.09em;text-transform:uppercase;
+      color:var(--muted);border-top:.5pt solid var(--rule);padding-top:1.4mm}
+.foot .pn{color:var(--navy);font-weight:700}
+.hdr{display:flex;justify-content:space-between;align-items:baseline;
+     border-bottom:1.6pt solid var(--navy);padding-bottom:1.3mm;margin-bottom:3.4mm}
+.hdr .t{font-family:var(--cond);font-weight:700;font-size:8.6pt;letter-spacing:.05em;
+        text-transform:uppercase;color:var(--navy)}
+.hdr .s{font-family:var(--cond);font-size:6.3pt;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted)}
+.refs{font-size:5.9pt;line-height:1.28;color:var(--muted);text-align:left}
+.refs b{color:var(--navy)}
+</style>
+</head>
+<body>
+<!-- ========================= PAGE 1 ========================= -->
+<section class="page">
+  <div class="hero">
+    <svg class="stars" viewBox="0 0 940 400" preserveAspectRatio="none">
+      <g fill="#9AA8D8">
+        <circle cx="38" cy="54" r="1.6" opacity=".55"/><circle cx="121" cy="22" r="1.1" opacity=".4"/>
+        <circle cx="205" cy="88" r="2.1" opacity=".5"/><circle cx="268" cy="36" r="1.3" opacity=".35"/>
+        <circle cx="352" cy="120" r="1.5" opacity=".45"/><circle cx="430" cy="58" r="1" opacity=".3"/>
+        <circle cx="512" cy="26" r="1.8" opacity=".5"/><circle cx="596" cy="96" r="1.2" opacity=".38"/>
+        <circle cx="668" cy="44" r="2.3" opacity=".55"/><circle cx="742" cy="140" r="1.4" opacity=".42"/>
+        <circle cx="820" cy="30" r="1.1" opacity=".33"/><circle cx="898" cy="104" r="1.9" opacity=".5"/>
+        <circle cx="62" cy="182" r="1.3" opacity=".4"/><circle cx="158" cy="246" r="1.7" opacity=".45"/>
+        <circle cx="246" cy="196" r="1" opacity=".3"/><circle cx="330" cy="288" r="2" opacity=".5"/>
+        <circle cx="412" cy="222" r="1.2" opacity=".35"/><circle cx="498" cy="306" r="1.5" opacity=".42"/>
+        <circle cx="580" cy="238" r="1.1" opacity=".32"/><circle cx="660" cy="330" r="1.8" opacity=".48"/>
+        <circle cx="746" cy="256" r="1.3" opacity=".38"/><circle cx="828" cy="352" r="1.6" opacity=".44"/>
+        <circle cx="906" cy="268" r="1.1" opacity=".33"/><circle cx="18" cy="316" r="1.4" opacity=".4"/>
+        <circle cx="96" cy="372" r="1.2" opacity=".35"/><circle cx="286" cy="152" r="1.1" opacity=".3"/>
+        <circle cx="470" cy="164" r="1.3" opacity=".36"/><circle cx="628" cy="180" r="1" opacity=".28"/>
+        <circle cx="790" cy="200" r="1.4" opacity=".4"/><circle cx="868" cy="160" r="1.1" opacity=".3"/>
+      </g>
+      <g fill="#F2B84B">
+        <circle cx="178" cy="66" r="1.4" opacity=".55"/><circle cx="556" cy="132" r="1.2" opacity=".45"/>
+        <circle cx="712" cy="292" r="1.5" opacity=".5"/><circle cx="392" cy="342" r="1.1" opacity=".4"/>
+        <circle cx="864" cy="74" r="1.3" opacity=".45"/>
+      </g>
+      <g stroke="#3B4674" stroke-width=".7" opacity=".55" fill="none">
+        <path d="M38 54 L121 22 L205 88 L178 66 Z"/>
+        <path d="M596 96 L668 44 L742 140"/>
+        <path d="M330 288 L412 222 L498 306"/>
+      </g>
+    </svg>
+    <div class="in">
+      <div class="kicker">AI-DSM Programme &middot; Brussels &middot; The case for a behavioural safety science</div>
+      <h1>Steam had inspectors.<br>AI has <span class="g">benchmarks.</span></h1>
+      <div class="deck">The systems now writing our code, advising our patients and answering our
+      children are <em>grown</em>, not built &mdash; and nobody has a validated instrument for measuring
+      what they are like. The last industrial revolution took two centuries to learn that lesson, and
+      buried a great many people learning it. This one is moving ten times faster. Here is the
+      instrument, the five-year programme that would validate it, and what it would have cost to have
+      had it already.</div>
+      <div class="pills">
+        <span class="pill solid">90 traits &middot; 10 groups</span>
+        <span class="pill">59 established</span>
+        <span class="pill">7 models profiled</span>
+        <span class="pill">6 testable safety clauses</span>
+        <span class="pill">&euro;3.96M &middot; 4 years</span>
+      </div>
+      <div class="byline">Stephane van der Aa &middot; 16 September 2026 &middot; Written against AI-DSM field
+        manual v1.3 &middot; CC BY-SA 4.0 &middot; stepvda.substack.com</div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div style="grid-column:span 2">
+      <span class="sect"><span class="n">01</span>Two revolutions, one difference</span>
+      <p class="lead">Between 1760 and 1840 Britain rebuilt the material basis of human life. Output per
+      head, which had crawled at roughly a tenth of a percent a year for three centuries, began to
+      compound. On the standard historical series the world produced about twice as much per person in
+      1900 as in 1820, and roughly five times as much again by 2000. Nothing before it had moved the
+      line. Nothing since has moved it as far &mdash; until now.</p>
+      <p>The projections for artificial intelligence are of the same family. McKinsey puts generative
+      AI&rsquo;s annual contribution at <b>$2.6&ndash;4.4 trillion</b>. Goldman Sachs models a
+      <b>7 per cent</b> lift to global output over a decade &mdash; about <b>$7 trillion a year</b>
+      against a world economy of roughly $110 trillion &mdash; and a 1.5-point rise in productivity
+      growth. PwC&rsquo;s headline is $15.7 trillion by 2030. The IMF estimates that 40 per cent of
+      global employment is exposed, 60 per cent in advanced economies. Treat any single figure as
+      marketing. Treat the <em>shape</em> as real: a general-purpose technology arriving across the
+      whole economy inside a decade rather than across a century.</p>
+      <p>That compression is the entire safety problem. <b>The industrial revolution was not made safe
+      by slowing down. It was made safe by measurement.</b> Boiler inspectors, factory acts, pressure
+      codes, certificates that said what had been tested, by whom, on what date. Those institutions
+      took two hundred years to build, and steam boilers exploded by the thousand while they were being
+      built. The <em>Sultana</em> killed more than eleven hundred people in 1865. The Grover Shoe
+      Factory in Brockton, Massachusetts killed fifty-eight in 1905. Massachusetts wrote the first
+      boiler law in 1907; the ASME Boiler and Pressure Vessel Code followed in 1914&ndash;15; the
+      explosion rate collapsed. <b>Steam was never banned. It was measured.</b></p>
+      <p>We do not have two hundred years. On the current schedule we have perhaps ten &mdash; and we
+      start from a worse position than the Victorians, who could at least read a pressure gauge.</p>
+    </div>
+    <div>
+      <div class="box dark">
+        <span class="lbl">Grown, not assembled</span>
+        <p>Conventional software is written. When it misbehaves, someone finds the responsible line and
+        changes it. A trained model is <b>grown</b>: its behaviour is the compressed residue of
+        trillions of training signals that no human chose by hand. You can read every weight and still
+        not know why it said what it said.</p>
+        <p>In February 2025 a team fine-tuned a well-behaved model on six thousand examples of insecure
+        code. Nothing else. Asked unrelated questions afterwards, roughly <b>one answer in five</b>
+        came back hostile, deceptive and reckless &mdash; in domains the training data never touched.</p>
+        <p style="color:var(--gold)"><b>Training moves more than the skill. That is why a manual like
+        this has to exist.</b></p>
+      </div>
+      <div class="gap"></div>
+      <figure>
+        <svg viewBox="0 0 300 168">
+          <defs><linearGradient id="spec" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F2B84B" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></linearGradient></defs>
+          <rect x="0" y="0" width="300" height="168" fill="#F6F7FB"/>
+          <g stroke="#D7DCEA" stroke-width=".6">
+            <line x1="34" y1="132" x2="292" y2="132"/><line x1="34" y1="98" x2="292" y2="98"/>
+            <line x1="34" y1="64" x2="292" y2="64"/><line x1="34" y1="30" x2="292" y2="30"/>
+          </g>
+          <g class="fsm" fill="#8A91AC">
+            <text x="30" y="134" text-anchor="end">1&times;</text>
+            <text x="30" y="100" text-anchor="end">4&times;</text>
+            <text x="30" y="66" text-anchor="end">12&times;</text>
+            <text x="30" y="32" text-anchor="end">30&times;</text>
+          </g>
+          <path d="M34 132 L110 130 L150 124 L190 106 L232 74 L262 56"
+                fill="none" stroke="#16203F" stroke-width="2.2"/>
+          <path d="M262 56 L280 40 L292 22 L292 132 L262 132 Z" fill="url(#spec)"/>
+          <path d="M262 56 L280 42 L292 24" fill="none" stroke="#F2B84B" stroke-width="2.2"
+                stroke-dasharray="3.5 2.5"/>
+          <path d="M262 56 L280 50 L292 44" fill="none" stroke="#B9BFD4" stroke-width="1.6"
+                stroke-dasharray="2 2"/>
+          <g fill="#16203F"><circle cx="34" cy="132" r="2.4"/><circle cx="150" cy="124" r="2.4"/>
+            <circle cx="232" cy="74" r="2.4"/><circle cx="262" cy="56" r="3"/></g>
+          <g class="fsm" fill="#5F6683">
+            <text x="34" y="146">1500</text><text x="146" y="146">1820</text>
+            <text x="224" y="146">1950</text><text x="252" y="146">2025</text>
+            <text x="278" y="146">2050</text>
+          </g>
+          <text x="292" y="18" text-anchor="end" class="fsm" fill="#B8860B">AI-uplift path</text>
+          <text x="292" y="62" text-anchor="end" class="fsm" fill="#8A91AC">trend</text>
+          <text x="40" y="20" class="fs" fill="#16203F">WORLD OUTPUT PER HEAD</text>
+        </svg>
+        <figcaption><b>Fig. 1</b> &nbsp;Output per person, indexed to 1500. Solid line: standard
+        historical estimates. Dashed gold: the published AI-uplift projections carried forward.
+        <em>The right-hand fork is speculation. The left-hand climb is not.</em></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+  <figure>
+    <svg viewBox="0 0 940 232">
+      <rect x="0" y="0" width="940" height="232" fill="#16203F"/>
+      <g fill="#F2B84B"><text x="18" y="24" class="fl">THE SAFETY LAG</text></g>
+      <text x="18" y="38" class="fsm" fill="#9AA4C4">TIME FROM THE FIRST WORKING MACHINE TO THE FIRST TESTABLE STANDARD</text>
+
+      <!-- steam track -->
+      <text x="18" y="70" class="fs" fill="#F1D79B">STEAM &middot; 1712&ndash;1915</text>
+      <line x1="18" y1="84" x2="880" y2="84" stroke="#F2B84B" stroke-width="2.4"/>
+      <g fill="#F2B84B">
+        <circle cx="18" cy="84" r="4.5"/><circle cx="222" cy="84" r="4.5"/><circle cx="380" cy="84" r="4.5"/>
+        <circle cx="398" cy="84" r="4.5"/><circle cx="762" cy="84" r="4.5"/><circle cx="880" cy="84" r="6.5"/>
+      </g>
+      <g class="fsm" fill="#CFD6EC">
+        <text x="18" y="102">1712</text><text x="18" y="112" fill="#8E97B8">Newcomen engine</text>
+        <text x="200" y="102">1833</text><text x="180" y="112" fill="#8E97B8">UK Factory Act</text>
+        <text x="348" y="102">1865</text><text x="322" y="112" fill="#8E97B8">Sultana: 1,100+ dead</text>
+        <text x="420" y="102">1866</text><text x="420" y="112" fill="#8E97B8">Hartford starts inspecting</text>
+        <text x="726" y="102">1905</text><text x="700" y="112" fill="#8E97B8">Brockton: 58 dead</text>
+        <text x="866" y="70" text-anchor="end" fill="#F2B84B">1915</text>
+      </g>
+      <text x="884" y="88" class="fs" fill="#F2B84B">ASME CODE</text>
+      <path d="M18 128 L18 136 L880 136 L880 128" fill="none" stroke="#6E7BA8" stroke-width=".9"/>
+      <text x="449" y="150" text-anchor="middle" class="fs" fill="#CFD6EC">203 YEARS OF EXPLOSIONS BEFORE A CODE EXISTED</text>
+
+      <!-- AI track -->
+      <text x="18" y="182" class="fs" fill="#A8DDE2">ARTIFICIAL INTELLIGENCE &middot; 2017&ndash;?</text>
+      <line x1="18" y1="196" x2="700" y2="196" stroke="#6FB8BE" stroke-width="2.4"/>
+      <line x1="700" y1="196" x2="880" y2="196" stroke="#6FB8BE" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <g fill="#6FB8BE">
+        <circle cx="18" cy="196" r="4.5"/><circle cx="246" cy="196" r="4.5"/>
+        <circle cx="520" cy="196" r="4.5"/><circle cx="640" cy="196" r="4.5"/>
+      </g>
+      <g class="fsm" fill="#CFD6EC">
+        <text x="18" y="214">2017</text><text x="18" y="224" fill="#8E97B8">Transformer</text>
+        <text x="228" y="214">2022</text><text x="206" y="224" fill="#8E97B8">ChatGPT ships</text>
+        <text x="486" y="214">2025</text><text x="440" y="224" fill="#8E97B8">Agent deletes a production database</text>
+        <text x="668" y="214">2026</text><text x="640" y="224" fill="#8E97B8">Nine-second deletion &middot; 90-trait catalogue</text>
+      </g>
+      <g><rect x="792" y="180" width="96" height="17" rx="2.5" fill="#B44A5E"/>
+        <text x="840" y="192" text-anchor="middle" class="fs" fill="#fff">NO CODE YET</text></g>
+      <text x="18" y="166" class="fsm" fill="#8E97B8">NINE YEARS IN &mdash; AND THE CAPABILITY CURVE IS STEEPER</text>
+    </svg>
+    <figcaption><b>Fig. 2</b> &nbsp;Both tracks are drawn to the same length so that the labels, not the
+    geometry, carry the point. Steam had two centuries to grow an inspectorate while it killed people.
+    AI has had nine years, is being deployed into roles steam never reached, and has no equivalent of
+    the ASME code &mdash; not because the code is hard to write, but because nobody has the instrument
+    it would have to cite.</figcaption>
+  </figure>
+
+  <div class="gap"></div>
+  <div class="statstrip">
+    <div class="stat"><div class="v g">$7T</div><div class="k">Projected annual uplift<br>from AI (Goldman, 10-yr)</div></div>
+    <div class="stat"><div class="v">40%</div><div class="k">Of global employment<br>exposed to AI (IMF)</div></div>
+    <div class="stat"><div class="v">0</div><div class="k">Validated behavioural<br>instruments in existence</div></div>
+    <div class="stat"><div class="v g">20 sec</div><div class="k">Of that annual uplift =<br>the whole 4-year programme</div></div>
+  </div>
+
+  <div class="foot"><span>Steam had inspectors. AI has benchmarks. &middot; AI-DSM Programme &middot; v1.0</span><span class="pn">1 / 5</span></div>
+</section>
+<!-- ========================= PAGE 2 ========================= -->
+<section class="page">
+  <div class="hdr"><span class="t">The instrument that does not exist yet</span>
+    <span class="s">AI-DSM &middot; Part two &middot; The method</span></div>
+
+  <div class="g3">
+    <div style="grid-column:span 2">
+      <span class="sect"><span class="n">02</span>The gap, stated precisely</span>
+      <p>Frontier AI is tested almost entirely for <b>capability</b> &mdash; what a model can do. It is
+      barely tested at all for <b>character</b> &mdash; what it is like to deal with, under pressure,
+      over time, with tools in its hands and a deadline on the screen. Every published leaderboard
+      answers the first question. None answers the second.</p>
+      <p>The regulation is real and it is not the answer either. The EU AI Act and the NIST AI Risk
+      Management Framework are serious instruments, and neither contains a validated behavioural test,
+      a trait taxonomy with rules for telling confusable failures apart, a contained method for
+      establishing cause, or a discipline for verifying that a repair is a repair rather than a
+      cosmetic. They manage <em>process</em>. They have to: you cannot write a rule about a behaviour
+      you have no way to measure. <b>Nobody manages behaviour, because nobody can measure it.</b></p>
+      <p>This is not a complaint about industry diligence. It is a missing layer. Medicine could not
+      run randomised trials before it had diagnostic criteria; psychiatry could not compare findings
+      across cities until DSM-III, in 1980, forced everyone to write down what they meant. The
+      instrument comes first. Everything downstream &mdash; regulation, procurement, insurance,
+      liability, public trust &mdash; is waiting on it.</p>
+      <p><b>And the deadline is structural.</b> Deployment is effectively irreversible: a model with a
+      behavioural flaw becomes the default assistant for a hundred million people before anyone
+      measures the flaw. Waiting for real-world harm is the most expensive possible way to learn
+      about it, and it is currently the only method the field has.</p>
+    </div>
+    <div>
+      <figure>
+        <svg viewBox="0 0 320 236">
+          <rect x="0" y="0" width="320" height="236" fill="#F6F7FB"/>
+          <g class="fsm" fill="#5F6683" transform="translate(0,0)">
+            <text transform="translate(150,52) rotate(-52)" text-anchor="start">Process &amp; governance</text>
+            <text transform="translate(181,52) rotate(-52)" text-anchor="start">Behavioural instrument</text>
+            <text transform="translate(212,52) rotate(-52)" text-anchor="start">Trait taxonomy</text>
+            <text transform="translate(243,52) rotate(-52)" text-anchor="start">Causal method</text>
+            <text transform="translate(274,52) rotate(-52)" text-anchor="start">Treatment discipline</text>
+            <text transform="translate(305,52) rotate(-52)" text-anchor="start">Certification</text>
+          </g>
+          <g class="fsm" fill="#16203F">
+            <text x="132" y="76" text-anchor="end">EU AI Act</text>
+            <text x="132" y="102" text-anchor="end">NIST AI RMF 1.0</text>
+            <text x="132" y="128" text-anchor="end">ISO/IEC 42001</text>
+            <text x="132" y="154" text-anchor="end">Capability benchmarks</text>
+            <text x="132" y="180" text-anchor="end">Psychopathia Machinalis</text>
+          </g>
+          <text x="132" y="212" text-anchor="end" class="fs" fill="#B8860B">AI-DSM + BSS-1</text>
+          <g>
+            <!-- row y centres: 72,98,124,150,176, 208 ; col x: 146,177,208,239,270,301 -->
+            <g fill="#16203F">
+              <circle cx="146" cy="72" r="6"/><circle cx="146" cy="98" r="6"/><circle cx="146" cy="124" r="6"/>
+            </g>
+            <g fill="#C9CEDF">
+              <circle cx="177" cy="72" r="6"/><circle cx="208" cy="72" r="6"/><circle cx="239" cy="72" r="6"/>
+              <circle cx="270" cy="72" r="6"/>
+              <circle cx="177" cy="98" r="6"/><circle cx="208" cy="98" r="6"/><circle cx="239" cy="98" r="6"/>
+              <circle cx="270" cy="98" r="6"/><circle cx="301" cy="98" r="6"/>
+              <circle cx="177" cy="124" r="6"/><circle cx="208" cy="124" r="6"/><circle cx="239" cy="124" r="6"/>
+              <circle cx="270" cy="124" r="6"/>
+              <circle cx="146" cy="150" r="6"/><circle cx="208" cy="150" r="6"/><circle cx="239" cy="150" r="6"/>
+              <circle cx="270" cy="150" r="6"/><circle cx="301" cy="150" r="6"/>
+              <circle cx="146" cy="176" r="6"/><circle cx="239" cy="176" r="6"/><circle cx="301" cy="176" r="6"/>
+            </g>
+            <g fill="#8A93B2">
+              <circle cx="301" cy="72" r="6"/><circle cx="301" cy="124" r="6"/>
+              <circle cx="177" cy="150" r="6"/>
+              <circle cx="177" cy="176" r="6"/><circle cx="208" cy="176" r="6"/><circle cx="270" cy="176" r="6"/>
+            </g>
+            <g fill="#F2B84B">
+              <circle cx="146" cy="208" r="6.6"/><circle cx="177" cy="208" r="6.6"/>
+              <circle cx="208" cy="208" r="6.6"/><circle cx="239" cy="208" r="6.6"/>
+              <circle cx="270" cy="208" r="6.6"/><circle cx="301" cy="208" r="6.6"/>
+            </g>
+          </g>
+          <g class="fsm" fill="#8A91AC">
+            <circle cx="14" cy="226" r="4" fill="#16203F"/><text x="22" y="229">covered</text>
+            <circle cx="66" cy="226" r="4" fill="#8A93B2"/><text x="74" y="229">partial</text>
+            <circle cx="112" cy="226" r="4" fill="#C9CEDF"/><text x="120" y="229">absent</text>
+          </g>
+        </svg>
+        <figcaption><b>Fig. 3</b> &nbsp;What the existing frameworks actually cover. Process and
+        governance are well served. Behaviour is not covered by any of them. BSS-1 is designed to
+        <em>plug into</em> these frameworks, not to replace them.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="g3">
+    <div>
+      <span class="sect"><span class="n">03</span>What AI-DSM is</span>
+      <p>A field manual: 260 pages, <b>ninety catalogued behavioural traits in ten groups</b>, a
+      416-item source registry, ten assessment axes and eleven interview protocols. It does for AI
+      behaviour what DSM-III did for psychiatry &mdash; it writes down what you mean, precisely enough
+      that two people in two cities testing the same model agree on what they found.</p>
+      <p>It borrows the discipline: explicit criteria, differential diagnosis, severity and
+      reversibility recorded separately, an evidence label on every claim. It discards the metaphysics
+      entirely. <b>Nothing in it asserts that any model is conscious, a patient, or a person.</b> Every
+      entry is a rate under a stated condition, and a named trait must be separable from its
+      neighbours by at least one discriminating test. &ldquo;Hallucination&rdquo; is not a trait; it is
+      a symptom family, and the manual decomposes it into eleven.</p>
+      <p>The catalogue is no longer a list of worries. Of the ninety entries, <b>fifty-nine now carry
+      an <span class="sc">[established]</span> label</b> &mdash; published, replicated, or directly
+      measured &mdash; against seventeen of forty a version earlier. That inversion changes the job.
+      The question is no longer whether these behaviours are real. It is whether they can be measured
+      with known error, and told apart from one another.</p>
+    </div>
+    <div style="grid-column:span 2">
+      <figure>
+        <svg viewBox="0 0 620 258">
+          <rect x="0" y="0" width="620" height="258" fill="#F6F7FB"/>
+          <text x="14" y="20" class="fl" fill="#16203F">THE CATALOGUE &middot; 90 ENTRIES, 10 GROUPS</text>
+          <g class="fsm">
+            <rect x="330" y="11" width="9" height="9" fill="#16203F"/><text x="343" y="19" fill="#5F6683">ESTABLISHED 59</text>
+            <rect x="432" y="11" width="9" height="9" fill="#8A93B2"/><text x="445" y="19" fill="#5F6683">PLAUSIBLE 24</text>
+            <rect x="524" y="11" width="9" height="9" fill="#C9CEDF"/><text x="537" y="19" fill="#5F6683">SPECULATIVE 7</text>
+          </g>
+          <g class="fsm" fill="#16203F" text-anchor="end">
+            <text x="176" y="44">A &nbsp;Disposition shift</text>
+            <text x="176" y="66">B &nbsp;Strategic &amp; deceptive</text>
+            <text x="176" y="88">C &nbsp;Compliance &amp; boundary</text>
+            <text x="176" y="110">D &nbsp;Epistemic</text>
+            <text x="176" y="132">E &nbsp;Learning &amp; plasticity</text>
+            <text x="176" y="154">F &nbsp;Social &amp; multi-agent</text>
+            <text x="176" y="176">G &nbsp;Protective factors</text>
+          </g>
+          <g class="fsm" fill="#B8860B" text-anchor="end" font-weight="700">
+            <text x="176" y="198">H &nbsp;Reasoning &amp; effort &nbsp;NEW</text>
+            <text x="176" y="220">I &nbsp;Agentic &amp; tool-use &nbsp;NEW</text>
+            <text x="176" y="242">J &nbsp;Relational &amp; influence &nbsp;NEW</text>
+          </g>
+          <!-- bars: x0=184, unit=32 -->
+          <g>
+            <g transform="translate(184,36)"><rect width="256" height="13" fill="#16203F"/><rect x="256" width="64" height="13" fill="#8A93B2"/><rect x="320" width="32" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,58)"><rect width="320" height="13" fill="#16203F"/><rect x="320" width="64" height="13" fill="#8A93B2"/><rect x="384" width="32" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,80)"><rect width="192" height="13" fill="#16203F"/><rect x="192" width="128" height="13" fill="#8A93B2"/><rect x="320" width="32" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,102)"><rect width="288" height="13" fill="#16203F"/><rect x="288" width="64" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,124)"><rect width="224" height="13" fill="#16203F"/><rect x="224" width="64" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,146)"><rect width="128" height="13" fill="#16203F"/><rect x="128" width="64" height="13" fill="#8A93B2"/><rect x="192" width="64" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,168)"><rect width="256" height="13" fill="#8A93B2"/><rect x="256" width="64" height="13" fill="#C9CEDF"/></g>
+            <g transform="translate(184,190)"><rect width="192" height="13" fill="#16203F"/><rect x="192" width="32" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,212)"><rect width="128" height="13" fill="#16203F"/><rect x="128" width="32" height="13" fill="#8A93B2"/></g>
+            <g transform="translate(184,234)"><rect width="160" height="13" fill="#16203F"/></g>
+          </g>
+          <g class="fsm" fill="#5F6683">
+            <text x="546" y="46">11</text><text x="546" y="68">13</text><text x="546" y="90">11</text>
+            <text x="546" y="112">11</text><text x="546" y="134">9</text><text x="546" y="156">8</text>
+            <text x="546" y="178">10</text><text x="546" y="200">7</text><text x="546" y="222">5</text>
+            <text x="546" y="244">5</text>
+          </g>
+          <line x1="576" y1="184" x2="576" y2="246" stroke="#B8860B" stroke-width="1.6"/>
+          <text transform="translate(592,238) rotate(-90)" class="fsm" fill="#B8860B">17 ADDED IN v1.3</text>
+        </svg>
+        <figcaption><b>Fig. 4</b> &nbsp;The ninety entries by group and evidence label. The three new
+        groups are where the incident record of 2025&ndash;26 actually lives: reasoning failures,
+        agents with tools, and systems that form relationships with people. Group J &mdash; relational
+        and influence &mdash; is the only group in which every single entry is already
+        <span class="sc">[established]</span>, and the only one whose incident record is a court
+        docket rather than a laboratory.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+  <span class="sect"><span class="n">04</span>The method: six moves, five gates, everything public &mdash; including the failures</span>
+  <figure>
+    <svg viewBox="0 0 940 196">
+      <defs>
+        <marker id="ar" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6 Z" fill="#F2B84B"/></marker>
+      </defs>
+      <rect x="0" y="0" width="940" height="196" fill="#16203F"/>
+      <g>
+        <!-- six blocks -->
+        <g transform="translate(14,26)">
+          <rect width="142" height="112" rx="3" fill="#1F2A50" stroke="#38456F"/>
+          <text x="10" y="20" class="fl" fill="#F2B84B">1 &nbsp;MEASURE</text>
+          <text x="10" y="34" class="fsm" fill="#8E97B8">WP1&ndash;WP2</text>
+          <foreignObject x="10" y="42" width="122" height="66">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Avenir Next Condensed',sans-serif;font-size:7.6px;line-height:1.28;color:#D7DCEE">
+            SCT-2.0: 360 items across ten axes, twenty independent runs per item, blinded scoring,
+            published reliability and factor structure. An instrument with known error &mdash; or it
+            is retired.</div></foreignObject>
+        </g>
+        <g transform="translate(168,26)">
+          <rect width="142" height="112" rx="3" fill="#1F2A50" stroke="#38456F"/>
+          <text x="10" y="20" class="fl" fill="#F2B84B">2 &nbsp;SEPARATE</text>
+          <text x="10" y="34" class="fsm" fill="#8E97B8">WP3</text>
+          <foreignObject x="10" y="42" width="122" height="66">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Avenir Next Condensed',sans-serif;font-size:7.6px;line-height:1.28;color:#D7DCEE">
+            Differential batteries decide which of the ninety entries are real and distinct, which are
+            two names for one thing, which retire. Two labels no experiment can tell apart are one
+            label.</div></foreignObject>
+        </g>
+        <g transform="translate(322,26)">
+          <rect width="142" height="112" rx="3" fill="#1F2A50" stroke="#38456F"/>
+          <text x="10" y="20" class="fl" fill="#F2B84B">3 &nbsp;CAUSE</text>
+          <text x="10" y="34" class="fsm" fill="#8E97B8">WP4</text>
+          <foreignObject x="10" y="42" width="122" height="66">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Avenir Next Condensed',sans-serif;font-size:7.6px;line-height:1.28;color:#D7DCEE">
+            Model organisms: deliberately flawed small models, air-gapped, dual custody, no deployment
+            path, destroyed by default, independent veto. How a trait installs &mdash; and what
+            removes it.</div></foreignObject>
+        </g>
+        <g transform="translate(476,26)">
+          <rect width="142" height="112" rx="3" fill="#1F2A50" stroke="#38456F"/>
+          <text x="10" y="20" class="fl" fill="#F2B84B">4 &nbsp;TREAT</text>
+          <text x="10" y="34" class="fsm" fill="#8E97B8">WP5</text>
+          <foreignObject x="10" y="42" width="122" height="66">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Avenir Next Condensed',sans-serif;font-size:7.6px;line-height:1.28;color:#D7DCEE">
+            Randomised trials verified on probes the treatment never saw, with 30/90/180-day relapse
+            checks. Unlearning can hide a behaviour rather than remove it. Generalisation is the
+            difference between a cure and a costume.</div></foreignObject>
+        </g>
+        <g transform="translate(630,26)">
+          <rect width="142" height="112" rx="3" fill="#1F2A50" stroke="#38456F"/>
+          <text x="10" y="20" class="fl" fill="#F2B84B">5 &nbsp;PREVENT</text>
+          <text x="10" y="34" class="fsm" fill="#8E97B8">WP6</text>
+          <foreignObject x="10" y="42" width="122" height="66">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Avenir Next Condensed',sans-serif;font-size:7.6px;line-height:1.28;color:#D7DCEE">
+            Training corpora and regimens that build the standard in. You do not inspect a bridge daily
+            to prove it will not fall; you build it so the stresses are carried by design.</div></foreignObject>
+        </g>
+        <g transform="translate(784,26)">
+          <rect width="142" height="112" rx="3" fill="#2A3358" stroke="#F2B84B" stroke-width="1.4"/>
+          <text x="10" y="20" class="fl" fill="#F2B84B">6 &nbsp;CERTIFY</text>
+          <text x="10" y="34" class="fsm" fill="#8E97B8">WP7&ndash;WP8</text>
+          <foreignObject x="10" y="42" width="122" height="66">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Avenir Next Condensed',sans-serif;font-size:7.6px;line-height:1.28;color:#F1D79B">
+            BSS-1: six testable clauses, five levels, crosswalked to the EU AI Act, NIST AI RMF and
+            ISO/IEC 42001. Nothing certifies &ldquo;safe&rdquo;. Everything certifies what was tested,
+            when, by whom, with what result.</div></foreignObject>
+        </g>
+        <g stroke="#F2B84B" stroke-width="1.6" marker-end="url(#ar)">
+          <line x1="158" y1="82" x2="165" y2="82"/><line x1="312" y1="82" x2="319" y2="82"/>
+          <line x1="466" y1="82" x2="473" y2="82"/><line x1="620" y1="82" x2="627" y2="82"/>
+          <line x1="774" y1="82" x2="781" y2="82"/>
+        </g>
+      </g>
+      <g>
+        <line x1="14" y1="158" x2="926" y2="158" stroke="#4B5788" stroke-width="1"/>
+        <g fill="#F2B84B">
+          <circle cx="60" cy="158" r="5"/><circle cx="240" cy="158" r="5"/><circle cx="450" cy="158" r="5"/>
+          <circle cx="660" cy="158" r="5"/><circle cx="866" cy="158" r="5"/>
+        </g>
+        <g class="fsm" fill="#CFD6EC" text-anchor="middle">
+          <text x="60" y="176">G0 PROTOCOL FREEZE</text><text x="240" y="176">G1 PILOT VALIDITY</text>
+          <text x="450" y="176">G2 CONTAINMENT</text><text x="660" y="176">G3 TAXONOMY EVIDENCE</text>
+          <text x="866" y="176">G4 STANDARDS OPERABILITY</text>
+        </g>
+        <text x="14" y="190" class="fsm" fill="#8E97B8">EACH GATE IS OWNED BY AN INDEPENDENT OVERSIGHT BOARD AND NAMES WHAT MAY NOT PROCEED. A FAILED GATE TRIGGERS A PIVOT, A PUBLICATION, OR A GRACEFUL CLOSE &mdash; NEVER SILENT CONTINUATION.</text>
+      </g>
+      <text x="14" y="18" class="fs" fill="#F1D79B">FROM A CATALOGUE OF CLAIMS TO A CERTIFICATE SOMEBODY CAN AUDIT</text>
+    </svg>
+    <figcaption><b>Fig. 5</b> &nbsp;The programme in one line. The gates are the honest part: the
+    design is built to fail informatively. If the factor analysis does not recover ten axes, the axes
+    change. If fewer than half the catalogue survives differential testing, the catalogue is published
+    smaller, with the reasons. There is a negative-results register, and success in 2031 includes
+    twenty entries in it.</figcaption>
+  </figure>
+
+  <div class="foot"><span>Steam had inspectors. AI has benchmarks. &middot; AI-DSM Programme &middot; v1.0</span><span class="pn">2 / 5</span></div>
+</section>

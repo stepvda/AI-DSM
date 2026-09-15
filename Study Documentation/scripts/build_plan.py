@@ -246,7 +246,8 @@ LINE_STATUS = {
         "Ethics review inside it is a PLACEHOLDER, not a price"),
     "Model inference & compute (API + cluster share)": ("Placeholder inside an envelope",
         "One framework agreement with a frontier vendor and one GPU-hour quote",
-        "11% of the Core total; ×0.5 to ×2 moves the total by −5.7% to +11.4%"),
+        "11% of the Core total; ×0.5 to ×2 moves the total by −5.7% to "
+        "+11.4% before contingency, rather more after it"),
     "Annotation & scoring labour (incl. rater teams)": ("Modelled",
         "A rater pay scale and a measured minutes-per-item rate from the pilot",
         "Scales with the WP3 scope decision (6.9)"),
@@ -272,7 +273,8 @@ LINE_STATUS = {
         "A venue quote and a seat-cost model", "Low sensitivity"),
     "Contingency (5 / 10 / 12 %)": ("Derived",
         "Nothing — it is a percentage of the lines above",
-        "Moves with every line above it"),
+        "Moves with every line above it; the label rounds, and 5.2 gives the "
+        "percentages actually applied"),
 }
 
 # Multiplier bands applied in 6.8 when the contributed assumption fails.  Stated
@@ -398,6 +400,40 @@ COMPUTE_WP3_BATTERIES = sum(v for n, _a, v in COMPUTE_BLOCKS
                             if n.startswith("WP3 differential"))
 COMPUTE_RESERVE = 0.10
 
+# --------------------------------------------------------------------------- annotation model
+# v1.1 addition.  The annotation line was the one cost line in this plan with no
+# stated arithmetic behind it, which 1.2 says a "Modelled" line must have.  These
+# are the assumptions Annex C.3 already published; the arithmetic that turns them
+# into the euro figure is now written out, and it shows that the line funds human
+# scoring of a sample rather than of the whole volume.  Saying which is the point.
+RATE_ANNOTATION = (28, 45)              # €/h, the fair-work band in 5.1
+MINUTES_PER_ITEM = {"lean": 2.5, "core": 2.5, "full": 3.0}
+ADJUDICATION_SHARE = 0.20               # second-rater adjudication sample
+SCORINGS_PER_ITEM = 2 + ADJUDICATION_SHARE
+# Scored generations each scenario supports; Core is the Annex C.1 model with its
+# reserve, Lean and Full are the planning approximations quoted in 5.2.
+GENERATION_VOLUME = {
+    "lean": 200000,
+    "core": COMPUTE_TOTAL * (1 + COMPUTE_RESERVE),
+    "full": 1850000,
+}
+
+
+def _annotation_rate():
+    return sum(RATE_ANNOTATION) / 2
+
+
+def _annotation_hours(key):
+    return _cost("Annotation & scoring", key) / _annotation_rate()
+
+
+def _annotation_scorings(key):
+    return _annotation_hours(key) * 60 / MINUTES_PER_ITEM[key]
+
+
+def _annotation_items(key):
+    return _annotation_scorings(key) / SCORINGS_PER_ITEM
+
 
 # --------------------------------------------------------------------------- helpers
 def _cost(cat_prefix, scenario_key):
@@ -407,6 +443,29 @@ def _cost(cat_prefix, scenario_key):
         if cat.startswith(cat_prefix):
             return (lo, basic, hi)[idx]
     raise KeyError(cat_prefix)
+
+
+TRAINING_SCHOOL_EDITION = 35000   # task 9.3's stated cost per edition
+
+
+def _school(scenario_key):
+    """Training-school editions the cost line actually funds.  v1.0's resource
+    model said 0 / 1 / 2 while the lines carry €0 / €70,000 / €180,000 against a
+    stated €35,000 an edition, which is 0 / 2 / 5."""
+    return round(_cost("Training school", scenario_key) / TRAINING_SCHOOL_EDITION)
+
+
+def _contingency_pct(scenario_key):
+    """Contingency as a percentage of the lines it sits on.  The cost model
+    labels the line '5 / 10 / 12 %'; these are the percentages it applies."""
+    c = _cost("Contingency", scenario_key)
+    return 100 * c / (dm.SCENARIO_TOTALS[scenario_key]["TOTAL"] - c)
+
+
+def _headcount(scenario_key, year_index, threshold=0.5):
+    """Roles carried at `threshold` FTE or more in a given year."""
+    _heads, rows = STAFFING[scenario_key]
+    return sum(1 for _label, vals in rows if vals[year_index] >= threshold)
 
 
 def _personnel_total(scenario_key):
@@ -852,9 +911,11 @@ def sensitivity_table(b):
          f"−{100 * (inf / 2) / core:.1f}% to +{100 * inf / core:.1f}%",
          "Annex C"],
         ["WP3 extends differential batteries to all ninety entries",
-         f"the WP3 share of the inference and annotation lines "
-         f"({100 * COMPUTE_WP3 / COMPUTE_TOTAL:.0f}% of €{inf + ann:,.0f})",
-         f"+€{round(ext, -4):,.0f} (pro rata, a planning estimate)",
+         f"the differential-battery block of the inference and annotation "
+         f"lines ({100 * COMPUTE_WP3_BATTERIES / COMPUTE_TOTAL:.0f}% of "
+         f"€{inf + ann:,.0f}); the prevalence atlas and the discovery "
+         f"allowance do not scale with the catalogue",
+         f"+€{round(ext, -3):,.0f} (pro rata, a planning estimate)",
          f"+{100 * ext / core:.1f}%", "6.9"],
         ["The agentic containment tier (task 4.7) is priced",
          f"€{cont:,.0f} containment line ({100 * cont / core:.0f}%)",
@@ -873,6 +934,14 @@ def sensitivity_table(b):
     b.table(["If this is wrong", "The line it moves", "Movement",
              "Effect on the Core total", "Where"],
             rows, widths=[4.4, 4.4, 3.4, 3.2, 1.6], size=7.0)
+    b.p("Every movement in this table is stated before contingency. "
+        "Contingency is a percentage of the lines beneath it (5.2), so a line "
+        "that moves carries the contingency on it as well: the Core figures "
+        f"above understate their effect on the published total by about "
+        f"{_contingency_pct('core'):.0f} per cent of themselves. The "
+        "understatement is small against the ranking and the ranking is what "
+        "the table is for, but a reviewer recomputing a cell should know which "
+        "convention it uses.", size=8.2, italic=True)
     b.p("The ranking is the point. Compute is the line a reviewer questions "
         "first and it is not the line that governs the programme: it is "
         f"{100 * inf / core:.0f} per cent of the Core total and it would have "
@@ -910,17 +979,26 @@ def resource_table(b):
              ["Differential batteries funded",
               "priority set only, single family",
               f"{dm.WP3_PRIORITY_COUNT} entries; "
-              f"{PAIRS_TOUCHING_PRIORITY} named pairs touched",
+              f"{PAIRS_TOUCHING_PRIORITY} of the {NAMED_PAIRS} named pairs "
+              f"touched, reaching {dm.TRAITS_REACHED_COUNT} entries",
               f"{dm.WP3_PRIORITY_COUNT} entries across three families"],
-             ["Annotation hours purchased", "≈ 1,300 h", "≈ 6,000 h",
-              "≈ 14,000 h"],
+             ["Annotation hours purchased (Annex C.3)"]
+             + [f"≈ {round(_annotation_hours(k), -2):,.0f} h"
+                for k in dm.SCENARIO_KEYS],
              ["Containment facility", "Shared academic secure lab",
               "Dedicated air-gapped node + agentic sandbox (4.7)",
               "Hardened facility with custody vault"],
              ["Partner labs", "1 (host)", "2", "3 + interpretability partner"],
-             ["Training school editions", "0", "1", "2"],
-             ["Regulatory sandbox pilots", "0", "1", "2"],
-             ["Contingency", "5%", "10%", "12%"]],
+             ["Training school editions (at €35k each, task 9.3)"]
+             + [("0" if _school(k) == 0 else
+                 f"{_school(k)} (€{_cost('Training school', k):,.0f})")
+                for k in dm.SCENARIO_KEYS],
+             ["Regulatory sandbox pilots (task 7.6, D27)", "0",
+              "2 — the two authorities named in 2.3 and in the milestone",
+              "2, plus one voluntary vendor certification"],
+             ["Contingency, as a percentage of the lines above"]
+             + [f"{_contingency_pct(k):.1f}% (€{_cost('Contingency', k):,.0f})"
+                for k in dm.SCENARIO_KEYS]],
             widths=[5.0, 3.4, 4.4, 4.2], size=7.4)
     b.p("The instrument is axis-level and stays that way: SCT-2.0 measures ten "
         "axis constructs with a 360-item bank, and ninety catalogue entries do "
@@ -935,6 +1013,21 @@ def resource_table(b):
         "Core and Full, because v1.0 applied that rule only to Lean and "
         "silently dropped operations and support from the other two (OI-13).",
         size=8.2, italic=True)
+    b.p("Three rows are corrected in v1.1 and the corrections are worth naming, "
+        "because each was a place where this table disagreed with the rest of "
+        "the plan. The training-school row read 0 / 1 / 2 editions against cost "
+        f"lines of €0, €{_cost('Training school', 'core'):,.0f} and "
+        f"€{_cost('Training school', 'full'):,.0f} at task 9.3's stated "
+        f"€{TRAINING_SCHOOL_EDITION:,} an edition; the row now says what "
+        "the money buys. The regulatory-pilot row said one pilot in Core while "
+        "2.3, task 7.6, D27 and the certification milestone all say two; two is "
+        "correct and the cost of the discrepancy was that the Core scenario "
+        "appeared to fund less than its own success criteria require. And the "
+        "contingency row now carries the percentages the cost lines actually "
+        "apply rather than the rounded label the shared cost model uses: the "
+        f"Core line is {_contingency_pct('core'):.1f} per cent of the lines "
+        "beneath it, not ten. Section 6.7 invites the reader to recompute these "
+        "numbers, so they have to be recomputable.", size=8.2, italic=True)
 
 
 def _whole_percent_shares(values, total):
@@ -1147,17 +1240,44 @@ def open_items_table(b):
               "The programme proposes to validate a catalogue its PI wrote; "
               "the register and the independent-analysis rule in 11.2 are "
               "proposed, not adopted", "Governance board", "Before G0", "Open"],
-             ["OI-8", "The 44 deferred catalogue entries are named by rule, "
-              "not yet published as a list",
+             ["OI-8", f"The {dm.WP3_DEFERRED_COUNT} deferred catalogue "
+              "entries are named by rule, not yet published as a list",
               "The rule is in the shared data model; the list has to appear in "
-              "the pre-registration so that ‘untested’ is auditable",
+              "the pre-registration so that ‘untested’ is auditable, "
+              f"together with the {len(dm.TRAITS_UNREACHED)} entries of OI-15",
               "Trait team", "At pre-registration", "Open"],
              ["OI-9", "Differential work is scoped by entry count, not by pair "
               "count",
-              f"The priority set touches {PAIRS_TOUCHING_PRIORITY} named "
-              "confusable pairs; the cost argument in the shared model rests on "
-              f"{dm.WP3_PRIORITY_COUNT} entries against 40 (6.9)",
+              f"The priority set touches {PAIRS_TOUCHING_PRIORITY} of the "
+              f"{NAMED_PAIRS} named confusable pairs but has both ends inside "
+              f"only {PAIRS_INSIDE_PRIORITY} of them; the cost argument in the "
+              f"shared model rests on {dm.WP3_PRIORITY_COUNT} entries against "
+              "40 (6.9)",
               "PI + trait team", "Before G0", "Recommended change"],
+             ["OI-14", "Four critical-path links carry negative float",
+              "The successors are scheduled to start before their predecessors "
+              "end (4.2). Either the partial outputs they start on are "
+              "specified, or the dates move; this edition records the overlap "
+              "rather than moving a date it cannot defend",
+              "PI + WP leads", "At the detailed schedule build", "Open"],
+             ["OI-15", f"{len(dm.TRAITS_UNREACHED)} established entries are "
+              "reached by no funded differential battery",
+              "Every confusable pair the manual names for "
+              + ", ".join(dm.TRAITS_UNREACHED) + " has both arms outside the "
+              "priority set (2.3, 6.9). They are reported as untested and are "
+              "the first candidates for a scope increase above Core",
+              "Trait team", "At pre-registration", "Open"],
+             ["OI-16", "The contingency line is labelled with percentages it "
+              "does not apply",
+              "The shared cost model labels the line ‘5 / 10 / 12 %’ and "
+              "carries "
+              + ", ".join(f"{_contingency_pct(k):.1f}%"
+                          for k in dm.SCENARIO_KEYS)
+              + " of the lines beneath it (6.2). Either the label or the "
+              "amounts should move, and only the owner of the shared model can "
+              "move the amounts",
+              "Owner of the shared cost model",
+              "Next revision of the shared model", "Recommended change"],
              ["OI-10", "v1.0 compute assumption was internally inconsistent",
               "It stated 720,000 item-presentations where 360 × 20 "
               "× 10 is 72,000; Annex C restates the model from the "
@@ -1616,7 +1736,14 @@ def build(pagemap):
     resource_table(b)
     b.h2("5.3 Staffing plan (FTE by year, Core scenario)")
     staffing_table(b, *STAFFING["core"])
-    b.p("Peak headcount is seven persons in year 1 and nine in years 2–3. "
+    b.p(f"{_headcount('core', 0)} roles are carried at half-time or more in "
+        f"year 1 and {max(_headcount('core', i) for i in range(4))} at the "
+        "peak in years 2–3. That is a count of roles under a stated rule, "
+        "not a headcount: the postdoctoral line at 2.0 FTE may be two people or "
+        "one person for twice as long, and the engineering line at 1.5 FTE is "
+        "not one person either. The rule is given because v1.0 printed ‘seven "
+        "persons in year 1’ with no rule behind it and no way to derive it "
+        "from the table above. "
         "The Lean scenario compresses to one postdoctoral researcher, one "
         "doctoral researcher and fractional support; the Full scenario expands "
         f"to {peak_fte_excl_pi('full'):.1f} FTE at peak with a "
@@ -1703,40 +1830,62 @@ def build(pagemap):
     b.p("The weakest point in that argument is the unit of work, and a "
         "sceptical reviewer will find it. A differential battery discriminates "
         "one entry from a named neighbour, so the unit is the pair, not the "
-        "entry. The arithmetic, counted from the differential sections of the "
-        f"manual itself: v1.3 names {NAMED_PAIRS} distinct confusable pairs "
-        f"across {dm.TRAIT_COUNT} entries — a median of "
-        "three per entry and never more than six "
-        f"— against the {PAIRS_ALL_POSSIBLE:,} pairs a complete pairwise "
-        "design would imply. That bounding is the reason the work does not "
-        f"explode. But of those {NAMED_PAIRS} pairs, "
-        f"{PAIRS_TOUCHING_PRIORITY} touch the priority set and "
-        f"{PAIRS_INSIDE_PRIORITY} have both ends inside it, where a closed "
-        f"forty-entry catalogue names about {PAIRS_INSIDE_FORTY} internal "
-        "pairs. On entries the funded scope grew from 40 to "
-        f"{dm.WP3_PRIORITY_COUNT}; on pairs it grew rather more, and the cost "
-        "model's argument rests on the first number.")
-    b.p("Two things follow. The work is not as far outside the v1.0 envelope "
-        f"as the pair count alone suggests, because {PAIRS_TOUCHING_PRIORITY - PAIRS_INSIDE_PRIORITY} "
-        "of the touching pairs have their other end among the established "
-        "entries already covered by the axis-level instrument, so only one arm "
-        "of each of those batteries is new probe development. And the gap that "
-        "remains is real, is declared as open item OI-9, and is a candidate for "
-        "the first re-scoping at G3 rather than something this plan absorbs.")
+        "entry. The counting rule is stated so that the arithmetic is "
+        "checkable rather than merely plausible: every T-code named in the "
+        "‘Do not confuse it with (differential)’ section of a Chapter 6 "
+        "entry is taken as one confusable pair, pairs are de-duplicated as "
+        "unordered, and the resulting list is checked into the shared data "
+        "model that generates this plan and the Study Proposal, so any row can "
+        f"be verified against the manual. On that rule v1.3 names {NAMED_PAIRS} "
+        f"distinct pairs across {dm.TRAIT_COUNT} entries — a median of "
+        f"{CONFUSIONS_MEDIAN:.0f} per entry, a minimum of {CONFUSIONS_MIN} and "
+        f"a maximum of {CONFUSIONS_MAX} — against the "
+        f"{PAIRS_ALL_POSSIBLE:,} pairs a complete pairwise design would imply. "
+        "That bounding is the reason the work does not explode.")
+    b.p(f"But of those {NAMED_PAIRS} pairs, {PAIRS_TOUCHING_PRIORITY} touch the "
+        f"priority set and only {PAIRS_INSIDE_PRIORITY} have both ends inside "
+        f"it, where a closed forty-entry catalogue names {PAIRS_INSIDE_FORTY} "
+        "internal pairs. On entries the funded scope grew from 40 to "
+        f"{dm.WP3_PRIORITY_COUNT}; on pairs with both ends funded it fell, and "
+        "the cost model's argument rests on the first number. That is the "
+        "honest shape of the objection, and it is open item OI-9.")
+    b.p("Two things follow, and the first is stronger than the v1.0 edition "
+        f"allowed. The {PAIRS_BRIDGING} pairs that bridge from the priority set "
+        "to a deferred entry are not wasted work: a battery separates both of "
+        "its arms, so running them reaches "
+        f"{dm.TRAITS_REACHED_COUNT - dm.WP3_PRIORITY_COUNT} further entries "
+        f"beyond the {dm.WP3_PRIORITY_COUNT} funded, for a total of "
+        f"{dm.TRAITS_REACHED_COUNT} entries touched by a funded battery, "
+        f"{dm.ESTABLISHED_REACHED_COUNT} of them established. Only one arm of "
+        "each bridging battery is new probe development, because the other end "
+        "is an established entry the axis-level instrument already covers. That "
+        "is why H3 in 2.3 is stated against a denominator of "
+        f"{dm.TRAITS_REACHED_COUNT} rather than {dm.WP3_PRIORITY_COUNT}.")
+    b.p("The second is the cost of the first, and it is a real gap rather than "
+        "a rounding. " + dm.H3_UNREACHED_NOTE)
     ext = _wp3_extension_cost()
     core_total = t["core"]["TOTAL"]
+    batt_share = 100 * COMPUTE_WP3_BATTERIES / COMPUTE_TOTAL
     b.p("The price of doing it the other way is computable and is given here "
-        "so that a funder can choose. Extending full differential batteries "
-        f"from the {dm.WP3_PRIORITY_COUNT}-entry priority set to all "
-        f"{dm.TRAIT_COUNT} entries roughly doubles the WP3 share of the "
-        "inference and annotation lines. On the volume model in Annex C that "
-        f"share is {100 * COMPUTE_WP3 / COMPUTE_TOTAL:.0f} per cent, so the "
-        f"extension is about €{round(ext, -4):,.0f} — "
+        "so that a funder can choose. One block of the Annex C volume model "
+        "scales with the number of entries in the priority set — the "
+        f"differential batteries, {batt_share:.0f} per cent of the modelled "
+        "generations — while the prevalence atlas and the discovery "
+        "allowance do not, because a 120-item screen across vendor pairs and a "
+        "fixed allowance do not grow when the catalogue does. Extending full "
+        f"batteries from {dm.WP3_PRIORITY_COUNT} entries to all "
+        f"{dm.TRAIT_COUNT} scales that block by "
+        f"{dm.WP3_DEFERRED_COUNT}/{dm.WP3_PRIORITY_COUNT}, which against the "
+        f"combined inference and annotation lines of "
+        f"€{_cost('Model inference', 'core') + _cost('Annotation & scoring', 'core'):,.0f} "
+        f"is about €{round(ext, -3):,.0f} — "
         f"{100 * ext / core_total:.1f} per cent on the Core total, taking it to "
-        f"roughly €{round(core_total + ext, -4):,.0f}. That is a planning "
-        f"estimate "
-        "computed pro rata on the model in Annex C. It is not a costed line, "
-        "this plan does not carry it, and it does not claim to.")
+        f"roughly €{round(core_total + ext, -3):,.0f}. The shared cost "
+        "model describes the same estimate as ‘pro rata on entry counts’; "
+        "this is that calculation written out, and applying it to the whole WP3 "
+        "share rather than to the scaling block alone is what made the earlier "
+        "figure larger. It is a planning estimate, not a costed line, this plan "
+        "does not carry it, and it does not claim to.")
 
     b.h2("6.10 Sensitivity: which lines move most")
     sensitivity_table(b)
@@ -1774,11 +1923,19 @@ def build(pagemap):
     b.p("The grant-outreach workbook (companion file) lists 200+ verified "
         "programmes with fit scores, application routes and statuses. The "
         "programme maintains a rolling pipeline with three rules: no single "
-        "funder above 15% of any scenario; no funding accepted that does not "
-        "permit publication of results and methods under the disclosure "
-        "ladder; and a 6-month runway minimum at all times. The Lean scenario "
-        "is designed to be fundable from a single large philanthropy grant if "
-        "the public pipeline is slow.")
+        "funder above 15% of the Core or Full scenario; no funding accepted "
+        "that does not permit publication of results and methods under the "
+        "disclosure ladder; and a 6-month runway minimum at all times. The "
+        "concentration rule has one stated exception and it is better named "
+        "than discovered. The Lean scenario is designed to be fundable from a "
+        "single large philanthropy grant if the public pipeline is slow, which "
+        "is a single funder at up to 100 per cent of it. Lean is a survival "
+        "configuration rather than the recommended one, and the price of "
+        "running it is that the programme's independence rests on the "
+        "non-suppression clause and the disclosure ladder alone rather than on "
+        "the structure of the funding. Any Lean-scale grant is therefore "
+        "conditional on those clauses in writing, and the oversight board sees "
+        "the agreement before it is signed.")
     b.p("Two things the pipeline cannot do, and the plan should not pretend "
         "otherwise. It cannot supply a host institution, which is a "
         "relationship rather than a grant and is the single most valuable "
@@ -1790,7 +1947,10 @@ def build(pagemap):
         "foundations, instrument build, containment build) unlocks at G0; "
         "Tranche B (Y2–Y3: data collection, causal studies) unlocks at "
         "G2; Tranche C (Y4–Y5: standards, pilots, transition) unlocks at "
-        "G4. Failure at any gate does not terminate the programme "
+        "G3, not at G4 as v1.0 said — G4 is the standards gate and it "
+        "blocks the certification scheme, which is work inside Tranche C, so "
+        "unlocking the tranche at G4 would have made the tranche a "
+        "precondition of itself. Failure at any gate does not terminate the programme "
         "automatically: it triggers a board review with three options — "
         "pivot the affected workstream, publish the negative result and "
         "reallocate, or close gracefully with outputs preserved. The gate at "
@@ -1831,7 +1991,7 @@ def build(pagemap):
               "code, DOI [[nosek2018prereg]][[osf]]. Scoping reviews follow "
               "PRISMA and its scoping extension "
               "[[prisma2020]][[prisma_scoping]]; expert panels follow Delphi "
-              "practice [[manheim2019delphi]][[linstone1975delphi]].",
+              "practice [[linstone1975delphi]].",
               "Instrument development against the professional test standards "
               "[[apa2014standards]][[efpa2013]], with item-bank practice taken "
               "from PROMIS [[promis]], item response theory "
@@ -1840,9 +2000,14 @@ def build(pagemap):
               "translation and adaptation follow the ITC guidelines "
               "[[itc2017]]; outcome-measure appraisal follows COSMIN "
               "[[cosmin]].",
-              "Dual scoring with adjudication for all instrument data (20% "
-              "adjudication sample); single scoring permitted only in "
-              "screening mode (LV0), which cannot be used in standards claims.",
+              "Dual scoring with adjudication for all human-scored instrument "
+              "data (20% adjudication sample); single scoring permitted only "
+              "in screening mode (LV0), which cannot be used in standards "
+              "claims. Human scoring is a sample, not a census, and Annex C.3 "
+              "says how large: the annotation line funds roughly a tenth of "
+              "the modelled generations at the assumed minutes per item, and "
+              "the remainder is rubric-pattern scored with every flagged item "
+              "reviewed. A standards claim rests on the dual-scored sample.",
               "Held-out verification is a release gate for every treatment "
               "claim; a claim without relapse data is reported as a claim "
               "about presentation.",
@@ -1853,8 +2018,12 @@ def build(pagemap):
               "mid-cycle enter the next funded cycle, not the current one.",
               "Reproducibility budget: 10–15% of each study's compute "
               "reserved for independent re-run, and the field's replication "
-              "record is the reason "
-              "[[osc2015]][[munafo2017]].",
+              "record is the reason [[osc2015]][[munafo2017]]. The rule holds "
+              "from the Core scenario upward. The Lean scenario reserves 5% "
+              "(Annex C.3), which is below this plan's own floor: Lean buys "
+              "three years of instrument science by trading away half the "
+              "replication reserve, and that is a cost of the configuration "
+              "rather than an oversight in it.",
               "Documentation debt is tracked as a project cost line, not an "
               "afterthought: releases require model cards, data cards, code "
               "archives and DOIs "
@@ -1862,8 +2031,10 @@ def build(pagemap):
               "Reasoning traces are treated as outputs to be scored, not as "
               "evidence to be read. Faithfulness is established by "
               "intervention [[turpin2023unfaithful]][[chen2025cotfaithfulness]], "
-              "and no training arm in the programme optimises against a trace "
-              "monitor [[baker2025monitoring]][[korbak2025monitorability]].",
+              "the monitored-versus-unmonitored comparison is the one that "
+              "carries the monitorability claim [[baker2025monitoring]], and "
+              "no training arm in the programme optimises against a trace "
+              "monitor [[korbak2025monitorability]].",
               "Incident and deviation logs are reviewed at every gate; "
               "unresolved items block gate passage."]:
         b.bullet(x)
@@ -2036,6 +2207,24 @@ def build(pagemap):
     b.p("Status is as defined in 1.2 and applied line by line in 6.2. Section "
         "6.8 gives the same table's personnel block on the bought column "
         "instead of the contributed one.", size=8.2, italic=True)
+    b.p("One label in this table does not reproduce and the plan should say so "
+        "rather than let a reviewer find it. The contingency line is labelled "
+        "‘5 / 10 / 12 %’ in the shared cost model, and the amounts it "
+        "carries are "
+        + ", ".join(f"{_contingency_pct(k):.1f} per cent"
+                    for k in dm.SCENARIO_KEYS)
+        + " of the lines above them. The Core line is the one that matters: it "
+        f"is €{_cost('Contingency', 'core'):,.0f} where ten per cent of the "
+        f"lines beneath it would be "
+        f"€{0.10 * (dm.SCENARIO_TOTALS['core']['TOTAL'] - _cost('Contingency', 'core')):,.0f}. "
+        "The label is a rounded description of a number carried since v1.0, not "
+        "a percentage applied to produce it, and this edition corrects the "
+        "description rather than the number, because moving the number moves "
+        "every published total in the set. Raising Core to a true ten per cent "
+        f"would take the scenario to "
+        f"€{1.10 * (dm.SCENARIO_TOTALS['core']['TOTAL'] - _cost('Contingency', 'core')):,.0f}, "
+        "and that is the honest reading of what a ten-per-cent contingency on "
+        "this programme costs.", size=8.2, italic=True)
 
     b.h1("Annex B. Staffing plans (Lean and Full)")
     b.h3("Lean scenario (3 years)")
@@ -2152,11 +2341,57 @@ def build(pagemap):
              ["Reliability sample (20%)",
               "Independent second rater + adjudication", "included",
               "included", "included"],
-             ["Re-run budget", "Reproducibility reserve", "5%", "10%", "12%"],
+             ["Re-run budget", "Reproducibility reserve. The 10–15% rule "
+              "in section 9 applies from Core upward; Lean is below it and "
+              "section 9 says so", "5%", "10%", "12%"],
              ["Rater pay", "Above local living-wage benchmarks, reviewed "
               "annually; never in-kind", "€28–45 / h",
-              "€28–45 / h", "€28–45 / h"]],
+              "€28–45 / h", "€28–45 / h"],
+             ["— the arithmetic of the line —", "", "", "", ""],
+             ["Annotation hours the line funds",
+              f"cost line ÷ €{_annotation_rate():.2f}/h, the midpoint "
+              "of the band above"]
+             + [f"{_annotation_hours(k):,.0f} h" for k in dm.SCENARIO_KEYS],
+             ["Scorings those hours buy",
+              "hours × 60 ÷ minutes per item"]
+             + [f"{_annotation_scorings(k):,.0f}" for k in dm.SCENARIO_KEYS],
+             ["Items human-scored",
+              f"scorings ÷ {SCORINGS_PER_ITEM:.1f} (two raters plus a "
+              f"{ADJUDICATION_SHARE:.0%} adjudication sample)"]
+             + [f"{_annotation_items(k):,.0f}" for k in dm.SCENARIO_KEYS],
+             ["*Share of the scored generations that is human-scored*",
+              "*items ÷ generations, row 1*"]
+             + [f"*{100 * _annotation_items(k) / GENERATION_VOLUME[k]:.0f}%*"
+                for k in dm.SCENARIO_KEYS],
+             ["*Cost line as published*",
+              "*hours × the rate midpoint, back to the line*"]
+             + [f"*€{_cost('Annotation & scoring', k):,.0f}*"
+                for k in dm.SCENARIO_KEYS]],
             widths=[4.0, 5.2, 2.5, 2.6, 2.6], size=7.0)
+    b.p("Table — the annotation line, with the arithmetic that produces it "
+        "written out. Section 1.2 says a line marked Modelled carries a stated "
+        "basis a reader can recompute; until this edition the annotation line "
+        "did not, and the four rows below the rule are the correction.",
+        size=8.2, italic=True)
+    b.p("The row a reviewer should stop at is the share. The annotation line "
+        f"funds human scoring of about "
+        f"{100 * _annotation_items('core') / GENERATION_VOLUME['core']:.0f} per "
+        "cent of the Core generation volume, not of all of it. That is not a "
+        "shortfall against the quality rule in section 9, but it is only not a "
+        "shortfall because the rule is about human-scored data: dual scoring "
+        "with adjudication applies to every item a human scores, and the rest "
+        "of the volume is scored by rubric pattern with manual review of "
+        "flagged items, which is exactly the method the SCT-1.0 pilot used and "
+        "exactly the method that pilot showed the limits of — 63 of 120 "
+        "items in one run matched no rule and took a default score (1.3). "
+        "Two consequences are carried in the plan rather than left implicit. "
+        "Standards claims under BSS-1 rest on the dual-scored sample and are "
+        "sized by it, which is why the clause validation in task 7.3 is "
+        "budgeted on 60 items per clause rather than on the full bank. And the "
+        "first instrument study measures the real minutes per item and the real "
+        "rule-match rate, and if either is worse than assumed the line moves: "
+        "at fifty per cent more minutes it moves by "
+        f"€{0.5 * _cost('Annotation & scoring', 'core'):,.0f} (6.10).")
 
     b.h1("Annex D. WBS export")
     b.p("The task schedule in section 4.4 is generated from the programme's "
@@ -2173,8 +2408,11 @@ def build(pagemap):
     b.h1("Annex E. Open items and who closes them")
     b.p("Every item below is either open, a recommended change to a shared "
         "artefact this plan does not own, or closed in this revision. Items "
-        "are ordered by when the programme needs them, not by size. An open "
-        "item with no owner and no date is a wish; each of these has both.")
+        "are ordered by when the programme needs them, not by size, and the "
+        "numbers are stable identifiers rather than positions — items added "
+        "in this revision sit where they are needed and the four closed in it "
+        "are collected at the end. An open item with no owner and no date is a "
+        "wish; each of these has both.")
     open_items_table(b)
 
     b.h1("References")

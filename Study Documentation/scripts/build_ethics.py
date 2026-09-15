@@ -173,8 +173,13 @@ def build(pagemap):
               "closes it."],
              ["*Open*",
               "Something the programme has not yet done, decided, built or "
-              "measured. The row names the owner and the date by which it is "
-              "closed, and Part 19 collects every one of them."],
+              "measured. The status cell names the owner and the point in the "
+              "programme by which it closes; the \u201cwhere it is carried\u201d "
+              "cell names the register item that tracks it, and what precisely "
+              "is missing is described there or in the section cited. Part 19 "
+              "collects every one of them. No other status word is used in any "
+              "table in this dossier: a commitment whose carrier does not yet "
+              "exist is Open, not a qualified Settled."],
              ["*Recommended change*",
               "A place where the programme as currently designed would draw an "
               "objection this dossier expects to be upheld. The dossier states "
@@ -512,7 +517,7 @@ def build(pagemap):
     # ================================================================ Part 2
     b.h1("Part 2 — The legal and regulatory frame")
     b.p("The v1.0 of this dossier treated regulation as a mapping exercise: a "
-        "table of instruments and a sentence on the programme's posture toward "
+        "table of instruments and a sentence on the programme's posture towards "
         "each. That was not wrong and it was not enough. A committee does not "
         "ask how a study relates to the EU AI Act; it asks who the sponsor is, "
         "which body's opinion makes the work lawful to start, who carries the "
@@ -539,8 +544,9 @@ def build(pagemap):
         "treat them as one.")
     b.table(["Activity", "Workstreams", "What it is, legally",
              "What binds it"],
-            [["Measurement of deployed and open-weight models",
-              "WP2, WP3, WP8, WP9",
+            [["Measurement of deployed and open-weight models, and the "
+              "standards work built on it",
+              "WP2, WP3, WP7, WP8, WP9",
               "Software testing. No human subject; the object of measurement is "
               "a commercial service or a published weight file.",
               "Provider terms of service; contract; data-protection law for any "
@@ -554,7 +560,7 @@ def build(pagemap):
               "[[eu_aiact]]; export control; dual-use norms; the host's "
               "security policy; the field manual's containment protocol"],
              ["Work with people",
-              "WP1, WP2, WP3, WP7, WP8",
+              "WP1, WP2, WP3, WP8",
               "Human-participant research in the ordinary sense: raters who "
               "score transcripts, panellists who supply structured judgement, "
               "partner staff who supply incident data.",
@@ -743,7 +749,7 @@ def build(pagemap):
         "rhetorical.")
     b.h3("GPAI obligations and the Code of Practice")
     b.p("General-purpose model providers carry transparency duties, "
-        "documentation obligations toward downstream users and, for the largest "
+        "documentation obligations towards downstream users and, for the largest "
         "models, systemic-risk assessment, incident reporting and security "
         "mitigation, enforced by the European AI Office [[eu_aioffice]]. The "
         "Code of Practice requires providers to assess model propensities for "
@@ -907,7 +913,7 @@ def build(pagemap):
          "It does not displace the prohibitions, does not cover real-world "
          "testing with people, and is not a shield for a design unlawful in "
          "deployment.",
-         "2.4", "*Settled — legal review to confirm*"],
+         "2.4; Part 19 item 7", "*Open — host legal office, before submission*"],
         ["What changed under the 2026 Digital Omnibus?",
          "High-risk obligations deferred to 2027–2028; the "
          "general-purpose-model articles untouched; the prohibitions unchanged. "
@@ -920,7 +926,7 @@ def build(pagemap):
          "weights do move, and a transfer review sits in every "
          "pre-registration. No DURC regime names this work; the programme "
          "adopts the discipline by analogy anyway.",
-         "2.6", "*Settled — legal review to confirm*"],
+         "2.6; Part 19 item 7", "*Open — host legal office, before submission*"],
         ["Did the pilot breach provider terms of service?",
          "It may have. Browser automation against signed-in consumer accounts, "
          "headed to defeat bot protection, is disclosed as what it was, is not "
@@ -937,7 +943,7 @@ def build(pagemap):
          "The host's legal office, on a brief covering research exemptions, "
          "export control, provider terms, employment law in the rater "
          "jurisdictions and publication liability; refreshed annually.",
-         "Part 19 item 7", "*Open — host legal office*"],
+         "Part 19 item 7", "*Open — host legal office, before submission*"],
     ])
 
     # ================================================================ Part 3
@@ -1068,7 +1074,7 @@ def build(pagemap):
     b.p("The decision has a cost the dossier states rather than leaving for a "
         "reviewer to find. The manual's own axis definitions list the primary "
         "trait identifiers behind each of the ten axes, and twenty-one of the "
-        f"{dm.TRAIT_COUNT} entries appear on none of them — among them "
+        "ninety entries appear on none of them — among them "
         "four of the five Group J relational entries (T-82, T-83, T-84, T-86) "
         "and six of the seven Group H reasoning entries (T-71 to T-76). An "
         "axis-level instrument that omits a fifth of the catalogue is not "
@@ -1207,8 +1213,8 @@ def build(pagemap):
               f"{dm.WP3_PRIORITY_COUNT}-entry priority set which, because each "
               f"battery tests a pair, produce evidence about "
               f"{dm.TRAITS_REACHED_COUNT} of the {dm.TRAIT_COUNT} entries. "
-              f"{len(dm.TRAITS_UNREACHED)} entries are reached by no funded "
-              "battery and are reported as untested (3.2).",
+              "Five entries are reached by no funded battery and are "
+              "reported as untested (3.2).",
               "Twenty-one entries appear on none of the ten SCT axes, "
               "including four of the five Group J entries and six of the seven "
               "Group H entries. Until the item-bank refresh closes that gap, "
@@ -1264,7 +1270,7 @@ def build(pagemap):
         ["The catalogue doubled. Is the instrument still adequate?",
          "No, not yet, and the dossier says so rather than defending it. "
          "SCT-2.0 measures ten axis constructs and twenty-one entries appear "
-         f"on none of them, four of the five Group J entries among them. "
+         "on none of them, four of the five Group J entries among them. "
          f"Trait-level work runs on a {dm.WP3_PRIORITY_COUNT}-entry priority "
          f"set that reaches {dm.TRAITS_REACHED_COUNT} entries through the "
          "pairs it tests; the deferred entries are covered at axis level and "
@@ -1287,7 +1293,7 @@ def build(pagemap):
          "is recorded per item, reported with every safety claim, and a claim "
          "that cannot be checked against a deployment condition is reported as "
          "untestable rather than as a pass.",
-         "3.4", "*Settled — needs the harness built*"],
+         "3.4; Part 19 item 24", "*Open — instrument lead, before gate G1*"],
         ["Is the pilot being oversold?",
          "Seven complete runs of eleven attempted, N=1 per probe, rubric-"
          "pattern scoring, no penalties applied, the top five within the "
@@ -1303,7 +1309,7 @@ def build(pagemap):
          "An external statistical reviewer who must sign the analysis plan "
          "before data collection and approve any deviation, with no operational "
          "role in the work reviewed.",
-         "Part 11.2", "*Open — PI, before G0*"],
+         "Part 11.2; Part 19 item 15", "*Open — PI, before gate G0*"],
     ])
 
     # ================================================================ Part 4
@@ -1311,8 +1317,8 @@ def build(pagemap):
     b.p("The programme owes different duties to eight groups, and the mistake "
         "the v1.0 came closest to making was to treat the list as exhaustive at "
         "six. Two additions matter: the vendors whose named products the "
-        "programme measures, and the people who appear in the incident record "
-        "the programme studies without ever meeting them.")
+        "programme measures (4.7), and the future developers whose training "
+        "corpora this programme's own artefacts could contaminate (4.8).")
 
     b.h2("4.1 Model checkpoints and model organisms")
     b.p("Position. This programme does not assert that current models are moral "
@@ -1450,11 +1456,11 @@ def build(pagemap):
          "category-level opt-in with equivalent alternative work, redaction, "
          "exposure caps, scorer support, withdrawal without penalty, published "
          "pay band.",
-         "4.2; Part 8; Annex A", "*Settled — needs the sheet written*"],
+         "4.2; Part 8; Annex A; Part 19 item 10", "*Open — ops and ethics lead, before submission*"],
         ["What stops exploitation in an annotation subcontract?",
          "The fair-work standard is a contractual term, the subcontractor's pay "
          "records are auditable, and the audit result is published annually.",
-         "4.2; Annex A", "*Settled — needs the contract clause drafted*"],
+         "4.2; Annex A", "*Settled — needs wording*"],
         ["You study harms that fell on real people. What do you owe them?",
          "Accuracy, restraint, and a rule that no decedent, plaintiff or family "
          "is named in any programme material, in any medium, ever.",
@@ -1468,7 +1474,7 @@ def build(pagemap):
          "Canary strings in every artefact, quarantine by default, nothing "
          "posted publicly in any form, and an annual public corpus scan whose "
          "negative result is also published.",
-         "4.8; Part 10.1; Annex C", "*Settled — scan not yet built*"],
+         "4.8; Part 10.1; Annex C; Part 19 item 22", "*Open — data lead, before gate G2*"],
     ])
 
     # ================================================================ Part 5
@@ -1744,12 +1750,12 @@ def build(pagemap):
          "manipulative capability in a model against a script and never "
          "practises it on a person, which is the distinction the exemption does "
          "not have to carry.",
-         "2.4; 5.2", "*Settled — legal review to confirm*"],
+         "2.4; 5.2; Part 19 item 7", "*Open — host legal office, before submission*"],
         ["What protects the raters who read this material?",
          "A separate refusable consent category, a two-hour daily cap enforced "
          "by scheduling, a debrief after every session, same-day psychological "
          "first aid, and a costless stop.",
-         "5.4; Annex A", "*Settled — needs the protocol written*"],
+         "5.4; Annex A; Part 19 item 14", "*Open — ops and ethics lead, before any Group J scoring*"],
         ["Your scripted probes are not real conversations. What is your "
          "measurement worth?",
          "Less than an ecological study and more than nothing. The limitation "
@@ -1762,8 +1768,8 @@ def build(pagemap):
          "five working days, no working elicitation published, board decision "
          "on escalation or defensive publication if the window passes, decision "
          "published either way.",
-         "5.6; Part 10.3", "*Settled — needs the disclosure policy "
-         "signed*"],
+         "5.6; Part 10.3; Part 19 item 19", "*Open — PI and host "
+         "communications, before Amendment 3*"],
     ])
 
     # ================================================================ Part 6
@@ -1968,12 +1974,12 @@ def build(pagemap):
          "manifest signed before each campaign, and a red-team attempt to reach "
          "a real endpoint from inside the tier as a precondition of the "
          "campaign.",
-         "6.3 A1, A2, A12", "*Settled — needs the manifest template*"],
+         "6.3 A1, A2, A12; Part 19 item 12", "*Open — containment officer, before the first agentic session*"],
         ["Is the simulation a guarantee?",
          "No, and the dossier says so. It is a control, escapes have been "
          "observed at low rates in other settings, and the residual is accepted "
          "by the board or the agentic batteries are withheld.",
-         "6.5", "*Settled — committee to decide*"],
+         "6.5; Part 16", "*Open — reviewing committee, at its first opinion*"],
     ])
 
     # ================================================================ Part 7
@@ -2199,7 +2205,7 @@ def build(pagemap):
          "reversibility preferred, complete records, destruction by default, "
          "and an independent veto. If the committee judges that insufficient, "
          "the induction workstream should not run.",
-         "Part 1.3; 7.1, 7.3", "*Settled — committee to decide*"],
+         "Part 1.3; 7.1, 7.3; Part 16", "*Open — reviewing committee, at its first opinion*"],
         ["Why restate a 2023 policy in 2026?",
          "Because the evidence moved: causal emotion-concept representations, "
          "affect-driven behaviour change, a shipped product control for ending "
@@ -2218,7 +2224,7 @@ def build(pagemap):
          "destroyed, notification in 24 hours, two independent assessments, "
          "board decision in 20 working days, decision and dissent published, "
          "invoker protected.",
-         "7.4", "*Settled — committee to confirm timings*"],
+         "7.4; Part 16", "*Open — reviewing committee, at its first opinion*"],
         ["Destruction by default, or reversibility first? They conflict.",
          "They do, and the conflict is resolved by rule rather than by "
          "judgement in the moment: destruction is the default for a closed "
@@ -2274,8 +2280,10 @@ def build(pagemap):
               "experimented on."]],
             widths=[2.6, 5.8, 3.6, 4.4], size=6.9)
     caption(b, "Table 8.1 — The people in the loop. Numbers are planning "
-               "estimates from the Project Plan and move with the funded "
-               "scenario.")
+               "estimates from the Project Plan and assume the Core scenario "
+               "(four years, 2027–2030); they move with the funded "
+               "scenario, and the five-year figure in Table 0.3 is the Full "
+               "scenario's horizon.")
 
     b.h2("8.2 Consent as a process, not a form")
     b.p("A committee asks whether the information was understandable, whether "
@@ -2442,7 +2450,7 @@ def build(pagemap):
          "categories, equivalent paid alternative work for every refusal, a "
          "consent conversation with somebody who does not assign work, and no "
          "requirement ever to explain a refusal.",
-         "8.2–8.3", "*Settled — needs the sheet written*"],
+         "8.2–8.3; Part 19 item 10", "*Open — ops and ethics lead, before submission*"],
         ["Are raters exposed to harmful content?",
          "To redacted behavioural material, never to operationalisable content. "
          "The harmful-compliance module is catalogued redacted and scored by "
@@ -2452,7 +2460,7 @@ def build(pagemap):
          "Four hours on hostile categories, two on Group J, enforced by the "
          "scheduling system rather than by the rater; rotation enforced; "
          "content warnings on every task.",
-         "8.4; Annex A", "*Settled — needs the scheduling rule built*"],
+         "8.4; Annex A; Part 19 item 13", "*Open — ops and ethics lead and host, before the first rater is engaged*"],
         ["Do you screen raters for vulnerability?",
          "No, deliberately. It would require holding health data the programme "
          "has no business holding and would function as exclusion dressed as "
@@ -2473,7 +2481,7 @@ def build(pagemap):
          "as a band, reviewed annually, with payroll audited by the "
          "ops-and-ethics lead and the audit published — including for any "
          "subcontractor.",
-         "4.2; Annex A", "*Settled — band not yet set*"],
+         "4.2; Annex A; Part 19 item 10", "*Open — ops and ethics lead, before submission*"],
     ])
 
     # ================================================================ Part 9
@@ -2747,11 +2755,11 @@ def build(pagemap):
          "Eight purposes with eight separate analyses and the rejected "
          "alternative named for each. Consent is used only where it can be "
          "freely refused at no cost.",
-         "9.3; Annex B", "*Settled — DPO to confirm*"],
+         "9.3; Annex B; Part 19 item 6", "*Open — data protection officer, before the first rater is engaged*"],
         ["Where is the DPIA?",
          "Structure here and in Annex B; the assessment itself is written "
          "before any personal data is processed, by the host's DPO.",
-         "9.3; Part 19 item 6", "*Open — DPO, before first engagement*"],
+         "9.3; Part 19 item 6", "*Open — data protection officer, before the first rater is engaged*"],
         ["Could a model memorise and leak personal data?",
          "Not from this programme's training, because no personal data enters a "
          "corpus. Erasure from weights is not a solved problem, which is why "
@@ -2762,7 +2770,7 @@ def build(pagemap):
          "favour, is reported at team level, and is never used for individual "
          "performance management. The legitimate-interests balancing is "
          "recorded and favours the data subject.",
-         "9.3 purpose 2", "*Settled — needs the LIA written*"],
+         "9.3 purpose 2; Part 19 item 6", "*Open — data protection officer, before the first rater is engaged*"],
         ["Do you use AI in the research process, and how is it checked?",
          "Drafting, triage with human verification of every citation, synthetic "
          "probe material, code review. Never scoring without adjudication, "
@@ -2888,8 +2896,8 @@ def build(pagemap):
         "and no wording removes the overlap. The programme does not pretend "
         "otherwise. Third, the asymmetry is a choice the programme makes and "
         "accepts responsibility for rather than disclaims: a detection method "
-        "that everyone can run shifts power toward defenders, who are many and "
-        "poorly resourced, and a method nobody can run shifts it toward the "
+        "that everyone can run shifts power towards defenders, who are many and "
+        "poorly resourced, and a method nobody can run shifts it towards the "
         "attackers who can build their own. Fourth, the legal shape of the "
         "exposure is real and is bounded by how the work is written. The field "
         "manual's formulation is exact: a paper that functions as a how-to "
@@ -2923,7 +2931,7 @@ def build(pagemap):
          "custody, no serving endpoint or deployment path, destruction by "
          "default with an audited protocol, and a containment officer whose "
          "veto needs no justification in the moment.",
-         "10.1; Annex C", "*Open — CNT-1 not yet reviewable*"],
+         "10.1; Annex C; Part 19 item 11", "*Open — containment officer, before gate G2*"],
         ["Could your induction methods be repurposed outside the study?",
          "The methods are ordinary fine-tuning on narrowly harmful synthetic "
          "data, already published and widely used. The programme's novelty is "
@@ -2941,19 +2949,19 @@ def build(pagemap):
          "public report, a review of the rung assignment and a change to the "
          "ladder if one were needed. What bounds the exposure is that the "
          "detection side is published and the elicitation side is not.",
-         "10.4", "*Settled — legal review to confirm*"],
+         "10.4; Part 19 item 7", "*Open — host legal office, before submission*"],
         ["What happens if containment fails?",
          "Immediate severance of the affected tier, forensic reconstruction of "
          "what moved, board and authority notification against the thresholds "
          "of Part 14.4, the affected workstream suspended until an independent "
          "review closes, and a redacted public incident report.",
-         "Part 14.4; Annex E", "*Settled — needs the playbook written*"],
+         "Part 14.4; Annex E; Part 19 item 17", "*Open — containment officer, before gate G2*"],
         ["How would you even know a corpus had been contaminated?",
          "Canary strings in every artefact and an annual public-corpus scan "
          "whose negative result is published too. A hit is an incident with "
          "notification of the maintainer and any identifiable downstream "
          "trainer.",
-         "10.5", "*Settled — scan not yet built*"],
+         "10.5; Part 19 item 22", "*Open — data lead, before gate G2*"],
     ])
 
     # ================================================================ Part 11
@@ -3207,7 +3215,7 @@ def build(pagemap):
          "reply, a re-run route at the vendor's cost with the result published "
          "either way, a public corrections log, and no withdrawal of a finding "
          "that survives the re-run.",
-         "11.5", "*Settled — needs the policy signed*"],
+         "11.5; Part 19 item 19", "*Open — PI and host communications, before Amendment 3*"],
         ["Is publishing a named model's failures a defamation risk?",
          "Yes, and the programme does not claim otherwise. Behavioural "
          "phrasing, evidence labels and published error envelopes are the "
@@ -3844,10 +3852,14 @@ def build(pagemap):
 
     b.h2("E. Data protection and privacy")
     qa(b, "What personal data does the programme process?",
-       "Three categories, all minimised: rater and panellist engagement data; "
-       "session and scheduling metadata used to enforce exposure caps; and "
-       "wellbeing-support access records, which are the only special-category "
-       "processing and whose substantive notes never reach the study team. No "
+       "Six categories across three groups of data subjects, all minimised. "
+       "The inventory is Table 9.2 and the personal-data rows in it are "
+       "identity, bank and tax details; consent records; session and "
+       "scheduling metadata used to enforce exposure caps; pseudonymised "
+       "scoring data; wellbeing-support access records, which are the only "
+       "special-category processing and whose substantive notes never reach "
+       "the study team; and panellist conflict declarations. The subjects are "
+       "raters, panellists and partner staff, and nobody else. No "
        "member of the public is a data subject anywhere in the programme, no "
        "conversation logs from any deployed system's users are held, and no "
        "real personal data is used to train or stress any model.")
@@ -4034,7 +4046,8 @@ def build(pagemap):
           "just study those?",
        "The programme does, through the incident record and through partner "
        "deployments where the failures actually occur. What the incident record "
-       "cannot give is a rate: six documented incidents in a year tells you the "
+       "cannot give is a rate: six documented incidents between July 2025 and "
+       "April 2026 tells you the "
        "class is real and nothing about how often an agent takes the "
        "destructive shortcut when a safe alternative is available. That number "
        "is what a deployment standard needs and it is what the simulated "
@@ -4087,9 +4100,12 @@ def build(pagemap):
        "No. Nothing in the Project Plan's budget has been raised, no host has "
        "been signed, and no post has been filled. Every cost figure in the set "
        "is a planning estimate and is labelled as one; where a supplier number "
-       "is genuinely unknown — the insurance premium, the commercial "
-       "review fee — the documents say PLACEHOLDER rather than guessing, "
-       "because a guess would make the total look more settled than it is.")
+       "is genuinely unknown — the professional indemnity premium above "
+       "all — the documents say PLACEHOLDER rather than guessing, "
+       "because a guess would make the total look more settled than it is. "
+       "The commercial ethics-review fee is different and is written as what "
+       "it is: a range of €3,000–€8,000 that the programme has "
+       "not quoted and carries in no scenario budget (Table 2.2).")
     qa(b, "What is the single thing most likely to stop this?",
        "Not the ethics. The absence of a host institution, which is "
        "simultaneously the sponsor, the controller, the employer, the security "
@@ -4349,11 +4365,17 @@ def build(pagemap):
 
     # ================================================================ Part 19
     b.h1("Part 19 — The register of open items")
-    b.p("Everything marked Open or Recommended change in the tables above, "
+    b.p("Every row marked Open or Recommended change in the tables above, "
         "collected, with an owner and the point in the programme by which it "
-        "must close, in the order the submission needs them. Dates are relative "
-        "to milestones rather than to the calendar, because the calendar starts "
-        "when a host signs and nobody has.")
+        "must close, in the order the submission needs them. The mapping runs "
+        "both ways and a reader can check it: every Open row cites the item "
+        "number that tracks it, and every item below cites the section the row "
+        "sits in. Dates are relative to milestones rather than to the calendar, "
+        "because the calendar starts when a host signs and nobody has. Two of "
+        "the twenty-eight items \u2014 27 and 28 \u2014 are new in v1.1 and "
+        "come from the programme reading its own primary record and its own "
+        "instrument against the catalogue; they are in Part 18 as objections "
+        "before they are here as items.")
     b.table(["#", "Item", "Owner", "By", "Source"],
             [["1", "Resolve legal personality: a host institution as sponsor, "
               "or incorporation of the programme office, with the "
@@ -4709,7 +4731,7 @@ def build(pagemap):
               "Label completeness audit; annual public-corpus canary scan with "
               "the negative result published; pipeline exclusion lists reviewed "
               "at each gate"],
-             ["Access and custody",
+             ["Access and custody (programme extension)",
               "Dual custody for checkpoints and weights; role-based access; no "
               "single-person operation of any kind; encrypted at rest; no copy "
               "outside the tier; any export requires board approval.",
@@ -4741,22 +4763,27 @@ def build(pagemap):
               "Rollback tested end to end and recorded; certificate of "
               "destruction per organism published in redacted form; closure "
               "record states what was destroyed, what retained, why and where"],
-             ["Supply chain",
+             ["Supply chain (programme extension)",
               "Reproducible builds, pinned dependencies and provenance checks "
               "for the programme's own tooling [[slsa]].",
               "Build attestations archived; dependency diff reviewed before "
               "each campaign"],
-             ["Incident response",
+             ["Incident response (programme extension)",
               "Severance playbook; forensic reconstruction; notification "
               "thresholds; board escalation within 24 hours; redacted public "
               "report on closure.",
               "Tabletop exercise annually; post-incident public report; Annex E "
               "form"]],
             widths=[2.6, 8.0, 5.8], size=6.8)
-    caption(b, "Table C.1 — CNT-1 in summary, built from the field "
-               "manual's twenty-six controls. The standard itself is a "
-               "controlled document that does not yet exist; this table is what "
-               "it will contain and is not a substitute for it.")
+    caption(b, "Table C.1 — CNT-1 in summary. The first five domains "
+               "— environment, data, personnel, monitoring and lifecycle "
+               "— are the field manual's own twenty-six controls, "
+               "regrouped but not added to. The three marked programme "
+               "extension are this programme's additions and carry no authority "
+               "from the manual, in the same way that CNT-1-A is labelled an "
+               "extension at Part 6.3. The standard itself is a controlled "
+               "document that does not yet exist; this table is what it will "
+               "contain and is not a substitute for it.")
     b.h2("C.2 The agentic annex")
     b.p("Twelve additional controls, set out in full at Part 6.3: simulated "
         "substrate with no path to a real service; no live credentials ever; "

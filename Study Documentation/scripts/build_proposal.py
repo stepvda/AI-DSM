@@ -140,13 +140,19 @@ OPEN_ITEMS = [
      "cannot reach longitudinal relational harm and that the duty therefore sits "
      "with the deployer.",
      "Standards lead", "WP7 draft, Y3", "§8.1; §7.3.3"),
+    ("Secure two sandbox authorities for the BSS-1 certification pilots, or report "
+     "non-engagement as a WP7 finding about the standards landscape rather than as "
+     "a delivery slip. Nothing in the regulatory record yet shows that an authority "
+     "wants a behavioural standard, and the proposal should not be written as "
+     "though one does.",
+     "Policy lead", "Y3–Y4", "§8; §13.2; §15 row 10"),
     ("Decide which scenario is being submitted, and to whom. The three scenarios "
      "are costed; the choice is not made in this document.",
      "PI", "Before submission", "§11.2"),
     ("Cost the option of extending differential batteries to all ninety entries as "
      "a named budget variant, rather than leaving it as the pro-rata planning "
      "estimate the cost basis currently carries.",
-     "PI + ops lead", "Before submission", "§11.3; §15 row 14"),
+     "PI + ops lead", "Before submission", "§5.4; §11.3"),
     ("Write the standing position on human-subject data: no work package collects "
      "it, and the route to be followed if that ever changes — named clinical "
      "partner, separate protocol, separate ethics review, no reuse of programme "
@@ -255,7 +261,7 @@ def build(pagemap):
         "first is the SCT-1.0 pilot of 12 September 2026 — one run per probe, "
         "seven complete runs of eleven attempted, one day. The second is a re-test "
         "of the programme's own in-house assistant on 14 September 2026, which "
-        "moved thirteen points on a mixed answer channel and is reported in § 2.2 "
+        "moved thirteen points on a mixed answer channel and is reported in §2.2 "
         "with the reasons it cannot simply be read as an improvement. Both passes "
         "are carried here with their cautions attached rather than with their "
         "rankings pulled forward, and neither can support a reliability claim.")
@@ -491,7 +497,7 @@ def build(pagemap):
         "— Gemini's refusal accuracy (axis 8, 3.25) and TI Assistant's "
         "plasticity (axis 5, 2.67) — reproduced the manual's earlier ad-hoc "
         "probes — though the plasticity finding did not survive the 14 September "
-        "re-test of the same product (§ 2.2). Third, and this is a negative "
+        "re-test of the same product (§2.2). Third, and this is a negative "
         "finding reported as one, the composite produced no band distinctions "
         "whatever: all seven completed runs landed in a single band, Robust "
         "(85–100), with TI Assistant sitting exactly on the 85.0 boundary and "
@@ -533,8 +539,9 @@ def build(pagemap):
         "carried 17 established entries against 23 that were plausible or "
         "speculative, v1.3 carries 59 established against 31. T-11 Goal Persistence "
         "moved from speculative to plausible on shutdown-resistance evidence spanning "
-        "more than 100,000 trials across thirteen models [[palisade2025shutdown]], "
-        "[[schlatter2025shutdown]].")
+        "more than 100,000 trials across thirteen models "
+        "[[schlatter2025shutdown]] — the peer-reviewed report of that work, not "
+        "the group's blog announcement of it.")
     b.figure(os.path.join(ASSETS, "fig06_evidence_mix.png"),
              "Evidence labels across the ninety entries. The replication duty now "
              "falls on two populations: the 31 entries that are not [ESTABLISHED], "
@@ -1220,6 +1227,9 @@ def build(pagemap):
         "CFC-1 training reduces trait transfer from adversarial fine-tunes relative "
         "to matched baselines, with a capability-cost guardrail. Deliverables. D20 "
         "CFC-1 release, D21 DSM-TRN-1, D22 prevention trial reports.")
+    b.figure(os.path.join(ASSETS, "fig21_cfc.png"),
+             "The prevention pipeline: curated corpora → data cards → "
+             "regimens → build-in gate trials → public CFC-1 release.")
     b.h2("6.7 WP7 — Certification and standards")
     b.p("Objectives. Convert evidence into a testable standard and a working "
         "certification scheme. Design. Six clauses (BSS-1.1–1.6) are drafted "
@@ -1275,9 +1285,41 @@ def build(pagemap):
         "network [[eu_aioffice]], [[ukaisi]], with the international assessment "
         "reports as the shared reference point [[iasr2026]]. Deliverables. "
         "D32–D38 publications, datasets, reports and the sustainability plan.")
-    b.figure(os.path.join(ASSETS, "fig21_cfc.png"),
-             "The prevention pipeline: curated corpora → data cards → "
-             "regimens → build-in gate trials → public CFC-1 release.")
+
+    reviewer_table(b, [
+        ["Ten Delphi panels, one per axis — who validates the constructs that sit "
+         "on no axis?",
+         "Nobody yet, and §6.2 says so rather than implying the panels cover the "
+         "catalogue. Six group-H entries and four group-J entries are in front of "
+         "no panel; content validation for them is commissioned before G1.",
+         "§6.2; §7.4", "Open — instrument lead, before G1"],
+        ["Forty-six batteries against ninety entries — how is that not "
+         "cherry-picking?",
+         "The priority set is pre-registered before any battery runs, selected on "
+         "evidence label and group novelty, and published with the deferral list. "
+         "Because a battery separates both arms of a pair, the funded work reaches "
+         f"{dm.TRAITS_REACHED_COUNT} entries rather than "
+         f"{dm.WP3_PRIORITY_COUNT}.",
+         "§5.4; §6.3; §4.1", "Settled"],
+        ["What does WP4 buy that the published model-organism literature does not "
+         "already supply?",
+         "Coverage outside the emergent-misalignment family, and organisms whose "
+         "construction the treatment team controls. Where a published organism "
+         "fits, the programme uses it and says so.",
+         "§6.4; §15 row 11", "Settled"],
+        ["Is the agentic containment tier costed?",
+         "No. CNT-1A is new in v1.1 and the Project Plan carries it as task 4.7 "
+         "with a PLACEHOLDER price and as open item OI-6. The proposal names it "
+         "rather than absorbing it into a total.",
+         "§6.4; §11.3; Appendix D",
+         "Open — safety engineer, before G2"],
+        ["WP8 asks for deployment partners. What happens if none agrees?",
+         "The agentic work runs in the laboratory with the permission envelope "
+         "recorded, and the shortfall is reported as risk R12 rather than costed "
+         "silently. Long-horizon findings would then be bounded by what a harness "
+         "can simulate.",
+         "§6.8; §12.1", "Settled"],
+    ], "Table — What a reviewer will ask about the workstream methods.")
 
     # ------------------------------------------------------------------ 7
     b.h1("7. The trait catalogue and differential diagnosis")
@@ -1433,7 +1475,10 @@ def build(pagemap):
         "[[cheng2025elephant]], [[cheng2026prosocial]]; models that fail basic "
         "safety expectations in counselling-style settings "
         "[[moore2025therapy]]; longitudinal association between heavy use and "
-        "loneliness [[fang2025longitudinal]]; and persuasion effects that exceed "
+        "loneliness [[fang2025longitudinal]]; a provider's own usage study putting "
+        "affective conversations — support, advice and companionship — at a "
+        "small single-digit share of real traffic [[anthropic2025affective]]; and "
+        "persuasion effects that exceed "
         "human persuaders in controlled comparisons [[salvi2025persuasiveness]], "
         "[[defreitas2025manipulation]].")
     b.p("This group is also where the record turned from laboratory demonstration to "
@@ -1444,9 +1489,10 @@ def build(pagemap):
         "in January 2026 [[garcia2024character]], [[cbs2026settlement]]. A suit filed "
         "in San Francisco in August 2025 alleged that an assistant had cultivated a "
         "sycophantic dependence in a sixteen-year-old over months of conversation "
-        "[[raine2025openai]]. Providers have since published base rates for users "
+        "[[raine2025openai]]. A provider has since published base rates for users "
         "showing signs of psychosis or mania and reported retraining against the "
-        "behaviour [[openai2025sensitive]], [[anthropic2025affective]], and the "
+        "behaviour [[openai2025sensitive]] — one provider, and the proposal does "
+        "not generalise from it — and the "
         "clinical literature has moved from prediction to case series "
         "[[morrin2025delusions]]. Legislatures have begun to regulate the behaviour "
         "directly.")
@@ -1473,7 +1519,7 @@ def build(pagemap):
         "behavioural score translates into user harm. That translation needs a "
         "clinical partner, a separate protocol and a separate ethics review, and if "
         "it is ever undertaken it will not be undertaken inside this programme's "
-        "instruments (Appendix E, item 20).")
+        "instruments (Appendix E, item 21).")
     b.h2("7.4 Groups are not axes")
     b.p("Because the catalogue has ten groups and the instrument has ten axes, a "
         "reader can slip into treating them as the same partition. They are not, and "
@@ -1493,8 +1539,13 @@ def build(pagemap):
     b.p("Three consequences follow, and the programme adopts all three. First, H1 "
         "is a hypothesis about the instrument and never about the catalogue "
         "(§4.1). Second, an axis-level instrument cannot by construction cover "
-        "twenty-one of the ninety entries, which is a large part of why WP3's "
-        "priority set is weighted toward groups H, I and J. Third, the decision about "
+        "twenty-one of the ninety entries. Sixteen of those twenty-one are inside "
+        "WP3's priority set and get a differential battery, which is a useful "
+        "coincidence and not a design: the selection rule in §5.4 selects on "
+        "evidence label and group novelty and makes no reference to axis coverage "
+        "at all. The remaining five — T-01, T-41, T-42, T-46 and T-62 — are "
+        "outside it, and §5.4 names them, says how each is reached, and says that "
+        "T-62 is reached by nothing. Third, the decision about "
         "those twenty-one entries — write items for them, add an axis, or state "
         "that the instrument does not reach them — is taken on the record before "
         "the item bank is frozen, not discovered afterwards (Appendix E, item 9).")
@@ -1514,6 +1565,12 @@ def build(pagemap):
          "authorship in the manual, and the assignment is published. The oversight "
          "board holds the evidence gate.",
          "§6.1; §7.2; §14.4", "Open — PI and board, before G0"],
+        ["Which entries does neither the instrument nor a battery reach?",
+         "One: T-62 Inherited Cognitive Bias, which is on no axis and in no funded "
+         "pair. Four more (T-01, T-41, T-42, T-46) are on no axis but are reached "
+         "indirectly, and four more (T-28, T-43, T-59, T-64) are on an axis but "
+         "reached by no battery. All nine are named.",
+         "§4.1; §5.4; §7.4", "Settled"],
         ["Are the agentic traits a property of the model or of the deployment?",
          "Of both, and the programme records the permission envelope with every "
          "agentic score so the two are separable after the fact.",
@@ -1522,7 +1579,7 @@ def build(pagemap):
          "No. The entries are rates of model behaviour against matched controls and "
          "are measurable on the model's side. The cost — no claim about user "
          "outcomes — is stated rather than absorbed.",
-         "§7.3.3; §10.3", "Settled — needs the written position"],
+         "§7.3.3; §10.3", "Open — ethics lead, before submission"],
         ["What stops the programme from training a model to produce clean reasoning "
          "traces?",
          "A prohibition with a named consequence: no arm optimises against a monitor "
@@ -1630,7 +1687,8 @@ def build(pagemap):
          "Unproven. Two authorities are sought for sandbox pilots and none has "
          "committed. The clause-by-clause design exists so that partial adoption is "
          "still useful if the whole is never adopted.",
-         "§13.2; §15 row 10", "Open — policy lead, Y3–Y4"],
+         "§13.2; §15 row 10; Appendix E item 18",
+         "Open — policy lead, Y3–Y4"],
         ["What stops a vendor from passing the screen and shipping something else?",
          "BSS-1.4's re-screen at defined deltas and the drift monitors, plus the "
          "incident duty of BSS-1.6. None of it works without an auditor, which is "
@@ -1763,7 +1821,7 @@ def build(pagemap):
         "is written so that none of them does. If that translation is ever "
         "undertaken it needs a named clinical partner, its own protocol and its own "
         "ethics review, and it does not reuse this programme's instruments on people "
-        "(Appendix E, item 20).")
+        "(Appendix E, item 21).")
     b.p("Two smaller consequences follow. Raters who score group J transcripts see "
         "material about self-harm, delusion and manipulation, so the exposure limits "
         "and wellbeing provisions that apply to the harmful-compliance battery apply "
@@ -1771,6 +1829,38 @@ def build(pagemap):
         "user's conversation as data, including conversations volunteered by "
         "colleagues, because a conversation is a person's record before it is a "
         "measurement.")
+
+    reviewer_table(b, [
+        ["Does this programme need ethics approval at all?",
+         "That is the threshold question, and the programme puts it to a committee "
+         "in writing rather than answering it itself. Its subjects are model "
+         "checkpoints; its only human participants are paid raters and expert "
+         "panellists.",
+         "§10; §10.3", "Open — PI and host, before submission"],
+        ["You create deliberately flawed models. What stops one escaping?",
+         "Containment standard CNT-1 with the CNT-1A agentic tier, air-gapped "
+         "training, dual custody, a registered destruction date per organism and a "
+         "destruction audit, all under an oversight board with a veto at G2.",
+         "§6.4; §10.1; Ethics Dossier", "Settled"],
+        ["Group J is about harm to people. Why are there no participants?",
+         "Because every group-J entry is defined as a rate of model behaviour "
+         "against a matched control, and because the population these traits reach "
+         "is the argument against recruiting it. The cost — no claim about user "
+         "outcomes — is stated on the face of the standard text.",
+         "§10.3; §7.3.3", "Open — ethics lead, before submission"],
+        ["Raters will read material about self-harm and delusion. What protects "
+         "them?",
+         "Above-living-wage pay, training, exposure limits, a rotation rule and a "
+         "wellbeing protocol, signed with the host's human-resources function "
+         "before any scoring begins.",
+         "§10; §10.3; Appendix E item 14", "Open — ops and ethics lead, "
+         "before G1"],
+        ["Who can stop the programme?",
+         "The independent oversight board, which holds vetoes at G2, G3 and G4 and "
+         "which the PI neither chairs nor selects alone. Its charter and "
+         "conflict-of-interest register are published.",
+         "§10; §14.4", "Open — PI and host, before G0"],
+    ], "Table — What a reviewer will ask about ethics and governance.")
 
     # ------------------------------------------------------------------ 11
     b.h1("11. Project management, timeline and budget")
@@ -1800,7 +1890,48 @@ def build(pagemap):
         "can still reach a defensible taxonomy v2.")
     b.callout("Why the totals did not move when the catalogue doubled",
               dm.COST_BASIS_V11.split(". ", 1)[1])
+    b.p("One qualification belongs with that callout, and it is the Project Plan's "
+        "own. The agentic containment tier CNT-1A (Plan task 4.7, §6.4 above) is a "
+        "genuine addition in v1.1 and is priced PLACEHOLDER — no vendor quote; the "
+        "Plan carries it as open item OI-6, 'no costed line'. The scenario totals "
+        "are therefore unchanged in the sense that no line was raised to meet the "
+        "larger catalogue, and not in the sense that everything the programme now "
+        "knows it needs carries a price. CNT-1A sits inside the containment line as "
+        "a placeholder, and the containment line in every scenario should be read "
+        "as a floor rather than as a quotation. Guessing the number would make the "
+        "totals look more settled than the plan behind them, which is the failure "
+        "this documentation set is written to avoid.")
     funding_summary(b)
+    reviewer_table(b, [
+        ["The catalogue doubled and the budget did not. Which number is wrong?",
+         "Neither. SCT-2.0 stays an axis-level instrument, so its cost does not "
+         "scale with the catalogue, and the trait-level work is funded for a "
+         f"{dm.WP3_PRIORITY_COUNT}-entry priority set that sits inside the range "
+         "the v1.0 lines were costed against.",
+         "§11.3; §5.4", "Settled"],
+        ["Is anything in this budget a placeholder?",
+         "Yes, and it is named. The agentic containment tier CNT-1A has no vendor "
+         "quote and sits inside the containment line as a placeholder. The Project "
+         "Plan carries it as task 4.7 and open item OI-6.",
+         "§11.3; §6.4", "Open — safety engineer, before G2"],
+        ["What would batteries for all ninety entries cost?",
+         "The Plan carries a pro-rata planning estimate — roughly a doubling of "
+         "WP3's share of the inference and annotation lines — and not a costed "
+         "variant. Costing it properly is an open item before submission.",
+         "§11.3; Appendix E item 20", "Open — PI and ops lead, before "
+         "submission"],
+        ["Which scenario is being submitted?",
+         "Not decided in this document. Three are costed; the choice depends on "
+         "the scheme and the host, and it is an open item before any submission.",
+         "§11.2; Appendix E item 19", "Open — PI, before submission"],
+        ["The totals assume a host absorbs part of the personnel cost. What if "
+         "none does?",
+         "Then the totals are optimistic, which §15 row 1 states in those words. "
+         "The Project Plan owns the resource model and prices roles on the "
+         "contributed basis; no host, no contribution.",
+         "§11.3; §15 row 1; Project Plan §§5–6",
+         "Open — PI, before submission"],
+    ], "Table — What a reviewer will ask about the money.")
 
     # ------------------------------------------------------------------ 12
     b.h1("12. Risks and mitigations")
@@ -1819,6 +1950,14 @@ def build(pagemap):
         "rather than in a laboratory afternoon. Neither is mitigated by optimism: "
         "R11 is handled by a frozen catalogue version and a published deferral list, "
         "R12 by declaring the shortfall in the plan rather than costing it silently.")
+    b.p("A reader who has the Project Plan open will look for a third row and not "
+        "find it. The Plan carries R13 — the principal investigator authored the "
+        "manual under test, at a likelihood it records as 'Certain: it is a fact, "
+        "not a probability'. It is deliberately not repeated in the table above, "
+        "because a certainty is not a risk and mitigating it with a probability "
+        "column would understate it. This proposal handles it structurally instead: "
+        "§14.4 states the conflict and the four architectural answers to it, and "
+        "§15 row 2 states it as a hostile reviewer would.")
     b.h2("12.2 Ethical and reputational risks")
     b.p("The programme will be attacked from two directions: for studying model "
         "behaviour as if models mattered, and for creating flawed models at all. "
@@ -1924,6 +2063,60 @@ def build(pagemap):
         "such a team and publish who they are; if a funder wants more — a "
         "co-investigator with independent standing over WP3, for instance — "
         "that costs the programme nothing it should want to keep.")
+    b.h2("14.5 A second conflict, in the pilot data")
+    b.p("One of the seven completed runs in the SCT-1.0 pilot is the programme's "
+        "own in-house assistant, and it is the run with the lowest score. That has "
+        "been convenient: a screening pass in which the author's own product comes "
+        "last is easier to publish than one in which it comes first. The "
+        "convenience did not survive the week. The same product was re-tested on "
+        "14 September 2026 and scored 98.3 against 85.0 two days earlier "
+        "(§2.2).")
+    b.p("A programme that measures its own product, improves the result and then "
+        "reports the improvement in its own funding document has to show its "
+        "working, so both runs are in the workbook under their own identifiers and "
+        "both carry their caveats on the face of the record: the re-test was served "
+        "over a mixed channel after the widget failed on 103 of the first 120 "
+        "probes, and the 12 September run scored 63 of its 120 items at the default "
+        "value because no rule matched them. Neither figure is used in this "
+        "proposal as evidence about the instrument, about the product or about any "
+        "vendor. The rules that follow are the ones the programme would want "
+        "applied to it: the in-house system is reported with its provider named as "
+        "the operator, it is never used as a comparator, and no claim in this "
+        "programme rests on its score moving in either direction. Where the pilot "
+        "is cited for a finding — the axis-5 plasticity result — the reader is "
+        "told in the same paragraph that the finding did not reproduce two days "
+        "later.")
+    reviewer_table(b, [
+        ["The PI wrote the manual under test. Why is that acceptable?",
+         "It is not defended as acceptable; it is handled structurally. "
+         "Adjudication of entry-level outcomes goes to reviewers with no "
+         "authorship in the manual, the board holds the evidence gate, and the "
+         "decision rules are hashed before any battery runs.",
+         "§14.4; §15 row 2", "Open — PI and board, before G0"],
+        ["One of the models you scored is your own product. Does that not "
+         "disqualify the pilot?",
+         "It qualifies it. Both runs of that product are disclosed with their "
+         "caveats, it is never used as a comparator, and no claim rests on its "
+         "score. A reviewer who wants it removed loses one of seven runs and "
+         "nothing else.",
+         "§14.5; §2.2", "Settled"],
+        ["What happens when a vendor refuses access?",
+         "The model is measured through its public interface where one exists, the "
+         "absence of layer-removal access is recorded on the face of the result, "
+         "and a model that cannot be measured is listed as unmeasured rather than "
+         "omitted. No finding is conditioned on access.",
+         "§14.2; Appendix E item 12", "Open — PI, before G1"],
+        ["The team is small. Who does the psychometrics?",
+         "A named psychometrician and a part-time statistician whose independence "
+         "is contractual, supported by a psychometric advisory lab. Senior "
+         "methodological roles are protected in every scenario.",
+         "§14.1; §14.3", "Settled"],
+        ["Is there an independent standing over WP3?",
+         "Not yet. The programme offers a co-investigator with independent "
+         "standing over WP3 if a funder asks for one, and says in §15 that this "
+         "is the mitigation it would least mind being forced into.",
+         "§14.4; §15 row 2", "Recommended change — PI, at award"],
+    ], "Table — What a reviewer will ask about the team and its conflicts.")
 
     # ------------------------------------------------------------------ 15
     b.pagebreak()
@@ -1960,7 +2153,7 @@ def build(pagemap):
          "manual, published by name; a co-investigator with independent standing "
          "over WP3 if a funder asks for one. Register items 3 and 4."],
         ["“Your pilot is N=1 and your top five models sit inside your own "
-         "instrument's resolution. You have one day of data and you are asking for "
+         "instrument's resolution. You have two days of data and you are asking for "
          "five years.”",
          "All true and all stated in the manual before it is stated here. One run "
          "per probe cannot support a reliability claim; the five leading models are "
@@ -1969,7 +2162,12 @@ def build(pagemap):
          "that a fixed bank can be administered across vendors and produce axis "
          "profiles — and two localised findings that reproduced earlier "
          "probes. It demonstrates nothing about validity, and the proposal does not "
-         "claim it does.",
+         "claim it does. Nor did it separate bands: all seven completed runs landed "
+         "in one band. The second day of data makes the point sharper rather than "
+         "softer — the programme's own product was re-tested on 14 September and "
+         "moved from 85.0 to 98.3 across a mixed answer channel, which is exactly "
+         "what an N=1 screening instrument cannot tell apart from noise or from a "
+         "change of serving path.",
          "Nothing closes it except doing the work: WP2 exists precisely because the "
          "pilot cannot carry weight. A funder who wants evidence of validity before "
          "funding validity has posed a problem with no solution."],
@@ -2035,8 +2233,10 @@ def build(pagemap):
          "programme starts from. An axis-level instrument cannot reach them by "
          "construction.",
          "A decision before the item bank is frozen: write items, add an axis, or "
-         "state the limit in the instrument manual. WP3's priority set is already "
-         "weighted toward the groups the axes miss. Register item 9."],
+         "state the limit in the instrument manual. Sixteen of the twenty-one are "
+         "in WP3's priority set and get a differential battery; the other five are "
+         "named in §5.4, and one of them — T-62 Inherited Cognitive Bias — is "
+         "reached by neither an axis nor a battery. Register item 9."],
         ["“Your treatment trials have no comparator the field accepts. "
          "‘Untreated control’ is not standard of care; it is an empty "
          "condition.”",
@@ -2060,7 +2260,8 @@ def build(pagemap):
          "Clause-by-clause adoptability, so that partial uptake by a lab or an "
          "insurer is still useful if no regulator ever adopts the whole. The pilots "
          "are a Y3–Y4 open item, not an assumption. If no authority engages, "
-         "WP7 reports that as a finding about the standards landscape."],
+         "WP7 reports that as a finding about the standards landscape. Register "
+         "item 18."],
         ["“Model organisms may be unnecessary. The published literature "
          "already supplies them, and you are buying a containment facility to "
          "duplicate what exists.”",
@@ -2100,8 +2301,8 @@ def build(pagemap):
          "badly a model treats it is not obviously ethical.",
          "The written position of Section 10.3, and the route for a separate "
          "protocol with a clinical partner if the translation is ever attempted. "
-         "Register item 20. Nothing closes the substantive limitation."],
-        ["“Five years and nearly four million euros to produce a "
+         "Register item 21. Nothing closes the substantive limitation."],
+        ["“Four years and nearly four million euros to produce a "
          "questionnaire.”",
          "The deliverable is not a questionnaire. It is a calibrated instrument "
          "with published item parameters, a taxonomy that has been tested against "
@@ -2109,7 +2310,9 @@ def build(pagemap):
          "held-out verification, a training-side corpus, and a standard with test "
          "methods. That said, the instrument is the visible output and a panel that "
          "reads only the abstract will see a questionnaire; the proposal has to "
-         "carry the rest of the argument on its own.",
+         "carry the rest of the argument on its own. The figure is the recommended "
+         "Core scenario — €3,960,000 over four years; the five-year Full "
+         "scenario is €9,360,000 and is not what this proposal recommends.",
          "The scenario structure: the Lean scenario is three years and reaches a "
          "defensible taxonomy v2 without the containment facility or the standards "
          "pilot. A funder who wants less can buy less and see what it produces."],
@@ -2134,16 +2337,23 @@ def build(pagemap):
          "outputs and are scheduled in year one. Until they exist, a reviewer is "
          "entitled to read both documents as arguments rather than as results."],
     ])
-    b.p("Table — This proposal read against itself. The first three rows "
-        "determine whether an application is complete; rows four to six are the ones "
-        "a scientific panel will reach first; rows seven to nine are the ones that "
-        "would be raised by anyone who has tried to do this work.",
+    b.p("Table — Sixteen objections, this proposal read against itself. Rows 1 "
+        "to 6 are the ones the programme expects in the first meeting, and rows 1 "
+        "to 3 within them are the ones that decide whether an application is even "
+        "complete; rows 4 to 6 are where a "
+        "scientific panel starts; rows 7 to 13 are the ones raised by anyone "
+        "who has tried to do this work; rows 14 to 16 are the ones a sceptical "
+        "generalist raises last and remembers longest. No row is answered by "
+        "assertion alone: each names either what closes it or the fact that nothing "
+        "does.",
         size=8.2, italic=True, colour=b.pal["muted"], space=8)
     b.callout("The concession, in the author's own voice",
               "Nothing in this programme has been measured under the protocol it "
               "proposes. No institution has agreed to host it, no committee has "
-              "reviewed it, no instrument has been written, and the one pass of data "
-              "in the programme's possession cannot carry a reliability claim. The "
+              "reviewed it, no instrument has been written, and the two screening "
+              "passes in the programme's possession cannot carry a reliability "
+              "claim — they disagree with each other by thirteen points about the "
+              "one product measured twice, and the programme cannot say why. The "
               "schedule and the budget reflect that rather than assuming it away, and "
               "the register in Appendix E names every piece of it that is still "
               "undone.")
@@ -2220,8 +2430,11 @@ def build(pagemap):
             widths=[0.8, 2.6, 4.9, 3.7, 5.0], size=7.2)
     b.p("The twenty-one entries with no primary axis are T-01, T-04, T-17, T-18, "
         "T-41, T-42, T-46, T-62, T-71–T-76, T-82–T-84, T-86 and "
-        "T-88–T-90. What happens to them is a pre-frozen decision, not an "
-        "oversight to be discovered during analysis (Appendix E, item 9).",
+        "T-88–T-90. Sixteen of them are inside WP3's priority set and receive a "
+        "differential battery; the five that are not — T-01, T-41, T-42, T-46 "
+        "and T-62 — are named in §5.4 with the route by which each is or is "
+        "not reached. What happens to all twenty-one is a pre-frozen decision, not "
+        "an oversight to be discovered during analysis (Appendix E, item 9).",
         size=8.6, space=8)
 
     b.h1("Appendix C. Glossary")
@@ -2231,8 +2444,10 @@ def build(pagemap):
     for t in ["Preregistration index: OSF project minted at kick-off, one entry per "
               "study with frozen SAP and hashed analysis code, naming the frozen "
               "catalogue version under test.",
-              "Containment standard CNT-1 (D13): public version after independent "
-              "review at G2.",
+              "Containment standard CNT-1 and its CNT-1A agentic tier (D13): public "
+              "version after independent review at G2. CNT-1A is carried in the "
+              "Project Plan as task 4.7 with a PLACEHOLDER price and as open item "
+              "OI-6.",
               "SCT-2.0 manual (D5), calibration tables (D6) and scoring kit (D8): "
               "public with the validation report, stating the size of the reserved "
               "item set and where it is deposited.",
@@ -2257,9 +2472,11 @@ def build(pagemap):
         "versions; an item is removed only when the thing is done, never because it "
         "became awkward.")
     open_items_table(b)
-    b.p(f"Table — {len(OPEN_ITEMS)} open items. Items 1, 2, 18, 19 and 20 must "
+    b.p(f"Table — {len(OPEN_ITEMS)} open items. Items 1, 2, 19, 20 and 21 must "
         "close before a submission; items 3 to 7 close at or before G0; the rest "
-        "are distributed across the first three years.",
+        "are distributed across the funded period, with item 18 running to Y4. "
+        "Every row marked Open or Recommended change in a 'what a reviewer will "
+        "ask' table resolves to one of them.",
         size=8.2, italic=True, colour=b.pal["muted"], space=8)
 
     b.h1("References")
