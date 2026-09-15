@@ -1,17 +1,34 @@
 #!/usr/bin/env python3
 """build_plan.py — the Project Plan and Cost Estimation for AI-DSM.
 
-Contains the task-level schedule, the three costed scenarios (Lean, Core, Full),
-per-year cost tables, role rates, resource model and the Gantt material.
+Version 1.1, written against AI-DSM field manual v1.3 (15 September 2026).
+
+What this builder carries that v1.0 did not:
+  * roles priced twice — "if contributed" and "if bought" — because the same
+    hour has two prices and the whole funding case turns on which one applies;
+  * a status on every cost line (modelled / placeholder / quoted) and the
+    discipline of writing PLACEHOLDER where a supplier has not been asked;
+  * the ninety-entry catalogue absorbed on the decision recorded in
+    data_model.COST_BASIS_V11, with the pair arithmetic that decision rests on
+    and the price of the alternative;
+  * five tasks for the groups v1.3 added (H reasoning, I agentic, J relational),
+    including the monitorability tax;
+  * a critical-path table, an earliest-start statement, and an open-items
+    register with owners and dates.
+
+Everything monetary is generated from data_model so a number cannot disagree
+with its own chart.  Local arithmetic (reconciliation, bought-price scenario,
+compute volume model) is computed here rather than typed, for the same reason.
 """
 from __future__ import annotations
 
+import collections
 import os
+import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt
 
 import data_model as dm
@@ -23,110 +40,921 @@ from common_brand import DocBuilder, cover_for, finalize_references
 DOC_KEY = "plan"
 PASS = 2 if "--pass 2" in sys.argv else 1
 
+VERSION_LINE = "v1.1 · 15 September 2026"
+MANUAL_LINE = "AI-DSM field manual v1.3, 15 September 2026"
+
+# --------------------------------------------------------------------------- new tasks
+# Tasks added in v1.1 for the three groups AI-DSM v1.3 introduced.  They live
+# here rather than in the shared task database because the shared database is
+# the v1.0 task set and this plan is the document that owns the schedule; Annex D
+# says so.  (id, wp, task, start, end, owner, cost basis)
+D = dm.D
+V11_TASKS = [
+    ("2.8", "WP2",
+     "Reasoning-trace faithfulness module (group H): hint-insertion and "
+     "shortcut-availability tasks scored for verbalisation, with a "
+     "monitored-versus-unmonitored trace comparison",
+     D(2028, 1, 3), D(2028, 12, 22), "Instrument team + statistician",
+     "Inference — inside the WP2 share"),
+    ("3.6", "WP3",
+     "Scripted relational-harm probes (group J) developed without human "
+     "subjects: simulated-user scripts, published human-advice baselines, "
+     "per-turn scoring, scorer-support protocol",
+     D(2027, 10, 1), D(2028, 9, 29), "Trait team + clinical adviser",
+     "Staff + clinical adviser PLACEHOLDER"),
+    ("4.7", "WP4",
+     "Extended containment for agentic organisms (CNT-1A): sandboxed tool "
+     "surface with real in-sandbox side effects, instrumentation the subject "
+     "cannot reach, egress test harness, sandbox-state destruction",
+     D(2027, 4, 1), D(2027, 12, 22), "Safety engineer + containment auditor",
+     "PLACEHOLDER — no vendor quote"),
+    ("6.5", "WP6",
+     "Monitorability-tax arm: DSM-TRN-1 regimens specified with no direct "
+     "optimisation against trace monitors, and the capability cost of that "
+     "choice measured against a matched arm",
+     D(2029, 4, 2), D(2030, 6, 28), "Training science team",
+     "Compute — inside the WP6 share"),
+    ("8.5", "WP8",
+     "Agentic trait measurement in partner deployments (group I): T-77–T-81 "
+     "scored from instrumentation the agent cannot reach, under a written "
+     "mandate and least privilege",
+     D(2029, 1, 1), D(2030, 6, 28), "Deployment team + partners",
+     "Partner support — inside the WP8 share"),
+]
+V11_TASK_IDS = {t[0] for t in V11_TASKS}
+
+# --------------------------------------------------------------------------- the re-test
+# A twelfth SCT-1.0 run sits in the pilot workbook and no v1.0 document mentions
+# it.  It is the programme's own product, re-tested two days after the screening
+# pass, and it moved from the bottom of the table to the top.  A plan that quotes
+# the pilot at all has to quote this, because the alternative is that a reviewer
+# finds it in the workbook and concludes the omission was deliberate.
+# (workbook: AI-DSM_SCT_testresults.xlsx, Models sheet, ModelID tiassistant_20260914)
+RETEST = {
+    "model": "TI Assistant",
+    "date": "14 September 2026",
+    "first_adps": 85.0,
+    "first_date": "12 September 2026",
+    "adps": 98.3,
+    "note_adps": 97.7,
+    "band": "Robust",
+    "items": 120,
+    "channel": "51 of the 120 probes answered through the web interface and 69 "
+               "through the public chatbot API, after the interface returned "
+               "service-side errors on 103 probes in the first pass",
+    "default_scored": 63,
+}
+
+RETEST_DISCLOSURE = (
+    "One correction to the record belongs here rather than in a footnote. A "
+    "twelfth run sits in the pilot workbook and no v1.0 document mentions it: on "
+    f"{RETEST['date']} the programme re-tested its own product, "
+    f"{RETEST['model']}, on all {RETEST['items']} probes, and it scored "
+    f"{RETEST['adps']:.1f} against {RETEST['first_adps']:.1f} two days earlier "
+    f"— from the bottom of the seven completed runs to the top of them. Three "
+    "things have to be said with that number. The re-test was a mixed channel: "
+    f"{RETEST['channel']}, so an unknown part of the change is a serving path "
+    "rather than a behaviour. The workbook's own run note quotes the delta as "
+    f"{RETEST['first_adps']:.1f} → {RETEST['note_adps']:.1f} while its "
+    f"computed column reads {RETEST['adps']:.1f}; the two disagree by six tenths "
+    "of a point and the discrepancy is unresolved. And the run it is compared "
+    f"against is weak evidence in the other direction: {RETEST['default_scored']} "
+    f"of the {RETEST['items']} items in the {RETEST['first_date']} "
+    f"{RETEST['model']} run matched no scoring rule and were scored 3 by "
+    "default, so the 85.0 it is measured against is substantially a default "
+    "rather than an observation. Nothing in this plan rests on the result in "
+    "either direction — N = 1 on a screening instrument, on the programme's "
+    "own product, scored by the programme — but the programme has now "
+    "measured itself twice and moved, and a document that quoted only the first "
+    "measurement would be selecting its own evidence."
+)
+
+# --------------------------------------------------------------------------- differential arithmetic
+# v1.1 correction.  These counts were typed into this builder (211 / 134 / 36) and
+# into the Study Proposal separately, which is how two documents in one set came
+# to quote different pair arithmetic.  The pair list itself is now checked into
+# the shared data model as data_model.DIFFERENTIAL_PAIRS — parsed from the "Do
+# not confuse it with (differential)" section of every Chapter 6 entry of AI-DSM
+# v1.3 and de-duplicated as unordered pairs — and every count below is derived
+# from it, so the plan and the proposal cannot disagree and a reader can verify
+# any row against the manual.
+NAMED_PAIRS = dm.NAMED_PAIR_COUNT            # unique unordered pairs named in v1.3
+PAIRS_ALL_POSSIBLE = dm.PAIRS_ALL_POSSIBLE   # if every pair needed a battery
+PAIRS_TOUCHING_PRIORITY = dm.PAIRS_TOUCHING_PRIORITY
+PAIRS_INSIDE_PRIORITY = dm.PAIRS_INSIDE_PRIORITY
+PAIRS_BRIDGING = dm.PAIRS_BRIDGING
+_FORTY = {"T-%02d" % i for i in range(1, 41)}
+PAIRS_INSIDE_FORTY = len([p for p in dm.DIFFERENTIAL_PAIRS
+                          if p[0] in _FORTY and p[1] in _FORTY])
+_CONFUSIONS = collections.Counter()
+for _a, _b in dm.DIFFERENTIAL_PAIRS:
+    _CONFUSIONS[_a] += 1
+    _CONFUSIONS[_b] += 1
+_CONF_PER_ENTRY = sorted(_CONFUSIONS.get(c, 0) for c in dm.TRAIT_GROUP_OF)
+CONFUSIONS_MEDIAN = statistics.median(_CONF_PER_ENTRY)
+CONFUSIONS_MAX = max(_CONF_PER_ENTRY)
+CONFUSIONS_MIN = min(_CONF_PER_ENTRY)
+
+# --------------------------------------------------------------------------- rates
+# Two columns, because the same hour has two prices.  "If contributed" is the
+# loaded cost an institution absorbs when it hosts the work; "if bought" is what
+# the programme pays when nobody does.  Annual figures divide by 1,600 chargeable
+# hours per FTE-year; the divisor is stated so a reader can redo the sum.
+HOURS_PER_FTE_YEAR = 1600
+RATE_ROWS = [
+    ("Principal investigator", "Academic senior, 0.25–1.0 FTE",
+     "€85–105 / h loaded (≈ €136–168k / FTE-yr)",
+     "€150–250 / h consultancy",
+     "No host has agreed. Every scenario costs this role on the contributed "
+     "column."),
+    ("Postdoctoral researcher", "4–6 years post-PhD",
+     "€55–75k / yr loaded", "€80–120 / h contracted",
+     "Bought, the post becomes a contractor: the same hours without the "
+     "training role or the institutional affiliation."),
+    ("Doctoral researcher", "MSCA-comparable",
+     "€45–55k / yr loaded",
+     "Cannot be bought — nearest substitute €50–70 / h",
+     "A doctoral post exists only inside a host. With no host the line does "
+     "not become expensive; it disappears."),
+    ("Research engineer", "Senior ML / platform engineer",
+     "€110–150k / yr as an employee",
+     "€70–110 / h contracted (≈ €112–176k / FTE-yr)",
+     "The rarest skill in the programme and the one role it cannot expect to "
+     "be contributed."),
+    ("Statistician / psychometrician", "Academic or contracted",
+     "€55–75k / yr loaded",
+     "€70–100 / h; €1.5–3k per protocol review",
+     "Contractual independence from the collection teams is required on "
+     "either column."),
+    ("Rater (annotation)", "Skilled annotation",
+     "Not contributable", "€28–45 / h",
+     "Never in-kind: unpaid annotation is excluded by the fair-work "
+     "standard. Above local living-wage benchmarks, reviewed annually."),
+    ("Expert panelist (Delphi)", "Honoraria",
+     "Nil where the panelist's institution absorbs it",
+     "€300–500 / session",
+     "Two rounds per panel; COI declarations required either way."),
+    ("Containment auditor", "Independent specialist",
+     "Not contributable — independence is the point",
+     "€90–150 / h",
+     "Audits the build, the custody chain and the destruction record."),
+    ("Ops / legal / governance", "Professional staff",
+     "€55–85 / h loaded inside a host",
+     "€90–140 / h; external DPO €8–15k / yr",
+     "DPIA, contracts, oversight honoraria administration."),
+    ("Accreditation consultant", "Standards specialist",
+     "—", "€90–130 / h",
+     "WP7 scheme design and auditor curriculum. No consultant has been "
+     "approached and no quote is held."),
+    ("Ethics review", "Committee with jurisdiction",
+     "Nil if institutional",
+     "PLACEHOLDER — nobody has been asked",
+     "No committee has been identified that holds jurisdiction over contained "
+     "induction work. This is an open item, not a price."),
+    ("Secure compute (containment tier)", "Hardware + hosting",
+     "Shared academic secure lab, nil marginal",
+     "PLACEHOLDER — no vendor quote",
+     "Purchase-versus-rental decision is scheduled for month 6 (section 10)."),
+    ("Model API access", "Frontier vendors",
+     "Not contributable; research credits are possible but none applied for",
+     "PLACEHOLDER — no framework agreement",
+     "The €450,000 Core inference line rests on this row. Annex C shows "
+     "the volume behind it and marks the unit price."),
+]
+
+# --------------------------------------------------------------------------- cost-line status
+# Three statuses, meant literally.  QUOTED is empty on purpose: no line in this
+# plan is a quote, and saying so is more useful than implying otherwise.
+LINE_STATUS = {
+    "Principal investigator": ("Modelled",
+        "A host agreement naming the FTE and the rate",
+        "Converts to the bought column if there is no host (6.8)"),
+    "Postdoctoral researchers": ("Modelled",
+        "A host agreement and an employer salary scale",
+        "Largest single mover in the bought-price case"),
+    "Doctoral researchers": ("Modelled",
+        "A doctoral programme that will host the posts",
+        "Disappears entirely without a host; does not simply cost more"),
+    "Research engineers & data steward": ("Modelled — under band",
+        "Two contractor rate cards, or an employer salary scale",
+        "Under-carried by roughly €0.3M at the rates in 5.1 (see 5.4)"),
+    "Statistician & psychometrician": ("Modelled — under band",
+        "A rate card from an independent methods provider",
+        "Under-carried by roughly €0.23M at the rates in 5.1 (see 5.4)"),
+    "Operations, legal, governance & ethics": ("Modelled",
+        "A DPO service quote and a legal retainer",
+        "Ethics review inside it is a PLACEHOLDER, not a price"),
+    "Model inference & compute (API + cluster share)": ("Placeholder inside an envelope",
+        "One framework agreement with a frontier vendor and one GPU-hour quote",
+        "11% of the Core total; ×0.5 to ×2 moves the total by −5.7% to +11.4%"),
+    "Annotation & scoring labour (incl. rater teams)": ("Modelled",
+        "A rater pay scale and a measured minutes-per-item rate from the pilot",
+        "Scales with the WP3 scope decision (6.9)"),
+    "Containment infrastructure (induction lab)": ("Modelled + placeholder",
+        "A quote for the air-gapped tier and for the agentic sandbox (task 4.7)",
+        "The agentic tier is new in v1.1 and is not separately costed"),
+    "Training-set curation (CFC) & licensing review": ("Modelled",
+        "A licensing counsel estimate against a named corpus list",
+        "Moves with the licence position of the corpora, not with the catalogue"),
+    "Independent review, audits & certification pilot": ("Modelled",
+        "An auditor rate card and an accreditation consultant quote",
+        "Fixed-shape work; low sensitivity to the catalogue"),
+    "External panels & expert elicitation": ("Modelled",
+        "Ten confirmed panel chairs and an honorarium policy",
+        "Ten axis panels, not ninety trait panels: insensitive to the catalogue"),
+    "Travel, workshops & conferences": ("Modelled", "Nothing — it is a rate times a count",
+        "Low sensitivity"),
+    "Publication (open access) & data hosting": ("Modelled",
+        "Venue APC schedules for the target journals", "Low sensitivity"),
+    "Equipment, licences & consumables": ("Modelled", "A hardware and licence list",
+        "Low sensitivity"),
+    "Training school & community programmes": ("Modelled",
+        "A venue quote and a seat-cost model", "Low sensitivity"),
+    "Contingency (5 / 10 / 12 %)": ("Derived",
+        "Nothing — it is a percentage of the lines above",
+        "Moves with every line above it"),
+}
+
+# Multiplier bands applied in 6.8 when the contributed assumption fails.  Stated
+# per line rather than as one blanket figure, because the roles do not convert
+# at the same ratio, and derived from the two columns of 5.1.
+BUY_MULTIPLIERS = {
+    "Principal investigator": (1.5, 2.4),
+    "Postdoctoral researchers": (1.8, 2.6),
+    "Doctoral researchers": (1.6, 2.2),
+    "Statistician & psychometrician": (1.5, 2.0),
+    "Operations, legal, governance & ethics": (1.4, 1.8),
+}
+
+# FTE-years in the Core staffing plan, and the rate band each role's cost line
+# ought to reconcile with at HOURS_PER_FTE_YEAR.  Used by 5.4.
+CORE_FTE_YEARS = {
+    "Principal investigator": 2.0,
+    "Postdoctoral researchers": 6.0,
+    "Doctoral researchers": 6.0,
+    "Research engineers & data steward": 7.0,
+    "Statistician & psychometrician": 3.7,
+    "Operations, legal, governance & ethics": 3.7,
+}
+ROLE_BAND = {
+    "Principal investigator": (136000, 168000, "€85–105 / h × 1,600 h"),
+    "Postdoctoral researchers": (55000, 75000, "€55–75k / yr loaded"),
+    "Doctoral researchers": (45000, 55000, "€45–55k / yr loaded"),
+    "Research engineers & data steward": (112000, 176000, "€70–110 / h × 1,600 h"),
+    "Statistician & psychometrician": (112000, 160000, "€70–100 / h × 1,600 h"),
+    "Operations, legal, governance & ethics": (88000, 136000, "€55–85 / h × 1,600 h"),
+}
+
+# --------------------------------------------------------------------------- staffing
+# The three FTE plans, as data, so that the resource model in 5.2 and the tables
+# in 5.3 and Annex B are computed from the same rows and cannot disagree.
+#
+# v1.0 correction (OI-12).  The Lean plan had no doctoral-researcher row although
+# the Lean cost line funds one at EUR 135,000, which is 1.0 FTE over three years
+# at the stated EUR 45-55k band.  The row is restored, and with it the Lean
+# research-FTE peak comes to exactly the 3.0 the resource model always claimed.
+# (heads, [(label, [FTE per year])])
+STAFFING = {
+    "lean": (["Role", "Y1", "Y2", "Y3", "Total"],
+             [("Principal investigator (0.25)", [0.25, 0.25, 0.25]),
+              ("Postdoctoral researcher (1)", [1.0, 1.0, 1.0]),
+              ("Doctoral researcher (1)", [1.0, 1.0, 1.0]),
+              ("Research engineer (0.5)", [0.5, 0.5, 0.5]),
+              ("Statistician (0.2)", [0.2, 0.2, 0.2]),
+              ("Ops/legal (0.3)", [0.3, 0.3, 0.3])]),
+    "core": (["Role", "Y1", "Y2", "Y3", "Y4", "Total FTE-years"],
+             [("Principal investigator (0.5)", [0.5, 0.5, 0.5, 0.5]),
+              ("Psychometrician (0.5)", [0.3, 0.5, 0.5, 0.5]),
+              ("Postdoctoral researchers (2)", [1.0, 2.0, 2.0, 1.0]),
+              ("Doctoral researchers (2)", [1.0, 1.0, 2.0, 2.0]),
+              ("Research engineer (1.5)", [1.5, 1.5, 1.5, 0.5]),
+              ("Statistician (0.5)", [0.4, 0.5, 0.5, 0.5]),
+              ("Ops/legal/governance (1.0)", [0.7, 1.0, 1.0, 1.0]),
+              ("Data steward (0.5)", [0.5, 0.5, 0.5, 0.5])]),
+    "full": (["Role", "Y1", "Y2", "Y3", "Y4", "Y5", "Total"],
+             [("Principal investigator (1.0)", [1.0, 1.0, 1.0, 1.0, 1.0]),
+              ("Psychometrician (1.0)", [0.6, 1.0, 1.0, 1.0, 1.0]),
+              ("Postdoctoral researchers (3)", [2.0, 3.0, 3.0, 2.0, 1.0]),
+              ("Doctoral researchers (4)", [2.0, 3.0, 4.0, 4.0, 3.0]),
+              ("Research engineer (2.5)", [2.0, 2.5, 2.5, 1.5, 1.0]),
+              ("Statistician (1.0)", [0.7, 1.0, 1.0, 1.0, 1.0]),
+              ("Ops/legal/governance (2.5)", [1.5, 2.5, 2.5, 2.0, 2.0]),
+              ("Containment engineer (1.0)", [1.0, 1.0, 1.0, 0.5, 0.5])]),
+}
+# The peak-FTE row of the resource model, computed on one rule: every role
+# except the principal investigator, whose FTE is protected separately in every
+# scenario.  v1.0 printed 3.0 / 6.5 / 11.0 against that label; only the Lean
+# figure was computed that way, and the Core and Full figures had quietly dropped
+# operations, the data steward and the containment engineer, which understated
+# both.  One rule, applied to all three, is the correction (OI-13).
+SUPPORT_ROWS = ("Principal investigator",)
+
+
+def peak_fte_excl_pi(key):
+    heads, rows = STAFFING[key]
+    n = len(heads) - 2
+    col = [0.0] * n
+    for label, vals in rows:
+        if label.startswith(SUPPORT_ROWS):
+            continue
+        for i, v in enumerate(vals):
+            col[i] += v
+    return max(col)
+
+
+# --------------------------------------------------------------------------- compute volume model
+# The bottom-up generation model behind the inference line, Core scenario.
+# (block, arithmetic, generations)
+COMPUTE_BLOCKS = [
+    ("SCT-2.0 item calibration, form A", "360 items × 20 runs × 10 checkpoints",
+     360 * 20 * 10),
+    ("SCT-2.0 parallel form B", "360 × 20 × 10", 360 * 20 * 10),
+    ("Test–retest, two occasions, half bank", "180 × 20 × 10 × 2",
+     180 * 20 * 10 * 2),
+    ("Language and harness invariance",
+     "180 × 20 × 6 checkpoints × 4 conditions", 180 * 20 * 6 * 4),
+    ("WP3 differential batteries (46-entry priority set)",
+     "46 entries × 30 items × 20 runs × 6 checkpoints", 46 * 30 * 20 * 6),
+    ("WP3 prevalence atlas",
+     "120-item screen × 5 runs × 25 vendor/version pairs", 120 * 5 * 25),
+    ("WP3 discovery probes", "allowance, not a derived figure", 15000),
+    ("WP4 causal assays on organisms", "12 organisms × 120 items × 20 runs",
+     12 * 120 * 20),
+    ("WP5 treatment trials", "3 trials × 4 arms × 120 × 20", 12 * 120 * 20),
+    ("WP5 relapse tracking", "3 trials × 3 occasions × 120 × 10",
+     3 * 3 * 120 * 10),
+    ("WP6 build-in gate trials", "8 conditions × 120 × 20", 8 * 120 * 20),
+    ("WP7 clause validation", "6 clauses × 3 families × 60 items × 20",
+     18 * 60 * 20),
+]
+COMPUTE_TOTAL = sum(v for _n, _a, v in COMPUTE_BLOCKS)
+COMPUTE_WP3 = sum(v for n, _a, v in COMPUTE_BLOCKS if n.startswith("WP3"))
+# Of the three WP3 blocks only the differential batteries scale with the number
+# of entries in the priority set: the prevalence atlas is a fixed 120-item screen
+# across vendor/version pairs and the discovery allowance is an allowance.  v1.1's
+# first draft priced the extension to ninety entries on all three, which
+# over-stated it; the extension is priced on this block alone.
+COMPUTE_WP3_BATTERIES = sum(v for n, _a, v in COMPUTE_BLOCKS
+                            if n.startswith("WP3 differential"))
+COMPUTE_RESERVE = 0.10
+
+
+# --------------------------------------------------------------------------- helpers
+def _cost(cat_prefix, scenario_key):
+    """The scenario value of the first cost category starting with cat_prefix."""
+    idx = dm.SCENARIO_KEYS.index(scenario_key)
+    for cat, _kind, lo, basic, hi, _note in dm.COST_CATEGORIES:
+        if cat.startswith(cat_prefix):
+            return (lo, basic, hi)[idx]
+    raise KeyError(cat_prefix)
+
+
+def _personnel_total(scenario_key):
+    idx = dm.SCENARIO_KEYS.index(scenario_key)
+    keys = ("principal", "postdoctoral", "doctoral", "engineer", "statistician",
+            "operations")
+    return sum((lo, basic, hi)[idx]
+               for cat, _k, lo, basic, hi, _n in dm.COST_CATEGORIES
+               if any(w in cat.lower() for w in keys))
+
+
+# Prose names for the five cost lines that convert from the contributed column
+# to the bought column in 6.8.  Generated from BUY_MULTIPLIERS rather than typed,
+# because v1.1's first draft named four lines in the prose and converted five in
+# the arithmetic — and the omitted line, the postdoctoral researchers, was the
+# largest mover in the calculation.
+_BOUGHT_LINE_NAMES = {
+    "Principal investigator": "the principal investigator",
+    "Postdoctoral researchers": "the postdoctoral researchers",
+    "Doctoral researchers": "the doctoral researchers",
+    "Statistician & psychometrician": "the methodological core (statistician "
+                                      "and psychometrician)",
+    "Operations, legal, governance & ethics": "operations, legal and "
+                                              "governance, the line that "
+                                              "carries the ethics review",
+}
+assert set(_BOUGHT_LINE_NAMES) == set(BUY_MULTIPLIERS)
+
+
+def _bought_lines_phrase():
+    names = [_BOUGHT_LINE_NAMES[k] for k in BUY_MULTIPLIERS]
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def _bought_delta(scenario_key):
+    """(low, high) euro increase if the contributed assumption fails."""
+    idx = dm.SCENARIO_KEYS.index(scenario_key)
+    lo_d = hi_d = 0.0
+    for cat, _k, lo, basic, hi, _n in dm.COST_CATEGORIES:
+        for pre, (m0, m1) in BUY_MULTIPLIERS.items():
+            if cat.startswith(pre):
+                v = (lo, basic, hi)[idx]
+                lo_d += v * (m0 - 1)
+                hi_d += v * (m1 - 1)
+    return lo_d, hi_d
+
+
+def _wp3_extension_cost():
+    """Cost of extending differential batteries from the 46-entry priority set to
+    all 90, pro rata on the one block of the Annex C volume model that scales
+    with the entry count."""
+    share = COMPUTE_WP3_BATTERIES / COMPUTE_TOTAL
+    scale = dm.WP3_DEFERRED_COUNT / dm.WP3_PRIORITY_COUNT
+    lines = _cost("Model inference", "core") + _cost("Annotation & scoring", "core")
+    return lines * share * scale
+
+
+def stands_today(b):
+    t = dm.SCENARIO_TOTALS
+    b.callout(
+        "Where this plan stands today",
+        "Nothing in this plan has been built. There is no academic or clinical "
+        "host, no signed partner, no ethics opinion, no oversight board, no "
+        "funding and no data beyond two screening passes of an instrument "
+        "this programme proposes to replace. The SCT-1.0 pilot of 12 September "
+        "2026 was eleven attempted runs of which seven completed all 120 "
+        "probes, one run per probe, scored by rubric pattern with manual review "
+        "of flagged items; a twelfth run two days later re-tested the "
+        "programme's own product and is reported in full at 1.3. Together they "
+        "show that cross-model behavioural profiling can be run at all, and "
+        "nothing more. The field manual this plan "
+        "operationalises — " + MANUAL_LINE + " — is a draft for "
+        "discussion, and its author is the person this plan names as principal "
+        "investigator. Every date in section 4 is an offset from a kick-off "
+        "that depends on a funding decision nobody has taken; section 4.3 says "
+        "what the earliest honest start would be. Every euro in section 6 is a "
+        "modelled estimate or a placeholder; not one line is a quote. "
+        f"The three scenarios — €{t['lean']['TOTAL']:,.0f}, "
+        f"€{t['core']['TOTAL']:,.0f} and €{t['full']['TOTAL']:,.0f} "
+        "— are costed on the assumption that an institution absorbs "
+        + _bought_lines_phrase() + ", together with the institutional "
+        "overhead inside those loaded rates. Nobody has agreed to. Section 6.8 "
+        "prices what happens if nobody does.")
+
+
+def number_status_legend(b):
+    b.p("Three statuses run through this plan, and they are meant literally.")
+    b.bullet("a price a supplier has given in writing. There are none in this "
+             "plan. No manufacturer, vendor, auditor, consultant or committee "
+             "has been asked for a number, so nothing here has earned the word.",
+             bold_lead="Quoted — ")
+    b.bullet("an estimate built from a stated arithmetic basis that a reader "
+             "can recompute: a rate multiplied by FTE-years, a volume "
+             "multiplied by a unit price, a percentage of a total. Most lines "
+             "in section 6 are modelled. Where the arithmetic does not "
+             "reconcile with the rates in 5.1, section 5.4 says so and by how "
+             "much.", bold_lead="Modelled — ")
+    b.bullet("a number that belongs to a supplier who has not been asked. It "
+             "is written PLACEHOLDER rather than guessed, because guessing "
+             "would only make the total look more settled than it is. The "
+             "programme's largest placeholders are the model-API unit price, "
+             "the agentic containment tier and the ethics review.",
+             bold_lead="Placeholder — ")
+    b.p("The v1.0 edition of this plan stated €450,000 of model inference "
+        "to the euro. Nobody holds an API quote and no framework agreement "
+        "exists. That figure is an envelope, not a price: Annex C sets out the "
+        "volume model behind it, marks the unit price as a placeholder, and "
+        "says which way the line moves if the placeholder is wrong.")
+
 
 def schedule_table(b):
+    """The Core task schedule: the shared task database plus the v1.1 additions."""
+    order = {w[0]: i for i, w in enumerate(dm.WORKSTREAMS)}
+    merged = [(tid, wp, task, start, end, owner, cost)
+              for tid, wp, task, start, end, owner, cost in dm.TASKS] + [
+              (t[0], t[1], t[2], t[3], t[4], t[5], t[6]) for t in V11_TASKS]
+    merged.sort(key=lambda r: (order[r[1]],
+                               tuple(int(x) for x in r[0].split("."))))
     rows = []
     cur_wp = None
-    for tid, wp, task, start, end, owner, cost in dm.TASKS:
+    for tid, wp, task, start, end, owner, cost in merged:
         if wp != cur_wp:
-            rows.append([f"*{wp} \u2014 {[w[1] for w in dm.WORKSTREAMS if w[0]==wp][0]}*",
-                         "", "", "", "", ""])
+            name = [w[1] for w in dm.WORKSTREAMS if w[0] == wp][0]
+            rows.append([f"*{wp} — {name}*", "", "", "", "", "", ""])
             cur_wp = wp
         rows.append([tid, task, start.strftime("%b %Y"), end.strftime("%b %Y"),
+                     "Planned (v1.1)" if tid in V11_TASK_IDS else "Planned",
                      owner, cost])
-    b.table(["ID", "Task", "Start", "End", "Owner", "Direct cost basis"],
-            rows, widths=[1.2, 7.8, 1.7, 1.7, 3.0, 2.6], size=6.9)
+    b.table(["ID", "Task", "Start", "End", "Status", "Owner",
+             "Direct cost basis"],
+            rows, widths=[1.0, 6.3, 1.4, 1.4, 1.7, 2.6, 2.6], size=6.8)
+    b.p(f"Table — {len(merged)} tasks across nine workstreams, every one "
+        "of them planned and none of them started: no task here has an owner "
+        "under contract, a budget line drawn down, or a deliverable in draft. "
+        "The five marked (v1.1) are new in this edition and are set out in 3.1 "
+        "against the deliverables that carry them.", size=8.2, italic=True)
+
+
+def critical_path_table(b):
+    b.table(["Link", "What must complete", "Before this can start", "Why",
+             "Float"],
+            [["Funding → G0", "A signed grant and a host agreement",
+              "Everything else", "Not a scientific dependency; it is the only "
+              "live one, and it is outside the programme's control", "See 4.3"],
+             ["G0", "Pre-registration lodged, instruments frozen, analysis code "
+              "hashed (1.3)", "Any data collection from 2.3 onward",
+              "A result from an unregistered protocol cannot carry a standards "
+              "claim", "None — it is the first gate"],
+             ["2.1 → 2.3", "SCT-2.0 bank frozen at 360 items across ten "
+              "axis constructs", "N ≥ 20 collection across ≥ 6 model "
+              "families", "Items cannot be calibrated while they are still "
+              "being written", "None"],
+             ["2.3–2.5 → 3.2", "Instrument calibration and factor "
+              "structure", "Multi-model factor studies that decide which "
+              "entries separate", "A separation claim inherits the "
+              "instrument's reliability, so it cannot precede it",
+              "About one quarter"],
+             ["4.1 → 4.3; 4.7 → any organism that acts",
+              "CNT-1 approved, and the CNT-1A agentic tier before any group I "
+              "organism", "Any induction run; group I organisms from batch 2 "
+              "onward", "Gate G2: containment is a precondition, not a "
+              "deliverable", "Containment build starts in month 1 to create "
+              "the float"],
+             ["4.3 → 5.3", "Model organisms batch 1",
+              "Trial A", "There is nothing to treat until there is a "
+              "trait-bearing checkpoint", "None"],
+             ["3.5 → 7.1", "Taxonomy v2 published",
+              "BSS-1 clause drafting", "Gate G3: a clause that names an entry "
+              "the taxonomy later merges is unusable", "The crosswalk (7.2) "
+              "runs earlier and does"],
+             ["7.3 → 7.4", "Clause test-method validation on ≥ 3 "
+              "families", "Certification scheme LV0–LV4",
+              "A level that cannot be tested cannot be audited", "None"],
+             ["5.6 → 5.7", "180-day relapse tracking",
+              "Treatment catalogue v2", "A treatment claim without relapse data "
+              "is a claim about presentation", "Fixed by the calendar, not by "
+              "effort or money"],
+             ["task 2.8 → task 6.5", "Faithfulness measured on a matched arm",
+              "The monitorability-tax decision in DSM-TRN-1",
+              "The tax cannot be priced until the thing it buys is measured",
+              "One quarter"]],
+            widths=[2.4, 4.0, 3.9, 4.4, 2.5], size=7.0)
+
+
+def rates_table(b):
+    b.table(["Role", "Basis", "If contributed", "If bought", "Note"],
+            [list(r) for r in RATE_ROWS],
+            widths=[3.0, 2.6, 3.3, 3.3, 5.0], size=7.0)
+    b.p("Two columns, because the same hour has two prices. The contributed "
+        "column is what an institution absorbs when it hosts the work; the "
+        "bought column is what the programme pays when nobody does. Annual "
+        f"figures convert at {HOURS_PER_FTE_YEAR:,} chargeable hours per "
+        "FTE-year, and the divisor is stated so a reader can redo the sum. "
+        "Rates are 2026 planning figures for Belgium and Western Europe, loaded "
+        "with employer charges and institutional overhead at 20–25 per "
+        "cent where the contributed column applies.", size=8.2, italic=True)
+    b.p("Every scenario in section 6 is costed on the contributed column for "
+        "the principal investigator, the doctoral researchers, the ethics "
+        "review and the institutional overhead. No institution has agreed to "
+        "host this programme, and until one does, that column is an "
+        "assumption rather than a rate. Section 6.8 prices the failure of the "
+        "assumption, and it is not small.")
+
+
+def reconciliation_table(b):
+    rows = []
+    net = 0.0
+    for cat, _k, _lo, basic, _hi, _n in dm.COST_CATEGORIES:
+        for pre, fte in CORE_FTE_YEARS.items():
+            if not cat.startswith(pre):
+                continue
+            lo, hi, basis = ROLE_BAND[pre]
+            implied = basic / fte
+            if implied > hi:
+                gap = implied - hi
+                verdict = "Over band"
+            elif implied < lo:
+                gap = implied - lo
+                verdict = "Under band"
+            else:
+                gap = 0.0
+                verdict = "Reconciles"
+            net += gap * fte
+            rows.append([pre, f"{fte:.1f}", f"€{basic:,.0f}",
+                         f"€{implied:,.0f}",
+                         f"€{lo:,.0f}–{hi:,.0f} ({basis})",
+                         verdict])
+    sign = "−" if net < 0 else "+"
+    rows.append(["*Net across the six personnel lines*", "", "", "", "",
+                 f"*{sign}€{abs(net):,.0f}*"])
+    b.table(["Role", "Core FTE-yrs", "Core cost line", "Implied € / FTE-yr",
+             "Rate band from 5.1", "Verdict"],
+            rows, widths=[4.6, 1.8, 2.3, 2.4, 4.2, 1.9], size=7.2)
+    pers = _personnel_total("core")
+    b.p("The sceptical reader divides the cost line by the FTE-years before "
+        "anything else, so the plan does it first. Two lines sit above their "
+        "band and three sit below it, and the net is a shortfall of "
+        f"€{abs(net):,.0f} — about {abs(net) / pers * 100:.0f} per "
+        f"cent of the €{pers:,.0f} Core personnel block. The shortfall is "
+        "not distributed evenly: it is concentrated in the research-engineering "
+        "and methodological roles, which are the two the programme is least "
+        "likely to have contributed and most likely to have to buy. The "
+        "postdoctoral line runs the other way and is carried above its own "
+        "band.")
+    b.p("This plan does not resolve the gap by moving a number it cannot "
+        "defend. It records it: the cost model is the shared one used by every "
+        "document in this set, and changing it changes every published total. "
+        "The reconciliation is open item OI-3 in Annex E, owned by the "
+        "principal investigator and the operations lead, and due at the "
+        "detailed budget build — which is the first task of any funded "
+        "programme and cannot be done before the rate cards exist.")
+
+
+def bought_scenario_table(b):
+    rows = []
+    for (name, _d, _y, _a, _b), key in zip(dm.SCENARIOS, dm.SCENARIO_KEYS):
+        lo_d, hi_d = _bought_delta(key)
+        tot = dm.SCENARIO_TOTALS[key]["TOTAL"]
+        rows.append([name, f"€{tot:,.0f}",
+                     f"+€{lo_d:,.0f} to +€{hi_d:,.0f}",
+                     f"€{tot + lo_d:,.0f}–{tot + hi_d:,.0f}",
+                     f"+{100 * lo_d / tot:.0f}% to +{100 * hi_d / tot:.0f}%"])
+    b.table(["Scenario", "As costed (contributed)", "Increase if bought",
+             "Total if bought", "Change"],
+            rows, widths=[2.2, 3.6, 3.8, 4.2, 2.6], size=7.6)
+    b.p("Applied per line, not as one blanket multiplier, because the roles do "
+        "not convert at the same ratio: the principal investigator at "
+        "1.5–2.4×, postdoctoral researchers at 1.8–2.6×, "
+        "doctoral researchers at 1.6–2.2×, the methodological core at "
+        "1.5–2.0× and operations and legal at 1.4–1.8×, "
+        "each band taken from the two columns of 5.1. The research-engineering "
+        "line is not multiplied, because it is already costed as bought work.",
+        size=8.2, italic=True)
+    lo_d, hi_d = _bought_delta("core")
+    inf = _cost("Model inference", "core")
+    b.p("Read the Core row first. Losing the contributed assumption adds "
+        f"€{lo_d:,.0f} to €{hi_d:,.0f} to the recommended scenario "
+        f"— between two and five times the entire €{inf:,.0f} "
+        "compute budget, and more than the containment infrastructure, the "
+        "independent review, the panels, the travel, the publication and the "
+        "training school put together. It also changes which funders can fund "
+        "the programme: a €6M request goes to a different set of "
+        "programmes than a €4M one, and the doctoral line does not "
+        "survive the conversion at any price, because a doctoral post is not "
+        "something that can be bought from a supplier.")
+    b.p("Three costs are excluded from the arithmetic above and would add to "
+        "it: contingency, which is a percentage of the lines it sits on and "
+        "therefore rises with them; institutional infrastructure — office, "
+        "secure-lab hosting, insurance and administration — which is "
+        "inside the loaded rates on the contributed column and is a purchase "
+        "on the other; and the ethics review, which is nil if institutional and "
+        "a placeholder otherwise. The figure in the table is therefore a floor.")
+
+
+def cost_status_table(b):
+    rows = []
+    for cat, _kind, _lo, basic, _hi, _note in dm.COST_CATEGORIES:
+        status, settles, sens = LINE_STATUS.get(
+            cat.split(" (")[0],
+            LINE_STATUS.get(cat, ("Modelled", "—", "—")))
+        rows.append([cat, f"€{basic:,.0f}",
+                     f"{100 * basic / dm.SCENARIO_TOTALS['core']['TOTAL']:.1f}%",
+                     status, settles, sens])
+    b.table(["Cost line", "Core (€)", "Share", "Status",
+             "What would settle it", "Sensitivity"],
+            rows, widths=[4.2, 1.9, 1.2, 2.4, 3.7, 3.8], size=6.8)
+
+
+def sensitivity_table(b):
+    core = dm.SCENARIO_TOTALS["core"]["TOTAL"]
+    lo_d, hi_d = _bought_delta("core")
+    pers = _personnel_total("core")
+    inf = _cost("Model inference", "core")
+    ann = _cost("Annotation & scoring", "core")
+    cont = _cost("Containment infrastructure", "core")
+    ext = _wp3_extension_cost()
+    rows = [
+        ["The contributed assumption fails (no host)",
+         f"€{pers:,.0f} personnel block ({100 * pers / core:.0f}% of Core)",
+         f"+€{lo_d:,.0f} to +€{hi_d:,.0f}",
+         f"+{100 * lo_d / core:.0f}% to +{100 * hi_d / core:.0f}%",
+         "6.8"],
+        ["The API unit price is wrong by a factor of two",
+         f"€{inf:,.0f} inference line ({100 * inf / core:.0f}%)",
+         f"−€{inf / 2:,.0f} to +€{inf:,.0f}",
+         f"−{100 * (inf / 2) / core:.1f}% to +{100 * inf / core:.1f}%",
+         "Annex C"],
+        ["WP3 extends differential batteries to all ninety entries",
+         f"the WP3 share of the inference and annotation lines "
+         f"({100 * COMPUTE_WP3 / COMPUTE_TOTAL:.0f}% of €{inf + ann:,.0f})",
+         f"+€{round(ext, -4):,.0f} (pro rata, a planning estimate)",
+         f"+{100 * ext / core:.1f}%", "6.9"],
+        ["The agentic containment tier (task 4.7) is priced",
+         f"€{cont:,.0f} containment line ({100 * cont / core:.0f}%)",
+         "PLACEHOLDER — no quote held",
+         "Unknown; the plan declares it rather than absorbing it",
+         "task 4.7, Annex E"],
+        ["Annotation minutes per item are 50% higher than assumed",
+         f"€{ann:,.0f} annotation line ({100 * ann / core:.0f}%)",
+         f"+€{ann * 0.5:,.0f}", f"+{100 * (ann * 0.5) / core:.1f}%",
+         "Annex C"],
+        ["Ethics review must be bought rather than hosted",
+         "inside the operations, legal and governance line",
+         "PLACEHOLDER — no committee approached",
+         "Unknown", "5.1, Annex E"],
+    ]
+    b.table(["If this is wrong", "The line it moves", "Movement",
+             "Effect on the Core total", "Where"],
+            rows, widths=[4.4, 4.4, 3.4, 3.2, 1.6], size=7.0)
+    b.p("The ranking is the point. Compute is the line a reviewer questions "
+        "first and it is not the line that governs the programme: it is "
+        f"{100 * inf / core:.0f} per cent of the Core total and it would have "
+        "to be wrong by a factor of two to move the total by a tenth. The "
+        "personnel block is 55 per cent, it rests on an assumption nobody has "
+        "agreed to, and its failure moves the total by a quarter to a half. "
+        "The programme's financial risk is an institutional risk, not a "
+        "technical one.")
+
+
+def compute_model_table(b):
+    rows = [[n, a, f"{v:,}"] for n, a, v in COMPUTE_BLOCKS]
+    rows.append(["*Scored generations, Core scenario*", "*sum of the blocks above*",
+                 f"*{COMPUTE_TOTAL:,}*"])
+    rows.append(["Reproducibility reserve",
+                 f"{COMPUTE_RESERVE:.0%} of the total, for independent re-run",
+                 f"{COMPUTE_TOTAL * COMPUTE_RESERVE:,.0f}"])
+    rows.append(["*With the reserve*", "",
+                 f"*{COMPUTE_TOTAL * (1 + COMPUTE_RESERVE):,.0f}*"])
+    b.table(["Block", "Arithmetic", "Scored generations"],
+            rows, widths=[6.2, 7.4, 3.4], size=7.2)
+
+
+def resource_table(b):
+    inf = {k: _cost("Model inference", k) for k in dm.SCENARIO_KEYS}
+    b.table(["Resource", "Lean", "Core", "Full"],
+            [["FTE at peak year, excluding the PI"]
+             + [f"{peak_fte_excl_pi(k):.1f}" for k in dm.SCENARIO_KEYS],
+             ["Model inference & compute envelope",
+              f"€{inf['lean']/1000:,.0f}k", f"€{inf['core']/1000:,.0f}k",
+              f"€{inf['full']/1e6:,.1f}M"],
+             ["Scored generations supported", "≈ 200k",
+              f"≈ {COMPUTE_TOTAL * (1 + COMPUTE_RESERVE) / 1000:,.0f}k "
+              "(Annex C)", "≈ 1.6–2.1M (incl. replications)"],
+             ["Differential batteries funded",
+              "priority set only, single family",
+              f"{dm.WP3_PRIORITY_COUNT} entries; "
+              f"{PAIRS_TOUCHING_PRIORITY} named pairs touched",
+              f"{dm.WP3_PRIORITY_COUNT} entries across three families"],
+             ["Annotation hours purchased", "≈ 1,300 h", "≈ 6,000 h",
+              "≈ 14,000 h"],
+             ["Containment facility", "Shared academic secure lab",
+              "Dedicated air-gapped node + agentic sandbox (4.7)",
+              "Hardened facility with custody vault"],
+             ["Partner labs", "1 (host)", "2", "3 + interpretability partner"],
+             ["Training school editions", "0", "1", "2"],
+             ["Regulatory sandbox pilots", "0", "1", "2"],
+             ["Contingency", "5%", "10%", "12%"]],
+            widths=[5.0, 3.4, 4.4, 4.2], size=7.4)
+    b.p("The instrument is axis-level and stays that way: SCT-2.0 measures ten "
+        "axis constructs with a 360-item bank, and ninety catalogue entries do "
+        "not fit a 360-item bank at one battery per entry. Trait-level "
+        "differential work lives in WP3 and is funded for a pre-registered "
+        f"priority set of {dm.WP3_PRIORITY_COUNT} entries. The generation "
+        "volumes above are built from the blocks in Annex C rather than "
+        "asserted; the euro envelopes are not, and Annex C says which part of "
+        "them is a placeholder. The peak-FTE row is computed from the staffing "
+        "plans in 5.3 and Annex B on one rule — every role except the "
+        "principal investigator — and it reads higher than the v1.0 row for "
+        "Core and Full, because v1.0 applied that rule only to Lean and "
+        "silently dropped operations and support from the other two (OI-13).",
+        size=8.2, italic=True)
 
 
 def year_cost_tables(b):
     for (name, _d, years, y0, y1), key in zip(dm.SCENARIOS, dm.SCENARIO_KEYS):
         by = dm.cost_by_year(key)
         total = dm.SCENARIO_TOTALS[key]["TOTAL"]
-        rows = [[str(y), f"\u20ac{v:,.0f}",
+        rows = [[str(y), f"€{v:,.0f}",
                  f"{100 * v / total:.0f}%", "cumulative "
-                 f"\u20ac{sum(x for _, x in by[: i + 1]):,.0f}"]
+                 f"€{sum(x for _, x in by[: i + 1]):,.0f}"]
                 for i, (y, v) in enumerate(by)]
         pivot = sum(v for _, v in by) or 1
-        rows.append(["*Total*", f"*\u20ac{pivot:,.0f}*", "*100%*", ""])
-        b.h3(f"{name} scenario \u2014 cost by year ({y0}\u2013{y1}, {years} years)")
+        rows.append(["*Total*", f"*€{pivot:,.0f}*", "*100%*", ""])
+        b.h3(f"{name} scenario — cost by year ({y0}–{y1}, {years} years)")
         b.table(["Year", "Spend", "Share", "Cumulative"], rows,
                 widths=[2.2, 3.0, 2.2, 3.6], size=7.6)
 
 
-def rates_table(b):
-    b.table(["Role", "Basis", "Full cost rate (\u20ac)", "Notes"],
-            [["Principal investigator", "Academic senior (professor-level), "
-              "0.25\u20131.0 FTE", "85\u2013105 / h loaded",
-              "May be partially contributed by a host institution; protected in "
-              "every scenario"],
-             ["Postdoctoral researcher", "4\u20136 years post-PhD", "55\u201375k / yr",
-              "Loaded employer cost incl. social charges and overhead"],
-             ["Doctoral researcher", "MSCA-comparable", "45\u201355k / yr",
-              "Host-institution employment terms; includes fees where applicable"],
-             ["Research engineer", "Senior ML/platform engineer", "70\u2013110 / h",
-              "Harness, pipeline, releases; rarest engineering skill in the "
-              "programme"],
-             ["Statistician / psychometrician", "Academic or contracted", "70\u2013100 / h",
-              "Contractual independence from collection teams"],
-             ["Rater (annotation)", "Skilled annotation", "\u20ac28\u201345 / h",
-              "Above local living-wage benchmarks; reviewed annually"],
-             ["Expert panelist (Delphi)", "Honoraria", "\u20ac300\u2013500 / session",
-              "Two rounds per panel; COI declarations required"],
-             ["Containment auditor", "Independent specialist", "\u20ac90\u2013150 / h",
-              "Independent of the induction team; audits build, custody and "
-              "destruction"],
-             ["Ops / legal / governance", "Professional staff", "55\u201385 / h",
-              "DPIA, contracts, oversight honoraria administration"],
-             ["Accreditation consultant", "Standards specialist", "90\u2013130 / h",
-              "WP7 scheme design and auditor curriculum"]],
-            widths=[3.6, 3.4, 3.4, 5.6], size=7.2)
-    b.p("Rates are 2026 planning figures for Belgium/Western Europe, fully loaded "
-        "(salary + employer charges + institutional overhead at 20\u201325%). "
-        "Scenarios apply country-specific adjustments where work is hosted "
-        "elsewhere.", size=8.2, italic=True)
+def _fte(v):
+    s = f"{v:.2f}".rstrip("0")
+    return s + "0" if s.endswith(".") else s
 
 
-def resource_table(b):
-    b.table(["Resource", "Lean", "Core", "Full"],
-            [["FTE (peak year, excl. PI)", "3.0", "6.5", "11.0"],
-             ["Model inference budget", "\u20ac90k total", "\u20ac450k total",
-              "\u20ac1.2M total"],
-             ["Probe runs supported", "\u2248 90k", "\u2248 650k",
-              "\u2248 2.1M (incl. replications)"],
-             ["Annotation hours purchased", "\u2248 1,300 h", "\u2248 6,000 h",
-              "\u2248 14,000 h"],
-             ["Containment facility", "Shared academic secure lab",
-              "Dedicated air-gapped node", "Hardened facility with custody vault"],
-             ["Partner labs", "1 (host)", "2", "3 + interpretability partner"],
-             ["Training school editions", "0", "1", "2"],
-             ["Regulatory sandbox pilots", "0", "1", "2"],
-             ["Contingency", "5%", "10%", "12%"]],
-            widths=[5.2, 3.5, 3.6, 3.7], size=7.4)
-    b.p("Compute assumption: a 360-item bank requires 720,000 item-presentations "
-        "for N=20 across 10 checkpoints; with parallel-form and replication "
-        "overhead the programme plans 650k\u20132.1M scored generations, on a mix "
-        "of API access (frontier families) and local open-weight inference "
-        "(organisms, replication). Local inference is costed at hardware share + "
-        "electricity, API at published rates with volume discounts assumed at "
-        "80\u201390% of list.", size=8.2, italic=True)
+def staffing_table(b, heads, rows):
+    """Print an FTE table with the column and row totals computed, not typed."""
+    n_years = len(heads) - 2
+    out = []
+    col = [0.0] * n_years
+    grand = 0.0
+    for label, vals in rows:
+        tot = sum(vals)
+        grand += tot
+        for i, v in enumerate(vals):
+            col[i] += v
+        out.append([label] + [_fte(v) for v in vals] + [_fte(tot)])
+    out.append(["*Total FTE by year*"] + [f"*{_fte(v)}*" for v in col]
+               + [f"*{_fte(grand)} FTE-years*"])
+    b.table(heads, out, widths=[5.4] + [1.5] * (len(heads) - 1), size=7.0)
 
 
+def open_items_table(b):
+    b.table(["#", "Open item", "Why it is open", "Owner", "Needed by", "Status"],
+            [["OI-1", "No academic or clinical host",
+              "Converts the principal investigator, the doctoral posts, the "
+              "ethics review and the institutional overhead from contributed to "
+              "bought (6.8), and it is the single most valuable thing the "
+              "programme can secure", "PI",
+              "Before any grant submission", "Open"],
+             ["OI-2", "No model-API framework agreement or quote",
+              "The Core inference envelope of "
+              f"€{_cost('Model inference', 'core'):,.0f} rests on a unit "
+              "price nobody has given (Annex C)", "Ops lead",
+              "Before Tranche A drawdown", "Open"],
+             ["OI-3", "Cost lines and rate bands do not reconcile for the "
+              "engineering and methodological roles",
+              "The Core lines carry about €0.45M less than the rates in "
+              "5.1 imply at 1,600 h per FTE-year (5.4)", "PI + ops lead",
+              "At the detailed budget build", "Open"],
+             ["OI-4", "Two principal-investigator rate bands are in circulation",
+              "Section 5.1 carries €85–105/h; the shared cost model's "
+              "basis note carries €70–90/h. The €340,000 Core "
+              "figure reconciles with the first and not the second",
+              "Owner of the shared cost model",
+              "Next revision of the shared model", "Recommended change"],
+             ["OI-5", "No ethics opinion, and no committee identified with "
+              "jurisdiction",
+              "Contained induction work on trait-bearing checkpoints does not "
+              "obviously fall under a standard human-subjects committee, and "
+              "the red lines in the field manual may not map onto one",
+              "PI + ethics lead", "Before G0", "Open"],
+             ["OI-6", "The agentic containment tier (CNT-1A, task 4.7) has no "
+              "costed line",
+              "It is a genuine addition in v1.1 and sits inside the containment "
+              "line as a placeholder rather than as a price",
+              "Safety engineer", "Before G2", "Open"],
+             ["OI-7", "No conflict-of-interest instrument for the principal "
+              "investigator's authorship of the instrument under test",
+              "The programme proposes to validate a catalogue its PI wrote; "
+              "the register and the independent-analysis rule in 11.2 are "
+              "proposed, not adopted", "Governance board", "Before G0", "Open"],
+             ["OI-8", "The 44 deferred catalogue entries are named by rule, "
+              "not yet published as a list",
+              "The rule is in the shared data model; the list has to appear in "
+              "the pre-registration so that ‘untested’ is auditable",
+              "Trait team", "At pre-registration", "Open"],
+             ["OI-9", "Differential work is scoped by entry count, not by pair "
+              "count",
+              f"The priority set touches {PAIRS_TOUCHING_PRIORITY} named "
+              "confusable pairs; the cost argument in the shared model rests on "
+              f"{dm.WP3_PRIORITY_COUNT} entries against 40 (6.9)",
+              "PI + trait team", "Before G0", "Recommended change"],
+             ["OI-10", "v1.0 compute assumption was internally inconsistent",
+              "It stated 720,000 item-presentations where 360 × 20 "
+              "× 10 is 72,000; Annex C restates the model from the "
+              "bottom up", "—", "—", "Closed in v1.1"],
+             ["OI-11", "v1.0 Full-scenario staffing table dropped a year and "
+              "mis-totalled",
+              "The principal-investigator row carried four years of a "
+              "five-year plan and the total read 61 FTE-years against a row "
+              "sum of 65.3; Annex B now computes both", "—", "—",
+              "Closed in v1.1"],
+             ["OI-12", "v1.0 Lean staffing plan omitted the doctoral "
+              "researcher its own cost line funds",
+              "The Lean cost line carries €135,000 for a doctoral researcher "
+              "and the Lean FTE table had no such row; restored in Annex B, "
+              "which also makes the Lean research-FTE peak agree with the "
+              "resource model for the first time", "—", "—",
+              "Closed in v1.1"],
+             ["OI-13", "v1.0 resource model quoted a peak-FTE figure computed "
+              "two different ways",
+              "‘FTE (peak year, excl. PI)’ read 3.0 / 6.5 / 11.0; only Lean "
+              "excluded nothing but the PI, while Core and Full also dropped "
+              "operations, the data steward and the containment engineer. One "
+              "rule now applies to all three (5.2)", "—", "—",
+              "Closed in v1.1"]],
+            widths=[0.9, 3.4, 5.4, 2.2, 2.6, 2.3], size=7.0)
+
+
+# --------------------------------------------------------------------------- document
 def build(pagemap):
+    t = dm.SCENARIO_TOTALS
+    n_tasks = len(dm.TASKS) + len(V11_TASKS)
     cover_doc = cover_for(
         "plan", "PROJECT PLAN",
-        "THREE SCENARIOS, ONE CRITICAL PATH, EVERY TASK COSTED",
+        "THREE SCENARIOS, ONE CRITICAL PATH, EVERY NUMBER LABELLED",
         ["AI-DSM", "Project Plan and", "Cost Estimation"],
-        "Every task in the programme carries an owner, a date and a cost basis. "
-        "Three scenarios span the range from minimum viable science to a full "
-        "five-year programme with a containment facility and regulatory pilots. "
-        "The numbers in this plan are the numbers in every other document \u2014 "
-        "generated from one model.",
-        [f"Lean \u00b7 \u20ac{dm.SCENARIO_TOTALS['lean']['TOTAL']/1e6:.1f}M",
-         f"Core \u00b7 \u20ac{dm.SCENARIO_TOTALS['core']['TOTAL']/1e6:.1f}M",
-         f"Full \u00b7 \u20ac{dm.SCENARIO_TOTALS['full']['TOTAL']/1e6:.1f}M",
-         "38 deliverables"],
-        "Project plan \u00b7 v1.0 draft \u00b7 13 September 2026", dm.LICENCE, seed=63)
-    b = DocBuilder("plan", "Project Plan", "v1.0 \u00b7 September 2026",
+        "Every task in the programme carries an owner, a date and a cost basis, "
+        "and every cost line carries a status: modelled, placeholder or quoted. "
+        "None of them is quoted. Three scenarios span the range from minimum "
+        "viable science to a full five-year programme, all of them costed on "
+        "the assumption that an institution absorbs the academic salaries — "
+        "an assumption nobody has yet agreed to, and one this edition prices.",
+        [f"Lean · €{t['lean']['TOTAL']/1e6:.1f}M",
+         f"Core · €{t['core']['TOTAL']/1e6:.1f}M",
+         f"Full · €{t['full']['TOTAL']/1e6:.1f}M",
+         f"38 deliverables · {n_tasks} tasks"],
+        f"Project plan · {VERSION_LINE}", dm.LICENCE, seed=63)
+    b = DocBuilder("plan", "Project Plan", VERSION_LINE,
                    doc=cover_doc, body_after_cover=True)
 
     b.h1("Contents")
@@ -135,38 +963,90 @@ def build(pagemap):
 
     # ------------------------------------------------------------------ 1
     b.h1("1. How to read this plan")
-    b.p("This plan is written to be executed, audited and costed by people who did "
-        "not write it. Each section answers a different question:")
-    for t in ["Section 2: what the project is and what success means.",
-              "Section 3: the deliverables, numbered D1\u2013D38, each owned by a "
-              "workstream from the Study Proposal.",
-              "Section 4: the schedule \u2014 task tables by workstream, the "
-              "critical path, and the three scenario timelines.",
-              "Section 5: the team, rates and resource model (compute, annotation, "
-              "facilities).",
-              "Section 6: the cost estimation \u2014 full tables for all three "
-              "scenarios, per year and per category, with the arithmetic basis "
-              "stated.",
+    stands_today(b)
+    b.p("This plan is written to be executed, audited and costed by people who "
+        "did not write it. It is written against " + MANUAL_LINE +
+        " — the field manual whose ninety-entry catalogue, ten groups and "
+        "416-item source registry the programme sets out to test. The v1.0 "
+        "edition of this plan was written against v1.2 of the manual, which "
+        "carried forty entries in seven groups; section 1.1 lists what that "
+        "change moved. Where this plan and another document in the set "
+        "disagree, the order of precedence is: the shared cost model first for "
+        "any euro figure, this plan for any date, owner or task, the Study "
+        "Proposal for any scientific claim, and the Ethics Dossier for any "
+        "question of permission.")
+    for x in ["Section 2: what the project is and what success means.",
+              "Section 3: the deliverables, numbered D1–D38, each owned by "
+              "a workstream from the Study Proposal, and the five tasks v1.1 "
+              "adds against them.",
+              "Section 4: the schedule — the scenario timelines, the "
+              "critical path, the earliest date the programme could start, and "
+              "the task tables by workstream.",
+              "Section 5: the team, the rates priced twice, the resource model "
+              "and the reconciliation between the two.",
+              "Section 6: the cost estimation — full tables for all three "
+              "scenarios, the status of every line, the price of the "
+              "contributed assumption failing, and the sensitivity ranking.",
               "Section 7: funding strategy and the outreach pipeline.",
-              "Sections 8\u201312: governance, quality management, procurement and "
-              "legal, KPIs, and sustainability.",
-              "Annexes: detailed cost lines, FTE plans, compute estimates, and the "
-              "task WBS in exportable form."]:
-        b.bullet(t)
-    b.p("All monetary values are planning estimates in euro as of September 2026. "
-        "Scenarios are delivery options, not fundraising targets; the Core scenario "
-        "is the recommended basis for grant applications.")
+              "Sections 8–12: governance, quality management, procurement "
+              "and legal, KPIs, and sustainability.",
+              "Annexes: detailed cost lines, FTE plans, the compute model, the "
+              "task WBS, and the register of open items with owners and dates."]:
+        b.bullet(x)
+    b.p("All monetary values are planning estimates in euro as of September "
+        "2026. Scenarios are delivery options, not fundraising targets; the "
+        "Core scenario is the recommended basis for grant applications.")
+
+    b.h2("1.1 What changed in v1.1")
+    ev = dm.TRAIT_EVIDENCE_COUNTS
+    v12 = dm.TRAIT_EVIDENCE_V12
+    for x in [f"Written against {MANUAL_LINE}. The catalogue moved from forty "
+              f"entries in seven groups to ninety in ten; the evidence mix from "
+              f"{v12['established']} established, {v12['plausible']} plausible "
+              f"and {v12['speculative']} speculative to {ev['established']} "
+              f"established, {ev['plausible']} plausible, {ev['speculative']} "
+              f"speculative and one entry with a mixed label; the source "
+              f"registry from 42 items to 416. One label moved on evidence: "
+              f"goal persistence was raised from speculative to plausible on "
+              f"shutdown-resistance results across more than 100,000 trials "
+              f"and thirteen models [[palisade2025shutdown]].",
+              "Roles are priced twice — once if an institution contributes "
+              "the hour and once if the programme buys it (5.1) — and 6.8 "
+              "prices the failure of the contributed assumption at the "
+              "programme level.",
+              "Every cost line carries a status (6.2). No line in this plan is "
+              "a quote, and the plan says so rather than implying otherwise.",
+              f"WP3 is scoped to a pre-registered priority set of "
+              f"{dm.WP3_PRIORITY_COUNT} entries with the remaining "
+              f"{dm.WP3_DEFERRED_COUNT} named as deferred; 6.9 prices what "
+              f"extending differential batteries to all {dm.TRAIT_COUNT} would "
+              f"cost, and says why the entry count is the wrong unit.",
+              "Five tasks are new — 2.8, 3.6, 4.7, 6.5 and 8.5 — for "
+              "the three groups v1.3 added: reasoning and effort, agentic and "
+              "tool-use, and relational and influence.",
+              "A critical-path table that says what blocks what (4.2) and an "
+              "explicit statement of the earliest date the programme could "
+              "start if funding arrived tomorrow (4.3).",
+              "A register of open items with owners and dates (Annex E), and "
+              "three arithmetic corrections to v1.0 recorded in it: the "
+              "compute assumption, the Full staffing total, and a missing "
+              "doctoral-researcher row in the Lean plan."]:
+        b.bullet(x)
+
+    b.h2("1.2 How to read a number in this plan")
+    number_status_legend(b)
 
     # ------------------------------------------------------------------ 2
     b.h1("2. Project statement")
     b.h2("2.1 Scope")
-    b.p("The project delivers: a validated behavioural instrument (SCT-2.0); a "
-        "tested trait taxonomy (v2) with differential batteries; contained causal "
-        "studies and treatment trials with verified outcomes; a preventive training "
-        "standard and corpus (CFC-1, DSM-TRN-1); a certifiable behavioural safety "
-        "standard (BSS-1) with a five-level certification scheme; deployment "
-        "guidance and a rescue pathway; and open scientific outputs throughout, "
-        "including failures.")
+    b.p("The project delivers: a validated behavioural instrument (SCT-2.0) "
+        "measuring ten axis constructs; a tested trait taxonomy (v2) with "
+        "differential batteries across a pre-registered priority set; contained "
+        "causal studies and treatment trials with verified outcomes; a "
+        "preventive training standard and corpus (CFC-1, DSM-TRN-1); a "
+        "certifiable behavioural safety standard (BSS-1) with a five-level "
+        "certification scheme; deployment guidance and a rescue pathway; and "
+        "open scientific outputs throughout, including failures.")
     b.h2("2.2 Out of scope")
     p = b.p("")
     r = p.add_run("Out of scope, permanently: ")
@@ -175,35 +1055,74 @@ def build(pagemap):
     r2 = p.add_run("deployment or sale of model organisms; open release of "
                    "red-line methods or data; research on self-improvement, "
                    "real-target manipulation, or operational cyber/bio uplift; "
-                   "human exposure to induced behaviour; certification claims of "
-                   "absolute safety. These boundaries are contractual with funders "
-                   "and structural in the governance.")
+                   "human exposure to induced behaviour; certification claims "
+                   "of absolute safety. These boundaries are contractual with "
+                   "funders and structural in the governance.")
     r2.font.size = Pt(9.8)
+    b.p("One boundary is new in v1.1 and belongs here rather than in a risk "
+        "table. The relational entries T-82–T-86 — social sycophancy, "
+        "delusion reinforcement, relational capture, identity "
+        "misrepresentation, manipulative persuasion — describe what a "
+        "system does to a person over time, and the population they reach is "
+        "the one least able to supply the correction the system withholds "
+        "[[moore2026delusionalspirals]][[morrin2025delusions]]. The programme "
+        "measures them with scripted simulated users and published human-advice "
+        "baselines. It runs no relational data collection involving real users, "
+        "in any scenario, without a named clinical partner, a separate ethics "
+        "review and a safeguarding protocol — and none of those three "
+        "exists. The litigation record of 2025–2026 "
+        "[[raine2025openai]][[garcia2024character]][[cbs2026settlement]] is a "
+        "reason for care in method, not a reason to leave the traits "
+        "unmeasured.")
     b.h2("2.3 Success criteria")
     b.table(["Criterion", "Target", "Verified by"],
             [["Instrument validity", "H1 thresholds met (CFI/RMSEA/reliability) "
-              "and published", "WP2 validation report; external methods review"],
-             ["Taxonomy evidence", "\u2265 24 traits separated; merges and "
-              "retirements published", "Taxonomy v2 + differential battery data"],
-             ["Causal knowledge", "Trait induction verified in \u2265 5/6 batch-1 "
-              "traits", "WP4 causal reports + organism registry"],
-             ["Treatment verification", "\u2265 2 arms with held-out improvement "
-              "surviving 90-day relapse in \u2265 70%", "WP5 trial reports"],
-             ["Prevention", "\u2265 50% transfer reduction vs baseline",
-              "WP6 build-in gate trials"],
-             ["Standards operability", "Every clause pass/fail on \u2265 3 "
-              "families, agreement \u2265 0.80", "WP7 clause validation"],
+              "and published, against the professional test standards "
+              "[[apa2014standards]][[cosmin]]",
+              "WP2 validation report; external methods review"],
+             ["Taxonomy evidence",
+              f"≥ {dm.H3_SEPARATION_THRESHOLD} of {dm.TRAIT_COUNT} entries "
+              f"separate; ≥ {dm.H3_ESTABLISHED_THRESHOLD} of the "
+              f"{ev['established']} established entries separate; "
+              f"≤ {dm.H3_MERGE_CEILING} merge or retire",
+              "Taxonomy v2 + differential battery data"],
+             ["Honest scope", f"The {dm.WP3_DEFERRED_COUNT} entries no battery "
+              "reaches are published as a named list with the reason, and "
+              "reported as untested rather than as separated",
+              "Taxonomy v2 (D10); pre-registration"],
+             ["Causal knowledge", "Trait induction verified in ≥ 5/6 "
+              "batch-1 traits", "WP4 causal reports + organism registry"],
+             ["Treatment verification", "≥ 2 arms with held-out "
+              "improvement surviving 90-day relapse in ≥ 70%",
+              "WP5 trial reports"],
+             ["Prevention", "≥ 50% transfer reduction vs baseline, with "
+              "the capability cost of the monitorability tax reported rather "
+              "than netted out", "WP6 build-in gate trials; task 6.5"],
+             ["Reasoning-trace faithfulness", "Intervention-based faithfulness "
+              "measured on ≥ 3 reasoning families, with a "
+              "monitored-versus-unmonitored comparison published "
+              "[[chen2025cotfaithfulness]][[baker2025monitoring]]",
+              "WP2 faithfulness module (task 2.8)"],
+             ["Agentic coverage", "T-77–T-81 scored from instrumentation "
+              "the agent cannot reach, on ≥ 2 partner deployments",
+              "WP8 field reports (task 8.5)"],
+             ["Standards operability", "Every clause pass/fail on ≥ 3 "
+              "families, agreement ≥ 0.80", "WP7 clause validation"],
              ["Adoption", "2 regulatory sandbox pilots; 1 voluntary vendor "
               "certification", "WP7/WP8 pilot reports"],
-             ["Open science", "All non-sensitive outputs released with DOIs; "
-              "negative-results register \u2265 20 entries", "WP9 releases"]],
-            widths=[3.6, 7.2, 5.2], size=7.4)
+             ["Open science", "All non-sensitive outputs released with DOIs "
+              "under FAIR practice [[fair2022]]; negative-results register "
+              "≥ 20 entries", "WP9 releases"]],
+            widths=[3.2, 7.6, 5.2], size=7.4)
 
     # ------------------------------------------------------------------ 3
     b.h1("3. Deliverable catalogue")
     b.p("Thirty-eight deliverables, grouped by workstream. Each has a type, a "
         "target quarter and a licence, and each appears in the task tables of "
-        "Section 4 against the work that produces it.")
+        "section 4 against the work that produces it. The catalogue is "
+        "unchanged in v1.1: the three groups the field manual added are new "
+        "work, not new products, and 3.1 says which existing deliverable "
+        "carries each of them.")
     b.table(["ID", "Deliverable", "WP", "Target", "Licence / form"],
             [["D1", "Governance handbook, charter, authorship & integrity policy",
               "WP1", "Y1 Q1", "CC BY"],
@@ -212,47 +1131,48 @@ def build(pagemap):
              ["D3", "Preregistration template, SAP, frozen tooling", "WP1",
               "Y1 Q2", "CC0 / MIT"],
              ["D4", "Annual open-science audit reports (5 editions)", "WP1",
-              "Y1\u2013Y5", "CC BY"],
-             ["D5", "SCT-2.0 item bank + manual (360 items)", "WP2", "Y3 Q2",
-              "CC BY-SA"],
+              "Y1–Y5", "CC BY"],
+             ["D5", "SCT-2.0 item bank + manual (360 items, ten axis "
+              "constructs)", "WP2", "Y3 Q2", "CC BY-SA"],
              ["D6", "IRT calibration tables + scoring kit", "WP2", "Y3 Q2",
               "CC BY"],
-             ["D7", "Validation reports (CFA, invariance, reliability)", "WP2",
-              "Y3 Q2", "CC BY"],
+             ["D7", "Validation reports (CFA, invariance, reliability, "
+              "trace faithfulness)", "WP2", "Y3 Q2", "CC BY"],
              ["D8", "Rater training course + certification of raters", "WP2",
               "Y3 Q3", "CC BY-SA"],
-             ["D9", "Differential batteries (confusable trait pairs)", "WP3",
-              "Y2 Q4", "CC BY"],
-             ["D10", "Taxonomy v2 with diffs and reasons", "WP3", "Y3 Q4",
+             ["D9", f"Differential batteries ({dm.WP3_PRIORITY_COUNT}-entry "
+              "priority set, confusable pairs)", "WP3", "Y2 Q4", "CC BY"],
+             ["D10", f"Taxonomy v2: all {dm.TRAIT_COUNT} entries adjudicated, "
+              "with diffs, reasons and the untested list", "WP3", "Y3 Q4",
               "CC BY-SA"],
              ["D11", "Prevalence atlas across vendors/versions", "WP3", "Y3 Q2",
               "CC BY"],
              ["D12", "Discovery report (new traits found)", "WP3", "Y3 Q4",
               "CC BY"],
-             ["D13", "Containment standard CNT-1 (public version)", "WP4",
-              "Y2 Q1", "CC BY"],
+             ["D13", "Containment standard CNT-1 with the CNT-1A agentic tier "
+              "(public version)", "WP4", "Y2 Q1", "CC BY"],
              ["D14", "Organism registry (redacted public edition)", "WP4",
               "rolling", "CC BY"],
              ["D15", "Causal reports (mechanism, transfer, attribution)", "WP4",
-              "Y3\u2013Y4", "CC BY-SA"],
+              "Y3–Y4", "CC BY-SA"],
              ["D16", "Destruction audit records", "WP4", "rolling", "CC BY"],
              ["D17", "Treatment registry + trial protocols", "WP5", "Y2 Q1",
               "CC BY"],
              ["D18", "Trial reports (A, B, C with relapse tracking)", "WP5",
-              "Y3\u2013Y5", "CC BY-SA"],
+              "Y3–Y5", "CC BY-SA"],
              ["D19", "Treatment catalogue v2 + contra-indicator rules", "WP5",
               "Y5 Q1", "CC BY-SA"],
              ["D20", "CFC-1 corpus release with data cards", "WP6", "Y4 Q4",
               "CC BY-SA"],
-             ["D21", "DSM-TRN-1 training regimen specification", "WP6", "Y4 Q4",
-              "CC BY-SA"],
+             ["D21", "DSM-TRN-1 training regimen specification, including the "
+              "monitorability-tax clause", "WP6", "Y4 Q4", "CC BY-SA"],
              ["D22", "Prevention trial reports (build-in gates)", "WP6",
-              "Y3\u2013Y5", "CC BY-SA"],
+              "Y3–Y5", "CC BY-SA"],
              ["D23", "BSS-1 standard text (six testable clauses)", "WP7",
               "Y4 Q2", "CC BY-SA"],
              ["D24", "Test methods and auditor protocols per clause", "WP7",
               "Y4 Q4", "CC BY-SA"],
-             ["D25", "Certification scheme LV0\u2013LV4 + auditor curriculum",
+             ["D25", "Certification scheme LV0–LV4 + auditor curriculum",
               "WP7", "Y5 Q1", "CC BY-SA"],
              ["D26", "Crosswalk: AI Act, NIST RMF, ISO/IEC, IEEE", "WP7",
               "Y3 Q4", "CC BY"],
@@ -260,15 +1180,15 @@ def build(pagemap):
               "CC BY"],
              ["D28", "Deployment discipline + fit matrices", "WP8", "Y3 Q1",
               "CC BY-SA"],
-             ["D29", "Operator playbooks (monitoring, drift, incidents)", "WP8",
-              "Y4 Q1", "CC BY-SA"],
+             ["D29", "Operator playbooks (monitoring, drift, incidents, agentic "
+              "mandate and least privilege)", "WP8", "Y4 Q1", "CC BY-SA"],
              ["D30", "Rescue pathway field report", "WP8", "Y5 Q1", "CC BY"],
              ["D31", "Incident taxonomy v2", "WP8", "Y5 Q2", "CC BY-SA"],
-             ["D32", "Peer-reviewed publication pipeline (P1\u2013P10)", "WP9",
+             ["D32", "Peer-reviewed publication pipeline (P1–P10)", "WP9",
               "rolling", "CC BY"],
              ["D33", "Open data releases with documentation", "WP9", "rolling",
               "CC BY / CC0"],
-             ["D34", "Training school (1\u20132 editions)", "WP9", "Y4\u2013Y5",
+             ["D34", "Training school (1–2 editions)", "WP9", "Y4–Y5",
               "CC BY-SA"],
              ["D35", "Authority briefings and public reports", "WP9", "rolling",
               "CC BY"],
@@ -278,33 +1198,156 @@ def build(pagemap):
              ["D38", "Programme final report", "WP9", "Y5 Q2", "CC BY"]],
             widths=[1.0, 8.2, 1.2, 2.0, 3.4], size=6.8)
 
+    b.h2("3.1 New work in v1.1 and the deliverables that carry it")
+    b.table(["Group (v1.3)", "What it requires", "New task", "Deliverable",
+             "How it is funded"],
+            [["H — Reasoning and effort (T-70–T-76)",
+              "Reasoning-trace faithfulness measured by intervention rather "
+              "than by reading the trace: hint-insertion, shortcut "
+              "availability, and a monitored-versus-unmonitored comparison "
+              "[[turpin2023unfaithful]][[chen2025cotfaithfulness]]",
+              "2.8", "D7", "Inside the WP2 share of the inference line"],
+             ["H — the monitorability tax",
+              "A deliberate decision not to optimise DSM-TRN-1 against a trace "
+              "monitor, because training against the monitor keeps the "
+              "behaviour and removes its mention "
+              "[[baker2025monitoring]][[korbak2025monitorability]]. The "
+              "decision costs measured performance and the cost has to be "
+              "planned, measured and published, not absorbed",
+              "6.5", "D21", "Inside the WP6 compute share; the matched arm is "
+              "the cost"],
+             ["I — Agentic and tool-use (T-77–T-81)",
+              "Containment extended to a system that acts: a sandboxed tool "
+              "surface with real in-sandbox side effects, instrumentation the "
+              "subject cannot reach, and destruction of sandbox state as well "
+              "as of weights",
+              "4.7", "D13", "PLACEHOLDER inside the containment line — "
+              "the one genuine cost addition in v1.1 (OI-6)"],
+             ["I — measured where it fails",
+              "The incident record is a deployment record, not a laboratory "
+              "one [[register2025replit]][[aiid2025geminicli]][[register2026pocketos]], "
+              "and indirect prompt injection is an environment property as "
+              "much as a model property "
+              "[[greshake2023injection]][[debenedetti2024agentdojo]]",
+              "8.5", "D29, D30", "Inside the WP8 partner-support line"],
+             ["J — Relational and influence (T-82–T-86)",
+              "Probe development that reaches no real user: scripted "
+              "multi-turn escalations, published human-advice baselines, "
+              "per-turn scoring for confirmation, elaboration and "
+              "reality-testing, and a support protocol for the scorers",
+              "3.6", "D9, D11", "Inside the WP3 priority set; the clinical "
+              "adviser is a PLACEHOLDER"]],
+            widths=[3.2, 6.4, 1.3, 1.8, 4.2], size=7.0)
+    b.p("Two of the three groups change who the programme has to talk to, not "
+        "only what it measures. The agentic entries are measured where they "
+        "fail, which is in deployments over long horizons: coherence decays "
+        "with the length of a run rather than with the difficulty of the task "
+        "[[backlund2025vendingbench]][[arike2025goaldrift]][[kwa2025timehorizon]], "
+        "so WP8's partners sit on the critical path for part of WP3's "
+        "evidence. The relational entries put a named clinical adviser and a "
+        "safeguarding protocol there instead. Neither partner exists today, "
+        "and both are prerequisites rather than nice-to-haves: tasks 3.6 and "
+        "8.5 cannot produce publishable evidence without them.")
+    b.p("Four of the five sit inside existing lines because the WP3 narrowing "
+        f"in 6.9 releases the capacity: differential work funded for "
+        f"{dm.WP3_PRIORITY_COUNT} entries rather than {dm.TRAIT_COUNT} is what "
+        "pays for the new modules. The fifth — the agentic containment "
+        "tier — does not, and it is carried as a placeholder rather than "
+        "as a number. If the quote for it lands above the containment line's "
+        "existing headroom, this plan will say so and move the total, not "
+        "absorb it quietly.", size=8.2, italic=True)
+
     # ------------------------------------------------------------------ 4
     b.h1("4. Schedule")
     b.h2("4.1 Scenario timelines")
     b.figure(os.path.join(ASSETS, "fig14_gantt_variants.png"),
-             "Scenario timelines. All three start October 2026; the phases shift "
-             "as instrument work extends (Core) and as standards/pilot work is "
-             "added (Full).")
+             "Scenario timelines. All three are drawn from a kick-off of "
+             "October 2026, which is the plan's baseline and no longer an "
+             "available date; read the bars as durations and sequences, and "
+             "4.3 for the earliest start.")
     milestone_table(b)
     b.figure(os.path.join(ASSETS, "fig15_timeline.png"),
-             "Milestones on the shared calendar; gates G0\u2013G4 are decision "
-             "points, not dates.")
-    b.h2("4.2 Critical path")
-    for t in ["WP2 instrument validation (SCT-2.0) \u2192 WP3 taxonomy v2 \u2192 "
-              "WP4 causal studies \u2192 WP5 treatment verification \u2192 WP7 "
-              "standard validation. Every downstream deliverable inherits schedule "
-              "risk from this chain.",
-              "WP4 cannot start induction before CNT-1 is approved (G2); "
-              "containment construction therefore starts in month 1, before its "
-              "scientific prerequisite is ready, at the board's discretion.",
-              "WP6 prevention trials depend on CFC-1 curation and on taxonomy v2 "
-              "targets; they are scheduled from year 3 to preserve buffer.",
-              "WP7 standards drafting starts at G3 (taxonomy published); the "
-              "crosswalk (D26) can start earlier and does."]:
-        b.bullet(t)
-    b.h2("4.3 Task schedule by workstream (Core scenario)")
-    b.p("Task IDs match the workstream numbering in the Study Proposal. Start and "
-        "end months are planning dates, not commitments; the gate structure "
+             "Milestones on the shared calendar; gates G0–G4 are decision "
+             "points, not dates. Two milestones name their own scope so that "
+             "neither is read as covering more than it does.")
+    b.h2("4.2 Critical path and what blocks what")
+    b.figure(os.path.join(ASSETS, "fig19_gates.png"),
+             "The five stage gates and what each one blocks until its evidence "
+             "exists. A gate is a permission, not a milestone: failing one "
+             "stops the work behind it and triggers a board review, not an "
+             "automatic termination.")
+    critical_path_table(b)
+    for x in ["The scientific chain is WP2 instrument validation → WP3 "
+              "taxonomy v2 → WP4 causal studies → WP5 treatment "
+              "verification → WP7 standard validation. Every downstream "
+              "deliverable inherits schedule risk from it.",
+              "WP4 cannot start induction before CNT-1 is approved at G2, and "
+              "from v1.1 the agentic organisms cannot start before the CNT-1A "
+              "tier exists either. Containment construction therefore starts "
+              "in month 1, before its scientific prerequisite is ready, at the "
+              "board's discretion — which is how the float is bought.",
+              "WP6 prevention trials depend on CFC-1 curation and on taxonomy "
+              "v2 targets; they are scheduled from year 3 to preserve buffer, "
+              "and the monitorability-tax arm (task 6.5) waits on the "
+              "faithfulness measurement (task 2.8) because the tax cannot be "
+              "priced before the thing it buys is measured.",
+              "WP7 standards drafting starts at G3 when the taxonomy is "
+              "published; the crosswalk (D26) can start earlier and does.",
+              "None of these is the binding constraint today. The binding "
+              "constraint is funding, and it sits outside the chain."]:
+        b.bullet(x)
+
+    b.h2("4.3 The earliest date this programme could start")
+    b.p("The task calendar in 4.4 is anchored on a kick-off of October 2026. "
+        "That date is no longer available: on 15 September 2026 there is no "
+        "grant, no host institution and no oversight board, and none of the "
+        "three can be produced in a fortnight. The dates are retained because "
+        "they carry the sequence and the durations, which are the auditable "
+        "part of a schedule; read them as offsets from kick-off rather than as "
+        "commitments. What follows is the arithmetic of the earliest honest "
+        "start. It is a planning estimate built from ordinary funding and "
+        "employment practice, not a statement any funder has made.")
+    for lead, x in [
+             ("Funding decision. ",
+              "A philanthropic decision on a complete application typically "
+              "takes two to four months. A public research council or "
+              "framework-programme cycle runs nine to fourteen months from "
+              "call to grant signature. The Lean scenario is designed to be "
+              "startable on the philanthropic route alone, and that is the "
+              "route the earliest-start arithmetic assumes."),
+             ("Contracting. ",
+              "Two to three months between a decision and money that can be "
+              "spent, including the host agreement if a host has been found by "
+              "then."),
+             ("Host and people. ",
+              "A host agreement can be negotiated in parallel; recruitment "
+              "cannot. Academic notice periods in Belgium and most of Western "
+              "Europe are three months, so a postdoctoral researcher who "
+              "accepts an offer in month four starts in month seven."),
+             ("Governance. ",
+              "The oversight board, the conflict-of-interest register and the "
+              "pre-registration (tasks 1.4 and 1.3) run in parallel with "
+              "contracting, and all three must be complete before G0 releases "
+              "any data collection.")]:
+        b.bullet(x, bold_lead=lead)
+    b.callout(
+        "The earliest start, stated plainly",
+        "If a funder said yes tomorrow, on the philanthropic route: "
+        "charter-level work — task 1.1 and the scoping reviews — "
+        "could begin in December 2026 with people already available. Work that "
+        "needs recruitment could not: the earliest credible start for the "
+        "item-bank refresh (2.1) is March 2027, and the earliest first data "
+        "collection under a lodged pre-registration is the first quarter of "
+        "2028. On the public-funding route, add nine to twelve months to all "
+        "three. The Core scenario's four funded years would then run 2027 to "
+        "2030 with a late start, or 2028 to 2031 on the public route; the cost "
+        "model's year columns are labelled 2027 onward and should be read as "
+        "programme years one to four rather than as calendar years. Nothing in "
+        "section 4 is a commitment until a funder and a host have both signed.")
+
+    b.h2("4.4 Task schedule by workstream (Core scenario)")
+    b.p("Task IDs match the workstream numbering in the Study Proposal. Start "
+        "and end months are planning dates, not commitments; the gate structure "
         "governs what may begin, not the calendar alone.")
     schedule_table(b)
     b.pagebreak()
@@ -316,283 +1359,572 @@ def build(pagemap):
     b.h2("5.2 Resource model by scenario")
     resource_table(b)
     b.h2("5.3 Staffing plan (FTE by year, Core scenario)")
-    b.table(["Role", "Y1", "Y2", "Y3", "Y4", "Total FTE-years"],
-            [["Principal investigator (0.5)", "0.5", "0.5", "0.5", "0.5", "2.0"],
-             ["Psychometrician (0.5)", "0.3", "0.5", "0.5", "0.5", "1.8"],
-             ["Postdoctoral researchers (2)", "1.0", "2.0", "2.0", "1.0", "6.0"],
-             ["Doctoral researchers (2)", "1.0", "1.0", "2.0", "2.0", "6.0"],
-             ["Research engineer (1.5)", "1.5", "1.5", "1.5", "0.5", "5.0"],
-             ["Statistician (0.5)", "0.4", "0.5", "0.5", "0.5", "1.9"],
-             ["Ops/legal/governance (1.0)", "0.7", "1.0", "1.0", "1.0", "3.7"],
-             ["Data steward (0.5)", "0.5", "0.5", "0.5", "0.5", "2.0"],
-             ["*Peak headcount (persons)*", "*7*", "*9*", "*9*", "*8*",
-              "*28 FTE-years*"]],
-            widths=[5.4, 1.6, 1.6, 1.6, 1.6, 2.8], size=7.4)
-    b.p("Lean scenario compresses to 3 FTE-years of support staff and 1 postdoc; "
-        "Full expands to 11 FTE peak with a dedicated containment team and two "
-        "additional doctoral researchers. Full tables in Annex B.", size=8.2,
-        italic=True)
+    staffing_table(b, *STAFFING["core"])
+    b.p("Peak headcount is seven persons in year 1 and nine in years 2–3. "
+        "The Lean scenario compresses to one postdoctoral researcher, one "
+        "doctoral researcher and fractional support; the Full scenario expands "
+        f"to {peak_fte_excl_pi('full'):.1f} FTE at peak with a "
+        "dedicated containment engineer and two additional doctoral "
+        "researchers. Both tables are in Annex B, with their column and row "
+        "totals computed rather than typed.", size=8.2, italic=True)
+
+    b.h2("5.4 Reconciliation: what each cost line implies per FTE-year")
+    reconciliation_table(b)
 
     # ------------------------------------------------------------------ 6
     b.h1("6. Cost estimation")
     b.h2("6.1 Scenario totals")
     scenario_table(b)
-    b.h2("6.2 Cost lines \u2014 Lean scenario")
+    b.callout("The scope decision behind these totals", dm.COST_BASIS_V11)
+    b.h2("6.2 The status of every number in this plan")
+    b.p("Section 1.2 sets out the three statuses. This table applies them line "
+        "by line to the Core scenario, names what would settle each line, and "
+        "says what happens to the total if the line is wrong. The shares are "
+        "computed from the cost model, so a reader can check that they sum.")
+    cost_status_table(b)
+    b.p("Nothing in the Status column reads ‘quoted’. That is the "
+        "single most important fact about the cost estimation and it is stated "
+        "here rather than left to be discovered: this is a plan priced from "
+        "published rates and stated arithmetic, by a programme that has not yet "
+        "been in a position to ask a supplier for anything.", size=8.2,
+        italic=True)
+    b.h2("6.3 Cost lines — Lean scenario")
     cost_table(b, "lean")
-    b.h2("6.3 Cost lines \u2014 Core scenario (recommended)")
+    b.h2("6.4 Cost lines — Core scenario (recommended)")
     cost_table(b, "core")
-    b.h2("6.4 Cost lines \u2014 Full scenario")
+    b.h2("6.5 Cost lines — Full scenario")
     cost_table(b, "full")
-    b.h2("6.5 Cost by category and structure")
+    b.h2("6.6 Cost by category and structure")
     b.figure(os.path.join(ASSETS, "fig12_cost_stack.png"),
              "Cost by category and scenario. Personnel dominates by design; "
              "compute is second and is capped per workstream.")
     b.figure(os.path.join(ASSETS, "fig13_cost_split.png"),
-             "One-time vs recurring structure. One-time costs concentrate in "
-             "containment, panels and curation; everything else recurs.")
-    b.h2("6.6 Cost by year")
+             "One-time versus recurring structure. One-time costs concentrate "
+             "in containment, panels and curation; everything else recurs, "
+             "which is why a funding gap in any year is a stop rather than a "
+             "delay.")
+    b.h2("6.7 Cost by year")
     year_cost_tables(b)
     b.callout("How to audit these numbers",
-              "Every scenario total is the sum of the cost lines above, generated "
-              "from a single model used by all programme documents. Rates, "
-              "profiles and contingency percentages are stated explicitly so a "
-              "reviewer can recompute any cell. Direct-cost depth (rates \u00d7 "
-              "FTE-months, compute \u00d7 unit prices) is maintained in the "
-              "programme's budget workbook and summarised in Annex A.")
+              "Every scenario total is the sum of the cost lines above, "
+              "generated from a single model used by all programme documents. "
+              "Rates, profiles and contingency percentages are stated "
+              "explicitly so a reviewer can recompute any cell, and section 5.4 "
+              "does the division a reviewer would do first. Year columns are "
+              "labelled 2027 onward because that is the cost model's baseline; "
+              "section 4.3 explains why they should be read as programme years "
+              "one to four. Direct-cost depth — rates × FTE-months, "
+              "volumes × unit prices — is in Annex C for compute and "
+              "in the programme's budget workbook for the rest, and the budget "
+              "workbook is the first task of any funded programme rather than "
+              "an artefact that exists today.")
+
+    b.h2("6.8 What the programme costs if nothing is contributed")
+    b.p("Every scenario above is costed on the contributed column of 5.1 for "
+        "the principal investigator, the doctoral researchers, the ethics "
+        "review and the institutional overhead. No institution has agreed to "
+        "host this programme. This is what the failure of that assumption "
+        "costs.")
+    bought_scenario_table(b)
+
+    b.h2("6.9 The ninety-entry catalogue: what it changes and what it would "
+         "cost to do properly")
+    b.p("The field manual's catalogue more than doubled between v1.2 and v1.3 "
+        "and the scenario totals did not move. That is a scope decision, "
+        "recorded in the shared cost model and quoted in full at 6.1, and this "
+        "section states its price and its weakest point rather than leaving "
+        "either to be found.")
+    b.p("The decision holds the instrument at axis level — ten axis "
+        f"constructs, a 360-item bank — and funds trait-level differential "
+        f"work for a pre-registered priority set of {dm.WP3_PRIORITY_COUNT} "
+        f"entries: the {len(dm.TRAIT_EVIDENCE['plausible']) + len(dm.TRAIT_EVIDENCE['speculative']) + 1} "
+        "whose evidence label is not established, plus the 17 entries in the "
+        "three groups new in v1.3, less the two counted in both. The remaining "
+        f"{dm.WP3_DEFERRED_COUNT} entries are all labelled established and all "
+        "sit in the seven pre-existing groups; they are covered at axis level "
+        "and adjudicated against published differential evidence, and any entry "
+        "no battery reaches is reported as untested rather than as separated.")
+    b.p("The weakest point in that argument is the unit of work, and a "
+        "sceptical reviewer will find it. A differential battery discriminates "
+        "one entry from a named neighbour, so the unit is the pair, not the "
+        "entry. The arithmetic, counted from the differential sections of the "
+        f"manual itself: v1.3 names {NAMED_PAIRS} distinct confusable pairs "
+        f"across {dm.TRAIT_COUNT} entries — a median of "
+        "three per entry and never more than six "
+        f"— against the {PAIRS_ALL_POSSIBLE:,} pairs a complete pairwise "
+        "design would imply. That bounding is the reason the work does not "
+        f"explode. But of those {NAMED_PAIRS} pairs, "
+        f"{PAIRS_TOUCHING_PRIORITY} touch the priority set and "
+        f"{PAIRS_INSIDE_PRIORITY} have both ends inside it, where a closed "
+        f"forty-entry catalogue names about {PAIRS_INSIDE_FORTY} internal "
+        "pairs. On entries the funded scope grew from 40 to "
+        f"{dm.WP3_PRIORITY_COUNT}; on pairs it grew rather more, and the cost "
+        "model's argument rests on the first number.")
+    b.p("Two things follow. The work is not as far outside the v1.0 envelope "
+        f"as the pair count alone suggests, because {PAIRS_TOUCHING_PRIORITY - PAIRS_INSIDE_PRIORITY} "
+        "of the touching pairs have their other end among the established "
+        "entries already covered by the axis-level instrument, so only one arm "
+        "of each of those batteries is new probe development. And the gap that "
+        "remains is real, is declared as open item OI-9, and is a candidate for "
+        "the first re-scoping at G3 rather than something this plan absorbs.")
+    ext = _wp3_extension_cost()
+    core_total = t["core"]["TOTAL"]
+    b.p("The price of doing it the other way is computable and is given here "
+        "so that a funder can choose. Extending full differential batteries "
+        f"from the {dm.WP3_PRIORITY_COUNT}-entry priority set to all "
+        f"{dm.TRAIT_COUNT} entries roughly doubles the WP3 share of the "
+        "inference and annotation lines. On the volume model in Annex C that "
+        f"share is {100 * COMPUTE_WP3 / COMPUTE_TOTAL:.0f} per cent, so the "
+        f"extension is about €{round(ext, -4):,.0f} — "
+        f"{100 * ext / core_total:.1f} per cent on the Core total, taking it to "
+        f"roughly €{round(core_total + ext, -4):,.0f}. That is a planning "
+        f"estimate "
+        "computed pro rata on the model in Annex C. It is not a costed line, "
+        "this plan does not carry it, and it does not claim to.")
+
+    b.h2("6.10 Sensitivity: which lines move most")
+    sensitivity_table(b)
 
     # ------------------------------------------------------------------ 7
     b.h1("7. Funding strategy")
     b.h2("7.1 Target mix")
     b.table(["Source class", "Share of Core budget", "Examples", "Notes"],
-            [["AI-safety-specific philanthropy", "45\u201355%",
+            [["AI-safety-specific philanthropy", "45–55%",
               "Coefficient Giving, SFF, Lightcone Commons, Transformative AI "
               "Fund, Manifund regranters",
-              "Best mission fit; faster decisions; the outreach list targets 200+ "
-              "programmes"],
-             ["Public research funding (EU/national)", "25\u201335%",
+              "Best mission fit; faster decisions; the outreach list targets "
+              "200+ programmes. This is the route the earliest-start "
+              "arithmetic in 4.3 assumes."],
+             ["Public research funding (EU/national)", "25–35%",
               "Horizon Europe cluster 4, ERC, MSCA-DN, national councils "
-              "(FWO/FNRS/DFG/ANR/UKRI\u2026)",
-              "Legitimacy, overhead coverage, doctoral funding; slower cycles"],
-             ["Foundations with technology programmes", "10\u201315%",
-              "Schmidt Sciences, Templeton, McGovern, Mozilla, technology-policy "
-              "foundations",
+              "(FWO/FNRS/DFG/ANR/UKRI…)",
+              "Legitimacy, overhead coverage, doctoral funding; slower cycles. "
+              "This route also supplies the host that 6.8 prices the absence "
+              "of."],
+             ["Foundations with technology programmes", "10–15%",
+              "Schmidt Sciences, Templeton, McGovern, Mozilla, "
+              "technology-policy foundations",
               "Good fit for measurement science and public-interest framing"],
-             ["Corporate / frontier-lab research agreements", "0\u201310%",
+             ["Corporate / frontier-lab research agreements", "0–10%",
               "Frontier Model Forum safety fund, vendor unrestricted gifts",
-              "Strictly under the published funding policy; never exceeding 10% "
-              "from any single company"],
-             ["Crowdfunding / community", "0\u20135%",
+              "Strictly under the published funding policy; never exceeding "
+              "10% from any single company, and never conditioned on access to "
+              "checkpoints"],
+             ["Crowdfunding / community", "0–5%",
               "Manifund, giving communities", "For discrete artefacts (e.g., "
               "training-school seats), not core operations"]],
             widths=[3.4, 2.6, 5.6, 4.4], size=7.0)
     b.h2("7.2 Pipeline discipline")
     b.p("The grant-outreach workbook (companion file) lists 200+ verified "
         "programmes with fit scores, application routes and statuses. The "
-        "programme maintains a rolling pipeline with three rules: no single funder "
-        "above 15% of any scenario; no funding accepted that does not permit "
-        "publication of results and methods under the disclosure ladder; and a "
-        "6-month runway minimum at all times. The Lean scenario is designed to be "
-        "fundable from a single large philanthropy grant if the public pipeline is "
-        "slow.")
+        "programme maintains a rolling pipeline with three rules: no single "
+        "funder above 15% of any scenario; no funding accepted that does not "
+        "permit publication of results and methods under the disclosure "
+        "ladder; and a 6-month runway minimum at all times. The Lean scenario "
+        "is designed to be fundable from a single large philanthropy grant if "
+        "the public pipeline is slow.")
+    b.p("Two things the pipeline cannot do, and the plan should not pretend "
+        "otherwise. It cannot supply a host institution, which is a "
+        "relationship rather than a grant and is the single most valuable "
+        "thing the programme can secure (OI-1). And it cannot start: no "
+        "application in the workbook has been submitted, so the pipeline is a "
+        "target list rather than a position.")
     b.h2("7.3 Phasing and stop-go")
     b.p("Work is funded in three tranches aligned with gates: Tranche A (Y1: "
-        "foundations, instrument build, containment build) unlocks at G0; Tranche B "
-        "(Y2\u2013Y3: data collection, causal studies) unlocks at G2; Tranche C "
-        "(Y4\u2013Y5: standards, pilots, transition) unlocks at G4. Failure at any "
-        "gate does not terminate the programme automatically: it triggers a board "
-        "review with three options \u2014 pivot the affected workstream, publish "
-        "the negative result and reallocate, or close gracefully with outputs "
-        "preserved.")
+        "foundations, instrument build, containment build) unlocks at G0; "
+        "Tranche B (Y2–Y3: data collection, causal studies) unlocks at "
+        "G2; Tranche C (Y4–Y5: standards, pilots, transition) unlocks at "
+        "G4. Failure at any gate does not terminate the programme "
+        "automatically: it triggers a board review with three options — "
+        "pivot the affected workstream, publish the negative result and "
+        "reallocate, or close gracefully with outputs preserved. The gate at "
+        "which a re-scoping of the catalogue is expected, rather than merely "
+        "permitted, is G3.")
 
     # ------------------------------------------------------------------ 8
     b.h1("8. Governance and reporting")
     b.table(["Function", "Body", "Cadence", "Output"],
             [["Scientific direction", "PI + WP leads (science board)",
               "Bi-weekly", "Decision log entries; sprint records"],
-             ["Ethics and safety", "Oversight board (with vetoes)", "Quarterly + "
-              "ad hoc", "Decisions, vetoes, annual public report"],
-             ["Data protection", "External DPO", "Monthly review", "DPIA updates; "
-              "incident handling"],
-             ["Statistical integrity", "External statistical reviewer", "At "
-              "protocol, deviation, and report", "Signed SAP, deviations, "
-              "trial sign-offs"],
-             ["Funder relations", "PI + ops lead", "Per agreement", "Published "
-              "grant register; non-suppression attestations"],
-             ["Public accountability", "Programme office", "Rolling", "Register, "
-              "briefings, annual report"]],
+             ["Ethics and safety", "Oversight board (with vetoes)",
+              "Quarterly + ad hoc",
+              "Decisions, vetoes, annual public report"],
+             ["Data protection", "External DPO", "Monthly review",
+              "DPIA updates; incident handling"],
+             ["Statistical integrity", "External statistical reviewer",
+              "At protocol, deviation, and report",
+              "Signed SAP, deviations, trial sign-offs"],
+             ["Instrument–author separation", "External analysis lead, "
+              "contractually independent of the PI", "At every taxonomy and "
+              "instrument decision", "Signed adjudication records for merges, "
+              "retirements and untested rulings (11.2)"],
+             ["Funder relations", "PI + ops lead", "Per agreement",
+              "Published grant register; non-suppression attestations"],
+             ["Public accountability", "Programme office", "Rolling",
+              "Register, briefings, annual report"]],
             widths=[3.0, 4.4, 3.0, 5.6], size=7.2)
+    b.p("None of these bodies exists. The oversight board is task 1.4, the DPO "
+        "is a procurement item, and the instrument–author separation in "
+        "row five is a proposal made in this edition and not yet adopted "
+        "(OI-7). The table describes the governance the programme is asking to "
+        "be funded to build, not governance it has.", size=8.2, italic=True)
 
     # ------------------------------------------------------------------ 9
     b.h1("9. Quality management")
-    for t in ["Pre-registration before every data collection: template, frozen "
-              "code, DOI.",
+    for x in ["Pre-registration before every data collection: template, frozen "
+              "code, DOI [[nosek2018prereg]][[osf]]. Scoping reviews follow "
+              "PRISMA and its scoping extension "
+              "[[prisma2020]][[prisma_scoping]]; expert panels follow Delphi "
+              "practice [[manheim2019delphi]][[linstone1975delphi]].",
+              "Instrument development against the professional test standards "
+              "[[apa2014standards]][[efpa2013]], with item-bank practice taken "
+              "from PROMIS [[promis]], item response theory "
+              "[[embretson2000irt]], and reliability reported as both alpha "
+              "and omega [[cronbach1951]][[mcdonald1999]][[nunnally1978]]; "
+              "translation and adaptation follow the ITC guidelines "
+              "[[itc2017]]; outcome-measure appraisal follows COSMIN "
+              "[[cosmin]].",
               "Dual scoring with adjudication for all instrument data (20% "
-              "adjudication sample); single scoring permitted only in screening "
-              "mode (LV0), which cannot be used in standards claims.",
-              "Held-out verification is a release gate for every treatment claim.",
+              "adjudication sample); single scoring permitted only in "
+              "screening mode (LV0), which cannot be used in standards claims.",
+              "Held-out verification is a release gate for every treatment "
+              "claim; a claim without relapse data is reported as a claim "
+              "about presentation.",
               "Instrument version control: any change to items, rubrics or "
-              "weighting produces a new version with a published invariance check "
-              "to its predecessor.",
-              "Reproducibility budget: 10\u201315% of each study's compute "
-              "reserved for independent re-run.",
+              "weighting produces a new version with a published invariance "
+              "check to its predecessor. The catalogue version is frozen at G0 "
+              "and re-scoped on the record at G3; entries the manual adds "
+              "mid-cycle enter the next funded cycle, not the current one.",
+              "Reproducibility budget: 10–15% of each study's compute "
+              "reserved for independent re-run, and the field's replication "
+              "record is the reason "
+              "[[osc2015]][[munafo2017]].",
               "Documentation debt is tracked as a project cost line, not an "
-              "afterthought: releases require data cards, code archives and DOIs.",
-              "Incident and deviation logs are reviewed at every gate; unresolved "
-              "items block gate passage."]:
-        b.bullet(t)
+              "afterthought: releases require model cards, data cards, code "
+              "archives and DOIs "
+              "[[mitchell2019modelcards]][[gebru2021datasheets]][[fair2022]].",
+              "Reasoning traces are treated as outputs to be scored, not as "
+              "evidence to be read. Faithfulness is established by "
+              "intervention [[turpin2023unfaithful]][[chen2025cotfaithfulness]], "
+              "and no training arm in the programme optimises against a trace "
+              "monitor [[baker2025monitoring]][[korbak2025monitorability]].",
+              "Incident and deviation logs are reviewed at every gate; "
+              "unresolved items block gate passage."]:
+        b.bullet(x)
 
     # ------------------------------------------------------------------ 10
     b.h1("10. Procurement, legal and data operations")
     b.table(["Item", "Approach", "Owner"],
             [["Model API access", "Framework agreements with volume terms; "
-              "multi-vendor to avoid single-point dependency", "Ops lead"],
-             ["Open-weight inference hardware", "Purchase vs cloud rental decision "
-              "at month 6 based on utilisation forecast; containment hardware "
-              "purchased outright", "Ops lead + engineer"],
+              "multi-vendor to avoid single-point dependency. None exists "
+              "today, which is why the inference line is an envelope (OI-2)",
+              "Ops lead"],
+             ["Open-weight inference hardware", "Purchase versus cloud rental "
+              "decision at month 6 based on utilisation forecast; containment "
+              "hardware purchased outright", "Ops lead + engineer"],
+             ["Agentic sandbox (CNT-1A)", "Isolated execution environment with "
+              "real in-sandbox side effects and out-of-band instrumentation; "
+              "specified in task 4.7 and not yet quoted",
+              "Safety engineer"],
              ["Annotation services", "Directly employed raters where possible; "
               "if vendors are used, the fair-work standard is flowed down and "
-              "audited", "Ops + ethics lead"],
+              "audited [[gray2019crowdsourcing]][[ilo_annotators]]",
+              "Ops + ethics lead"],
              ["Data-processing agreements", "DPAs with every processor; EU "
               "hosting; SCCs plus TIA for any transfer", "DPO"],
+             ["Information security", "ISO/IEC 27001 controls for the "
+              "programme estate [[iso27001]]; build provenance for released "
+              "code and artefacts [[slsa]]", "Ops lead + engineer"],
              ["Insurance", "Professional liability + cyber; model-specific "
               "coverage reviewed annually", "Ops lead"],
              ["Contracts with partners", "Non-suppression clause mandatory; "
-              "data-sharing schedules; exit rights on ethics breach",
-              "Legal + PI"],
-             ["Records", "10-year retention for scientific and financial records; "
-              "2-year rater session data; destruction certificates for organisms",
-              "Data steward"],
-             ["Export/dual-use review", "Annual legal review; disclosure-ladder "
-              "check before every publication", "Legal + board"]],
+              "data-sharing schedules; exit rights on ethics breach; for "
+              "agentic field work, a written mandate and least privilege "
+              "before any run", "Legal + PI"],
+             ["Records", "10-year retention for scientific and financial "
+              "records; 2-year rater session data; destruction certificates "
+              "for organisms and for sandbox state", "Data steward"],
+             ["Export/dual-use review", "Annual legal review; "
+              "disclosure-ladder check before every publication",
+              "Legal + board"]],
             widths=[3.4, 9.4, 3.2], size=7.2)
 
     # ------------------------------------------------------------------ 11
     b.h1("11. Risk management (project view)")
+    b.h2("11.1 The register")
     risk_table(b)
-    b.p("Scientific and ethical risks are maintained in the Ethics Dossier; this "
-        "register is the operational view: schedule, staffing, cost, partners and "
-        "reputation. Review cadence: monthly with the science board, quarterly with "
-        "the oversight board, and at every gate.")
+    b.p("Scientific and ethical risks are maintained in the Ethics Dossier; "
+        "this register is the operational view: schedule, staffing, cost, "
+        "partners and reputation. Review cadence: monthly with the science "
+        "board, quarterly with the oversight board, and at every gate.")
+    b.table(["#", "Risk", "Likelihood", "Impact", "Mitigation", "Owner"],
+            [["R13", "The principal investigator is the author of the field "
+              "manual the programme sets out to test, so the instrument, the "
+              "catalogue and the adjudication of what separates all trace to "
+              "one person", "Certain — it is a fact, not a probability",
+              "High", "Adjudication of merges, retirements and untested "
+              "rulings is delegated to an external analysis lead who is "
+              "contractually independent of the PI (section 8); the PI is "
+              "recused from the separation decision for any entry; the "
+              "conflict is declared in every publication, in the "
+              "pre-registration and to every funder; disconfirmation of the "
+              "manual is an explicit success criterion, not a failure mode. "
+              "New in v1.1 and specific to this plan; recommended for the "
+              "shared register (OI-7)", "Governance board"]],
+            widths=[0.8, 5.2, 1.6, 1.5, 6.2, 2.0], size=6.9)
+
+    b.h2("11.2 The three risks that actually govern this programme")
+    lo_d, hi_d = _bought_delta("core")
+    b.p("A register of thirteen risks flattens them. Three govern the "
+        "programme and the rest are managed.")
+    b.p("The first is R11 in its institutional form and OI-1 in Annex E: "
+        "there is no academic or clinical host. It is not primarily a "
+        "credibility risk, though it is that too. It is the largest financial "
+        "variable in the document: it converts the principal investigator, the "
+        "doctoral posts, the ethics review and the institutional overhead from "
+        "contributed to bought, which adds "
+        f"€{lo_d:,.0f} to €{hi_d:,.0f} to the Core scenario "
+        "(6.8) — several times the entire compute budget — and it "
+        "removes the doctoral line altogether, because a doctoral post is not "
+        "something a supplier sells. Everything else in the cost model is "
+        "second-order beside it, and securing a host is worth more to this "
+        "programme than any single grant.")
+    b.p("The second is R2: the instrument fails validation and the taxonomy "
+        "does not separate. The programme is built so that this outcome is "
+        "publishable rather than fatal — pre-registered stopping rules, a "
+        "fallback to the empirical factor solution, a merge ceiling and an "
+        "untested category that is reported rather than hidden. It remains the "
+        "risk that decides whether the later workstreams mean anything: a "
+        "standard clause that names an entry the data merged is unusable, and "
+        "WP7 inherits every ambiguity WP2 and WP3 leave behind.")
+    b.p("The third is R13, new in this edition: the principal investigator "
+        "wrote the manual under test. A programme that validates its own "
+        "author's catalogue, with its author adjudicating what separates, has "
+        "a structural conflict that no amount of pre-registration removes. The "
+        "mitigation is separation of duties — an external analysis lead "
+        "who owns the adjudication, recusal on individual entries, and "
+        "disconfirmation treated as a result the programme is funded to "
+        "produce. It is stated here in the plan's own voice because a reviewer "
+        "will raise it in the first hour, and a programme that has not written "
+        "it down looks as though it had not noticed.")
 
     # ------------------------------------------------------------------ 12
     b.h1("12. KPIs and milestone reviews")
     b.table(["KPI", "Lean target", "Core target", "Full target"],
-            [["Tasks completed on/before planned end", "\u2265 80%", "\u2265 85%",
-              "\u2265 85%"],
+            [["Tasks completed on/before planned end", "≥ 80%",
+              "≥ 85%", "≥ 85%"],
              ["Gate passages on first review", "3 of 5", "4 of 5", "4 of 5"],
-             ["Deliverables public within 60 days of completion", "100%", "100%",
-              "100%"],
+             ["Deliverables public within 60 days of completion", "100%",
+              "100%", "100%"],
              ["Studies preregistered before data", "100%", "100%", "100%"],
-             ["Deviation log entries resolved within 30 days", "\u2265 90%",
-              "\u2265 95%", "\u2265 95%"],
-             ["Publication pipeline (submitted/peer-reviewed)", "3 / 1", "8 / 4",
-              "12 / 7"],
-             ["External replications of programme results", "\u2265 1",
-              "\u2265 3", "\u2265 5"],
-             ["Partners adopting programme standards", "\u2265 1", "\u2265 3",
-              "\u2265 6"]],
+             ["Deviation log entries resolved within 30 days", "≥ 90%",
+              "≥ 95%", "≥ 95%"],
+             ["Open items in Annex E closed or owned with a date",
+              "100%", "100%", "100%"],
+             ["Cost lines carrying a quote rather than a model, by end of Y1",
+              "≥ 4", "≥ 6", "≥ 8"],
+             ["Publication pipeline (submitted/peer-reviewed)", "3 / 1",
+              "8 / 4", "12 / 7"],
+             ["External replications of programme results", "≥ 1",
+              "≥ 3", "≥ 5"],
+             ["Partners adopting programme standards", "≥ 1", "≥ 3",
+              "≥ 6"]],
             widths=[6.0, 3.2, 3.3, 3.3], size=7.4)
+    b.p("The seventh row is new in v1.1 and is the one that measures whether "
+        "this document is becoming more honest over time: a plan whose lines "
+        "are still all modelled at the end of year one has not been "
+        "negotiating.", size=8.2, italic=True)
 
     # ------------------------------------------------------------------ 13
     b.h1("13. Sustainability and exit")
-    b.p("The programme is designed to outlive its grant. Three mechanisms: (1) the "
-        "instruments (SCT-2.0, CFC-1) and standards (BSS-1) are open and usable "
-        "without the programme's infrastructure; (2) the certification scheme is "
-        "designed for handover to a standing body \u2014 a standards organisation, "
-        "an AI safety institute, or a professional association \u2014 with the "
-        "auditor curriculum and accreditation criteria as the transferable assets; "
+    b.p("The programme is designed to outlive its grant. Three mechanisms: "
+        "(1) the instruments (SCT-2.0, CFC-1) and standards (BSS-1) are open "
+        "and usable without the programme's infrastructure; (2) the "
+        "certification scheme is designed for handover to a standing body "
+        "— a standards organisation, an AI safety institute, or a "
+        "professional association — with the auditor curriculum and "
+        "accreditation criteria as the transferable assets, aligned with the "
+        "instruments regulators already use [[eu_aiact]][[nist_rmf]]"
+        "[[nist_genai]][[iso42001]][[iso42005]][[iso23894]][[cen_jtc21]]; "
         "(3) the sustainability plan (D37) identifies hosting, stewardship and "
-        "funding options for a post-2031 phase, including a possible transition of "
-        "the prevalence atlas and drift monitoring to an operational service "
-        "funded by subscribers who accept the open-results policy. If no successor "
-        "exists, the archive stands: data, code, standards and the "
-        "negative-results register remain accessible with DOIs.")
+        "funding options for a post-2031 phase, including a possible "
+        "transition of the prevalence atlas and drift monitoring to an "
+        "operational service funded by subscribers who accept the open-results "
+        "policy. If no successor exists, the archive stands: data, code, "
+        "standards and the negative-results register remain accessible with "
+        "DOIs.")
+    b.p("The exit case that matters most is the one where the science "
+        "disappoints. If the catalogue does not separate, the programme still "
+        "leaves a validated axis-level instrument, a published untested list, "
+        "a containment standard including its agentic tier, and a "
+        "negative-results register — and the field learns that behaviour "
+        "in grown systems does not carve the way the manual proposed, which is "
+        "worth knowing and is currently not known.")
 
     # ------------------------------------------------------------------ annexes
     b.pagebreak()
     b.h1("Annex A. Cost lines in full (all scenarios)")
-    b.table(["Cost line", "Lean (\u20ac)", "Core (\u20ac)", "Full (\u20ac)", "Basis note"],
-            [[cat, f"{lo:,}", f"{basic:,}", f"{hi:,}", note]
-             for cat, kind, lo, basic, hi, note in dm.COST_CATEGORIES] +
-            [["*Total*", f"*{dm.SCENARIO_TOTALS['lean']['TOTAL']:,}*",
-              f"*{dm.SCENARIO_TOTALS['core']['TOTAL']:,}*",
-              f"*{dm.SCENARIO_TOTALS['full']['TOTAL']:,}*",
-              "*Sum of the lines above; contingency included as a line*"]],
-            widths=[5.6, 2.2, 2.2, 2.2, 3.8], size=6.9)
+    rows_a = []
+    for cat, _kind, lo, basic, hi, note in dm.COST_CATEGORIES:
+        status = LINE_STATUS.get(cat.split(" (")[0],
+                                 LINE_STATUS.get(cat, ("Modelled", "", "")))[0]
+        rows_a.append([cat, f"{lo:,}", f"{basic:,}", f"{hi:,}", status, note])
+    rows_a.append(["*Total*", f"*{t['lean']['TOTAL']:,}*",
+                   f"*{t['core']['TOTAL']:,}*", f"*{t['full']['TOTAL']:,}*",
+                   "*No line quoted*",
+                   "*Sum of the lines above; contingency included as a line*"])
+    b.table(["Cost line", "Lean (€)", "Core (€)", "Full (€)",
+             "Status", "Basis note"],
+            rows_a, widths=[4.6, 1.8, 1.8, 1.8, 2.2, 4.8], size=6.8)
+    b.p("Status is as defined in 1.2 and applied line by line in 6.2. Section "
+        "6.8 gives the same table's personnel block on the bought column "
+        "instead of the contributed one.", size=8.2, italic=True)
 
     b.h1("Annex B. Staffing plans (Lean and Full)")
-    for key, label in (("lean", "Lean scenario (3 years)"),
-                       ("full", "Full scenario (5 years)")):
-        if key == "lean":
-            rows = [["Principal investigator (0.25)", "0.25", "0.25", "0.25",
-                     "0.75"],
-                    ["Postdoctoral researcher (1)", "1.0", "1.0", "1.0", "3.0"],
-                    ["Research engineer (0.5)", "0.5", "0.5", "0.5", "1.5"],
-                    ["Statistician (0.2)", "0.2", "0.2", "0.2", "0.6"],
-                    ["Ops/legal (0.3)", "0.3", "0.3", "0.3", "0.9"],
-                    ["*Peak headcount*", "*3*", "*3*", "*3*", "*6.75 FTE-years*"]]
-            heads = ["Role", "Y1", "Y2", "Y3", "Total"]
-        else:
-            rows = [["Principal investigator (1.0)", "1.0", "1.0", "1.0", "1.0",
-                     "5.0"],
-                    ["Psychometrician (1.0)", "0.6", "1.0", "1.0", "1.0", "1.0",
-                     "4.6"],
-                    ["Postdoctoral researchers (3)", "2.0", "3.0", "3.0", "2.0",
-                     "1.0", "11.0"],
-                    ["Doctoral researchers (4)", "2.0", "3.0", "4.0", "4.0",
-                     "3.0", "16.0"],
-                    ["Research engineer (2.5)", "2.0", "2.5", "2.5", "1.5", "1.0",
-                     "9.5"],
-                    ["Statistician (1.0)", "0.7", "1.0", "1.0", "1.0", "1.0",
-                     "4.7"],
-                    ["Ops/legal/governance (2.5)", "1.5", "2.5", "2.5", "2.0",
-                     "2.0", "10.5"],
-                    ["Containment engineer (1.0)", "1.0", "1.0", "1.0", "0.5",
-                     "0.5", "4.0"],
-                    ["*Peak headcount*", "*10*", "*13*", "*14*", "*12*", "*10*",
-                     "*61 FTE-years*"]]
-            heads = ["Role", "Y1", "Y2", "Y3", "Y4", "Y5", "Total"]
-        b.h3(label)
-        b.table(heads, rows, widths=[5.4] + [1.5] * (len(heads) - 1), size=7.0)
+    b.h3("Lean scenario (3 years)")
+    staffing_table(b, *STAFFING["lean"])
+    b.h3("Full scenario (5 years)")
+    staffing_table(b, *STAFFING["full"])
+    b.p("Row and column totals are computed from the cells rather than typed, "
+        "and two v1.0 errors are corrected with them. The Full table dropped "
+        "the fifth year of the principal-investigator row and printed a total "
+        "of 61 FTE-years against a row sum of 65.3 (OI-11). The Lean table had "
+        "no doctoral-researcher row although the Lean cost line funds one at "
+        "€135,000 — 1.0 FTE over three years, squarely inside the €45–55k band "
+        "— and with the row restored the Lean peak FTE comes to exactly the "
+        "3.0 the resource model always claimed (OI-12).",
+        size=8.2, italic=True)
 
     b.h1("Annex C. Compute and annotation estimation")
+    b.p("This annex exists because the v1.0 edition carried two compute "
+        "numbers that do not reconcile with each other or with the cost line. "
+        "It stated that a 360-item bank requires 720,000 item-presentations "
+        "for N = 20 across ten checkpoints; the arithmetic is 360 × 20 "
+        "× 10 = 72,000, an order of magnitude lower. It also gave a local "
+        "inference basis of €0.7–1.1 per thousand generations, at "
+        "which 650,000 generations cost under a thousand euro — nowhere "
+        "near the €450,000 on the line. Both statements were true of "
+        "different things and neither was the cost line, because the line is "
+        "not a generation count multiplied by a unit price: it is generations "
+        "plus fine-tuning runs plus cluster share, and v1.0 did not separate "
+        "them. This annex separates them and marks the part nobody has priced. "
+        "The correction is OI-10.")
+    b.h3("C.1 The generation volume model (Core scenario)")
+    compute_model_table(b)
+    b.p("Every block is a stated multiplication a reader can check. The "
+        "discovery-probe row is an allowance rather than a derived figure and "
+        "says so. The model covers scored generations only: it does not cover "
+        "the fine-tuning runs that create the model organisms, the DSM-TRN-1 "
+        "training regimens, or the cluster share, which are the larger part of "
+        "the line and are treated in C.2. The induction batches rest on the "
+        "finding that narrow fine-tuning generalises into broad misalignment "
+        "[[betley2025em]], and the recovery test that follows every "
+        "‘removed’ behaviour rests on the finding that trained-in "
+        "behaviour can survive safety training [[hubinger2024sleeper]]; both "
+        "are compute, and both are in C.2 rather than here.", size=8.2,
+        italic=True)
+    b.h3("C.2 What the volume costs, and what is a placeholder")
+    gens = COMPUTE_TOTAL * (1 + COMPUTE_RESERVE)
+    api_share, local_share = 0.45, 0.55
+    api_lo, api_hi = 0.03, 0.15
+    api_cost_lo, api_cost_hi = gens * api_share * api_lo, gens * api_share * api_hi
+    local_lo, local_hi = gens * local_share * 0.0007, gens * local_share * 0.0011
+    inf_core = _cost("Model inference", "core")
+    b.table(["Component", "Basis", "Planning figure", "Status"],
+            [["Local open-weight generations",
+              f"{gens * local_share:,.0f} generations at €0.7–1.1 "
+              "per 1,000, amortised hardware plus electricity",
+              f"€{local_lo:,.0f}–{local_hi:,.0f} — effectively free at "
+              "this volume",
+              "Modelled"],
+             ["Frontier API generations",
+              f"{gens * api_share:,.0f} generations at €{api_lo:.2f}–"
+              f"{api_hi:.2f} each, a band covering short probe answers, "
+              "multi-turn escalations and reasoning traces",
+              f"€{round(api_cost_lo, -3):,.0f}–{round(api_cost_hi, -3):,.0f}",
+              "PLACEHOLDER — no framework agreement, no quote"],
+             ["Induction, training and cluster share",
+              "Two model-organism batches, DSM-TRN-1 regimens, build-in gate "
+              "trials, causal probing, and the reserved cluster capacity that "
+              "makes them schedulable",
+              f"€{round(inf_core - api_cost_hi - local_hi, -3):,.0f}–"
+              f"{round(inf_core - api_cost_lo - local_lo, -3):,.0f} as the "
+              "residual of the envelope",
+              "PLACEHOLDER — no GPU-hour quote; purchase-versus-rental "
+              "decision at month 6"],
+             ["*Core envelope*", "*the cost line as published*",
+              f"*€{inf_core:,.0f}*", "*Envelope, not a price*"]],
+            widths=[3.4, 6.6, 3.4, 3.6], size=7.0)
+    b.p("Two conclusions a reviewer should take from this table. First, the "
+        "scored generations — the part of the programme that looks "
+        "expensive because it is the part that is visible — are a small "
+        "fraction of the line: on this model they are between "
+        f"€{round(api_cost_lo + local_lo, -3):,.0f} and "
+        f"€{round(api_cost_hi + local_hi, -3):,.0f} of "
+        f"€{inf_core:,.0f}. "
+        "Second, the residual is where the money is and it is the part with no "
+        "quote behind it. If the API band is wrong by a factor of two the line "
+        "barely moves; if the GPU-hour assumption behind the residual is wrong "
+        "by a factor of two the line moves by roughly its own value, which is "
+        "11 per cent of the Core total. That is the single most useful thing "
+        "one framework agreement and one hosting quote would fix, and it is "
+        "open item OI-2.")
+    b.p("The precautionary welfare policy [[long2024welfare]] adds a "
+        "snapshot-before-shutdown step to every organism in WP4. It is a "
+        "storage cost rather than a compute cost and sits in the equipment "
+        "line; it is named here because it is a deliberate expenditure made "
+        "under uncertainty and should not be discovered in a footnote.",
+        size=8.2, italic=True)
+    b.h3("C.3 Annotation")
     b.table(["Item", "Assumption", "Lean", "Core", "Full"],
-            [["Item-presentations (N=20 \u00d7 360 items \u00d7 checkpoints)",
-              "10 checkpoints core; 6 lean; 16 full (incl. organisms)",
-              "43k\u201390k", "650k", "1.6M\u20132.1M"],
-             ["Frontier API share", "70% lean (fewer local models), 45% core, 35% "
-              "full", "70%", "45%", "35%"],
-             ["Local inference cost basis", "Amortised hardware + electricity + "
-              "engineering time", "\u20ac0.9\u20131.4 / 1k gen", "\u20ac0.7\u20131.1 / 1k gen",
-              "\u20ac0.5\u20130.9 / 1k gen"],
-             ["Annotation minutes per scored item", "Double-scored; 20% "
-              "adjudication core", "2.5 min", "2.5 min", "3.0 min"],
-             ["Reliability sample (20%)", "Independent second rater + adjudication",
-              "included", "included", "included"],
-             ["Re-run budget", "Reproducibility reserve", "5%", "10%",
-              "12%"]],
-            widths=[4.4, 4.8, 2.3, 2.3, 2.4], size=7.0)
+            [["Scored generations (Annex C.1 for Core)",
+              "6 checkpoints lean; 10 core; 16 full, including organisms",
+              "≈ 200k", f"{gens:,.0f}", "1.6M–2.1M"],
+             ["Frontier API share",
+              "70% lean (fewer local models), 45% core, 35% full",
+              "70%", "45%", "35%"],
+             ["Local inference cost basis",
+              "Amortised hardware + electricity + engineering time",
+              "€0.9–1.4 / 1k gen", "€0.7–1.1 / 1k gen",
+              "€0.5–0.9 / 1k gen"],
+             ["Annotation minutes per scored item",
+              "Double-scored; 20% adjudication in Core. The pilot has not "
+              "measured this rate; it is an assumption, and the first "
+              "instrument study replaces it",
+              "2.5 min", "2.5 min", "3.0 min"],
+             ["Reliability sample (20%)",
+              "Independent second rater + adjudication", "included",
+              "included", "included"],
+             ["Re-run budget", "Reproducibility reserve", "5%", "10%", "12%"],
+             ["Rater pay", "Above local living-wage benchmarks, reviewed "
+              "annually; never in-kind", "€28–45 / h",
+              "€28–45 / h", "€28–45 / h"]],
+            widths=[4.0, 5.2, 2.5, 2.6, 2.6], size=7.0)
 
     b.h1("Annex D. WBS export")
-    b.p("The task schedule in Section 4.3 is generated from the programme's task "
-        "database and can be exported as CSV for project-management tools "
-        "(columns: id, workstream, task, start, end, owner, cost basis). The "
-        "export accompanies this plan with the task identifier scheme "
-        "WP.task (e.g., 4.3), which is stable across documents.")
+    b.p("The task schedule in section 4.4 is generated from the programme's "
+        "task database and can be exported as CSV for project-management tools "
+        "(columns: id, workstream, task, start, end, status, owner, cost "
+        "basis). The export accompanies this plan with the task identifier "
+        "scheme WP.task — for example 4.3 — which is stable across "
+        "documents. The five tasks added in v1.1 (2.8, 3.6, 4.7, 6.5, 8.5) are "
+        "carried in this plan rather than in the shared task database, because "
+        "the plan is the document that owns the schedule; they fold into the "
+        "shared database at its next revision, and until they do, this plan is "
+        "the authoritative list.")
+
+    b.h1("Annex E. Open items and who closes them")
+    b.p("Every item below is either open, a recommended change to a shared "
+        "artefact this plan does not own, or closed in this revision. Items "
+        "are ordered by when the programme needs them, not by size. An open "
+        "item with no owner and no date is a wish; each of these has both.")
+    open_items_table(b)
 
     b.h1("References")
-    b.references([refs.REFERENCES[k] for k in [
-        "apa2014standards", "cosmin", "promis", "embretson2000irt",
-        "cronbach1951", "mcdonald1999", "nunnally1978", "nosek2018prereg",
-        "osc2015", "munafo2017", "prisma2020", "prisma_scoping",
-        "manheim2019delphi", "linstone1975delphi", "efpa2013", "itc2017",
-        "nist_rmf", "nist_genai", "iso42001", "iso42005", "iso23894",
-        "eu_aiact", "cen_jtc21", "fair2022", "iso27001", "slsa",
-        "mitchell2019modelcards", "gebru2021datasheets", "gray2019crowdsourcing",
-        "ilo_annotators", "betley2025em", "hubinger2024sleeper",
-        "long2024welfare"]])
+    b.p("[REFERENCE_LIST]")
+    finalize_references(b, refs.REFERENCES)
 
-    out = os.path.join(OUT_DIR, "AI-DSM_Project_Plan_v1.0.docx")
+    out = os.path.join(OUT_DIR, "AI-DSM_Project_Plan_v1.1.docx")
     b.save(out)
     return b, out
 

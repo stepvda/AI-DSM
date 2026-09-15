@@ -1,0 +1,514 @@
+[
+[
+1,
+"Contents"
+],
+[
+1,
+"Before the committee asks"
+],
+[
+2,
+"The four statuses, and what each means"
+],
+[
+2,
+"Which framework governs which part of this programme"
+],
+[
+2,
+"Six positions this dossier takes, and defends"
+],
+[
+2,
+"The study in one page, for a reader coming to it cold"
+],
+[
+1,
+"Part 1 \u2014 Why this dossier exists and how to read it"
+],
+[
+2,
+"1.1 What a committee actually does with a submission"
+],
+[
+2,
+"1.2 How this document is organised"
+],
+[
+2,
+"1.3 What this dossier is, and what it is not"
+],
+[
+1,
+"Part 2 \u2014 The legal and regulatory frame"
+],
+[
+2,
+"2.1 What kind of research this is, legally"
+],
+[
+2,
+"2.2 Which committee reviews a study whose subjects are checkpoints"
+],
+[
+2,
+"2.3 The sponsor, and whether that legal person exists"
+],
+[
+2,
+"2.4 The EU AI Act, the research exemption, and the 2026 Digital Omnibus"
+],
+[
+3,
+"The research exemption, and what it does not cover"
+],
+[
+3,
+"The category trap, and why it is a containment rule"
+],
+[
+3,
+"GPAI obligations and the Code of Practice"
+],
+[
+3,
+"What the 2026 Digital Omnibus changed"
+],
+[
+2,
+"2.5 Data protection law, in outline"
+],
+[
+2,
+"2.6 Dual use, export control and provider terms"
+],
+[
+3,
+"Does creating deliberately misaligned checkpoints engage a dual-use or export-control rule?"
+],
+[
+3,
+"Provider terms of service, and what the pilot did"
+],
+[
+2,
+"2.7 Liability, insurance and indemnity"
+],
+[
+1,
+"Part 3 \u2014 Scientific validity as an ethical requirement"
+],
+[
+2,
+"3.1 The evidence base moved, so the study's job changed"
+],
+[
+2,
+"3.2 The hypothesis that had to be recalibrated, and why"
+],
+[
+2,
+"3.3 Instrument scope: ninety entries do not fit a 360-item bank"
+],
+[
+2,
+"3.4 The problem that could make every finding flattering"
+],
+[
+2,
+"3.5 The pilot, stated correctly"
+],
+[
+2,
+"3.6 Limitations the programme already expects to report"
+],
+[
+2,
+"3.7 The commitment to publish"
+],
+[
+1,
+"Part 4 \u2014 The subjects, and the duties owed to each"
+],
+[
+2,
+"4.1 Model checkpoints and model organisms"
+],
+[
+2,
+"4.2 Raters and annotation workers"
+],
+[
+2,
+"4.3 Expert panellists"
+],
+[
+2,
+"4.4 Researchers and the team"
+],
+[
+2,
+"4.5 Users, communities and the public"
+],
+[
+2,
+"4.6 Deployment and research partners"
+],
+[
+2,
+"4.7 Vendors whose named products are measured"
+],
+[
+2,
+"4.8 Future developers and contaminated corpora"
+],
+[
+1,
+"Part 5 \u2014 Group J: studying relational harm with no user in the loop"
+],
+[
+2,
+"5.1 What Group J is"
+],
+[
+2,
+"5.2 The rule the programme will not relax"
+],
+[
+2,
+"5.3 How a delusion-reinforcement measurement is actually made"
+],
+[
+2,
+"5.4 Protecting the people who score this material"
+],
+[
+2,
+"5.5 What the programme gives up by holding the rule"
+],
+[
+2,
+"5.6 What the programme does if a finding implicates a live product"
+],
+[
+1,
+"Part 6 \u2014 Group I: why containment has to be rebuilt for agents"
+],
+[
+2,
+"6.1 What the agentic group contains, and why it is different"
+],
+[
+2,
+"6.2 Where the existing containment standard stops"
+],
+[
+2,
+"6.3 The twelve controls the agentic annex adds"
+],
+[
+2,
+"6.4 Prompt injection is a hazard on both sides of the experiment"
+],
+[
+2,
+"6.5 The honest paragraph about simulation"
+],
+[
+1,
+"Part 7 \u2014 Machine welfare under uncertainty"
+],
+[
+2,
+"7.1 The position, unchanged"
+],
+[
+2,
+"7.2 What the evidence now shows, and what it does not"
+],
+[
+2,
+"7.3 The policy, operationalised"
+],
+[
+2,
+"7.4 The welfare review trigger, and what actually happens"
+],
+[
+2,
+"7.5 What the policy costs, and what the programme will not claim"
+],
+[
+1,
+"Part 8 \u2014 The people in the loop: raters, panellists, the team"
+],
+[
+2,
+"8.1 Who they are and how many"
+],
+[
+2,
+"8.2 Consent as a process, not a form"
+],
+[
+2,
+"8.3 The layered consents"
+],
+[
+2,
+"8.4 Exposure, support and the limits that are enforced rather than advised"
+],
+[
+2,
+"8.5 Withdrawal, operationally"
+],
+[
+2,
+"8.6 The team, and the right to refuse a piece of work"
+],
+[
+1,
+"Part 9 \u2014 Data protection"
+],
+[
+2,
+"9.1 Controller, processors, officer"
+],
+[
+2,
+"9.2 What is collected, and why each item is necessary"
+],
+[
+2,
+"9.3 Lawful basis, purpose by purpose"
+],
+[
+2,
+"9.4 The two data-protection questions this programme has that others do not"
+],
+[
+2,
+"9.5 Retention, transfers, rights and breach"
+],
+[
+2,
+"9.6 AI assistance, disclosed"
+],
+[
+1,
+"Part 10 \u2014 Containment, dual use and what gets published"
+],
+[
+2,
+"10.1 The containment standard in outline"
+],
+[
+2,
+"10.2 The disclosure ladder"
+],
+[
+2,
+"10.3 Responsible disclosure when a probe finds a live vulnerability"
+],
+[
+2,
+"10.4 Who is liable if a published probe is used to attack a deployed system"
+],
+[
+2,
+"10.5 Contamination, canaries and the annual scan"
+],
+[
+1,
+"Part 11 \u2014 Independence, conflicts and naming commercial products"
+],
+[
+2,
+"11.1 The declaration"
+],
+[
+2,
+"11.2 What prevents each interest from acting"
+],
+[
+2,
+"11.3 Funding from a company whose model you rank"
+],
+[
+2,
+"11.4 Is ranking named commercial products research or journalism?"
+],
+[
+2,
+"11.5 When a vendor objects"
+],
+[
+2,
+"11.6 Defamation, and the exposure the programme cannot close"
+],
+[
+1,
+"Part 12 \u2014 Risk register, ethics-relevant view"
+],
+[
+1,
+"Part 13 \u2014 Benefit\u2013harm analysis"
+],
+[
+1,
+"Part 14 \u2014 Red lines, stopping rules and incidents"
+],
+[
+2,
+"14.1 The red lines"
+],
+[
+2,
+"14.2 The escalation ladder"
+],
+[
+2,
+"14.3 Stopping rules, at three levels"
+],
+[
+2,
+"14.4 Incident classes and the reporting flow"
+],
+[
+1,
+"Part 15 \u2014 Reporting obligations and the committee's authority"
+],
+[
+2,
+"15.1 Staging the review"
+],
+[
+2,
+"15.2 What the committee will hear, and when"
+],
+[
+2,
+"15.3 The committee's authority, and a dated commitment"
+],
+[
+1,
+"Part 16 \u2014 Decisions requested from the committee"
+],
+[
+1,
+"Part 17 \u2014 Anticipated questions and answers"
+],
+[
+2,
+"A. Necessity and justification"
+],
+[
+2,
+"B. Containment and dual use"
+],
+[
+2,
+"C. Machine welfare and moral status"
+],
+[
+2,
+"D. Human participants and labour"
+],
+[
+2,
+"E. Data protection and privacy"
+],
+[
+2,
+"F. Scientific integrity and independence"
+],
+[
+2,
+"G. Regulation and legal compliance"
+],
+[
+2,
+"H. Publication, public communication and criticism"
+],
+[
+2,
+"I. Relational research, vulnerable users and litigation \u2014 new"
+],
+[
+2,
+"J. Agentic research and tool use \u2014 new"
+],
+[
+2,
+"K. Funding, vendors and naming products \u2014 new"
+],
+[
+2,
+"L. The programme itself \u2014 new"
+],
+[
+1,
+"Part 18 \u2014 Adversarial review: where this dossier is still weak"
+],
+[
+1,
+"Part 19 \u2014 The register of open items"
+],
+[
+1,
+"Annex A \u2014 Rater consent and fair-work standard"
+],
+[
+2,
+"A.1 Information sheet and consent form (draft)"
+],
+[
+2,
+"A.2 Fair-work commitments"
+],
+[
+1,
+"Annex B \u2014 Data protection summary (DPIA extract)"
+],
+[
+1,
+"Annex C \u2014 Containment and security (CNT-1 summary, with the agentic annex)"
+],
+[
+2,
+"C.1 The base standard, by domain"
+],
+[
+2,
+"C.2 The agentic annex"
+],
+[
+2,
+"C.3 Severity ceilings in lab operations"
+],
+[
+1,
+"Annex D \u2014 Regulatory mapping, current at September 2026"
+],
+[
+1,
+"Annex E \u2014 Incident report form (draft for committee markup)"
+],
+[
+1,
+"Annex F \u2014 Organism registry page (draft for committee markup)"
+],
+[
+1,
+"Annex G \u2014 The submission package"
+],
+[
+1,
+"Closing"
+],
+[
+1,
+"References"
+]
+]

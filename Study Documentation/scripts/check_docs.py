@@ -21,11 +21,16 @@ TMP = "/var/folders/dj/pq8btnnx2sv0bckzvrzzn54m0000gn/T/kilo/verify"
 SOFFICE = "/Applications/LibreOffice.app/Contents/MacOS/soffice"
 
 DOCS = {
-    "proposal": ("AI-DSM_Study_Proposal_v1.0.docx", 1),
-    "ethics": ("AI-DSM_Ethics_Dossier_v1.0.docx", 1),
-    "plan": ("AI-DSM_Project_Plan_v1.0.docx", 1),
-    "threepager": ("AI-DSM_Three_Pager_v1.0.docx", 0),
+    "proposal": ("AI-DSM_Study_Proposal_v1.1.docx", 1),
+    "ethics": ("AI-DSM_Ethics_Dossier_v1.1.docx", 1),
+    "plan": ("AI-DSM_Project_Plan_v1.1.docx", 1),
+    "threepager": ("AI-DSM_Three_Pager_v1.1.docx", 0),
 }
+
+# Documents that must fit a fixed page budget.  The three-pager is called a
+# three-pager on its own masthead; v1.1 first rendered at four pages, so the
+# constraint is checked rather than assumed.
+PAGE_BUDGET = {"threepager": 3}
 
 
 def norm(s):
@@ -88,9 +93,14 @@ def check(key, fname, cover_pages):
             mism += 1
             print(f"   MISMATCH {txt!r}: toc says {declared}, rendered at {actual}")
     fig_re = len(re.findall(r"Figure \d+ \u2014", " ".join(page_txt)))
+    budget = PAGE_BUDGET.get(key)
+    over = bool(budget and pages > budget)
+    if over:
+        print(f"   PAGE BUDGET: {key} renders {pages} pages against a budget of {budget}")
     print(f"{key}: {pages} pages | A4={is_a4} | headings "
-          f"{len(pagemap['toc'])}, mismatches={mism}, missing={missing}")
-    return pages, mism, missing, is_a4
+          f"{len(pagemap['toc'])}, mismatches={mism}, missing={missing}"
+          + (f" | OVER BUDGET (max {budget})" if over else ""))
+    return pages, mism, missing, is_a4 and not over
 
 
 if __name__ == "__main__":

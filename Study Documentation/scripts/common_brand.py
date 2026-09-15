@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.normpath(os.path.join(HERE, "..", "assets"))
 DATA = os.path.normpath(os.path.join(HERE, "..", "data"))
 
-TODAY = dt.date(2026, 9, 13)
+TODAY = dt.date(2026, 9, 15)  # v1.1 release date; v1.0 was 13 September
 AUTHOR = "Stephane van der Aa"
 AFFIL = "AI-DSM Programme \u00b7 Brussels, Belgium"
 SITE = "stepvda.substack.com"

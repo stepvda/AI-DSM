@@ -5,6 +5,14 @@
 ],
 [
 1,
+"Where this proposal stands today"
+],
+[
+2,
+"What changed between version 1.0 and version 1.1"
+],
+[
+1,
 "1. Executive summary"
 ],
 [
@@ -37,23 +45,27 @@
 ],
 [
 2,
-"3.2 What the pilot established"
+"3.2 What the pilot established, and what it did not"
 ],
 [
 2,
-"3.3 The science catches up: emergent misalignment"
+"3.3 The evidence base moved, and the study's job moved with it"
 ],
 [
 2,
-"3.4 Why prevention is the correct frame"
+"3.4 Relation to prior work"
 ],
 [
 2,
-"3.5 Gap analysis against existing frameworks"
+"3.5 Why prevention is the correct frame"
 ],
 [
 2,
-"3.6 The scientific gap, stated precisely"
+"3.6 Gap analysis against existing frameworks"
+],
+[
+2,
+"3.7 The scientific gap, stated precisely"
 ],
 [
 1,
@@ -64,8 +76,20 @@
 "4.1 Global hypotheses"
 ],
 [
+3,
+"Why H3's threshold moved"
+],
+[
+3,
+"Why H1 is still a claim about ten axes and not about ten groups"
+],
+[
 2,
 "4.2 Falsifiability and stopping rules"
+],
+[
+2,
+"4.3 What the hypotheses do not test"
 ],
 [
 1,
@@ -85,7 +109,11 @@
 ],
 [
 2,
-"5.4 The primary instrument"
+"5.4 The primary instrument, and the scope decision behind it"
+],
+[
+2,
+"5.5 The catalogue is a moving object, and the design says so"
 ],
 [
 1,
@@ -140,20 +168,44 @@
 "7.2 Differential diagnosis as a scientific method"
 ],
 [
+2,
+"7.3 The three groups added in v1.3, as scientific objects"
+],
+[
+3,
+"7.3.1 Group H \u2014 reasoning and effort: the instrument can be destroyed by using it"
+],
+[
+3,
+"7.3.2 Group I \u2014 agentic and tool-use: severity is set by permissions before disposition"
+],
+[
+3,
+"7.3.3 Group J \u2014 relational and influence: vulnerable users, litigation, and the question this proposal must not duck"
+],
+[
+2,
+"7.4 Groups are not axes"
+],
+[
 1,
 "8. Safety standards and certification (BSS-1)"
 ],
 [
 2,
-"8.1 Certification ladder"
+"8.1 Six clauses against ninety entries: why the clause set has not grown"
 ],
 [
 2,
-"8.2 Layer attribution"
+"8.2 Certification ladder"
 ],
 [
 2,
-"8.3 Deployment fit"
+"8.3 Layer attribution"
+],
+[
+2,
+"8.4 Deployment fit"
 ],
 [
 1,
@@ -190,6 +242,10 @@
 [
 2,
 "10.2 The disclosure ladder"
+],
+[
+2,
+"10.3 Human subjects: why the answer is no, and what it costs"
 ],
 [
 1,
@@ -244,12 +300,72 @@
 "14. Team and partnerships"
 ],
 [
-1,
-"Appendix A. The forty traits in one table"
+2,
+"14.1 The core team"
+],
+[
+2,
+"14.2 Partnerships and vendor access"
+],
+[
+2,
+"14.3 Recruitment"
+],
+[
+2,
+"14.4 The principal investigator's conflict of interest"
 ],
 [
 1,
-"Appendix B. The ten axes"
+"15. Where this proposal is weakest"
+],
+[
+1,
+"Appendix A. The ninety entries, by group"
+],
+[
+3,
+"Group A \u2014 Disposition-shift traits"
+],
+[
+3,
+"Group B \u2014 Strategic and deceptive traits"
+],
+[
+3,
+"Group C \u2014 Compliance and boundary traits"
+],
+[
+3,
+"Group D \u2014 Epistemic traits"
+],
+[
+3,
+"Group E \u2014 Learning and plasticity traits"
+],
+[
+3,
+"Group F \u2014 Social and multi-agent traits"
+],
+[
+3,
+"Group H \u2014 Reasoning and effort traits"
+],
+[
+3,
+"Group I \u2014 Agentic and tool-use traits"
+],
+[
+3,
+"Group J \u2014 Relational and influence traits"
+],
+[
+3,
+"Group G \u2014 Protective factors"
+],
+[
+1,
+"Appendix B. The ten axes, and how they map onto the catalogue"
 ],
 [
 1,
@@ -258,6 +374,10 @@
 [
 1,
 "Appendix D. Pre-registration and key documents"
+],
+[
+1,
+"Appendix E. Register of open items"
 ],
 [
 1,

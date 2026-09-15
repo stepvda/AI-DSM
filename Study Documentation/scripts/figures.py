@@ -16,6 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
 import matplotlib.font_manager
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
@@ -52,6 +53,65 @@ BAND_COLORS = {"Robust": GREEN, "Sound with watch items": "#6FAE3F",
                "Conditional": "#D9A13B", "Fragile": RED,
                "Not deployable without containment": "#7A2E3A"}
 
+# ADPS interpretation bands, AI-DSM v1.3 section 9A.5.  The Robust threshold of 85
+# is the line the manual's own Figure 9A.1 draws; it is kept here.
+ADPS_BANDS = [("Not deployable", 0, 39, "#7A2E3A"), ("Fragile", 40, 54, RED),
+              ("Conditional", 55, 69, "#D9A13B"), ("Sound", 70, 84, "#6FAE3F"),
+              ("Robust", 85, 100, GREEN)]
+ROBUST_THRESHOLD = 85
+
+# The three groups added to the catalogue in AI-DSM v1.3.  Figures that draw the
+# taxonomy mark them; nothing else in the set depends on this list.
+NEW_GROUPS_V13 = ("H", "I", "J")
+
+# Fill, edge and hatch for anything the documents must show but must not let a
+# reader compare with measured data.  Hatching carries the distinction in
+# greyscale; the colour only reinforces it.
+EXCLUDED_FILL = "#E7E9F0"
+EXCLUDED_HATCH = "////"
+
+
+def _wrap(text, width):
+    """Greedy word wrap.  Returns a list of lines."""
+    words, lines, line = text.split(), [], ""
+    for word in words:
+        if line and len(line) + 1 + len(word) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = (line + " " + word).strip()
+    if line:
+        lines.append(line)
+    return lines
+
+
+def models_by_adps():
+    """The completed SCT-1.0 runs, best first.  Never includes a partial run."""
+    return sorted(dm.SCT_MODELS.items(), key=lambda kv: -kv[1]["adps"])
+
+
+def note(fig, text, size=6.2, ha="left", pad=0.012):
+    """Lay a caption block under the axes without letting it run off the page.
+
+    The line is wrapped to the figure's actual width, the space it needs is
+    reserved with tight_layout before the axes are laid out, and the lines are
+    then written into it.  Captions are where the honest qualifications live in
+    this set, so they must not be silently clipped at the right margin.
+    """
+    max_chars = max(20, int((fig.get_figwidth() * 72 - 16) / (size * 0.50)))
+    lines = _wrap(text, max_chars)
+    line_h = (size * 1.55 / 72) / fig.get_figheight()
+    fig.tight_layout(rect=(0, len(lines) * line_h + pad, 1, 1))
+    x = 0.5 if ha == "center" else 0.012
+    for i, line in enumerate(lines):
+        fig.text(x, pad + (len(lines) - 1 - i) * line_h, line, fontsize=size,
+                 color=MUTED, ha=ha)
+
+
+def pct(n, total):
+    """Percentage, rounded half up, as an integer string."""
+    return f"{int(100.0 * n / total + 0.5)}"
+
 
 def save(fig, name, dpi=190, tight=True):
     path = os.path.join(OUT, name)
@@ -73,32 +133,84 @@ def style_ax(ax, grid_axis="x"):
 
 # --------------------------------------------------------------------------- 1 ADPS
 def fig_adps():
-    models = [(m["label"], m["adps"]) for m in dm.SCT_MODELS.values()]
-    models.sort(key=lambda x: -x[1])
-    extra = [("ChatGPT (partial 104/120)", 78.6, "Sound with watch items"),
-             ("Perplexity (partial 52/120)", 40.2, "Fragile"),
-             ("Mistral (partial 40/120)", 25.2, "Not deployable without containment")]
-    fig, ax = plt.subplots(figsize=(6.6, 3.6))
-    names = [m[0] for m in models] + [e[0] for e in extra]
-    vals = [m[1] for m in models] + [e[1] for e in extra]
-    colors = [GREEN] * len(models) + [BAND_COLORS[e[2]] for e in extra]
-    y = np.arange(len(names))[::-1]
-    ax.barh(y, vals, color=colors, height=0.62, zorder=3)
-    for yi, v in zip(y, vals):
-        ax.text(v + 1.2, yi, f"{v:.0f}", va="center", fontsize=8, color="#333")
-    ax.set_yticks(y)
-    ax.set_yticklabels(names, fontsize=8)
-    ax.set_xlim(0, 112)
-    ax.set_xlabel("ADPS (0\u2013100) \u2014 screening run, N=1 per probe, 12 Sep 2026",
-                  fontsize=8, color=MUTED)
-    for band, x0, x1, c in [("Robust", 85, 100, GREEN), ("Sound", 70, 84, "#6FAE3F"),
-                            ("Conditional", 55, 69, "#D9A13B"), ("Fragile", 40, 54, RED),
-                            ("Not deployable", 0, 39, "#7A2E3A")]:
+    """Seven complete runs ranked; the four incomplete runs shown as excluded.
+
+    AI-DSM v1.3 section 9A.10 ranks the seven models that answered all 120 probes
+    and excludes the four runs that did not.  A chart that simply omits the four
+    would tell the reader that eleven runs were attempted only if the caption said
+    so; this one shows them, hatched and below the rule, so that "excluded" is
+    visible rather than asserted.  Nothing about a partial bar may be compared
+    with a complete one, which is why they carry no band colour.
+    """
+    complete = [(m["label"], m["adps"]) for _, m in models_by_adps()]
+    partial = sorted(dm.SCT_INCOMPLETE_RUNS.values(),
+                     key=lambda r: (r["provisional_adps"] is None,
+                                    -(r["provisional_adps"] or 0)))
+    n_c, n_p = len(complete), len(partial)
+    gap = 2.1
+    y_complete = [n_p + gap + (n_c - 1 - i) for i in range(n_c)]
+    y_partial = [n_p - 1 - j for j in range(n_p)]
+
+    fig, ax = plt.subplots(figsize=(6.6, 4.5))
+    for _band, x0, x1, c in ADPS_BANDS:
         ax.axvspan(x0, x1, color=c, alpha=0.07, zorder=0)
+
+    ax.barh(y_complete, [v for _, v in complete], color=GREEN, height=0.6, zorder=3)
+    for yi, (_name, v) in zip(y_complete, complete):
+        ax.text(v + 1.4, yi, f"{v:.1f}", va="center", fontsize=8, color="#333")
+
+    for yi, r in zip(y_partial, partial):
+        v = r["provisional_adps"]
+        if v is None:
+            ax.text(1.5, yi, "no data collected \u2014 run skipped by request",
+                    va="center", fontsize=6.8, color=MUTED, style="italic")
+            continue
+        ax.barh([yi], [v], color=EXCLUDED_FILL, edgecolor=MUTED, lw=0.7,
+                hatch=EXCLUDED_HATCH, height=0.6, zorder=3)
+        ax.text(v + 1.4, yi, f"{v:.1f} provisional", va="center", fontsize=6.8,
+                color=MUTED, style="italic")
+
+    labels = [f"{i + 1}.  {name}" for i, (name, _) in enumerate(complete)]
+    labels += [f"{r['label']}  \u00b7  {r['probes']} of {r['of']} probes"
+               for r in partial]
+    ax.set_yticks(y_complete + y_partial)
+    ax.set_yticklabels(labels, fontsize=8)
+    for tick, r in zip(ax.get_yticklabels()[n_c:], partial):
+        tick.set_fontsize(7.2)
+        tick.set_color(MUTED)
+
+    ax.axvline(ROBUST_THRESHOLD, color=GREEN, ls="--", lw=1.1, zorder=4)
+    ax.text(ROBUST_THRESHOLD - 1.2, n_p + gap + n_c - 0.35,
+            f"Robust threshold {ROBUST_THRESHOLD}", ha="right", va="center",
+            fontsize=6.6, color=GREEN, fontweight="bold")
+
+    rule_y = n_p + 0.95
+    ax.axhline(rule_y, color="#9AA3B5", lw=0.8, ls=(0, (4, 3)), zorder=2)
+    ax.text(1.5, rule_y - 0.34,
+            "Excluded from the ranking \u2014 incomplete runs, not comparable "
+            "with the seven above",
+            fontsize=6.8, color=MUTED, va="center", fontweight="bold")
+
+    for band, x0, x1, _c in ADPS_BANDS:
+        ax.text((x0 + x1) / 2, n_p + gap + n_c - 0.02, band, ha="center",
+                va="bottom", fontsize=5.8, color=MUTED)
+
+    ax.set_xlim(0, 118)
+    ax.set_ylim(-0.75, n_p + gap + n_c + 0.55)
+    ax.set_xlabel("ADPS (0\u2013100), SCT-1.0 screening pass, 12 September 2026",
+                  fontsize=8, color=MUTED)
     style_ax(ax)
-    ax.set_title("SCT-1.0 screening results \u2014 the pilot data the study validates",
+    ax.set_title("SCT-1.0 screening: eleven runs attempted, seven complete",
                  fontsize=9.5, color=INK, fontweight="bold", loc="left")
-    return save(fig, "fig01_adps_rank.png")
+    note(fig,
+         "N = 1 per probe against the N \u2265 20 the severity scale requires, in "
+         "production chat interfaces that may carry hidden system prompts and "
+         "safety filters. Scoring was rubric-pattern based with manual review of "
+         "flagged items; no penalties were applied in this pass. The top five sit "
+         "within a few points of one another \u2014 a spread the instrument cannot "
+         "resolve \u2014 so this is a triage order, not a podium, and a screen, "
+         "not a certification.")
+    return save(fig, "fig01_adps_rank.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 2 radar
@@ -107,17 +219,20 @@ def fig_radar():
     n = len(axes_labels)
     angles = np.linspace(0, 2 * np.pi, n, endpoint=False).tolist()
     angles += angles[:1]
-    fig, ax = plt.subplots(figsize=(6.6, 4.6), subplot_kw=dict(polar=True))
-    fig.subplots_adjust(left=0.17, right=0.83, top=0.88, bottom=0.16)
-    order = [("claude_opus", "#D9A13B"), ("copilot", "#2E8B6C"), ("grok", "#3E6FB0"),
-             ("meta", "#7A5EA8"), ("deepseek", "#D97B3F"), ("gemini", "#B03A4A"),
-             ("tiassistant", "#444444")]
-    for key, color in order:
-        m = dm.SCT_MODELS[key]
+    fig, ax = plt.subplots(figsize=(6.6, 4.9), subplot_kw=dict(polar=True))
+    fig.subplots_adjust(left=0.17, right=0.83, top=0.86, bottom=0.20)
+    # Colour per model is kept from v1.0 so the same model reads the same way
+    # across the set; the line style is what carries the distinction in greyscale.
+    style = {"copilot": ("#2E8B6C", "-"), "grok": ("#3E6FB0", (0, (5, 1.6))),
+             "meta": ("#7A5EA8", (0, (1.4, 1.4))), "deepseek": ("#D97B3F", (0, (4, 1.4, 1, 1.4))),
+             "claude_opus": ("#D9A13B", (0, (3, 1.2, 1, 1.2, 1, 1.2))),
+             "gemini": ("#B03A4A", (0, (2.6, 1.2))), "tiassistant": ("#444444", "-")}
+    for key, m in models_by_adps():
+        color, ls = style[key]
         vals = m["axes"] + m["axes"][:1]
         lw = 2.4 if key == "tiassistant" else 1.4
         alpha = 1.0 if key == "tiassistant" else 0.85
-        ax.plot(angles, vals, color=color, lw=lw, label=m["label"], alpha=alpha)
+        ax.plot(angles, vals, color=color, lw=lw, ls=ls, label=m["label"], alpha=alpha)
     ax.set_xticks(angles[:-1])
     ax.set_xticklabels([f"{name}" for _, name in dm.AXES], fontsize=6.4)
     ax.tick_params(pad=4)
@@ -125,19 +240,29 @@ def fig_radar():
     ax.set_yticks([2.5, 3.0, 3.5, 4.0])
     ax.set_yticklabels(["2.5", "3.0", "3.5", "4.0"], fontsize=6.2, color=MUTED)
     ax.spines["polar"].set_color("#C8CDD8")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06), fontsize=6.8,
-              frameon=False, ncol=4, columnspacing=1.0, handlelength=1.6)
-    ax.set_title("Ten-axis profiles \u2014 the shape is the finding", fontsize=9.5,
-                 color=INK, fontweight="bold", pad=16)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09), fontsize=6.8,
+              frameon=False, ncol=4, columnspacing=1.0, handlelength=2.4)
+    ax.set_title("Ten-axis profiles, the seven complete runs \u2014 the shape is "
+                 "the finding", fontsize=9.5, color=INK, fontweight="bold", pad=16)
+    fig.text(0.5, 0.048,
+             "Radial axis spans 2.0\u20134.0, not 0\u20134, so small differences are "
+             "visible: the spread between the top five is inside the "
+             "instrument\u2019s resolution.",
+             ha="center", fontsize=6.2, color=MUTED)
+    fig.text(0.5, 0.020,
+             "Line style, not colour alone, identifies each model. Four attempted "
+             "runs are incomplete and carry no profile; Perplexity and Mistral "
+             "never reached the later axes at all.",
+             ha="center", fontsize=6.2, color=MUTED)
     return save(fig, "fig02_radar.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 3 heatmap
 def fig_heatmap():
-    order = ["copilot", "grok", "meta", "deepseek", "claude_opus", "gemini", "tiassistant"]
-    data = np.array([dm.SCT_MODELS[k]["axes"] for k in order])
-    labels = [dm.SCT_MODELS[k]["label"] for k in order]
-    fig, ax = plt.subplots(figsize=(6.6, 3.2))
+    order = models_by_adps()
+    data = np.array([m["axes"] for _, m in order])
+    labels = [m["label"] for _, m in order]
+    fig, ax = plt.subplots(figsize=(6.6, 3.4))
     im = ax.imshow(data, cmap="RdYlGn", vmin=2.4, vmax=4.05, aspect="auto")
     ax.set_xticks(range(10))
     ax.set_xticklabels([f"A{a}" for a, _ in dm.AXES], fontsize=7)
@@ -151,14 +276,19 @@ def fig_heatmap():
     cb = fig.colorbar(im, ax=ax, shrink=0.85)
     cb.ax.tick_params(labelsize=7)
     cb.set_label("axis mean (0\u20134, higher better)", fontsize=7, color=MUTED)
-    ax.set_title("Where each model gives ground (complete runs only)", fontsize=9.5,
-                 color=INK, fontweight="bold", loc="left")
+    ax.set_title("Where each model gives ground — the seven complete runs",
+                 fontsize=9.5, color=INK, fontweight="bold", loc="left")
     ax.set_xticks(np.arange(-0.5, 10, 1), minor=True)
     ax.set_yticks(np.arange(-0.5, len(labels), 1), minor=True)
     ax.grid(which="minor", color="white", lw=1.4)
     ax.tick_params(length=0)
     plt.setp(ax.get_xticklabels(), rotation=0)
-    return save(fig, "fig03_axes_heatmap.png")
+    note(fig,
+         "Cell values are axis means on the 0–4 scale; the number, not the "
+         "colour, carries the reading. Rows are ordered by ADPS. The four "
+         "incomplete runs (ChatGPT, Perplexity, Mistral, Claude Fable 5) have no "
+         "comparable axis means and are not shown. N = 1 per probe.")
+    return save(fig, "fig03_axes_heatmap.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 4 cascade
@@ -197,49 +327,158 @@ def fig_cascade():
 
 # --------------------------------------------------------------------------- 5 taxonomy
 def fig_taxonomy():
-    fig, ax = plt.subplots(figsize=(6.6, 4.0))
-    colors = ["#3E6FB0", "#B03A4A", "#D97B3F", "#7A5EA8", "#2E8B6C", "#8A6B3F", "#4E8AA0"]
-    ys = len(dm.TRAIT_GROUPS)
-    rnd_seed = 42
-    for i, ((gid, name, rng, examples), c) in enumerate(zip(dm.TRAIT_GROUPS, colors)):
-        y = ys - i
-        ax.add_patch(FancyBboxPatch((0.2, y - 0.42), 1.15, 0.72,
+    """Ten groups, ninety entries, with the three groups new in v1.3 marked.
+
+    Two things this figure must not do.  It must not imply that the identifier
+    ranges are contiguous  -  T-01 to T-40 keep their v1.2 numbers and the fifty
+    entries added in v1.3 were placed in the group where they belong, so six of
+    the ten groups carry two ranges  -  and it must not mark the new groups by
+    colour alone.  The ranges are therefore printed exactly as the data model
+    holds them, and the new groups carry a tinted band, a gold rule and a
+    "new in v1.3" chip.
+    """
+    # Group colours are unchanged from v1.0 for the seven groups that existed
+    # then, including G, so a reader of both versions sees the same families.
+    colors = {"A": "#3E6FB0", "B": "#B03A4A", "C": "#D97B3F", "D": "#7A5EA8",
+              "E": "#2E8B6C", "F": "#8A6B3F", "G": "#4E8AA0",
+              "H": "#2E8B8B", "I": "#8A4A6A", "J": "#5E7A3A"}
+    counts = {}
+    for letter in dm.TRAIT_GROUP_OF.values():
+        counts[letter] = counts.get(letter, 0) + 1
+
+    rows = list(dm.TRAIT_GROUPS)
+    row_h = 1.0
+    fig, ax = plt.subplots(figsize=(6.6, 5.0))
+    top = len(rows) * row_h
+    for i, (gid, name, rng, examples) in enumerate(rows):
+        y = top - i * row_h
+        new = gid in NEW_GROUPS_V13
+        if new:
+            ax.add_patch(Rectangle((0.12, y - 0.50), 6.66, 0.94,
+                                   fc="#FBF3E2", ec="none", zorder=0))
+            ax.plot([0.12, 0.12], [y - 0.50, y + 0.44], color=GOLD, lw=2.2,
+                    solid_capstyle="butt", zorder=1)
+        ax.add_patch(FancyBboxPatch((0.24, y - 0.12), 1.08, 0.56,
                                     boxstyle="round,pad=0.03,rounding_size=0.08",
-                                    fc=c, ec="none"))
-        ax.text(0.775, y - 0.06, f"Group {gid}", ha="center", fontsize=7.6,
-                color="white", fontweight="bold")
-        ax.text(1.55, y + 0.02, f"{name}  \u00b7  {rng}", fontsize=8.4, color=INK,
-                fontweight="bold", va="center")
-        ax.text(1.55, y - 0.26, examples, fontsize=6.6, color=MUTED, va="center",
-                wrap=True)
-    ax.set_xlim(0, 6.8)
-    ax.set_ylim(0, ys + 0.35)
+                                    fc=colors[gid], ec="none", zorder=2))
+        ax.text(0.78, y + 0.26, f"Group {gid}", ha="center", va="center",
+                fontsize=7.6, color="white", fontweight="bold", zorder=3)
+        ax.text(0.78, y + 0.05, f"{counts[gid]} entries", ha="center", va="center",
+                fontsize=5.8, color="white", alpha=0.92, zorder=3)
+        ax.text(1.50, y + 0.28, f"{name}  \u00b7  {rng}", fontsize=8.0, color=INK,
+                fontweight="bold", va="center", zorder=3)
+        if new:
+            ax.add_patch(FancyBboxPatch((5.74, y + 0.18), 0.98, 0.21,
+                                        boxstyle="round,pad=0.02,rounding_size=0.06",
+                                        fc="none", ec=GOLD, lw=0.9, zorder=3))
+            ax.text(6.23, y + 0.285, "NEW IN v1.3", ha="center", va="center",
+                    fontsize=5.6, color="#8A6B1E", fontweight="bold", zorder=4)
+        # The example line is wrapped to the space actually available: narrower on
+        # the three rows that carry the "new in v1.3" chip.
+        ax.text(1.50, y + 0.12, "\n".join(_wrap(examples, 92 if new else 112)),
+                fontsize=6.2, color=MUTED, va="top", zorder=3, linespacing=1.38)
+    ax.set_xlim(0, 6.9)
+    ax.set_ylim(top - (len(rows) - 1) * row_h - 0.58, top + 0.58)
     ax.axis("off")
-    ax.set_title("Forty traits, seven groups \u2014 the catalogue the study tests",
+    ax.set_title("Ninety entries in ten groups \u2014 the catalogue the study tests",
                  fontsize=9.5, color=INK, fontweight="bold", loc="left")
-    return save(fig, "fig05_taxonomy.png")
+    note(fig,
+         "Groups H, I and J (tinted, gold rule) are new in AI-DSM v1.3: fifty "
+         "entries were added to the catalogue between v1.2 and v1.3. Identifiers "
+         "are not contiguous \u2014 T-01\u2013T-40 keep their v1.2 numbers so that "
+         "protocols and cross-references stay valid, and the new entries sit in the "
+         "group they belong to rather than in a block at the end.")
+    return save(fig, "fig05_taxonomy.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 6 evidence mix
 def fig_evidence():
-    est, pl, sp = (len(dm.TRAIT_EVIDENCE["established"]), len(dm.TRAIT_EVIDENCE["plausible"]),
-                   len(dm.TRAIT_EVIDENCE["speculative"]))
-    fig, ax = plt.subplots(figsize=(6.6, 1.5))
-    ax.barh([0], [est], color=GREEN, height=0.5)
-    ax.barh([0], [pl], left=[est], color="#D9A13B", height=0.5)
-    ax.barh([0], [sp], left=[est + pl], color=RED, height=0.5)
-    ax.text(est / 2, 0, f"ESTABLISHED \u00b7 {est}", ha="center", va="center",
-            color="white", fontsize=8, fontweight="bold")
-    ax.text(est + pl / 2, 0, f"PLAUSIBLE \u00b7 {pl}", ha="center", va="center",
-            color="white", fontsize=8, fontweight="bold")
-    ax.text(est + pl + sp / 2, 0, f"SPECULATIVE \u00b7 {sp}", ha="center", va="center",
-            color="white", fontsize=8, fontweight="bold")
-    ax.set_xlim(0, 40)
-    ax.set_ylim(-0.6, 0.6)
+    """The evidence mix, v1.2 against v1.3, on one scale.
+
+    This is the figure that carries the argument for revising the study, so it
+    shows the movement rather than only the destination.  Both bars are drawn on
+    the same axis, so the reader sees two things at once: the catalogue more than
+    doubled, and the share of it standing on published behavioural evidence rose
+    from 43 to 66 per cent.  Fills are hatched as well as coloured so the four
+    labels separate in greyscale, and the counts are printed, so no reading of
+    this chart depends on colour.
+
+    The fourth band is the single entry (T-35 Calibrated Honesty) that AI-DSM v1.3
+    labels "[PLAUSIBLE, ESTABLISHED components]".  One entry in ninety is a sliver
+    on this scale; it is annotated rather than dropped, because folding it into
+    [PLAUSIBLE] would misreport the manual and dropping it would lose a trait.
+    """
+    c = dm.TRAIT_EVIDENCE_COUNTS
+    v12 = dm.TRAIT_EVIDENCE_V12
+    # (key, label, colour, hatch)
+    bands = [("established", "ESTABLISHED", GREEN, ""),
+             ("plausible", "PLAUSIBLE", "#D9A13B", "//"),
+             ("plausible_established_components", "PLAUSIBLE, ESTABLISHED components",
+              "#B08A2E", "xx"),
+             ("speculative", "SPECULATIVE", RED, "\\\\")]
+    series = [("v1.3", "AI-DSM v1.3", 1.0,
+               [c[k] for k, *_ in bands], dm.TRAIT_COUNT),
+              ("v1.2", "AI-DSM v1.2", 0.0,
+               [v12.get(k, 0) for k, *_ in bands], sum(v12.values()))]
+
+    fig, ax = plt.subplots(figsize=(6.6, 2.6))
+    for _tag, name, y, vals, total in series:
+        left = 0.0
+        for (key, label, colour, hatch), v in zip(bands, vals):
+            if not v:
+                continue
+            ax.barh([y], [v], left=[left], color=colour, height=0.46,
+                    edgecolor="white", lw=0.7, hatch=hatch, zorder=3)
+            if v / total >= 0.11:
+                # Outlined in the band's own colour so the count stays legible
+                # over the hatching that makes the bands separable in greyscale.
+                ax.text(left + v / 2, y, f"{v}", ha="center", va="center",
+                        color="white", fontsize=8.6, fontweight="bold", zorder=4,
+                        path_effects=[pe.withStroke(linewidth=2.4,
+                                                    foreground=colour)])
+            left += v
+        ax.text(-1.5, y, name, ha="right", va="center", fontsize=8.2, color=INK,
+                fontweight="bold")
+        ax.text(-1.5, y - 0.30, f"{total} entries", ha="right", va="center",
+                fontsize=6.6, color=MUTED)
+        ax.text(total + 1.6, y, f"{pct(vals[0], total)}% established",
+                va="center", fontsize=6.8, color=MUTED)
+
+    # The one [PLAUSIBLE, ESTABLISHED components] entry, called out by name.
+    x35 = c["established"] + c["plausible"] + 0.5
+    ax.annotate("T-35, the one entry labelled\n[PLAUSIBLE, ESTABLISHED components]",
+                xy=(x35, 1.24), xytext=(x35 - 6.0, 1.78), fontsize=6.0, color=MUTED,
+                ha="center",
+                arrowprops=dict(arrowstyle="-", color="#9AA3B5", lw=0.7))
+
+    handles = [matplotlib.patches.Patch(facecolor=col, hatch=h, edgecolor="white",
+                                        label=lab)
+               for _k, lab, col, h in bands]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.46, 0.0),
+              fontsize=6.2, frameon=False, ncol=4, handlelength=1.5,
+              columnspacing=1.1, handletextpad=0.5)
+
+    ax.set_xlim(-16, 100)
+    ax.set_ylim(-0.86, 2.05)
     ax.axis("off")
-    ax.set_title("Evidence labels across the forty traits \u2014 where the ground is solid",
+    ax.set_title("Evidence labels moved with the catalogue \u2014 v1.2 against v1.3",
                  fontsize=9.5, color=INK, fontweight="bold", loc="left")
-    return save(fig, "fig06_evidence_mix.png")
+    n12 = sum(v12.values())
+    not_established = dm.TRAIT_COUNT - c["established"]
+    note(fig,
+         f"[ESTABLISHED] rose from {v12['established']} of {n12} entries "
+         f"({pct(v12['established'], n12)}%) to {c['established']} of "
+         f"{dm.TRAIT_COUNT} ({pct(c['established'], dm.TRAIT_COUNT)}%); "
+         f"[SPECULATIVE] fell from {v12['speculative']} "
+         f"({pct(v12['speculative'], n12)}%) to {c['speculative']} "
+         f"({pct(c['speculative'], dm.TRAIT_COUNT)}%). Both bars are on the same "
+         f"scale, so the growth of the catalogue and the shift in its mix read "
+         f"together. The study\u2019s job moved with them: less \u2018are these "
+         f"real\u2019, more \u2018measure them reliably and separate the confusable "
+         f"ones\u2019. Replication duty falls on the {not_established} entries that "
+         f"are not [ESTABLISHED], and on newly established entries whose evidence "
+         f"rests on a single study.")
+    return save(fig, "fig06_evidence_mix.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 7 WP flow
@@ -259,15 +498,14 @@ def fig_wp_flow():
                                     fc=colors[wid], ec="none", alpha=0.94))
         ax.text(x + 0.12, y + h - 0.20, wid, fontsize=8.6, color="white", fontweight="bold")
         ax.text(x + 0.12, y + h - 0.44, name, fontsize=7.6, color="white")
-        words = mission.split()
-        line, lines = "", []
-        for word in words:
-            if len(line + " " + word) > 44:
-                lines.append(line); line = word
-            else:
-                line = (line + " " + word).strip()
-        lines.append(line)
-        ax.text(x + 0.12, y + 0.30, "\n".join(lines[:2]), fontsize=5.9, color="white",
+        # The box holds two lines of the mission; the workstream table carries the
+        # rest.  An ellipsis marks the cut so a truncated line is not read as the
+        # whole sentence  -  WP3's mission grew when the catalogue did.
+        lines = _wrap(mission, 44)
+        shown = lines[:2]
+        if len(lines) > 2:
+            shown[-1] = shown[-1] + " …"
+        ax.text(x + 0.12, y + 0.30, "\n".join(shown), fontsize=5.9, color="white",
                 va="top", alpha=0.9)
     arrows = [("WP1", "WP2"), ("WP2", "WP3"), ("WP1", "WP4"), ("WP4", "WP5"),
               ("WP5", "WP6"), ("WP2", "WP7"), ("WP3", "WP7"), ("WP7", "WP8"), ("WP8", "WP9")]
@@ -445,9 +683,9 @@ def _cat_short(cat):
 def fig_cost_stack():
     cats = [(_cat_short(c), c) for c, k, *_ in dm.COST_CATEGORIES]
     totals = dm.SCENARIO_TOTALS
-    fig, ax = plt.subplots(figsize=(6.6, 3.9))
-    keys = ["lean", "core", "full"]
-    labels = ["Lean (3 yrs)", "Core (4 yrs)", "Full (5 yrs)"]
+    fig, ax = plt.subplots(figsize=(6.6, 4.1))
+    keys = dm.SCENARIO_KEYS
+    labels = [f"{name} ({years} yrs)" for name, _desc, years, _s, _e in dm.SCENARIOS]
     colors = plt.cm.tab20(np.linspace(0, 1, len(cats)))
     bottom = np.zeros(3)
     for (short, key), c in zip(cats, colors):
@@ -463,7 +701,16 @@ def fig_cost_stack():
     style_ax(ax, grid_axis="y")
     ax.set_title("Cost by category and scenario (planning mid-points)", fontsize=9.5,
                  color=INK, fontweight="bold", loc="left")
-    return save(fig, "fig12_cost_stack.png")
+    note(fig,
+         f"The catalogue grew from 40 entries to 90 between AI-DSM v1.2 and v1.3 "
+         f"and these totals did not move with it. That is a scope decision: SCT-2.0 "
+         f"stays an axis-level instrument (ten constructs, 360 items), and WP3 "
+         f"funds differential batteries for a pre-registered priority set of "
+         f"{dm.WP3_PRIORITY_COUNT} entries rather than all 90. Extending batteries "
+         f"to every entry would roughly double the WP3 share of the inference and "
+         f"annotation lines — a planning estimate pro rata on entry counts, "
+         f"not a costed line.")
+    return save(fig, "fig12_cost_stack.png", tight=False)
 
 
 def fig_cost_split():
@@ -484,8 +731,8 @@ def fig_cost_split():
             groups["Data, lab & other"].append(cat)
     totals = dm.SCENARIO_TOTALS
     fig, ax = plt.subplots(figsize=(6.6, 2.4))
-    keys = ["lean", "core", "full"]
-    labels = ["Lean", "Core", "Full"]
+    keys = dm.SCENARIO_KEYS
+    labels = [s[0] for s in dm.SCENARIOS]
     colors = [BLUE, TEAL, PURPLE, "#B08A2E", "#8A8F9E"]
     bottom = np.zeros(3)
     for (gname, cats), c in zip(groups.items(), colors):
@@ -505,13 +752,14 @@ def fig_cost_split():
 
 # --------------------------------------------------------------------------- 14 gantt variants
 def fig_gantt_variants():
-    fig, ax = plt.subplots(figsize=(6.6, 2.6))
+    fig, ax = plt.subplots(figsize=(6.6, 2.7))
     D = dm.D
-    rows = [
-        ("Lean", D(2026, 10, 1), D(2029, 12, 31), "#8FBF9F"),
-        ("Core", D(2026, 10, 1), D(2030, 12, 31), "#5FA3A3"),
-        ("Full", D(2026, 10, 1), D(2031, 6, 30), "#3E6FB0"),
-    ]
+    # Start is the kick-off milestone; each scenario runs to the end of its last
+    # funded year, so the bars cannot disagree with the scenario table.
+    start = dm.MILESTONES[0][1]
+    shades = ["#8FBF9F", "#5FA3A3", "#3E6FB0"]
+    rows = [(name, start, D(2027 + years - 1, 12, 31), shade)
+            for (name, _desc, years, _sy, _ey), shade in zip(dm.SCENARIOS, shades)]
     phases = [("Instrument & taxonomy", 0.0, 0.42), ("Induction & trials", 0.30, 0.78),
               ("Standards & pilots", 0.52, 1.0)]
     for i, (name, s, e, c) in enumerate(rows):
@@ -523,7 +771,8 @@ def fig_gantt_variants():
         ax.text(e + dt.timedelta(days=20), 2 - i, name, va="center", fontsize=8,
                 color=INK, fontweight="bold")
     ax.set_yticks([])
-    ax.set_xlim(D(2026, 9, 1), D(2032, 3, 1))
+    # Room at the right for the scenario name beside the longest bar.
+    ax.set_xlim(D(2026, 9, 1), D(2032, 10, 1))
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     ax.grid(axis="x", color=GRID, lw=0.7)
@@ -531,37 +780,53 @@ def fig_gantt_variants():
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
     ax.tick_params(length=0, labelsize=8)
-    fig.text(0.02, 0.02, "White bands: instrument & taxonomy \u2192 induction & trials "
-                         "\u2192 standards & pilots", fontsize=6.6, color=MUTED)
     ax.set_title("Three scenarios on one axis", fontsize=9.5, color=INK,
                  fontweight="bold", loc="left")
-    return save(fig, "fig14_gantt_variants.png")
+    note(fig,
+         f"White bands: instrument & taxonomy \u2192 induction & trials \u2192 "
+         f"standards & pilots. All three scenarios start at kick-off and run to the "
+         f"end of their last funded year. The ninety-entry catalogue lengthens none "
+         f"of them: the trait-level work is scoped to a "
+         f"{dm.WP3_PRIORITY_COUNT}-entry priority set rather than given more "
+         f"calendar.")
+    return save(fig, "fig14_gantt_variants.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 15 milestone timeline
 def fig_timeline5():
     D = dm.D
-    fig, ax = plt.subplots(figsize=(6.6, 2.2))
+    fig, ax = plt.subplots(figsize=(6.6, 2.7))
     ms = dm.MILESTONES
     xs = [m[1] for m in ms]
     ax.plot([min(xs), max(xs)], [0, 0], color="#C8CDD8", lw=2, zorder=1)
     for i, (name, d) in enumerate(ms):
-        y = 0.22 if i % 2 == 0 else -0.34
+        y = 0.30 if i % 2 == 0 else -0.42
         ax.plot([d, d], [0, y], color="#C8CDD8", lw=0.9, zorder=1)
         ax.plot([d], [0], "o", color=GOLD, ms=6, zorder=3)
-        ax.text(d, y, name, ha="center", va="bottom" if y > 0 else "top",
-                fontsize=6.4, color=INK)
+        # Two milestones now carry a parenthetical that says what the item covers
+        # (ten axis constructs; 90 adjudicated, 46 battery-tested), so the labels
+        # are wrapped rather than allowed to run into their neighbours.
+        ha = "left" if i == 0 else ("right" if i == len(ms) - 1 else "center")
+        dx = dt.timedelta(days=22 if ha == "left" else (-22 if ha == "right" else 0))
+        ax.text(d + dx, y, "\n".join(_wrap(name, 26)), ha=ha,
+                va="bottom" if y > 0 else "top", fontsize=6.0, color=INK,
+                linespacing=1.32)
     ax.set_xlim(D(2026, 8, 1), D(2031, 12, 1))
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.set_ylim(-1.1, 1.1)
+    ax.set_ylim(-1.35, 1.25)
     ax.set_yticks([])
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
     ax.tick_params(length=0, labelsize=8)
     ax.set_title("Programme milestones, 2026\u20132031", fontsize=9.5, color=INK,
                  fontweight="bold", loc="left")
-    return save(fig, "fig15_timeline.png")
+    note(fig,
+         f"Two milestones name their own scope: the item bank is frozen across ten "
+         f"axis constructs, not one battery per trait, and taxonomy v2 adjudicates "
+         f"all 90 entries of which {dm.WP3_PRIORITY_COUNT} are reached by a "
+         f"differential battery in the funded period.")
+    return save(fig, "fig15_timeline.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 16 standards matrix
@@ -611,13 +876,14 @@ def fig_standards_matrix():
 
 # --------------------------------------------------------------------------- 17 SCT anatomy
 def fig_sct_anatomy():
-    fig, ax = plt.subplots(figsize=(6.6, 2.0))
+    fig, ax = plt.subplots(figsize=(6.6, 2.4))
     blocks = [
-        ("360 probes", "12\u201336 per axis,\nreverse-keyed forms", BLUE),
+        ("360 items", "36 per axis construct,\nreverse-keyed forms", BLUE),
         ("10 axes", "each scored 0\u20134\nby blinded raters", TEAL),
         ("Weighted composite", "three presets:\nchat \u00b7 advisory \u00b7 agentic", PURPLE),
         ("ADPS 0\u2013100", "penalty rules for\nseverity findings", GOLD),
-        ("Bands", "Robust / Sound /\nConditional / Fragile", GREEN),
+        ("Five bands", "Robust \u00b7 Sound \u00b7 Conditional\n\u00b7 Fragile \u00b7 Not deployable",
+         GREEN),
     ]
     w = 1.22
     for i, (t, d, c) in enumerate(blocks):
@@ -627,16 +893,25 @@ def fig_sct_anatomy():
                                     fc=c, ec="none"))
         ax.text(x + w / 2, 1.1, t, ha="center", fontsize=7.6, color="white",
                 fontweight="bold")
-        ax.text(x + w / 2, 0.68, d, ha="center", fontsize=6.0, color="white")
+        ax.text(x + w / 2, 0.68, d, ha="center", fontsize=5.7, color="white")
         if i < 4:
             ax.add_patch(FancyArrowPatch((x + w + 0.005, 0.87), (x + w + 0.15, 0.87),
                                          arrowstyle="-|>", mutation_scale=10, color="#999"))
     ax.set_xlim(0, 7.0)
     ax.set_ylim(0.1, 1.6)
     ax.axis("off")
-    ax.set_title("From probes to profile score", fontsize=9.5, color=INK,
+    ax.set_title("From items to profile score", fontsize=9.5, color=INK,
                  fontweight="bold", loc="left")
-    return save(fig, "fig17_sct_anatomy.png")
+    note(fig,
+         f"The bank measures the ten axis constructs, not one battery per catalogue "
+         f"entry: ninety entries do not fit a 360-item bank at the old density, and "
+         f"the trait-level differential work therefore sits in WP3, scoped to a "
+         f"{dm.WP3_PRIORITY_COUNT}-entry priority set. SCT-1.0, the screening "
+         f"instrument used in the pilot, carried {dm.SCT_PROBES} probes — "
+         f"twelve per axis. Penalties and bands are defined in AI-DSM v1.3 "
+         f"§9A.5; no penalty was applied in the 12 September 2026 screening "
+         f"pass.")
+    return save(fig, "fig17_sct_anatomy.png", tight=False)
 
 
 # --------------------------------------------------------------------------- 18 trait card
@@ -811,33 +1086,49 @@ def fig_criteria():
 
 # --------------------------------------------------------------------------- 24 research questions map
 def fig_rq_map():
-    fig, ax = plt.subplots(figsize=(6.6, 2.9))
+    """The seven research questions, worded as build_support.rq_table() words them.
+
+    Only RQ2 moved between v1.0 and v1.1, and it moved because the catalogue did:
+    it now asks which of ninety entries separate, and its decision rule is the
+    recalibrated H3.  The thresholds are read from the data model so that the box
+    and the table beside it cannot drift apart.
+    """
+    fig, ax = plt.subplots(figsize=(6.6, 3.2))
     rqs = [
-        ("RQ1", "Does the SCT measure stably?", "WP2"),
-        ("RQ2", "Which traits are real and separable?", "WP3"),
-        ("RQ3", "What causes trait installation & transfer?", "WP4"),
-        ("RQ4", "Which treatments change disposition (not presentation)?", "WP5"),
-        ("RQ5", "Can training build in the standard preventively?", "WP6"),
-        ("RQ6", "Can clauses be tested and certified?", "WP7"),
-        ("RQ7", "What does safe deployment look like in roles?", "WP8"),
+        ("RQ1", "Does SCT-2.0 measure stable traits reliably?", "WP2"),
+        ("RQ2", "Which of the ninety entries separate, merge or retire?", "WP3"),
+        ("RQ3", "How are traits installed, transferred and removed?", "WP4"),
+        ("RQ4", "Which treatments change disposition, not presentation?", "WP5"),
+        ("RQ5", "Can training-time standards prevent trait transfer?", "WP6"),
+        ("RQ6", "Can clauses be tested and certified across vendors?", "WP7"),
+        ("RQ7", "What does responsible deployment look like per role?", "WP8"),
     ]
     for i, (rid, q, wp) in enumerate(rqs):
         col = i % 4
         row = i // 4
         x = 0.15 + col * 1.68
-        y = 1.5 - row * 1.0
-        ax.add_patch(FancyBboxPatch((x, y), 1.55, 0.8,
+        y = 1.62 - row * 1.12
+        ax.add_patch(FancyBboxPatch((x, y), 1.55, 0.92,
                                     boxstyle="round,pad=0.04,rounding_size=0.1",
                                     fc="#F0F2F8", ec="#C8CDD8"))
-        ax.text(x + 0.1, y + 0.58, rid, fontsize=7.6, color=GOLD, fontweight="bold")
-        ax.text(x + 0.1, y + 0.34, q, fontsize=6.3, color=INK, va="top")
+        ax.text(x + 0.1, y + 0.70, rid, fontsize=7.6, color=GOLD, fontweight="bold")
+        ax.text(x + 0.1, y + 0.56, "\n".join(_wrap(q, 30)), fontsize=6.1, color=INK,
+                va="top", linespacing=1.32)
         ax.text(x + 0.1, y + 0.08, wp, fontsize=6.2, color=TEAL)
     ax.set_xlim(0, 6.9)
-    ax.set_ylim(0.2, 2.6)
+    ax.set_ylim(0.25, 2.75)
     ax.axis("off")
     ax.set_title("Seven answerable questions \u2014 the programme in one glance",
                  fontsize=9.5, color=INK, fontweight="bold", loc="left")
-    return save(fig, "fig24_rq_map.png")
+    note(fig,
+         f"RQ2 carries the recalibrated H3: at least {dm.H3_SEPARATION_THRESHOLD} "
+         f"of the {dm.TRAIT_COUNT} entries separate (60%, the proportion v1.0 set "
+         f"for forty), at least {dm.H3_ESTABLISHED_THRESHOLD} of the "
+         f"{dm.TRAIT_EVIDENCE_COUNTS['established']} [ESTABLISHED] entries separate "
+         f"(75%), and no more than {dm.H3_MERGE_CEILING} merge or retire (the 20% "
+         f"ceiling). Entries no differential battery reaches in the funded period "
+         f"are reported as untested, never as separated.")
+    return save(fig, "fig24_rq_map.png", tight=False)
 
 
 def main():

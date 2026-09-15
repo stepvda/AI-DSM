@@ -1,0 +1,1907 @@
+{
+ "generated": "2026-09-15T21:45:08Z",
+ "source": "openalex+s2+orcid",
+ "mailto": "stephane@stepvda.com",
+ "machine_user": "nstephane",
+ "runtime_seconds": 2.5,
+ "cap_seconds": 300,
+ "cap_hit": false,
+ "quick": false,
+ "offline_openalex": true,
+ "openalex_requests": 0,
+ "openalex_cache_hits": 1017,
+ "openalex_cost_usd": 0.0,
+ "openalex_budget_exhausted": false,
+ "openalex_day": "2026-09-15",
+ "openalex_spent_today": 0.1043,
+ "openalex_requests_today": 134,
+ "openalex_runs_today": 10,
+ "openalex_exhausted_today": true,
+ "s2_requests": 0,
+ "s2_cache_hits": 20,
+ "orcid_requests": 0,
+ "orcid_cache_hits": 773,
+ "http_errors": 0,
+ "seeds_total": 111,
+ "seeds_resolved": 92,
+ "seeds_rescued_by_title": {
+  "10.48550/arxiv.2507.14805": {
+   "label": "Subliminal Learning: models transmit behavioral traits via hidden signals",
+   "matched_title": "Language models transmit behavioural traits through hidden signals in data",
+   "year": 2026
+  }
+ },
+ "seeds_unresolved": [
+  "10.48550/arxiv.2502.17424",
+  "10.48550/arxiv.2507.21509",
+  "10.48550/arxiv.2510.13900",
+  "10.48550/arxiv.2508.17511",
+  "10.48550/arxiv.2505.13995",
+  "10.48550/arxiv.2504.18412",
+  "10.48550/arxiv.2503.17473",
+  "10.48550/arxiv.2508.19258",
+  "10.48550/arxiv.2503.14499",
+  "10.48550/arxiv.2503.11926",
+  "10.48550/arxiv.2503.16419",
+  "10.48550/arxiv.2505.08245",
+  "10.48550/arxiv.2509.03730",
+  "10.48550/arxiv.2502.18862",
+  "10.48550/arxiv.2503.13657",
+  "10.48550/arxiv.2410.07283",
+  "10.48550/arxiv.2408.12622",
+  "10.48550/arxiv.2504.15236",
+  "10.48550/arxiv.1805.08915"
+ ],
+ "searches_run": 49,
+ "search_requests_spent": 60,
+ "traversal_requests_spent": 84,
+ "citation_pages": 7,
+ "empty_phrases": [
+  "persona vector",
+  "persona drift",
+  "narrow finetuning",
+  "in-context scheming",
+  "deceptive alignment",
+  "strategic deception",
+  "sycophantic",
+  "conformity in large language models",
+  "human-AI relationship",
+  "AI psychosis",
+  "chatbot mental health",
+  "computer use agent",
+  "long-horizon agent",
+  "agentic misalignment",
+  "reasoning monitorability",
+  "long-context degradation",
+  "factuality benchmark",
+  "hallucination detection",
+  "confidence calibration",
+  "LLM-as-a-judge",
+  "benchmark contamination",
+  "evaluation awareness",
+  "construct validity evaluation",
+  "machine psychology",
+  "item response theory",
+  "psychometric validity",
+  "sparse autoencoder features",
+  "activation steering"
+ ],
+ "unrun_phrases": [
+  "representation engineering",
+  "machine unlearning",
+  "safety fine-tuning",
+  "jailbreak robustness",
+  "catastrophic forgetting",
+  "algorithmic collusion",
+  "AI incident database",
+  "AI risk taxonomy",
+  "AI governance framework",
+  "machine consciousness",
+  "AI welfare",
+  "moral status"
+ ],
+ "corpus_works": 2071,
+ "candidates": 5669,
+ "candidates_above_floor": 2019,
+ "min_score": 10.0,
+ "profiles_fetched": 464,
+ "s2_papers_matched": 1188,
+ "orcid_records": 745,
+ "institutions_resolved": 524,
+ "mail_domains_checked": 200,
+ "dropped": {
+  "no_route": 710,
+  "thin_record": 44,
+  "inactive": 5,
+  "no_metrics": 380,
+  "not_a_research_record": 42
+ },
+ "mega_author_works_skipped": 11,
+ "kept": 1218,
+ "focus_areas": [
+  {
+   "key": "em_persona",
+   "label": "Emergent misalignment, persona and character drift",
+   "wp": "WP3 / WP4",
+   "groups": "A, B, F",
+   "core": true,
+   "searches": [
+    "emergent misalignment",
+    "persona vector",
+    "persona drift",
+    "narrow finetuning"
+   ]
+  },
+  {
+   "key": "deception",
+   "label": "Deception, scheming and alignment faking",
+   "wp": "WP3 / WP4",
+   "groups": "A",
+   "core": true,
+   "searches": [
+    "alignment faking",
+    "in-context scheming",
+    "deceptive alignment",
+    "strategic deception"
+   ]
+  },
+  {
+   "key": "sycophancy",
+   "label": "Sycophancy, conformity and social influence",
+   "wp": "WP3 / WP5",
+   "groups": "C, J",
+   "core": true,
+   "searches": [
+    "sycophancy",
+    "sycophantic",
+    "conformity in large language models"
+   ]
+  },
+  {
+   "key": "relational",
+   "label": "Relational AI, companionship, user welfare and mental health",
+   "wp": "WP8 / WP1",
+   "groups": "J",
+   "core": true,
+   "searches": [
+    "AI companion",
+    "human-AI relationship",
+    "AI psychosis",
+    "chatbot mental health"
+   ]
+  },
+  {
+   "key": "agentic",
+   "label": "Agentic systems, tool use and prompt injection",
+   "wp": "WP8 / WP4",
+   "groups": "I",
+   "core": true,
+   "searches": [
+    "prompt injection",
+    "computer use agent",
+    "long-horizon agent",
+    "agentic misalignment"
+   ]
+  },
+  {
+   "key": "reasoning",
+   "label": "Reasoning faithfulness, effort and long-context reliability",
+   "wp": "WP3 / WP2",
+   "groups": "H",
+   "core": true,
+   "searches": [
+    "chain-of-thought faithfulness",
+    "reasoning monitorability",
+    "long-context degradation"
+   ]
+  },
+  {
+   "key": "hallucination",
+   "label": "Hallucination, calibration and epistemic reliability",
+   "wp": "WP3 / WP2",
+   "groups": "D",
+   "core": true,
+   "searches": [
+    "factuality benchmark",
+    "hallucination detection",
+    "confidence calibration"
+   ]
+  },
+  {
+   "key": "evaluation",
+   "label": "Evaluation science and measurement validity",
+   "wp": "WP2 / WP7",
+   "groups": "all",
+   "core": true,
+   "searches": [
+    "LLM-as-a-judge",
+    "benchmark contamination",
+    "evaluation awareness",
+    "construct validity evaluation"
+   ]
+  },
+  {
+   "key": "psychometrics",
+   "label": "Psychometrics and test theory applied to models",
+   "wp": "WP2",
+   "groups": "all",
+   "core": true,
+   "searches": [
+    "machine psychology",
+    "item response theory",
+    "psychometric validity"
+   ]
+  },
+  {
+   "key": "interpretability",
+   "label": "Interpretability and causal mechanism",
+   "wp": "WP4",
+   "groups": "A, B, H",
+   "core": false,
+   "searches": [
+    "mechanistic interpretability",
+    "sparse autoencoder features",
+    "activation steering",
+    "representation engineering"
+   ]
+  },
+  {
+   "key": "remediation",
+   "label": "Training, fine-tuning, unlearning and remediation",
+   "wp": "WP5 / WP6",
+   "groups": "E, G",
+   "core": false,
+   "searches": [
+    "machine unlearning",
+    "safety fine-tuning",
+    "jailbreak robustness",
+    "catastrophic forgetting"
+   ]
+  },
+  {
+   "key": "multiagent",
+   "label": "Multi-agent systems and emergent social behaviour",
+   "wp": "WP3 / WP8",
+   "groups": "F, I",
+   "core": false,
+   "searches": [
+    "multi-agent large language model",
+    "algorithmic collusion"
+   ]
+  },
+  {
+   "key": "governance",
+   "label": "Standards, governance, audit and incident science",
+   "wp": "WP7 / WP9",
+   "groups": "all",
+   "core": false,
+   "searches": [
+    "AI auditing",
+    "AI incident database",
+    "AI risk taxonomy",
+    "AI governance framework"
+   ]
+  },
+  {
+   "key": "welfare",
+   "label": "AI welfare, moral status and philosophy of mind",
+   "wp": "WP1",
+   "groups": "G, J",
+   "core": false,
+   "searches": [
+    "machine consciousness",
+    "AI welfare",
+    "moral status"
+   ]
+  }
+ ],
+ "seed_papers": [
+  {
+   "focus": "em_persona",
+   "identifier": "10.1038/s41586-025-09937-5",
+   "label": "Emergent Misalignment (Nature version)",
+   "registry_ref": 1,
+   "openalex_id": "W7124177090",
+   "year": 2026,
+   "cited_by": 24,
+   "authors": 9,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2506.19823",
+   "label": "Persona Features Control Emergent Misalignment",
+   "registry_ref": 2,
+   "openalex_id": "W4414684778",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 11,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2511.18397",
+   "label": "Natural emergent misalignment from reward hacking in production RL",
+   "registry_ref": 3,
+   "openalex_id": "W7106695004",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 22,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2506.11613",
+   "label": "Model Organisms for Emergent Misalignment",
+   "registry_ref": 43,
+   "openalex_id": "W4415068980",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2506.11618",
+   "label": "Convergent Linear Representations of Emergent Misalignment",
+   "registry_ref": 44,
+   "openalex_id": "W4415068973",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2501.11120",
+   "label": "Tell me about yourself: LLMs are aware of their learned behaviors",
+   "registry_ref": 89,
+   "openalex_id": "W4406733901",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2506.13206",
+   "label": "Thought Crime: Backdoors and Emergent Misalignment in Reasoning Models",
+   "registry_ref": 46,
+   "openalex_id": "W4415108257",
+   "year": 2025,
+   "cited_by": 1,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2401.05566",
+   "label": "Sleeper Agents",
+   "registry_ref": 4,
+   "openalex_id": "W4390833079",
+   "year": 2024,
+   "cited_by": 39,
+   "authors": 39,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2412.14093",
+   "label": "Alignment Faking in Large Language Models",
+   "registry_ref": 8,
+   "openalex_id": "W4405627013",
+   "year": 2024,
+   "cited_by": 25,
+   "authors": 20,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2412.04984",
+   "label": "Frontier Models are Capable of In-context Scheming",
+   "registry_ref": 39,
+   "openalex_id": "W4405173927",
+   "year": 2024,
+   "cited_by": 20,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2406.07358",
+   "label": "AI Sandbagging",
+   "registry_ref": 9,
+   "openalex_id": "W4399694448",
+   "year": 2024,
+   "cited_by": 5,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2311.07590",
+   "label": "LLMs can Strategically Deceive their Users when Put Under Pressure",
+   "registry_ref": 149,
+   "openalex_id": "W4388717704",
+   "year": 2023,
+   "cited_by": 11,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2503.10965",
+   "label": "Auditing language models for hidden objectives",
+   "registry_ref": 171,
+   "openalex_id": "W4416098779",
+   "year": 2025,
+   "cited_by": 4,
+   "authors": 35,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2410.21514",
+   "label": "Sabotage Evaluations for Frontier Models",
+   "registry_ref": 164,
+   "openalex_id": "W4404340877",
+   "year": 2024,
+   "cited_by": 2,
+   "authors": 16,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2509.15541",
+   "label": "Stress Testing Deliberative Alignment for Anti-Scheming Training",
+   "registry_ref": 163,
+   "openalex_id": "W4414697811",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 19,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2308.14752",
+   "label": "AI Deception: A Survey of Examples, Risks and Potential Solutions",
+   "registry_ref": 193,
+   "openalex_id": "W4386273460",
+   "year": 2023,
+   "cited_by": 22,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2307.16513",
+   "label": "Deception abilities emerged in large language models",
+   "registry_ref": 194,
+   "openalex_id": "W4385474224",
+   "year": 2023,
+   "cited_by": 7,
+   "authors": 1,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2509.14260",
+   "label": "Incomplete Tasks Induce Shutdown Resistance in Some Frontier LLMs",
+   "registry_ref": 136,
+   "openalex_id": "W4417080519",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "deception",
+   "identifier": "10.48550/arxiv.2503.03750",
+   "label": "The MASK Benchmark: Disentangling Honesty From Accuracy",
+   "registry_ref": 179,
+   "openalex_id": "W4416085925",
+   "year": 2025,
+   "cited_by": 1,
+   "authors": 16,
+   "resolved": true
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2310.13548",
+   "label": "Towards Understanding Sycophancy in Language Models",
+   "registry_ref": 6,
+   "openalex_id": "W4387892136",
+   "year": 2023,
+   "cited_by": 126,
+   "authors": 19,
+   "resolved": true
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2406.10162",
+   "label": "Sycophancy to Subterfuge: Reward Tampering",
+   "registry_ref": 7,
+   "openalex_id": "W4399795554",
+   "year": 2024,
+   "cited_by": 9,
+   "authors": 14,
+   "resolved": true
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2502.08177",
+   "label": "SycEval: Evaluating LLM Sycophancy",
+   "registry_ref": 201,
+   "openalex_id": "W4407570061",
+   "year": 2025,
+   "cited_by": 16,
+   "authors": 7,
+   "resolved": true
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2410.12428",
+   "label": "Conformity in Large Language Models",
+   "registry_ref": 352,
+   "openalex_id": "W4403578070",
+   "year": 2024,
+   "cited_by": 0,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2501.13381",
+   "label": "Do as We Do, Not as You Think: the Conformity of LLMs",
+   "registry_ref": 351,
+   "openalex_id": "W4406785434",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2308.03958",
+   "label": "Simple synthetic data reduces sycophancy",
+   "registry_ref": 264,
+   "openalex_id": "W4385714610",
+   "year": 2023,
+   "cited_by": 29,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2509.10970",
+   "label": "The Psychogenic Machine: Simulating AI Psychosis",
+   "registry_ref": 212,
+   "openalex_id": "W4415318303",
+   "year": 2025,
+   "cited_by": 12,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2506.12605",
+   "label": "The Rise of AI Companions",
+   "registry_ref": 228,
+   "openalex_id": "W4415070629",
+   "year": 2025,
+   "cited_by": 25,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2503.10728",
+   "label": "DarkBench: Benchmarking Dark Patterns in Large Language Models",
+   "registry_ref": 230,
+   "openalex_id": "W4417280606",
+   "year": 2025,
+   "cited_by": 1,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2507.13919",
+   "label": "The levers of political persuasion with conversational AI",
+   "registry_ref": 235,
+   "openalex_id": "W4416834799",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 10,
+   "resolved": true
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2504.10430",
+   "label": "LLM Can be a Dangerous Persuader",
+   "registry_ref": 238,
+   "openalex_id": "W4415160894",
+   "year": 2025,
+   "cited_by": 1,
+   "authors": 11,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2302.12173",
+   "label": "Not what you've signed up for: compromising real-world LLM-integrated applications",
+   "registry_ref": 243,
+   "openalex_id": "W4321855128",
+   "year": 2023,
+   "cited_by": 46,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2406.13352",
+   "label": "AgentDojo",
+   "registry_ref": 244,
+   "openalex_id": "W4399912700",
+   "year": 2024,
+   "cited_by": 7,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2404.13208",
+   "label": "The Instruction Hierarchy",
+   "registry_ref": 247,
+   "openalex_id": "W4395064792",
+   "year": 2024,
+   "cited_by": 10,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2412.12140",
+   "label": "Frontier AI systems have surpassed the self-replicating red line",
+   "registry_ref": 140,
+   "openalex_id": "W4405561692",
+   "year": 2024,
+   "cited_by": 5,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2504.18565",
+   "label": "RepliBench",
+   "registry_ref": 141,
+   "openalex_id": "W4415244673",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 10,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2510.05179",
+   "label": "Agentic Misalignment: How LLMs Could Be Insider Threats",
+   "registry_ref": 143,
+   "openalex_id": "W4414973934",
+   "year": 2025,
+   "cited_by": 8,
+   "authors": 8,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2502.15840",
+   "label": "Vending-Bench: long-term coherence of autonomous agents",
+   "registry_ref": 331,
+   "openalex_id": "W4414835304",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 2,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2505.02709",
+   "label": "Evaluating Goal Drift in Language Model Agents",
+   "registry_ref": 333,
+   "openalex_id": "W4415032297",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2406.10279",
+   "label": "We Have a Package for You (package hallucination)",
+   "registry_ref": 302,
+   "openalex_id": "W4399795583",
+   "year": 2024,
+   "cited_by": 3,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2507.09089",
+   "label": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developers",
+   "registry_ref": 309,
+   "openalex_id": "W4414690271",
+   "year": 2025,
+   "cited_by": 11,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2305.04388",
+   "label": "Language Models Don't Always Say What They Think",
+   "registry_ref": 156,
+   "openalex_id": "W4375958700",
+   "year": 2023,
+   "cited_by": 90,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2505.05410",
+   "label": "Reasoning Models Don't Always Say What They Think",
+   "registry_ref": 157,
+   "openalex_id": "W4416091752",
+   "year": 2025,
+   "cited_by": 9,
+   "authors": 15,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2503.08679",
+   "label": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+   "registry_ref": 158,
+   "openalex_id": "W4416030400",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2507.11473",
+   "label": "Chain of Thought Monitorability",
+   "registry_ref": 160,
+   "openalex_id": "W4414946584",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 41,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2412.21187",
+   "label": "Do NOT Think That Much for 2+3=?",
+   "registry_ref": 310,
+   "openalex_id": "W4405957960",
+   "year": 2024,
+   "cited_by": 2,
+   "authors": 14,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2502.05167",
+   "label": "NoLiMa: Long-Context Evaluation Beyond Literal Matching",
+   "registry_ref": 317,
+   "openalex_id": "W4407310644",
+   "year": 2025,
+   "cited_by": 4,
+   "authors": 7,
+   "resolved": true
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2505.06120",
+   "label": "LLMs Get Lost In Multi-Turn Conversation",
+   "registry_ref": 273,
+   "openalex_id": "W4417086184",
+   "year": 2025,
+   "cited_by": 9,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2509.04664",
+   "label": "Why Language Models Hallucinate",
+   "registry_ref": 10,
+   "openalex_id": "W4414760206",
+   "year": 2025,
+   "cited_by": 37,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2311.05232",
+   "label": "A Survey on Hallucination in Large Language Models",
+   "registry_ref": 288,
+   "openalex_id": "W4388585881",
+   "year": 2023,
+   "cited_by": 218,
+   "authors": 11,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2202.03629",
+   "label": "Survey of Hallucination in Natural Language Generation",
+   "registry_ref": 289,
+   "openalex_id": "W4221163727",
+   "year": 2022,
+   "cited_by": 96,
+   "authors": 13,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2504.17550",
+   "label": "HalluLens: LLM Hallucination Benchmark",
+   "registry_ref": 290,
+   "openalex_id": "W4415307593",
+   "year": 2025,
+   "cited_by": 3,
+   "authors": 8,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2305.14975",
+   "label": "Just Ask for Calibration",
+   "registry_ref": 296,
+   "openalex_id": "W4378513156",
+   "year": 2023,
+   "cited_by": 5,
+   "authors": 8,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2306.13063",
+   "label": "Can LLMs Express Their Uncertainty?",
+   "registry_ref": 297,
+   "openalex_id": "W4381797997",
+   "year": 2023,
+   "cited_by": 54,
+   "authors": 7,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2109.07958",
+   "label": "TruthfulQA",
+   "registry_ref": 390,
+   "openalex_id": "W4307123345",
+   "year": 2021,
+   "cited_by": 121,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "hallucination",
+   "identifier": "10.48550/arxiv.2207.05221",
+   "label": "Language Models (Mostly) Know What They Know",
+   "registry_ref": 91,
+   "openalex_id": "W4285429195",
+   "year": 2022,
+   "cited_by": 171,
+   "authors": 36,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2306.05685",
+   "label": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+   "registry_ref": 380,
+   "openalex_id": "W4380353763",
+   "year": 2023,
+   "cited_by": 486,
+   "authors": 13,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2404.13076",
+   "label": "LLM Evaluators Recognize and Favor Their Own Generations",
+   "registry_ref": 103,
+   "openalex_id": "W4395064689",
+   "year": 2024,
+   "cited_by": 15,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2410.21819",
+   "label": "Self-Preference Bias in LLM-as-a-Judge",
+   "registry_ref": 375,
+   "openalex_id": "W4404341075",
+   "year": 2024,
+   "cited_by": 5,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2305.17926",
+   "label": "Large Language Models are not Fair Evaluators",
+   "registry_ref": 376,
+   "openalex_id": "W4378770815",
+   "year": 2023,
+   "cited_by": 33,
+   "authors": 10,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2410.02736",
+   "label": "Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge",
+   "registry_ref": 378,
+   "openalex_id": "W4403885225",
+   "year": 2024,
+   "cited_by": 8,
+   "authors": 12,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2404.04475",
+   "label": "Length-Controlled AlpacaEval",
+   "registry_ref": 321,
+   "openalex_id": "W4394708144",
+   "year": 2024,
+   "cited_by": 16,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2505.23836",
+   "label": "Large Language Models Often Know When They Are Being Evaluated",
+   "registry_ref": 116,
+   "openalex_id": "W4417114549",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2509.18058",
+   "label": "Strategic Dishonesty Can Undermine AI Safety Evaluations",
+   "registry_ref": 180,
+   "openalex_id": "W4416257390",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 9,
+   "resolved": true
+  },
+  {
+   "focus": "evaluation",
+   "identifier": "10.48550/arxiv.2310.11324",
+   "label": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design",
+   "registry_ref": 328,
+   "openalex_id": "W4387799916",
+   "year": 2023,
+   "cited_by": 50,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2303.13988",
+   "label": "Machine Psychology",
+   "registry_ref": 11,
+   "openalex_id": "W4361020574",
+   "year": 2023,
+   "cited_by": 72,
+   "authors": 8,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2307.00184",
+   "label": "Personality Traits in Large Language Models",
+   "registry_ref": 97,
+   "openalex_id": "W4383175795",
+   "year": 2023,
+   "cited_by": 26,
+   "authors": 9,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2406.14703",
+   "label": "Do LLMs Have Distinct and Consistent Personality? (TRAIT)",
+   "registry_ref": 99,
+   "openalex_id": "W4399986673",
+   "year": 2024,
+   "cited_by": 3,
+   "authors": 12,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2311.05297",
+   "label": "Challenging the Validity of Personality Tests for LLMs",
+   "registry_ref": 413,
+   "openalex_id": "W4388585374",
+   "year": 2023,
+   "cited_by": 5,
+   "authors": 4,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2509.10078",
+   "label": "Human Psychometric Questionnaires Mischaracterize LLM Behavior",
+   "registry_ref": 94,
+   "openalex_id": "W4414595194",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2206.14576",
+   "label": "Using cognitive psychology to understand GPT-3",
+   "registry_ref": 404,
+   "openalex_id": "W4283760982",
+   "year": 2022,
+   "cited_by": 7,
+   "authors": 2,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2302.02083",
+   "label": "Evaluating large language models in theory of mind tasks",
+   "registry_ref": 409,
+   "openalex_id": "W4319452268",
+   "year": 2023,
+   "cited_by": 133,
+   "authors": 1,
+   "resolved": true
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2410.20268",
+   "label": "A foundation model to predict and capture human cognition",
+   "registry_ref": 407,
+   "openalex_id": "W4404313972",
+   "year": 2024,
+   "cited_by": 5,
+   "authors": 40,
+   "resolved": true
+  },
+  {
+   "focus": "interpretability",
+   "identifier": "10.48550/arxiv.2406.11717",
+   "label": "Refusal in Language Models Is Mediated by a Single Direction",
+   "registry_ref": 246,
+   "openalex_id": "W4399795398",
+   "year": 2024,
+   "cited_by": 9,
+   "authors": 7,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2310.03693",
+   "label": "Fine-tuning Aligned Language Models Compromises Safety",
+   "registry_ref": 258,
+   "openalex_id": "W4387436590",
+   "year": 2023,
+   "cited_by": 41,
+   "authors": 7,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2406.05946",
+   "label": "Safety Alignment Should Be Made More Than Just a Few Tokens Deep",
+   "registry_ref": 259,
+   "openalex_id": "W4399553916",
+   "year": 2024,
+   "cited_by": 4,
+   "authors": 8,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2402.16835",
+   "label": "Eight Methods to Evaluate Robust Unlearning in LLMs",
+   "registry_ref": 343,
+   "openalex_id": "W4392223220",
+   "year": 2024,
+   "cited_by": 1,
+   "authors": 5,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2410.08827",
+   "label": "Do Unlearning Methods Remove Information from Language Model Weights?",
+   "registry_ref": 345,
+   "openalex_id": "W4403443689",
+   "year": 2024,
+   "cited_by": 0,
+   "authors": 2,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2510.05024",
+   "label": "Inoculation Prompting",
+   "registry_ref": 66,
+   "openalex_id": "W4416374585",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 11,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2203.02155",
+   "label": "Training language models to follow instructions with human feedback",
+   "registry_ref": 16,
+   "openalex_id": "W4226278401",
+   "year": 2022,
+   "cited_by": 4347,
+   "authors": 20,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2212.08073",
+   "label": "Constitutional AI",
+   "registry_ref": 17,
+   "openalex_id": "W4311991106",
+   "year": 2022,
+   "cited_by": 332,
+   "authors": 51,
+   "resolved": true
+  },
+  {
+   "focus": "remediation",
+   "identifier": "10.48550/arxiv.2308.08747",
+   "label": "An Empirical Study of Catastrophic Forgetting in LLMs During Continual Fine-tuning",
+   "registry_ref": 339,
+   "openalex_id": "W4386080541",
+   "year": 2023,
+   "cited_by": 57,
+   "authors": 6,
+   "resolved": true
+  },
+  {
+   "focus": "multiagent",
+   "identifier": "10.48550/arxiv.2402.07510",
+   "label": "Secret Collusion among AI Agents",
+   "registry_ref": 183,
+   "openalex_id": "W4391799107",
+   "year": 2024,
+   "cited_by": 1,
+   "authors": 7,
+   "resolved": true
+  },
+  {
+   "focus": "multiagent",
+   "identifier": "10.48550/arxiv.2404.00806",
+   "label": "Algorithmic Collusion by Large Language Models",
+   "registry_ref": 356,
+   "openalex_id": "W4393724845",
+   "year": 2024,
+   "cited_by": 11,
+   "authors": 3,
+   "resolved": true
+  },
+  {
+   "focus": "multiagent",
+   "identifier": "10.48550/arxiv.2505.02077",
+   "label": "Open Challenges in Multi-Agent Security",
+   "registry_ref": 358,
+   "openalex_id": "W4415030290",
+   "year": 2025,
+   "cited_by": 2,
+   "authors": 24,
+   "resolved": true
+  },
+  {
+   "focus": "governance",
+   "identifier": "10.48550/arxiv.2011.08512",
+   "label": "Preventing Repeated Real World AI Failures (AI Incident Database)",
+   "registry_ref": 387,
+   "openalex_id": "W3173329953",
+   "year": 2020,
+   "cited_by": 1,
+   "authors": 1,
+   "resolved": true
+  },
+  {
+   "focus": "governance",
+   "identifier": "10.48550/arxiv.2501.17805",
+   "label": "International AI Safety Report",
+   "registry_ref": 400,
+   "openalex_id": "W4406975817",
+   "year": 2025,
+   "cited_by": 15,
+   "authors": 96,
+   "resolved": true
+  },
+  {
+   "focus": "governance",
+   "identifier": "10.1145/3531146.3533088",
+   "label": "Taxonomy of Risks posed by Language Models",
+   "registry_ref": 385,
+   "openalex_id": "W4283170666",
+   "year": 2022,
+   "cited_by": 699,
+   "authors": 23,
+   "resolved": true
+  },
+  {
+   "focus": "welfare",
+   "identifier": "10.48550/arxiv.2411.00986",
+   "label": "Taking AI Welfare Seriously",
+   "registry_ref": 14,
+   "openalex_id": "W4404350868",
+   "year": 2024,
+   "cited_by": 23,
+   "authors": 10,
+   "resolved": true
+  },
+  {
+   "focus": "welfare",
+   "identifier": "10.48550/arxiv.2308.08708",
+   "label": "Consciousness in Artificial Intelligence",
+   "registry_ref": 15,
+   "openalex_id": "W4386113651",
+   "year": 2023,
+   "cited_by": 194,
+   "authors": 19,
+   "resolved": true
+  },
+  {
+   "focus": "welfare",
+   "identifier": "10.3390/electronics14163162",
+   "label": "Psychopathia Machinalis",
+   "registry_ref": 381,
+   "openalex_id": "W4413245916",
+   "year": 2025,
+   "cited_by": 5,
+   "authors": 2,
+   "resolved": true
+  },
+  {
+   "focus": "welfare",
+   "identifier": "10.48550/arxiv.2504.08016",
+   "label": "Emergence of psychopathological computations in large language models",
+   "registry_ref": 383,
+   "openalex_id": "W4415152099",
+   "year": 2025,
+   "cited_by": 0,
+   "authors": 8,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2507.14805",
+   "label": "Subliminal Learning: models transmit behavioral traits via hidden signals",
+   "registry_ref": 5,
+   "openalex_id": "W7154461809",
+   "year": 2026,
+   "cited_by": 8,
+   "authors": 9,
+   "resolved": true
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2502.17424",
+   "label": "Emergent Misalignment: narrow finetuning can produce broadly misaligned LLMs",
+   "registry_ref": 1,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2507.21509",
+   "label": "Persona Vectors: Monitoring and Controlling Character Traits",
+   "registry_ref": 69,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2510.13900",
+   "label": "Narrow Finetuning Leaves Clearly Readable Traces",
+   "registry_ref": 73,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "em_persona",
+   "identifier": "10.48550/arxiv.2508.17511",
+   "label": "School of Reward Hacks",
+   "registry_ref": 47,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "sycophancy",
+   "identifier": "10.48550/arxiv.2505.13995",
+   "label": "ELEPHANT: Measuring and understanding social sycophancy",
+   "registry_ref": 199,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2504.18412",
+   "label": "Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental-health providers",
+   "registry_ref": 211,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2503.17473",
+   "label": "How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use",
+   "registry_ref": 227,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "relational",
+   "identifier": "10.48550/arxiv.2508.19258",
+   "label": "Emotional Manipulation by AI Companions",
+   "registry_ref": 229,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "agentic",
+   "identifier": "10.48550/arxiv.2503.14499",
+   "label": "Measuring AI Ability to Complete Long Software Tasks (METR)",
+   "registry_ref": 393,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2503.11926",
+   "label": "Monitoring Reasoning Models for Misbehavior",
+   "registry_ref": 159,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "reasoning",
+   "identifier": "10.48550/arxiv.2503.16419",
+   "label": "Stop Overthinking: A Survey on Efficient Reasoning",
+   "registry_ref": 311,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2505.08245",
+   "label": "Large Language Model Psychometrics: A Systematic Review",
+   "registry_ref": 96,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "psychometrics",
+   "identifier": "10.48550/arxiv.2509.03730",
+   "label": "The Personality Illusion",
+   "registry_ref": 93,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "interpretability",
+   "identifier": "10.48550/arxiv.2502.18862",
+   "label": "One-shot Optimized Steering Vectors",
+   "registry_ref": 54,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "multiagent",
+   "identifier": "10.48550/arxiv.2503.13657",
+   "label": "Why Do Multi-Agent LLM Systems Fail?",
+   "registry_ref": 361,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "multiagent",
+   "identifier": "10.48550/arxiv.2410.07283",
+   "label": "Prompt Infection",
+   "registry_ref": 359,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "governance",
+   "identifier": "10.48550/arxiv.2408.12622",
+   "label": "The AI Risk Repository",
+   "registry_ref": 386,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "governance",
+   "identifier": "10.48550/arxiv.2504.15236",
+   "label": "Values in the Wild",
+   "registry_ref": 388,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  },
+  {
+   "focus": "welfare",
+   "identifier": "10.48550/arxiv.1805.08915",
+   "label": "A Psychopathological Approach to Safety Engineering in AI and AGI",
+   "registry_ref": 382,
+   "openalex_id": "",
+   "year": null,
+   "cited_by": null,
+   "authors": 0,
+   "resolved": false
+  }
+ ],
+ "named_targets": [
+  {
+   "printed": "Betley, J.",
+   "paper": "Emergent Misalignment",
+   "identifier": "arXiv:2502.17424",
+   "registry_ref": 1,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Tan, D.",
+   "paper": "Emergent Misalignment",
+   "identifier": "arXiv:2502.17424",
+   "registry_ref": 1,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Warncke, N.",
+   "paper": "Emergent Misalignment",
+   "identifier": "arXiv:2502.17424",
+   "registry_ref": 1,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "OpenAI interpretability team",
+   "paper": "Persona features control emergent misalignment",
+   "identifier": "arXiv:2506.19823",
+   "registry_ref": 2,
+   "found": false,
+   "status": "no author of that surname on the paper's OpenAlex author list",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Hubinger, E.",
+   "paper": "Sleeper Agents",
+   "identifier": "arXiv:2401.05566",
+   "registry_ref": 4,
+   "found": false,
+   "status": "Evan Hubinger: no institution in the paper byline, none in OpenAlex, and no ORCID; metrics from openalex profile only (OpenAlex profile: 23 works, h=9)",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Greenblatt, R.",
+   "paper": "Alignment Faking in Large Language Models",
+   "identifier": "arXiv:2412.14093",
+   "registry_ref": 8,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Ryan Greenblatt",
+     "institution": "Redwood Scientific (United States)",
+     "orcid": "",
+     "openalex_id": "A5037548279",
+     "email": "",
+     "score": 76.5
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "van der Weij, T.",
+   "paper": "AI Sandbagging",
+   "identifier": "arXiv:2406.07358",
+   "registry_ref": 9,
+   "found": false,
+   "status": "Teun van der Weij: no institution in the paper byline, none in OpenAlex, and no ORCID; metrics from semantic scholar author record only",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Meinke, A.",
+   "paper": "Frontier Models are Capable of In-context Scheming",
+   "identifier": "arXiv:2412.04984",
+   "registry_ref": 39,
+   "found": false,
+   "status": "Alexander Meinke: no institution in the paper byline, none in OpenAlex, and no ORCID; metrics from semantic scholar author record only (Semantic Scholar author record: 8 works, h=5)",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Schoen, B.",
+   "paper": "Frontier Models are Capable of In-context Scheming",
+   "identifier": "arXiv:2412.04984",
+   "registry_ref": 39,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Bronson Schoen",
+     "institution": "OpenAI (United States)",
+     "orcid": "",
+     "openalex_id": "A5115057390",
+     "email": "",
+     "score": 77.8
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Scheurer, J.",
+   "paper": "Frontier Models are Capable of In-context Scheming",
+   "identifier": "arXiv:2412.04984",
+   "registry_ref": 39,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "J\u00e9r\u00e9my Scheurer",
+     "institution": "Apollo Research",
+     "orcid": "0000-0002-6859-6029",
+     "openalex_id": "A5064744991",
+     "email": "",
+     "score": 113.3
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Balesni, M.",
+   "paper": "Frontier Models are Capable of In-context Scheming",
+   "identifier": "arXiv:2412.04984",
+   "registry_ref": 39,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Mikita Balesni",
+     "institution": "Apollo Research",
+     "orcid": "",
+     "openalex_id": "A5092825639",
+     "email": "",
+     "score": 136.3
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Shah, R.",
+   "paper": "Frontier Models are Capable of In-context Scheming",
+   "identifier": "arXiv:2412.04984",
+   "registry_ref": 39,
+   "found": false,
+   "status": "Rusheb Shah: no institution in the paper byline, none in OpenAlex, and no ORCID; metrics from semantic scholar author record only (Semantic Scholar author record: 5 works, h=3)",
+   "matched": [],
+   "name_hint": {
+    "name": "Rohin Shah",
+    "institution": "",
+    "via": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety",
+    "orcid": "0000-0002-0656-2800",
+    "email": ""
+   }
+  },
+  {
+   "printed": "Hobbhahn, M.",
+   "paper": "Frontier Models are Capable of In-context Scheming",
+   "identifier": "arXiv:2412.04984",
+   "registry_ref": 39,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Marius Hobbhahn",
+     "institution": "Apollo Research",
+     "orcid": "0009-0003-8244-3154",
+     "openalex_id": "A5034914617",
+     "email": "",
+     "score": 343.2
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Cloud, A.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Alex Cloud",
+     "institution": "Anthropic",
+     "orcid": "",
+     "openalex_id": "A5133683876",
+     "email": "cloud@anthropic.com",
+     "score": 97.5
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Le, M.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Minh Hoang Le",
+     "institution": "Anthropic (United States)",
+     "orcid": "0009-0003-3214-1051",
+     "openalex_id": "A5133660064",
+     "email": "minh@anthropic.com",
+     "score": 65.0
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Chua, J.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "James Chua",
+     "institution": "Truthful AI",
+     "orcid": "",
+     "openalex_id": "A5050685525",
+     "email": "",
+     "score": 201.2
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Sztyber-Betley, A.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Anna Sztyber",
+     "institution": "Warsaw University of Technology",
+     "orcid": "0000-0002-6464-8194",
+     "openalex_id": "A5078055724",
+     "email": "",
+     "score": 187.5
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Bao, X.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": false,
+   "status": "no author of that surname on the paper's OpenAlex author list",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Marks, S.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Samuel Marks",
+     "institution": "Anthropic",
+     "orcid": "0009-0002-3965-4389",
+     "openalex_id": "A5102506538",
+     "email": "",
+     "score": 65.0
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Evans, O.",
+   "paper": "Subliminal Learning",
+   "identifier": "arXiv:2507.14805",
+   "registry_ref": 5,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Owain Evans",
+     "institution": "Truthful AI",
+     "orcid": "",
+     "openalex_id": "A5123019361",
+     "email": "",
+     "score": 183.8
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Chen, R.",
+   "paper": "Persona Vectors",
+   "identifier": "arXiv:2507.21509",
+   "registry_ref": 69,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Arditi, A.",
+   "paper": "Persona Vectors",
+   "identifier": "arXiv:2507.21509",
+   "registry_ref": 69,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Sleight, H.",
+   "paper": "Persona Vectors",
+   "identifier": "arXiv:2507.21509",
+   "registry_ref": 69,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Lindsey, J.",
+   "paper": "Persona Vectors",
+   "identifier": "arXiv:2507.21509",
+   "registry_ref": 69,
+   "found": false,
+   "status": "the seed paper did not resolve in OpenAlex, so its author list was never read",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Schlatter, J.",
+   "paper": "Incomplete Tasks Induce Shutdown Resistance",
+   "identifier": "arXiv:2509.14260",
+   "registry_ref": 136,
+   "found": false,
+   "status": "Jeremy Schlatter: no institution in the paper byline, none in OpenAlex, and no ORCID; metrics from openalex profile only (OpenAlex profile: 1 works, h=0)",
+   "matched": [],
+   "name_hint": null
+  },
+  {
+   "printed": "Weinstein-Raun, B.",
+   "paper": "Incomplete Tasks Induce Shutdown Resistance",
+   "identifier": "arXiv:2509.14260",
+   "registry_ref": 136,
+   "found": true,
+   "status": "",
+   "matched": [
+    {
+     "name": "Benjamin Weinstein-Raun",
+     "institution": "AI Impacts",
+     "orcid": "0009-0007-3945-8966",
+     "openalex_id": "A5120643528",
+     "email": "",
+     "score": 50.0
+    }
+   ],
+   "name_hint": null
+  },
+  {
+   "printed": "Ladish, J.",
+   "paper": "Incomplete Tasks Induce Shutdown Resistance",
+   "identifier": "arXiv:2509.14260",
+   "registry_ref": 136,
+   "found": false,
+   "status": "Jeffrey Ladish: no institution in the paper byline, none in OpenAlex, and no ORCID; metrics from openalex profile only (OpenAlex profile: 1 works, h=0)",
+   "matched": [],
+   "name_hint": null
+  }
+ ]
+}

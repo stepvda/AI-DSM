@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-09-13",
+ "checked_on": "2026-09-15",
  "results": {
   "https://coefficientgiving.org/": {
    "status": 200,
@@ -457,9 +457,9 @@
    "ok": true,
    "method": "HEAD"
   },
-  "https://www.belspo.be/belspo/index_en.stm": {
+  "https://www.belspo.be/": {
    "status": 404,
-   "final": "https://www.belspo.be/belspo/index_en.stm",
+   "final": "https://www.belspo.be/",
    "ok": false,
    "method": "HEAD"
   },
@@ -499,10 +499,10 @@
    "ok": true,
    "method": "HEAD"
   },
-  "https://www.ukri.org/what-we-do/funding/": {
-   "status": 404,
-   "final": "https://www.ukri.org/what-we-do/funding/",
-   "ok": false,
+  "https://www.ukri.org/opportunity/": {
+   "status": 200,
+   "final": "https://www.ukri.org/opportunity/",
+   "ok": true,
    "method": "HEAD"
   },
   "https://www.gov.uk/government/organisations/innovate-uk": {
@@ -565,13 +565,6 @@
    "ok": false,
    "method": "GET"
   },
-  "https://www.aei.gob.es/en": {
-   "status": null,
-   "final": "https://www.aei.gob.es/en",
-   "ok": false,
-   "method": "GET",
-   "error": "URLError"
-  },
   "https://www.fct.pt/en/": {
    "status": 200,
    "final": "https://www.fct.pt/en/",
@@ -582,7 +575,7 @@
    "status": 302,
    "final": "https://ncn.gov.pl/?language=en",
    "ok": true,
-   "method": "HEAD"
+   "method": "GET"
   },
   "https://gacr.cz/en/": {
    "status": 200,
@@ -621,11 +614,11 @@
    "ok": true,
    "method": "HEAD"
   },
-  "https://www.nih.gov/grants-funding": {
-   "status": 403,
-   "final": "https://www.nih.gov/grants-funding",
-   "ok": false,
-   "method": "GET"
+  "https://www.nimh.nih.gov/funding": {
+   "status": 200,
+   "final": "https://www.nimh.nih.gov/funding",
+   "ok": true,
+   "method": "HEAD"
   },
   "https://www.nserc-crsng.gc.ca/": {
    "status": 200,
@@ -653,10 +646,11 @@
    "method": "HEAD"
   },
   "https://www.nrf.re.kr/": {
-   "status": 200,
+   "status": null,
    "final": "https://www.nrf.re.kr/",
-   "ok": true,
-   "method": "GET"
+   "ok": false,
+   "method": "GET",
+   "error": "URLError"
   },
   "https://www.nrf.gov.sg/": {
    "status": 200,
@@ -749,8 +743,8 @@
    "method": "HEAD"
   },
   "https://wellcome.org/grant-funding": {
-   "status": 202,
-   "final": "https://wellcome.org/grant-funding",
+   "status": 200,
+   "final": "https://wellcome.org/research-funding",
    "ok": true,
    "method": "HEAD"
   },
@@ -1024,9 +1018,9 @@
    "ok": true,
    "method": "HEAD"
   },
-  "https://research.facebook.com/": {
+  "https://ai.meta.com/research/": {
    "status": 400,
-   "final": "https://research.facebook.com/",
+   "final": "https://ai.meta.com/research/",
    "ok": false,
    "method": "GET"
   },
@@ -1060,12 +1054,11 @@
    "ok": true,
    "method": "HEAD"
   },
-  "https://lrfoundation.org.uk/grants": {
-   "status": null,
-   "final": "https://lrfoundation.org.uk/grants",
-   "ok": false,
-   "method": "GET",
-   "error": "URLError"
+  "https://www.lrfoundation.org.uk/": {
+   "status": 200,
+   "final": "https://www.lrfoundation.org.uk/",
+   "ok": true,
+   "method": "HEAD"
   },
   "https://www.zurich.com/en/sustainability": {
    "status": 200,
@@ -1288,6 +1281,157 @@
    "final": "https://www.fni.bg/?lang=en",
    "ok": true,
    "method": "HEAD"
+  },
+  "https://alignmentproject.aisi.gov.uk/": {
+   "status": 200,
+   "final": "https://alignmentproject.aisi.gov.uk/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://cifar.ca/ai/caisi/": {
+   "status": 200,
+   "final": "https://cifar.ca/ai/caisi/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://aisafety.ca/about/": {
+   "status": 200,
+   "final": "https://aisafety.ca/about/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://aisi.go.jp/": {
+   "status": 200,
+   "final": "https://aisi.go.jp/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nist.gov/caisi": {
+   "status": 200,
+   "final": "https://www.nist.gov/caisi",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.aisafety.sg/programs/singapore-ai-safety-fellowship": {
+   "status": 200,
+   "final": "https://www.aisafety.sg/programs/singapore-ai-safety-fellowship",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.cosmos-institute.org/grants": {
+   "status": 200,
+   "final": "https://www.cosmos-institute.org/grants",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nist.gov/itl/itl-grants-program": {
+   "status": 200,
+   "final": "https://www.nist.gov/itl/itl-grants-program",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.metpart.eu/applicants": {
+   "status": 200,
+   "final": "https://www.metpart.eu/applicants",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://standict.eu/": {
+   "status": 200,
+   "final": "https://standict.eu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://hsbooster.eu/": {
+   "status": 200,
+   "final": "https://hsbooster.eu/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.npl.co.uk/": {
+   "status": 200,
+   "final": "https://www.npl.co.uk/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.cencenelec.eu/get-involved/research-and-innovation/": {
+   "status": 200,
+   "final": "https://www.cencenelec.eu/get-involved/research-and-innovation/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://huofamilyfoundation.org/our-grants/funding-opportunities/": {
+   "status": 403,
+   "final": "https://huofamilyfoundation.org/our-grants/funding-opportunities/",
+   "ok": false,
+   "method": "GET"
+  },
+  "https://www.fondationbotnar.org/funding-opportunities/": {
+   "status": 200,
+   "final": "https://www.fondationbotnar.org/funding-opportunities/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.mqmentalhealth.org/our-work/research-programmes/fellows-award/": {
+   "status": 200,
+   "final": "https://www.mqmentalhealth.org/our-work/research-programmes/fellows-award/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://afsp.org/research-grant-information": {
+   "status": 200,
+   "final": "https://afsp.org/research-grant-information/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://jacobsfoundation.org/": {
+   "status": 200,
+   "final": "https://jacobsfoundation.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://humanityai.ai/open-call/": {
+   "status": 200,
+   "final": "https://humanityai.ai/open-call/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://oakfnd.org/keeping-children-safe-online/": {
+   "status": 200,
+   "final": "https://oakfnd.org/keeping-children-safe-online/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.isocfoundation.org/funding-areas/": {
+   "status": 200,
+   "final": "https://www.isocfoundation.org/funding-areas/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.nuffieldfoundation.org/funding-for-research": {
+   "status": 200,
+   "final": "https://www.nuffieldfoundation.org/funding-for-research",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.siegelendowment.org/": {
+   "status": 200,
+   "final": "https://www.siegelendowment.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://craignewmarkphilanthropies.org/": {
+   "status": 200,
+   "final": "https://craignewmarkphilanthropies.org/",
+   "ok": true,
+   "method": "HEAD"
+  },
+  "https://www.aei.gob.es/en": {
+   "status": null,
+   "final": "https://www.aei.gob.es/en",
+   "ok": false,
+   "method": "GET",
+   "error": "URLError"
   }
  }
 }
