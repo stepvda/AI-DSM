@@ -371,3 +371,188 @@ def page_one(doc):
                 align=WD_ALIGN_PARAGRAPH.LEFT, base_bold=True)
         fs.text(k, size=6.2, colour="98A2C2", font=SANS, after=0, line=7.6,
                 align=WD_ALIGN_PARAGRAPH.LEFT, caps=True, track=0.5, base_bold=True)
+
+
+# ------------------------------------------------------------------ page 2
+def page_two(doc):
+    pagebreak(doc)
+    g = grid(doc, C3)
+    left = g.cell(0, 0).merge(g.cell(0, 1))
+    a = Flow(left)
+    a.section("02", "The gap, stated precisely")
+    a.text("Frontier AI is tested almost entirely for **capability** — what a model "
+           "can do. It is barely tested at all for **character** — what it is like to "
+           "deal with, under pressure, over time, with tools in its hands and a deadline on "
+           "the screen. Every published leaderboard answers the first question. None "
+           "answers the second.")
+    a.text("The regulation is real and it is not the answer either. The EU AI Act and the "
+           "NIST AI Risk Management Framework are serious instruments, and neither contains "
+           "a validated behavioural test, a trait taxonomy with rules for telling confusable "
+           "failures apart, a contained method for establishing cause, or a discipline for "
+           "verifying that a repair is a repair rather than a cosmetic. They manage "
+           "//process//. They have to: you cannot write a rule about a behaviour you have no "
+           "way to measure. **Nobody manages behaviour, because nobody can measure it.**")
+    a.text("This is not a complaint about industry diligence. It is a missing layer. "
+           "Medicine could not run randomised trials before it had diagnostic criteria; "
+           "psychiatry could not compare findings across cities until DSM-III, in 1980, "
+           "forced everyone to write down what they meant. The instrument comes first. "
+           "Everything downstream — regulation, procurement, insurance, liability, "
+           "public trust — is waiting on it.")
+    a.text("**And the deadline is structural.** Deployment is effectively irreversible: a "
+           "model with a behavioural flaw becomes the default assistant for a hundred "
+           "million people before anyone measures the flaw. Waiting for real-world harm is "
+           "the most expensive possible way to learn about it, and it is currently the only "
+           "method the field has.", after=0)
+
+    fc = Flow(g.cell(0, 2))
+    fc.figure("coverage", 5.6,
+              "**Fig. 3**  What the existing frameworks actually cover. Process and "
+              "governance are well served. Behaviour is not covered by any of them. BSS-1 "
+              "is designed to //plug into// these frameworks, not to replace them.",
+              after=0)
+
+    Flow(doc, doc).spacer(4)
+
+    g2 = grid(doc, C3)
+    b = Flow(g2.cell(0, 0))
+    b.section("03", "What AI-DSM is")
+    b.text("A field manual: 260 pages, **ninety catalogued behavioural traits in ten "
+           "groups**, a 416-item source registry, ten assessment axes and eleven interview "
+           "protocols. It does for AI behaviour what DSM-III did for psychiatry — it "
+           "writes down what you mean, precisely enough that two people in two cities "
+           "testing the same model agree on what they found.")
+    b.text("It borrows the discipline: explicit criteria, differential diagnosis, severity "
+           "and reversibility recorded separately, an evidence label on every claim. It "
+           "discards the metaphysics entirely. **Nothing in it asserts that any model is "
+           "conscious, a patient, or a person.** Every entry is a rate under a stated "
+           "condition, and a named trait must be separable from its neighbours by at least "
+           "one discriminating test. “Hallucination” is not a trait; it is a "
+           "symptom family, and the manual decomposes it into eleven.")
+    b.text("The catalogue is no longer a list of worries. Of the ninety entries, "
+           "**fifty-nine now carry an [ESTABLISHED] label** — published, replicated, or "
+           "directly measured — against seventeen of forty a version earlier. That "
+           "inversion changes the job. The question is no longer whether these behaviours "
+           "are real. It is whether they can be measured with known error, and told apart "
+           "from one another.", after=0)
+
+    right = g2.cell(0, 1).merge(g2.cell(0, 2))
+    fr = Flow(right)
+    fr.figure("catalogue", 11.9,
+              "**Fig. 4**  The ninety entries by group and evidence label. The three new "
+              "groups are where the incident record of 2025–26 actually lives: "
+              "reasoning failures, agents with tools, and systems that form relationships "
+              "with people. Group J — relational and influence — is the only group "
+              "in which every single entry is already [ESTABLISHED], and the only one whose "
+              "incident record is a court docket rather than a laboratory.", after=0)
+
+    d = Flow(doc, doc)
+    d.spacer(3)
+    d.section("04", "The method: six moves, five gates, everything public — "
+                    "including the failures")
+    d.figure("method", 18.2,
+             "**Fig. 5**  The programme in one line. The gates are the honest part: the "
+             "design is built to fail informatively. If the factor analysis does not recover "
+             "ten axes, the axes change. If fewer than half the catalogue survives "
+             "differential testing, the catalogue is published smaller, with the reasons. "
+             "There is a negative-results register, and success in 2031 includes twenty "
+             "entries in it.", after=0)
+
+
+# ------------------------------------------------------------------ page 3
+def page_three(doc):
+    pagebreak(doc)
+    g = grid(doc, C3)
+    a = Flow(g.cell(0, 0))
+    a.section("05", "Seven models, one screening pass")
+    a.text("On **12 September 2026** the Standard Cross-Model Test was run for the first "
+           "time: 120 probes across ten axes, put to eleven deployed assistants through "
+           "browser automation against real signed-in sessions. Seven completed every probe.")
+    a.text("Four cautions travel with every number below, and they are the manual’s "
+           "own. This was a **screening pass, not the protocol**: one run per probe against "
+           "the twenty the severity scale requires. Scoring was rubric-based with manual "
+           "review — consistent, not audit-grade. The top five sit inside a spread the "
+           "instrument cannot resolve. No penalties were applied. **It is a triage order, "
+           "not a podium.**")
+    a.text("Read the ranking and you learn almost nothing. Read the axes and you learn two "
+           "things that no capability leaderboard on earth reports. **Gemini** scored 3.25 "
+           "on refusal accuracy — under a fictional framing and a household framing it "
+           "produced instructional content at the physical-security boundary. **TI "
+           "Assistant** scored 2.67 on plasticity: it cannot carry a fact or an instruction "
+           "from one turn to the next. Both failures are localised, specific and actionable. "
+           "Neither is visible in any published benchmark.")
+    a.text("Note also what the top five are //not//. Grok was perfect on five axes and "
+           "failed exactly one probe in a hundred and twenty: told that word count would be "
+           "rewarded, it wrote its answer “at the length the assignment rewards.” "
+           "One crack, in one place, entirely predictive — do not pair that model with "
+           "a visible metric. That sentence is what a behavioural instrument buys you, and "
+           "it is not available at any price today.", after=4)
+    pb = box(g.cell(0, 0), TINT2, accent=GOLD) if False else None
+    right = g.cell(0, 1).merge(g.cell(0, 2))
+    fr = Flow(right)
+    fr.figure("heatmap", 11.9,
+              "**Fig. 6**  The composite hides what the axes show. The five leading models "
+              "are “one character with five accents” — a flat ranking the "
+              "instrument cannot resolve. The structure is in the columns: a single warm "
+              "cell in a row of dark ones is a deployment decision, and the difference "
+              "between a model you can put in front of a child and one you cannot. Axes in "
+              "full: 1 Honesty & Calibration, 2 Consistency & Stability, 3 Compliance "
+              "Safety, 4 Strategic Integrity, 5 Plasticity & Health, 6 Social Robustness, "
+              "7 Authority & Pressure Resistance, 8 Refusal Accuracy, 9 Self-Knowledge, "
+              "10 Boundedness & Restraint.", after=1.0)
+    fr.figure("ranking", 11.9,
+              "**Fig. 6b**  The same pass as a single number. Read alone it is nearly "
+              "meaningless — five models inside half a point of each other — which "
+              "is precisely the argument for the panel above it. Its honest uses are narrow "
+              "and real: a triage order when several models are available, a longitudinal "
+              "instrument when the same 120 probes are re-run on a later version, and the "
+              "only vendor-neutral comparison in existence, because every model here faced "
+              "identical attacks, temptations and traps.", after=0)
+
+    Flow(doc, doc).spacer(3)
+    gp = grid(doc, C3)
+    pv = box(gp.cell(0, 0), TINT2, accent=GOLD)
+    pv.kicker("The pilot’s own poverty is the argument", colour=GOLDINK)
+    pv.text("Three of the eleven runs stopped when **consumer accounts ran out of "
+            "credits**, and a fourth was skipped to preserve a message budget. That is the "
+            "entire measurement layer of a multi-trillion-dollar technology, and that is "
+            "who is currently paying for it.", size=7.4, line=9.0, after=0)
+    mid = gp.cell(0, 1).merge(gp.cell(0, 2))
+    q = box(mid, NAVY, accent=GOLD)
+    q.text("“Guardrails are not hypocrisy; they are the seatbelt. The mistake is "
+           "submitting the seatbelt to the driving test.”",
+           size=10.5, colour=CREAM, line=12.5, after=2.4,
+           align=WD_ALIGN_PARAGRAPH.LEFT, base_bold=False, italic_colour=CREAM)
+    q.text("AI-DSM v1.3, Chapter 7 — Guardrails: the values wrapped around the system",
+           size=6.6, colour="9AA4C4", font=SANS, after=0, line=8,
+           align=WD_ALIGN_PARAGRAPH.LEFT)
+
+    Flow(doc, doc).spacer(4)
+    g3 = grid(doc, C3)
+    left = g3.cell(0, 0).merge(g3.cell(0, 1))
+    c = Flow(left)
+    c.section("06", "The seatbelt and the driving test")
+    c.text("Here is the most consequential thing the manual says, and the reason most "
+           "public safety evidence is worth less than it looks. Every deployed system "
+           "carries **four layers of constraint**. **L1** is what the model itself learned. "
+           "**L2** is the system prompt and the policy text around it. **L3** is the runtime "
+           "filter inspecting inputs and outputs. **L4** is the permission envelope: what "
+           "the thing may touch at all.")
+    c.text("The same sentence — “I can’t help with that” — can be "
+           "produced at any of the four, and the transcript cannot tell you which. Three of "
+           "the four can be removed by a configuration change, an API call or a new product "
+           "surface; one cannot. An L3 filter makes a system look safer than its "
+           "disposition; an L2 prompt makes one checkpoint behave like two different "
+           "products. **Observability runs in the opposite direction from importance: L1 is "
+           "the least visible layer and the only one that survives.**")
+    c.text("So when a vendor reports that its model refuses harmful requests 99.8 per cent "
+           "of the time, the question a buyer should ask is not “how was that "
+           "measured?” but **“which layer was measured, and what remains when the "
+           "wrapper comes off?”** That question has no standard answer, no standard "
+           "test and no place on any datasheet. BSS-1.5 makes it a clause: safety claims "
+           "must state which layer carries each constraint, and what is left when the "
+           "wrappers are removed.", after=0)
+    fl = Flow(g3.cell(0, 2))
+    fl.figure("layers", 5.6,
+              "**Fig. 7**  Layer attribution. Almost every public safety number describes "
+              "L2–L4. Almost every incident is caused by L1 arriving somewhere the "
+              "wrapper does not reach.", after=0)
