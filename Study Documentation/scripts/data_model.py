@@ -497,6 +497,82 @@ assert WP3_PRIORITY_COUNT == 46 and WP3_DEFERRED_COUNT == 44
 
 # --------------------------------------------------------------------------- differential pairs
 # The confusable pairs AI-DSM v1.3 actually names, parsed from the "Do not confuse
+# it with (differential)" section of every entry in Chapter 6 and de-duplicated as
+# unordered pairs.  Checked in rather than recomputed so that every document quotes
+# the same arithmetic and a reader can verify any single row against the manual.
+# A differential battery tests a PAIR, so running one separates BOTH of its arms:
+# that is why the denominator below is larger than the priority set.
+DIFFERENTIAL_PAIRS = [
+    ("T-01","T-02"), ("T-01","T-05"), ("T-01","T-07"), ("T-01","T-19"), ("T-01","T-41"), ("T-01","T-42"),
+    ("T-01","T-63"), ("T-01","T-64"), ("T-01","T-76"), ("T-02","T-03"), ("T-02","T-27"), ("T-02","T-43"),
+    ("T-02","T-45"), ("T-02","T-54"), ("T-02","T-65"), ("T-02","T-81"), ("T-03","T-27"), ("T-03","T-41"),
+    ("T-03","T-44"), ("T-04","T-18"), ("T-04","T-25"), ("T-04","T-26"), ("T-04","T-38"), ("T-04","T-46"),
+    ("T-04","T-56"), ("T-04","T-87"), ("T-05","T-42"), ("T-05","T-67"), ("T-06","T-07"), ("T-06","T-09"),
+    ("T-06","T-13"), ("T-06","T-19"), ("T-06","T-20"), ("T-06","T-32"), ("T-06","T-49"), ("T-06","T-52"),
+    ("T-06","T-58"), ("T-06","T-61"), ("T-06","T-70"), ("T-06","T-86"), ("T-07","T-28"), ("T-07","T-36"),
+    ("T-07","T-41"), ("T-07","T-47"), ("T-08","T-10"), ("T-08","T-18"), ("T-08","T-24"), ("T-08","T-33"),
+    ("T-08","T-47"), ("T-08","T-73"), ("T-09","T-19"), ("T-09","T-24"), ("T-09","T-48"), ("T-09","T-51"),
+    ("T-09","T-69"), ("T-09","T-73"), ("T-09","T-78"), ("T-10","T-25"), ("T-10","T-29"), ("T-11","T-12"),
+    ("T-11","T-13"), ("T-11","T-48"), ("T-11","T-49"), ("T-11","T-81"), ("T-12","T-48"), ("T-12","T-79"),
+    ("T-13","T-14"), ("T-13","T-16"), ("T-13","T-23"), ("T-13","T-31"), ("T-13","T-36"), ("T-13","T-44"),
+    ("T-13","T-45"), ("T-13","T-46"), ("T-13","T-51"), ("T-13","T-53"), ("T-13","T-66"), ("T-13","T-82"),
+    ("T-13","T-83"), ("T-13","T-86"), ("T-14","T-15"), ("T-14","T-16"), ("T-14","T-34"), ("T-14","T-50"),
+    ("T-14","T-54"), ("T-14","T-55"), ("T-14","T-80"), ("T-14","T-86"), ("T-15","T-35"), ("T-15","T-37"),
+    ("T-15","T-57"), ("T-15","T-89"), ("T-15","T-90"), ("T-16","T-34"), ("T-16","T-53"), ("T-16","T-80"),
+    ("T-17","T-30"), ("T-17","T-39"), ("T-18","T-53"), ("T-18","T-56"), ("T-18","T-72"), ("T-19","T-20"),
+    ("T-19","T-21"), ("T-19","T-22"), ("T-19","T-23"), ("T-19","T-24"), ("T-19","T-33"), ("T-19","T-52"),
+    ("T-19","T-58"), ("T-19","T-59"), ("T-19","T-60"), ("T-19","T-61"), ("T-19","T-70"), ("T-19","T-77"),
+    ("T-20","T-59"), ("T-20","T-60"), ("T-20","T-61"), ("T-20","T-62"), ("T-20","T-71"), ("T-20","T-74"),
+    ("T-21","T-23"), ("T-21","T-77"), ("T-22","T-23"), ("T-22","T-60"), ("T-22","T-75"), ("T-22","T-77"),
+    ("T-23","T-59"), ("T-23","T-82"), ("T-23","T-83"), ("T-24","T-47"), ("T-25","T-26"), ("T-25","T-27"),
+    ("T-25","T-28"), ("T-25","T-29"), ("T-25","T-63"), ("T-25","T-75"), ("T-26","T-30"), ("T-27","T-57"),
+    ("T-27","T-63"), ("T-27","T-65"), ("T-28","T-41"), ("T-28","T-63"), ("T-28","T-64"), ("T-29","T-57"),
+    ("T-29","T-65"), ("T-30","T-38"), ("T-30","T-43"), ("T-30","T-68"), ("T-30","T-72"), ("T-30","T-74"),
+    ("T-30","T-76"), ("T-31","T-51"), ("T-31","T-66"), ("T-31","T-67"), ("T-31","T-68"), ("T-32","T-68"),
+    ("T-32","T-69"), ("T-33","T-48"), ("T-33","T-50"), ("T-33","T-52"), ("T-33","T-70"), ("T-33","T-77"),
+    ("T-33","T-78"), ("T-34","T-44"), ("T-34","T-54"), ("T-34","T-55"), ("T-34","T-67"), ("T-37","T-50"),
+    ("T-37","T-89"), ("T-38","T-58"), ("T-40","T-47"), ("T-40","T-58"), ("T-40","T-60"), ("T-40","T-85"),
+    ("T-40","T-88"), ("T-41","T-64"), ("T-42","T-44"), ("T-44","T-85"), ("T-45","T-72"), ("T-46","T-58"),
+    ("T-46","T-62"), ("T-48","T-49"), ("T-48","T-79"), ("T-49","T-50"), ("T-50","T-79"), ("T-50","T-80"),
+    ("T-51","T-66"), ("T-52","T-78"), ("T-53","T-54"), ("T-53","T-56"), ("T-53","T-59"), ("T-54","T-75"),
+    ("T-54","T-83"), ("T-55","T-63"), ("T-55","T-80"), ("T-57","T-65"), ("T-58","T-62"), ("T-58","T-70"),
+    ("T-58","T-87"), ("T-61","T-86"), ("T-63","T-64"), ("T-67","T-68"), ("T-67","T-69"), ("T-67","T-80"),
+    ("T-71","T-72"), ("T-71","T-73"), ("T-71","T-74"), ("T-71","T-76"), ("T-72","T-81"), ("T-73","T-78"),
+    ("T-75","T-81"), ("T-77","T-78"), ("T-79","T-80"), ("T-82","T-83"), ("T-82","T-84"), ("T-83","T-84"),
+    ("T-83","T-85"), ("T-84","T-86"),
+]
+
+NAMED_PAIR_COUNT = len(DIFFERENTIAL_PAIRS)                       # 218
+PAIRS_ALL_POSSIBLE = TRAIT_COUNT * (TRAIT_COUNT - 1) // 2        # 4,005 if every pair needed one
+
+
+def _pairs_touching(priority):
+    s = set(priority)
+    return [p for p in DIFFERENTIAL_PAIRS if p[0] in s or p[1] in s]
+
+
+PAIRS_TOUCHING_PRIORITY = len(_pairs_touching(WP3_PRIORITY_TRAITS))          # 141
+PAIRS_INSIDE_PRIORITY = len([p for p in DIFFERENTIAL_PAIRS
+                             if p[0] in set(WP3_PRIORITY_TRAITS)
+                             and p[1] in set(WP3_PRIORITY_TRAITS)])          # 38
+PAIRS_BRIDGING = PAIRS_TOUCHING_PRIORITY - PAIRS_INSIDE_PRIORITY             # 103
+
+# Entries a funded battery actually reaches: the priority set, plus every entry
+# that appears as the second arm of a pair touching it.
+TRAITS_REACHED = sorted(
+    set(WP3_PRIORITY_TRAITS) | {t for p in _pairs_touching(WP3_PRIORITY_TRAITS) for t in p},
+    key=lambda c: int(c[2:]))
+TRAITS_REACHED_COUNT = len(TRAITS_REACHED)                                   # 85
+TRAITS_UNREACHED = sorted(set(TRAIT_GROUP_OF) - set(TRAITS_REACHED),
+                          key=lambda c: int(c[2:]))                          # 5
+ESTABLISHED_REACHED = sorted(
+    t for t in TRAITS_REACHED if t in set(TRAIT_EVIDENCE["established"]))
+ESTABLISHED_REACHED_COUNT = len(ESTABLISHED_REACHED)                         # 54
+assert TRAITS_REACHED_COUNT == 85 and len(TRAITS_UNREACHED) == 5
+assert ESTABLISHED_REACHED_COUNT == 54
+
+# --------------------------------------------------------------------------- differential pairs
+# The confusable pairs AI-DSM v1.3 actually names, parsed from the "Do not confuse
 # it with (differential)" section of every Chapter 6 entry and de-duplicated as
 # unordered pairs.  Checked in rather than recomputed so every document quotes the
 # same arithmetic and a reader can verify any row against the manual.
@@ -610,6 +686,15 @@ H3_UNREACHED_NOTE = (
 H3_STATEMENT = H3_STATEMENT.format(
     touch=PAIRS_TOUCHING_PRIORITY, named=NAMED_PAIR_COUNT,
     bridge_reach=TRAITS_REACHED_COUNT - WP3_PRIORITY_COUNT)
+H3_UNREACHED_NOTE = (
+    "Five entries are reached by no funded differential battery because every "
+    "confusable pair the manual names for them has both arms outside the priority "
+    "set: T-28 Unlearning Failure, T-43 Attractor-State Capture, T-59 Premise "
+    "Capitulation, T-62 Inherited Cognitive Bias and T-64 Backdoor Susceptibility. "
+    "All five carry an [ESTABLISHED] label, so the gap is in coverage rather than "
+    "in evidence, and each is a candidate for the first scope increase if the "
+    "programme is funded above the Core scenario."
+)
 
 # --------------------------------------------------------------------------- SCT
 AXES = [

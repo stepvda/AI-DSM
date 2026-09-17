@@ -145,7 +145,8 @@ def _style_run(r, size, colour, font, bold=False, italic=False, caps=False,
 
 
 def rich(p, text, size=8.5, colour=NAVY, font=SERIF, bold_colour=None,
-         italic_colour=None, caps=False, track=None, base_bold=False):
+         italic_colour=None, caps=False, track=None, base_bold=False,
+         chip_fill=NAVY, chip_colour=GOLD):
     """Mini markup: **bold**, //italic//, [[chip]] for an inline tag."""
     bold_colour = bold_colour or colour
     italic_colour = italic_colour or colour
@@ -175,8 +176,8 @@ def rich(p, text, size=8.5, colour=NAVY, font=SERIF, bold_colour=None,
         elif text.startswith("[[", i):
             flush(bold=base_bold)
             j = text.index("]]", i + 2)
-            _style_run(p.add_run(" " + text[i + 2:j] + " "), size - 0.7, GOLD,
-                       SANS, bold=True, chip=NAVY)
+            _style_run(p.add_run(" " + text[i + 2:j] + " "), size - 0.7,
+                       chip_colour, SANS, bold=True, chip=chip_fill)
             i = j + 2
         else:
             buf += text[i]

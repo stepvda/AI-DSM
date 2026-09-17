@@ -20,7 +20,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-SRC = os.path.join(ROOT, "paper", "AI-DSM_Steam_Had_Inspectors_v1.0.html")
+SRC = os.path.join(ROOT, "paper", "AI-DSM_A_Safer_Revolution_v1.0.html")
 OUTDIR = os.path.join(ROOT, "paper", "figures")
 SCRATCH = os.path.join(OUTDIR, "_tmp")
 

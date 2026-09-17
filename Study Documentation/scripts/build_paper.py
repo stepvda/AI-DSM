@@ -2,7 +2,7 @@
 """build_paper.py — render the AI-DSM public paper to a 5-page A4 PDF.
 
 The paper is authored as a single self-contained HTML file with print CSS
-(paper/AI-DSM_Steam_Had_Inspectors_v1.0.html) and rendered by headless Chrome,
+(paper/AI-DSM_A_Safer_Revolution_v1.0.html) and rendered by headless Chrome,
 which is the only renderer on this machine that honours @page A4 geometry
 exactly.  Figures are inline SVG in the house palette, so a change to a number
 changes the chart and the sentence together.
@@ -19,8 +19,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-SRC = os.path.join(ROOT, "paper", "AI-DSM_Steam_Had_Inspectors_v1.0.html")
-OUT = os.path.join(ROOT, "AI-DSM_Steam_Had_Inspectors_v1.0.pdf")
+SRC = os.path.join(ROOT, "paper", "AI-DSM_A_Safer_Revolution_v1.0.html")
+OUT = os.path.join(ROOT, "AI-DSM_A_Safer_Revolution_v1.0.pdf")
 
 CHROME = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
