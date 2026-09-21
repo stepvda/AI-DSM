@@ -407,8 +407,8 @@ def fund_card() -> str:
     title = s.get("title") or "AI-DSM: a behavioural safety instrument for AI systems"
     amount_line = f"{symbol}{raised:,} raised of {symbol}{goal:,} goal"
     as_of = s.get("as_of")
-    stamp = (f"Figures read from GoFundMe on {dt.date.fromisoformat(as_of).strftime('%-d %B %Y')}"
-             if as_of else "Figures not yet read from GoFundMe")
+    stamp = (f"Read from GoFundMe · {dt.date.fromisoformat(as_of).strftime('%-d %B %Y')}"
+             if as_of else "Not yet read from GoFundMe")
 
     return f"""    <div class="contact-card">
       <a class="gfm-card" href="{e(f["url"])}" target="_blank" rel="noopener"

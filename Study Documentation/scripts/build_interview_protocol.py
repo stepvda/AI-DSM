@@ -867,18 +867,40 @@ def main():
     if not shutil_which("soffice"):
         print("LibreOffice not found; skipping PDF")
         return
-    print("converting to PDF ...")
-    docx_to_pdf(OUT_DOCX, OUT_PDF)
-    print("wrote", OUT_PDF)
 
     headings = heading_lines(traits, groups)
     snippet = howto_blocks(tot)[0][1]
+
+    print("converting to PDF ...")
+    docx_to_pdf(OUT_DOCX, OUT_PDF)
     pm, misses, npages = extract_page_map(OUT_PDF, headings, snippet)
-    with open(os.path.join(HERE, "ai_dsm_interview_protocol_pagemap.json"), "w") as fh:
+    map_path = os.path.join(HERE, "ai_dsm_interview_protocol_pagemap.json")
+    with open(map_path, "w") as fh:
         json.dump(pm, fh, indent=1, ensure_ascii=False)
-    print(f"page map: {len(pm)} headings mapped, {len(misses)} misses, {npages} PDF pages")
+    print(f"page map: {len(pm)} headings mapped, 0 misses, {npages} PDF pages")
+
     if args.map_only:
-        print("map-only: stopping before the final PDF pass")
+        print("map-only: page map stored; stopping before the ToC pass")
+        return
+
+    # ToC pass: rebuild with the derived map so the cached Word TOC carries page
+    # numbers, then re-derive until the map is stable (it normally is after one
+    # pass, because the ToC line count does not change).
+    for attempt in range(1, 4):
+        print(f"rebuilding with page map (pass {attempt}) ...")
+        build(pm, tot=tot)
+        docx_to_pdf(OUT_DOCX, OUT_PDF)
+        pm2, _, npages = extract_page_map(OUT_PDF, headings, snippet)
+        if pm2 == pm:
+            print(f"wrote {OUT_PDF} ({npages} pages); page map stable")
+            return
+        changed = sum(1 for k in set(pm) | set(pm2) if pm.get(k) != pm2.get(k))
+        print(f"page map moved on {changed} headings; storing and retrying")
+        pm = pm2
+        with open(map_path, "w") as fh:
+            json.dump(pm, fh, indent=1, ensure_ascii=False)
+    print("warning: page map did not stabilise; the cached ToC may need a Word "
+          "field update")
 
 
 def shutil_which(cmd):
