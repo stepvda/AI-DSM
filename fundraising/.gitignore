@@ -1,0 +1,9 @@
+# Working artefacts for the GoFundMe campaign. These are transient: screenshots
+# and page dumps of the organiser's own signed-in account, plus the rendered
+# intermediate files. The campaign source of truth is campaign.md; the website
+# section is generated from website/scripts/site_data.py.
+shots/
+dump/
+story.html
+story.txt
+site-body.html

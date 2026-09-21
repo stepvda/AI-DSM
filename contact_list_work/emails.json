@@ -1,0 +1,1062 @@
+{
+ "BD_of_Tencent_Games@tencent.com": {
+  "orgs": [
+   "Tencent"
+  ]
+ },
+ "GC@tencent.com": {
+  "orgs": [
+   "Tencent"
+  ]
+ },
+ "IEGads@tencent.com": {
+  "orgs": [
+   "Tencent"
+  ]
+ },
+ "IR@JD.com": {
+  "orgs": [
+   "JD.com"
+  ]
+ },
+ "IR@tencent.com": {
+  "orgs": [
+   "Tencent"
+  ]
+ },
+ "PR@kunlun-inc.com": {
+  "orgs": [
+   "Kunlun Tech / Skywork"
+  ]
+ },
+ "Suggestions@sdaia.gov.sa": {
+  "orgs": [
+   "SDAIA"
+  ]
+ },
+ "abuse@x.ai": {
+  "orgs": [
+   "xAI"
+  ]
+ },
+ "adobear@adobe.com": {
+  "orgs": [
+   "Adobe"
+  ]
+ },
+ "adobepr@adobe.com": {
+  "orgs": [
+   "Adobe"
+  ]
+ },
+ "aisialignmentproject@dsit.gov.uk": {
+  "orgs": [
+   "UK AI Security Institute (AISI)"
+  ]
+ },
+ "alethics.committee@sensetime.com": {
+  "orgs": [
+   "SenseTime"
+  ]
+ },
+ "amazon-pr@amazon.com": {
+  "orgs": [
+   "Amazon (AGI Lab and AWS)"
+  ]
+ },
+ "api@minimaxi.com": {
+  "orgs": [
+   "MiniMax"
+  ]
+ },
+ "aup@amd.com": {
+  "orgs": [
+   "AMD"
+  ]
+ },
+ "aws-pr@amazon.com": {
+  "orgs": [
+   "Amazon (AGI Lab and AWS)"
+  ]
+ },
+ "aws-research-credit@amazon.com": {
+  "orgs": [
+   "Amazon (AGI Lab and AWS)"
+  ]
+ },
+ "bond.ir@huawei.com": {
+  "orgs": [
+   "Huawei"
+  ]
+ },
+ "business@modelbest.cn": {
+  "orgs": [
+   "OpenBMB / ModelBest"
+  ]
+ },
+ "business@sensetime.com": {
+  "orgs": [
+   "SenseTime"
+  ]
+ },
+ "campusmaster@baidu.com": {
+  "orgs": [
+   "Baidu"
+  ]
+ },
+ "career.sr@samsung.com": {
+  "orgs": [
+   "Samsung Research"
+  ]
+ },
+ "careers@kakaocorp.com": {
+  "orgs": [
+   "Kakao"
+  ]
+ },
+ "careers@sakana.ai": {
+  "orgs": [
+   "Sakana AI"
+  ]
+ },
+ "chad.boutin@nist.gov": {
+  "orgs": [
+   "NIST / Center for AI Standards and Innovation (CAISI)"
+  ]
+ },
+ "comm@pjlab.org.cn": {
+  "orgs": [
+   "Shanghai AI Laboratory"
+  ]
+ },
+ "compliance@tencent.com": {
+  "orgs": [
+   "Tencent"
+  ]
+ },
+ "contact-crfm@stanford.edu": {
+  "orgs": [
+   "Stanford CRFM / HAI"
+  ]
+ },
+ "contact.us@alibabacloud.com": {
+  "orgs": [
+   "Alibaba Cloud / Qwen"
+  ]
+ },
+ "contact@ai71.ai": {
+  "orgs": [
+   "AI71"
+  ]
+ },
+ "contact@eleuther.ai": {
+  "orgs": [
+   "EleutherAI"
+  ]
+ },
+ "contact@futureoflife.org": {
+  "orgs": [
+   "Future of Life Institute"
+  ]
+ },
+ "contact@g42.ai": {
+  "orgs": [
+   "G42"
+  ]
+ },
+ "contact@governance.ai": {
+  "orgs": [
+   "GovAI (Centre for the Governance of AI)"
+  ]
+ },
+ "contact@intelligence.org": {
+  "orgs": [
+   "MIRI (Machine Intelligence Research Institute)"
+  ]
+ },
+ "contact@laion.ai": {
+  "orgs": [
+   "LAION"
+  ]
+ },
+ "contact@lighton.ai": {
+  "orgs": [
+   "LightOn"
+  ]
+ },
+ "contact@lmsys.org": {
+  "orgs": [
+   "UC Berkeley SkyLab / LMSYS"
+  ]
+ },
+ "contact@mistral.ai": {
+  "orgs": [
+   "Mistral AI"
+  ]
+ },
+ "contact@reka.ai": {
+  "orgs": [
+   "Reka AI"
+  ]
+ },
+ "contact@safe.ai": {
+  "orgs": [
+   "Center for AI Safety (CAIS)"
+  ]
+ },
+ "contact@upstage.ai": {
+  "orgs": [
+   "Upstage"
+  ]
+ },
+ "contact_us@lgresearch.ai": {
+  "orgs": [
+   "LG AI Research"
+  ]
+ },
+ "cooperativeAI@gmail.com": {
+  "orgs": [
+   "Cooperative AI Foundation"
+  ]
+ },
+ "corporate.comms@huawei.com": {
+  "orgs": [
+   "Huawei"
+  ]
+ },
+ "correspondence@rand.org": {
+  "orgs": [
+   "RAND Corporation"
+  ]
+ },
+ "disclosure@anthropic.com": {
+  "orgs": [
+   "Anthropic"
+  ]
+ },
+ "disclosure@openai.com": {
+  "orgs": [
+   "OpenAI"
+  ]
+ },
+ "donations@alignment.org": {
+  "orgs": [
+   "ARC (Alignment Research Center)"
+  ]
+ },
+ "dpo-office@preferred.jp": {
+  "orgs": [
+   "Preferred Networks"
+  ]
+ },
+ "dpo@anthropic.com": {
+  "orgs": [
+   "Anthropic"
+  ]
+ },
+ "dsar@openai.com": {
+  "orgs": [
+   "OpenAI"
+  ]
+ },
+ "enquiries@cser.cam.ac.uk": {
+  "orgs": [
+   "Centre for the Study of Existential Risk (CSER)"
+  ]
+ },
+ "events@partnershiponai.org": {
+  "orgs": [
+   "Partnership on AI"
+  ]
+ },
+ "falconllm@tii.ae": {
+  "orgs": [
+   "TII (Technology Innovation Institute)"
+  ]
+ },
+ "feedback@skywork.ai": {
+  "orgs": [
+   "Kunlun Tech / Skywork"
+  ]
+ },
+ "fellowship@iaps.ai": {
+  "orgs": [
+   "Institute for AI Policy and Strategy (IAPS)"
+  ]
+ },
+ "fellowships@safe.ai": {
+  "orgs": [
+   "Center for AI Safety (CAIS)"
+  ]
+ },
+ "globalpr@moonshot.ai": {
+  "orgs": [
+   "Moonshot AI"
+  ]
+ },
+ "grants@futureoflife.org": {
+  "orgs": [
+   "Future of Life Institute"
+  ]
+ },
+ "grievance.officer@xiaomi.com": {
+  "orgs": [
+   "Xiaomi"
+  ]
+ },
+ "hai-grants@stanford.edu": {
+  "orgs": [
+   "Stanford CRFM / HAI"
+  ]
+ },
+ "hai-institute@stanford.edu": {
+  "orgs": [
+   "Stanford CRFM / HAI"
+  ]
+ },
+ "hai-policy@stanford.edu": {
+  "orgs": [
+   "Stanford CRFM / HAI"
+  ]
+ },
+ "hello@adalovelaceinstitute.org": {
+  "orgs": [
+   "Ada Lovelace Institute"
+  ]
+ },
+ "hi@manifund.org": {
+  "orgs": [
+   "Manifund"
+  ]
+ },
+ "hiring@alignment.org": {
+  "orgs": [
+   "ARC (Alignment Research Center)"
+  ]
+ },
+ "honbu_pub@cyberagent.co.jp": {
+  "orgs": [
+   "CyberAgent"
+  ]
+ },
+ "ibmpress@us.ibm.com": {
+  "orgs": [
+   "IBM"
+  ]
+ },
+ "iec@mbzuai.ac.ae": {
+  "orgs": [
+   "MBZUAI"
+  ]
+ },
+ "industry-analyst-relations@nvidia.com": {
+  "orgs": [
+   "NVIDIA"
+  ]
+ },
+ "info@SafeAiForum.org": {
+  "orgs": [
+   "Safe AI Forum"
+  ]
+ },
+ "info@ai21.com": {
+  "orgs": [
+   "AI21 Labs"
+  ]
+ },
+ "info@allenai.org": {
+  "orgs": [
+   "Allen Institute for AI (AI2)"
+  ]
+ },
+ "info@apolloresearch.ai": {
+  "orgs": [
+   "Apollo Research"
+  ]
+ },
+ "info@cerebras.ai": {
+  "orgs": [
+   "Cerebras"
+  ]
+ },
+ "info@coefficientgiving.org": {
+  "orgs": [
+   "Open Philanthropy (Coefficient Giving)"
+  ]
+ },
+ "info@deepl.com": {
+  "orgs": [
+   "DeepL"
+  ]
+ },
+ "info@essential.ai": {
+  "orgs": [
+   "Essential AI"
+  ]
+ },
+ "info@iaseai.org": {
+  "orgs": [
+   "International Association for Safe and Ethical AI (IASEAI)"
+  ]
+ },
+ "info@longtermresilience.org": {
+  "orgs": [
+   "Centre for Long-Term Resilience"
+  ]
+ },
+ "info@longview.org": {
+  "orgs": [
+   "Longview Philanthropy"
+  ]
+ },
+ "info@mbzuai.ac.ae": {
+  "orgs": [
+   "MBZUAI"
+  ]
+ },
+ "info@metr.org": {
+  "orgs": [
+   "METR (Model Evaluation and Threat Research)"
+  ]
+ },
+ "info@mts.ai": {
+  "orgs": [
+   "MTS AI"
+  ]
+ },
+ "info@nvidia.com": {
+  "orgs": [
+   "NVIDIA"
+  ]
+ },
+ "info@rdwrs.com": {
+  "orgs": [
+   "Redwood Research"
+  ]
+ },
+ "infosec-central@sakana.ai": {
+  "orgs": [
+   "Sakana AI"
+  ]
+ },
+ "intl_business@iflytek.com": {
+  "orgs": [
+   "iFlytek"
+  ]
+ },
+ "investor.relations@intel.com": {
+  "orgs": [
+   "Intel"
+  ]
+ },
+ "investor@salesforce.com": {
+  "orgs": [
+   "Salesforce"
+  ]
+ },
+ "investor@sap.com": {
+  "orgs": [
+   "SAP"
+  ]
+ },
+ "ir@aminer.cn": {
+  "orgs": [
+   "Zhipu AI / Z.ai"
+  ]
+ },
+ "ir@baidu.com": {
+  "orgs": [
+   "Baidu"
+  ]
+ },
+ "ir@kunlun-inc.com": {
+  "orgs": [
+   "Kunlun Tech / Skywork"
+  ]
+ },
+ "ir@meituan.com": {
+  "orgs": [
+   "Meituan"
+  ]
+ },
+ "ir@minimax.io": {
+  "orgs": [
+   "MiniMax"
+  ]
+ },
+ "ir@modelbest.cn": {
+  "orgs": [
+   "OpenBMB / ModelBest"
+  ]
+ },
+ "ir@qualcomm.com": {
+  "orgs": [
+   "Qualcomm"
+  ]
+ },
+ "ir@sensetime.com": {
+  "orgs": [
+   "SenseTime"
+  ]
+ },
+ "jinkyong.kim@naverlabs.com": {
+  "orgs": [
+   "Naver"
+  ]
+ },
+ "mbaidu@baidu.com": {
+  "orgs": [
+   "Baidu"
+  ]
+ },
+ "media@g42.ai": {
+  "orgs": [
+   "G42"
+  ]
+ },
+ "media@intelligence.org": {
+  "orgs": [
+   "MIRI (Machine Intelligence Research Institute)"
+  ]
+ },
+ "media@mbzuai.ac.ae": {
+  "orgs": [
+   "MBZUAI"
+  ]
+ },
+ "media@olacabs.com": {
+  "orgs": [
+   "Krutrim (Ola)"
+  ]
+ },
+ "media@partnershiponai.org": {
+  "orgs": [
+   "Partnership on AI"
+  ]
+ },
+ "media@safe.ai": {
+  "orgs": [
+   "Center for AI Safety (CAIS)"
+  ]
+ },
+ "model@minimax.io": {
+  "orgs": [
+   "MiniMax"
+  ]
+ },
+ "msft@microsoft.com": {
+  "orgs": [
+   "Microsoft AI"
+  ]
+ },
+ "neena@iaps.ai": {
+  "orgs": [
+   "Institute for AI Policy and Strategy (IAPS)"
+  ]
+ },
+ "notices@anthropic.com": {
+  "orgs": [
+   "Anthropic"
+  ]
+ },
+ "opensource@baichuan-inc.com": {
+  "orgs": [
+   "Baichuan AI"
+  ]
+ },
+ "oraclepublicrelations_ww@oracle.com": {
+  "orgs": [
+   "Oracle"
+  ]
+ },
+ "oss@01.ai": {
+  "orgs": [
+   "01.AI"
+  ]
+ },
+ "partner-marketing@databricks.com": {
+  "orgs": [
+   "Databricks"
+  ]
+ },
+ "partner@sensetime.com": {
+  "orgs": [
+   "SenseTime"
+  ]
+ },
+ "partners@stability.ai": {
+  "orgs": [
+   "Stability AI"
+  ]
+ },
+ "partnerwithus@coefficientgiving.org": {
+  "orgs": [
+   "Open Philanthropy (Coefficient Giving)"
+  ]
+ },
+ "patrik.gayer@silo.ai": {
+  "orgs": [
+   "Silo AI (AMD)"
+  ]
+ },
+ "peter.sarlin@silo.ai": {
+  "orgs": [
+   "Silo AI (AMD)"
+  ]
+ },
+ "platform@stepfun.com": {
+  "orgs": [
+   "StepFun"
+  ]
+ },
+ "pr@aminer.cn": {
+  "orgs": [
+   "Zhipu AI / Z.ai"
+  ]
+ },
+ "pr@cerebras.ai": {
+  "orgs": [
+   "Cerebras"
+  ]
+ },
+ "pr@modelbest.cn": {
+  "orgs": [
+   "OpenBMB / ModelBest"
+  ]
+ },
+ "pr@mts.ai": {
+  "orgs": [
+   "MTS AI"
+  ]
+ },
+ "pr@sensetime.com": {
+  "orgs": [
+   "SenseTime"
+  ]
+ },
+ "pr@yandex-team.com": {
+  "orgs": [
+   "Yandex"
+  ]
+ },
+ "pr_brand@lgresearch.ai": {
+  "orgs": [
+   "LG AI Research"
+  ]
+ },
+ "president@sdaia.gov.sa": {
+  "orgs": [
+   "SDAIA"
+  ]
+ },
+ "press@allenai.org": {
+  "orgs": [
+   "Allen Institute for AI (AI2)"
+  ]
+ },
+ "press@anthropic.com": {
+  "orgs": [
+   "Anthropic"
+  ]
+ },
+ "press@baai.ac.cn": {
+  "orgs": [
+   "BAAI (Beijing Academy of AI)"
+  ]
+ },
+ "press@character.ai": {
+  "orgs": [
+   "Character.AI"
+  ]
+ },
+ "press@cohere.com": {
+  "orgs": [
+   "Cohere"
+  ]
+ },
+ "press@databricks.com": {
+  "orgs": [
+   "Databricks"
+  ]
+ },
+ "press@deepl.com": {
+  "orgs": [
+   "DeepL"
+  ]
+ },
+ "press@deepmind.com": {
+  "orgs": [
+   "Google DeepMind"
+  ]
+ },
+ "press@dsit.gov.uk": {
+  "orgs": [
+   "UK AI Security Institute (AISI)"
+  ]
+ },
+ "press@futureoflife.org": {
+  "orgs": [
+   "Future of Life Institute"
+  ]
+ },
+ "press@google.com": {
+  "orgs": [
+   "Google DeepMind"
+  ]
+ },
+ "press@huggingface.co": {
+  "orgs": [
+   "Hugging Face"
+  ]
+ },
+ "press@liquid.ai": {
+  "orgs": [
+   "Liquid AI"
+  ]
+ },
+ "press@meta.com": {
+  "orgs": [
+   "Meta AI"
+  ]
+ },
+ "press@metr.org": {
+  "orgs": [
+   "METR (Model Evaluation and Threat Research)"
+  ]
+ },
+ "press@mistral.ai": {
+  "orgs": [
+   "Mistral AI"
+  ]
+ },
+ "press@nvidia.com": {
+  "orgs": [
+   "NVIDIA"
+  ]
+ },
+ "press@snowflake.com": {
+  "orgs": [
+   "Snowflake"
+  ]
+ },
+ "press@stability.ai": {
+  "orgs": [
+   "Stability AI"
+  ]
+ },
+ "press@together.ai": {
+  "orgs": [
+   "Together AI"
+  ]
+ },
+ "privacy@adept.ai": {
+  "orgs": [
+   "Adept AI"
+  ]
+ },
+ "privacy@aleph-alpha.com": {
+  "orgs": [
+   "Aleph Alpha"
+  ]
+ },
+ "privacy@anthropic.com": {
+  "orgs": [
+   "Anthropic"
+  ]
+ },
+ "privacy@contextual.ai": {
+  "orgs": [
+   "Contextual AI"
+  ]
+ },
+ "privacy@fireworks.ai": {
+  "orgs": [
+   "Fireworks AI"
+  ]
+ },
+ "privacy@groq.com": {
+  "orgs": [
+   "Groq"
+  ]
+ },
+ "privacy@huggingface.co": {
+  "orgs": [
+   "Hugging Face"
+  ]
+ },
+ "privacy@imbue.com": {
+  "orgs": [
+   "Imbue"
+  ]
+ },
+ "privacy@inflection.ai": {
+  "orgs": [
+   "Inflection AI"
+  ]
+ },
+ "privacy@nvidia.com": {
+  "orgs": [
+   "NVIDIA"
+  ]
+ },
+ "privacy@openai.com": {
+  "orgs": [
+   "OpenAI"
+  ]
+ },
+ "privacy@reka.ai": {
+  "orgs": [
+   "Reka AI"
+  ]
+ },
+ "privacy@salesforce.com": {
+  "orgs": [
+   "Salesforce"
+  ]
+ },
+ "privacy@sap.com": {
+  "orgs": [
+   "SAP"
+  ]
+ },
+ "privacy@servicenow.com": {
+  "orgs": [
+   "ServiceNow"
+  ]
+ },
+ "privacy@stability.ai": {
+  "orgs": [
+   "Stability AI"
+  ]
+ },
+ "privacy@stockmark.co.jp": {
+  "orgs": [
+   "Stockmark"
+  ]
+ },
+ "product-security@apple.com": {
+  "orgs": [
+   "Apple"
+  ]
+ },
+ "product-security@qualcomm.com": {
+  "orgs": [
+   "Qualcomm"
+  ]
+ },
+ "psirt@amd.com": {
+  "orgs": [
+   "AMD"
+  ]
+ },
+ "psirt@huawei.com": {
+  "orgs": [
+   "Huawei"
+  ]
+ },
+ "psirt@us.ibm.com": {
+  "orgs": [
+   "IBM"
+  ]
+ },
+ "rapidresponse@we-worldwide.com": {
+  "orgs": [
+   "Microsoft AI"
+  ]
+ },
+ "recruiting@idea.edu.cn": {
+  "orgs": [
+   "IDEA Research"
+  ]
+ },
+ "recruiting@nousresearch.com": {
+  "orgs": [
+   "Nous Research"
+  ]
+ },
+ "researchinquiries@nvidia.com": {
+  "orgs": [
+   "NVIDIA"
+  ]
+ },
+ "richard.press@nist.gov": {
+  "orgs": [
+   "NIST / Center for AI Standards and Innovation (CAISI)"
+  ]
+ },
+ "rrt@we-worldwide.com": {
+  "orgs": [
+   "Microsoft AI"
+  ]
+ },
+ "safety@cohere.com": {
+  "orgs": [
+   "Cohere"
+  ]
+ },
+ "safety@stability.ai": {
+  "orgs": [
+   "Stability AI"
+  ]
+ },
+ "safety@x.ai": {
+  "orgs": [
+   "xAI"
+  ]
+ },
+ "sberbank@sberbank.com": {
+  "orgs": [
+   "Sber / GigaChat"
+  ]
+ },
+ "secure@intel.com": {
+  "orgs": [
+   "Intel"
+  ]
+ },
+ "security@databricks.com": {
+  "orgs": [
+   "Databricks"
+  ]
+ },
+ "security@deepseek.com": {
+  "orgs": [
+   "DeepSeek"
+  ]
+ },
+ "security@fireworks.ai": {
+  "orgs": [
+   "Fireworks AI"
+  ]
+ },
+ "security@groq.com": {
+  "orgs": [
+   "Groq"
+  ]
+ },
+ "security@perplexity.ai": {
+  "orgs": [
+   "Perplexity AI"
+  ]
+ },
+ "security@qualcomm.com": {
+  "orgs": [
+   "Qualcomm"
+  ]
+ },
+ "security@reka.ai": {
+  "orgs": [
+   "Reka AI"
+  ]
+ },
+ "security@sensetime.com": {
+  "orgs": [
+   "SenseTime"
+  ]
+ },
+ "security@snowflake.com": {
+  "orgs": [
+   "Snowflake"
+  ]
+ },
+ "seed.feedback@bytedance.com": {
+  "orgs": [
+   "ByteDance (Seed)"
+  ]
+ },
+ "service@deepseek.com": {
+  "orgs": [
+   "DeepSeek"
+  ]
+ },
+ "service@zhipuai.cn": {
+  "orgs": [
+   "Zhipu AI / Z.ai"
+  ]
+ },
+ "sff-contact@googlegroups.com": {
+  "orgs": [
+   "Survival and Flourishing Fund"
+  ]
+ },
+ "sky@cs.berkeley.edu": {
+  "orgs": [
+   "UC Berkeley SkyLab / LMSYS"
+  ]
+ },
+ "stanfordhai@signalgroup.co": {
+  "orgs": [
+   "Stanford CRFM / HAI"
+  ]
+ },
+ "support.global@support.mi.com": {
+  "orgs": [
+   "Xiaomi"
+  ]
+ },
+ "support@allenai.org": {
+  "orgs": [
+   "Allen Institute for AI (AI2)"
+  ]
+ },
+ "support@character.ai": {
+  "orgs": [
+   "Character.AI"
+  ]
+ },
+ "support@cohere.com": {
+  "orgs": [
+   "Cohere"
+  ]
+ },
+ "support@huawei.com": {
+  "orgs": [
+   "Huawei"
+  ]
+ },
+ "support@liquid.ai": {
+  "orgs": [
+   "Liquid AI"
+  ]
+ },
+ "support@moonshot.cn": {
+  "orgs": [
+   "Moonshot AI"
+  ]
+ },
+ "support@nomic.ai": {
+  "orgs": [
+   "Nomic AI"
+  ]
+ },
+ "usersafety@anthropic.com": {
+  "orgs": [
+   "Anthropic"
+  ]
+ },
+ "virginia.jamieson@sambanova.ai": {
+  "orgs": [
+   "SambaNova"
+  ]
+ },
+ "vulnerabilities@x.ai": {
+  "orgs": [
+   "xAI"
+  ]
+ },
+ "web_support@servicenow.com": {
+  "orgs": [
+   "ServiceNow"
+  ]
+ },
+ "webmaster@sap.com": {
+  "orgs": [
+   "SAP"
+  ]
+ },
+ "zhanzhangpingtai@baidu.com": {
+  "orgs": [
+   "Baidu"
+  ]
+ }
+}

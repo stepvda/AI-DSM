@@ -1,0 +1,28 @@
+{
+  "name": "AI-DSM \u2014 A Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies",
+  "short_name": "AI-DSM",
+  "description": "A behavioural safety science for grown systems",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1027",
+  "theme_color": "#0c1027",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/brand/logo/aidsm-badge-navy-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/logo/aidsm-badge-navy-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/logo/aidsm-mark-mono-gold.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

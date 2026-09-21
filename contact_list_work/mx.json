@@ -1,0 +1,637 @@
+{
+ "01.ai": [
+  "mx1.feishu.cn",
+  "mx3.feishu.cn",
+  "mx2.feishu.cn"
+ ],
+ "adalovelaceinstitute.org": [
+  "adalovelaceinstitute-org.mail.protection.outlook.com"
+ ],
+ "adept.ai": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "adobe.com": [
+  "adobe.mail.protection.outlook.com",
+  "adobe-com.mail.protection.outlook.com"
+ ],
+ "ai21.com": [
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "ai71.ai": [
+  "smtp.google.com"
+ ],
+ "aleph-alpha.com": [
+  "smtp.google.com"
+ ],
+ "alibabacloud.com": [
+  "mx2.mail.aliyun.com"
+ ],
+ "alignment.org": [
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "allenai.org": [
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "amazon.com": [
+  "amazon-smtp.amazon.com"
+ ],
+ "amd.com": [
+  "amd-com.mail.protection.outlook.com"
+ ],
+ "aminer.cn": [
+  "mx2.feishu.cn",
+  "mx3.feishu.cn",
+  "mx1.feishu.cn"
+ ],
+ "anthropic.com": [
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "apolloresearch.ai": [
+  "alt2.aspmx.l.google.com",
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "apple.com": [
+  "mx-in-ma.apple.com",
+  "mx-in-rn.apple.com",
+  "mx-in-sg.apple.com",
+  "mx-in-hfd.apple.com",
+  "mx-in-vib.apple.com",
+  "mx-in.g.apple.com"
+ ],
+ "baai.ac.cn": [
+  "mxw.mxhichina.com"
+ ],
+ "baichuan-inc.com": [
+  "mx2.feishu.cn",
+  "mx3.feishu.cn",
+  "mx1.feishu.cn"
+ ],
+ "baidu.com": [
+  "mx.maillb.baidu.com",
+  "mx.baidu.com"
+ ],
+ "bytedance.com": [
+  "mx2.bytedance.com",
+  "mx3.bytedance.com",
+  "mx1.bytedance.com"
+ ],
+ "cerebras.ai": [
+  "cerebras-ai.mail.protection.outlook.com"
+ ],
+ "character.ai": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "coefficientgiving.org": [
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "cohere.com": [
+  "alt2.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "mxa-00852501.gslb.pphosted.com",
+  "mxb-00852501.gslb.pphosted.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "contextual.ai": [
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "cs.berkeley.edu": [
+  "aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "cser.cam.ac.uk": [
+  "cser-cam-ac-uk.mail.protection.outlook.com"
+ ],
+ "cyberagent.co.jp": [
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "databricks.com": [
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "aspmx4.googlemail.com",
+  "aspmx5.googlemail.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "deepl.com": [
+  "smtp.google.com"
+ ],
+ "deepmind.com": [
+  "aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "deepseek.com": [
+  "hzmx01.mxmail.netease.com",
+  "hzmx02.mxmail.netease.com"
+ ],
+ "dsit.gov.uk": [
+  "dsit-gov-uk.mail.protection.outlook.com"
+ ],
+ "eleuther.ai": [
+  "alt2.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "essential.ai": [
+  "smtp.google.com"
+ ],
+ "fireworks.ai": [
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "futureoflife.org": [
+  "mail.protonmail.ch",
+  "mailsec.protonmail.ch"
+ ],
+ "g42.ai": [
+  "g42-ai.mail.protection.outlook.com"
+ ],
+ "gmail.com": [
+  "alt4.gmail-smtp-in.l.google.com",
+  "alt1.gmail-smtp-in.l.google.com",
+  "gmail-smtp-in.l.google.com",
+  "alt2.gmail-smtp-in.l.google.com",
+  "alt3.gmail-smtp-in.l.google.com"
+ ],
+ "google.com": [
+  "smtp.google.com"
+ ],
+ "googlegroups.com": [
+  "gmr-smtp-in.l.google.com",
+  "alt1.gmr-smtp-in.l.google.com",
+  "alt2.gmr-smtp-in.l.google.com"
+ ],
+ "governance.ai": [
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "groq.com": [
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "huawei.com": [
+  "mx7.huawei.com",
+  "mx9.his.huawei.com",
+  "mx5.huawei.com",
+  "mx8.his.huawei.com"
+ ],
+ "huggingface.co": [
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "iaps.ai": [
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "iaseai.org": [
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "idea.edu.cn": [
+  "idea-edu-cn.mail.protection.partner.outlook.cn"
+ ],
+ "iflytek.com": [
+  "mx-iflytek-com.icoremail.net"
+ ],
+ "imbue.com": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "inflection.ai": [
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "ms44061512.msv1.invalid",
+  "alt1.aspmx.l.google.com"
+ ],
+ "intel.com": [
+  "mgamail.eglb.intel.com"
+ ],
+ "intelligence.org": [
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "aspmx.l.google.com"
+ ],
+ "jd.com": [
+  "mx.jd.com",
+  "mx1.jd.com"
+ ],
+ "kakaocorp.com": [
+  "ps-aspmx3.kakaowork.com"
+ ],
+ "kunlun-inc.com": [
+  "mx1.feishu.cn",
+  "mx3.feishu.cn",
+  "mx2.feishu.cn"
+ ],
+ "laion.ai": [
+  "webtop.vra.ro"
+ ],
+ "lgresearch.ai": [
+  "mail.lgresearch.ai",
+  "lgresearch-ai.mail.protection.outlook.com"
+ ],
+ "lighton.ai": [
+  "blackhole.tem.scaleway.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "liquid.ai": [
+  "smtp.google.com"
+ ],
+ "lmsys.org": [
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "longtermresilience.org": [
+  "aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "longview.org": [
+  "alt4.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "manifund.org": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "mbzuai.ac.ae": [
+  "mxb-00a35602.gslb.pphosted.com",
+  "mxa-00a35602.gslb.pphosted.com"
+ ],
+ "meituan.com": [
+  "mx1.f5.meituan.com"
+ ],
+ "meta.com": [
+  "mx0b-00082601.pphosted.com",
+  "mxa-00082601.gslb.pphosted.com",
+  "mx0a-00082601.pphosted.com",
+  "mxb-00082601.gslb.pphosted.com"
+ ],
+ "metr.org": [
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "microsoft.com": [
+  "microsoft-com.mail.protection.outlook.com"
+ ],
+ "minimax.io": [
+  "mx2.feishu.cn",
+  "mx3.feishu.cn",
+  "mx1.feishu.cn"
+ ],
+ "minimaxi.com": [
+  "m1.feishu.cn"
+ ],
+ "mistral.ai": [
+  "mailstream-west.mxrecord.io",
+  "mailstream-eu1.mxrecord.io",
+  "mailstream-central.mxrecord.mx",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com",
+  "mailstream-east.mxrecord.io"
+ ],
+ "modelbest.cn": [
+  "mx2.feishu.cn",
+  "mx3.feishu.cn",
+  "mx1.feishu.cn"
+ ],
+ "moonshot.ai": [
+  "mx2.feishu.cn",
+  "mx3.feishu.cn",
+  "mx1.feishu.cn"
+ ],
+ "moonshot.cn": [
+  "mx3.feishu.cn",
+  "mx1.feishu.cn",
+  "mx2.feishu.cn"
+ ],
+ "mts.ai": [
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "naverlabs.com": [
+  "mx2.navercorp.com",
+  "mx1.navercorp.com"
+ ],
+ "nist.gov": [
+  "nist-gov.mail.protection.outlook.com"
+ ],
+ "nomic.ai": [
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "nousresearch.com": [
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "nvidia.com": [
+  "nvidia-com.mail.protection.outlook.com"
+ ],
+ "olacabs.com": [
+  "alt1.aspmx.l.google.com",
+  "aspmx3.googlemail.com",
+  "aspmx2.googlemail.com",
+  "aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "openai.com": [
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "oracle.com": [
+  "mxa-00069f01.gslb.pphosted.com",
+  "mxb-00069f01.gslb.pphosted.com"
+ ],
+ "partnershiponai.org": [
+  "alt2.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "perplexity.ai": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "pjlab.org.cn": [
+  "mail.pjlab.org.cn"
+ ],
+ "preferred.jp": [
+  "aspmx3.googlemail.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx2.googlemail.com"
+ ],
+ "qualcomm.com": [
+  "mxa-0031df01.gslb.pphosted.com",
+  "mxb-0031df01.gslb.pphosted.com"
+ ],
+ "rand.org": [
+  "rand-org.mail.protection.outlook.com"
+ ],
+ "rdwrs.com": [
+  "alt3.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt2.aspmx.l.google.com"
+ ],
+ "reka.ai": [
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "asfx4geic3t24i2pvkwulzr3vjvavbzbxruwjftsuqgdatg3uimq.mx-verification.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com"
+ ],
+ "safe.ai": [
+  "smtp.google.com"
+ ],
+ "safeaiforum.org": [
+  "A_RECORD_ONLY"
+ ],
+ "sakana.ai": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "ms69656414.msv1.invalid",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "salesforce.com": [
+  "mxa-00177002.gslb.pphosted.com",
+  "mxb-00177002.gslb.pphosted.com"
+ ],
+ "sambanova.ai": [
+  "aspmx3.googlemail.com",
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx2.googlemail.com"
+ ],
+ "samsung.com": [
+  "mailin.samsung.com"
+ ],
+ "sap.com": [
+  "sap-com.mail.protection.outlook.com"
+ ],
+ "sberbank.com": [
+  "A_RECORD_ONLY"
+ ],
+ "sdaia.gov.sa": [
+  "email03.nic.gov.sa",
+  "email02.nic.gov.sa",
+  "email01.nic.gov.sa",
+  "nic-com-fml-01.nic.gov.sa"
+ ],
+ "sensetime.com": [
+  "mx2.feishu.cn",
+  "mx1.feishu.cn",
+  "mx3.feishu.cn"
+ ],
+ "servicenow.com": [
+  "us-smtp-inbound-2.mimecast.com",
+  "us-smtp-inbound-1.mimecast.com"
+ ],
+ "signalgroup.co": [
+  "signalgroup-co.mail.protection.outlook.com"
+ ],
+ "silo.ai": [
+  "silo-ai.mail.protection.outlook.com"
+ ],
+ "skywork.ai": [
+  "smtp.google.com"
+ ],
+ "snowflake.com": [
+  "aspmx3.googlemail.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "aspmx2.googlemail.com"
+ ],
+ "stability.ai": [
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com"
+ ],
+ "stanford.edu": [
+  "mxa-00000d07.gslb.pphosted.com",
+  "mxb-00000d07.gslb.pphosted.com"
+ ],
+ "stepfun.com": [
+  "mx1.feishu.cn",
+  "mx2.feishu.cn",
+  "mx3.feishu.cn"
+ ],
+ "stockmark.co.jp": [
+  "ASPMX3.GOOGLEMAIL.COM",
+  "ALT1.ASPMX.L.GOOGLE.COM",
+  "inbound-smtp.us-east-1.amazonaws.COM",
+  "ASPMX2.GOOGLEMAIL.COM",
+  "ASPMX.L.GOOGLE.COM",
+  "ALT2.ASPMX.L.GOOGLE.COM"
+ ],
+ "support.mi.com": [
+  "support-mi-com.mail.protection.outlook.com"
+ ],
+ "tencent.com": [
+  "cloudmx.qq.com"
+ ],
+ "tii.ae": [
+  "tii-ae.mail.protection.outlook.com"
+ ],
+ "together.ai": [
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com",
+  "alt1.aspmx.l.google.com"
+ ],
+ "upstage.ai": [
+  "aspmx.l.google.com",
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx2.googlemail.com",
+  "aspmx3.googlemail.com"
+ ],
+ "us.ibm.com": [
+  "mx0b-001b2d05.pphosted.com",
+  "mx0a-001b2d05.pphosted.com"
+ ],
+ "we-worldwide.com": [
+  "weworldwide-com0e.mail.protection.outlook.com"
+ ],
+ "x.ai": [
+  "alt1.aspmx.l.google.com",
+  "alt2.aspmx.l.google.com",
+  "aspmx.l.google.com",
+  "alt3.aspmx.l.google.com",
+  "alt4.aspmx.l.google.com"
+ ],
+ "xiaomi.com": [
+  "mx3.mxmail.xiaomi.com",
+  "mxhk.mxmail.xiaomi.com"
+ ],
+ "yandex-team.com": [
+  "mx.yandex-team.ru"
+ ],
+ "zhipuai.cn": [
+  "mx1.feishu.cn",
+  "mx3.feishu.cn",
+  "mx01.dm.aliyun.com",
+  "mx2.feishu.cn"
+ ]
+}

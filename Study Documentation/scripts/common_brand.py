@@ -473,9 +473,9 @@ class DocBuilder:
         self.doc.styles["Heading 3"].paragraph_format.space_after = Pt(1)
 
     # ------------------------------------------------------------------ atoms
-    def rule(self, width=2.0, space_after=7, colour=None):
+    def rule(self, width=2.0, space_after=7, colour=None, space_before=0):
         p = self.doc.add_paragraph()
-        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_before = Pt(space_before)
         p.paragraph_format.space_after = Pt(space_after)
         p.paragraph_format.line_spacing = Pt(2)
         p.add_run().font.size = Pt(1)
@@ -541,7 +541,10 @@ class DocBuilder:
         para.paragraph_format.space_after = Pt(2.5)
         return para
 
-    def callout(self, heading, body, fill=None):
+    def callout(self, heading, body, fill=None, size_head=9.8, size_body=9.3,
+                mono_code=False):
+        """Shaded side-rule callout. Multi-line bodies get one paragraph per line;
+        with mono_code=True, indented or brace/quote-led lines render in a mono font."""
         t = self.doc.add_table(rows=1, cols=1)
         c = t.rows[0].cells[0]
         shade(c, fill or self.pal["tint2"])
@@ -554,16 +557,26 @@ class DocBuilder:
         borders.append(left)
         tcpr.append(borders)
         c.text = ""
-        ph = c.paragraphs[0]
-        rh = ph.add_run(heading)
-        rh.bold = True
-        rh.font.size = Pt(9.8)
-        rh.font.color.rgb = RGBColor.from_string(self.pal["ink"].lstrip("#"))
-        pb = c.add_paragraph()
-        rb = pb.add_run(body)
-        rb.font.size = Pt(9.3)
-        pb.paragraph_format.space_after = Pt(1)
-        self.doc.add_paragraph().paragraph_format.space_after = Pt(3)
+        if heading:
+            ph = c.paragraphs[0]
+            rh = ph.add_run(heading)
+            rh.bold = True
+            rh.font.size = Pt(size_head)
+            rh.font.color.rgb = RGBColor.from_string(self.pal["ink"].lstrip("#"))
+            ph.paragraph_format.space_after = Pt(3)
+        lines = body.split("\n")
+        for i, line in enumerate(lines):
+            para = c.paragraphs[0] if (i == 0 and not heading) else c.add_paragraph()
+            para.paragraph_format.space_after = Pt(1)
+            para.paragraph_format.space_before = Pt(0)
+            run = para.add_run(line)
+            code = mono_code and (line.startswith("  ") or
+                                  line.strip().startswith(("{", "}", "\"", "[")))
+            run.font.name = "Courier New" if code else DOC_FONT
+            run.font.size = Pt(7.6 if code else size_body)
+            run.font.color.rgb = RGBColor.from_string(self.pal["ink"].lstrip("#"))
+        tail = self.doc.add_paragraph()
+        tail.paragraph_format.space_after = Pt(3)
         return t
 
     def table(self, headers, rows, widths=None, size=8.0, header_fill=None,

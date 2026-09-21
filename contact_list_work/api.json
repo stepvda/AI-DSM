@@ -1,0 +1,1941 @@
+{
+ "BD_of_Tencent_Games@tencent.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "GC@tencent.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "IEGads@tencent.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "IR@JD.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "IR@tencent.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "PR@kunlun-inc.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "Suggestions@sdaia.gov.sa": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "abuse@x.ai": {
+  "confidence": 0,
+  "disposable": false,
+  "dns": true,
+  "domain": "x.ai",
+  "domain_info": {
+   "is_subdomain": false,
+   "parent_domain": null,
+   "tld": "ai"
+  },
+  "format": true,
+  "free": false,
+  "mx_info": [
+   "aspmx.l.google.com",
+   "alt1.aspmx.l.google.com",
+   "alt2.aspmx.l.google.com",
+   "alt3.aspmx.l.google.com",
+   "alt4.aspmx.l.google.com"
+  ],
+  "role": true
+ },
+ "adobear@adobe.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "adobepr@adobe.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "aisialignmentproject@dsit.gov.uk": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "alethics.committee@sensetime.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "amazon-pr@amazon.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "api@minimaxi.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "aup@amd.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "aws-pr@amazon.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "aws-research-credit@amazon.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "bond.ir@huawei.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "business@modelbest.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "business@sensetime.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "campusmaster@baidu.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "career.sr@samsung.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "careers@kakaocorp.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "careers@sakana.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "chad.boutin@nist.gov": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "comm@pjlab.org.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "compliance@tencent.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact-crfm@stanford.edu": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact.us@alibabacloud.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@ai71.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@eleuther.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@futureoflife.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@g42.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@governance.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@intelligence.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@laion.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@lighton.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@lmsys.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@mistral.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@reka.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@safe.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact@upstage.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "contact_us@lgresearch.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "cooperativeAI@gmail.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "corporate.comms@huawei.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "correspondence@rand.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "disclosure@anthropic.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "disclosure@openai.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "donations@alignment.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "dpo-office@preferred.jp": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "dpo@anthropic.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "dsar@openai.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "enquiries@cser.cam.ac.uk": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "events@partnershiponai.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "falconllm@tii.ae": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "feedback@skywork.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "fellowship@iaps.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "fellowships@safe.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "globalpr@moonshot.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "grants@futureoflife.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "grievance.officer@xiaomi.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "hai-grants@stanford.edu": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "hai-institute@stanford.edu": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "hai-policy@stanford.edu": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "hello@adalovelaceinstitute.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "hi@manifund.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "hiring@alignment.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "honbu_pub@cyberagent.co.jp": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ibmpress@us.ibm.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "iec@mbzuai.ac.ae": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "industry-analyst-relations@nvidia.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@SafeAiForum.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@ai21.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@allenai.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@apolloresearch.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@cerebras.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@coefficientgiving.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@deepl.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@essential.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@iaseai.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@longtermresilience.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@longview.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@mbzuai.ac.ae": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@metr.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@mts.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@nvidia.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "info@rdwrs.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "infosec-central@sakana.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "intl_business@iflytek.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "investor.relations@intel.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "investor@salesforce.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "investor@sap.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@aminer.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@baidu.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@kunlun-inc.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@meituan.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@minimax.io": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@modelbest.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@qualcomm.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "ir@sensetime.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "jinkyong.kim@naverlabs.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "mbaidu@baidu.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "media@g42.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "media@intelligence.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "media@mbzuai.ac.ae": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "media@olacabs.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "media@partnershiponai.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "media@safe.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "model@minimax.io": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "msft@microsoft.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "neena@iaps.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "notices@anthropic.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "opensource@baichuan-inc.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "oraclepublicrelations_ww@oracle.com": {
+  "confidence": 0,
+  "disposable": false,
+  "dns": true,
+  "domain": "oracle.com",
+  "domain_info": {
+   "is_subdomain": false,
+   "parent_domain": null,
+   "tld": "com"
+  },
+  "format": true,
+  "free": false,
+  "mx_info": [
+   "mxa-00069f01.gslb.pphosted.com",
+   "mxb-00069f01.gslb.pphosted.com"
+  ],
+  "role": false
+ },
+ "oss@01.ai": {
+  "confidence": 0,
+  "disposable": false,
+  "dns": true,
+  "domain": "01.ai",
+  "domain_info": {
+   "is_subdomain": false,
+   "parent_domain": null,
+   "tld": "ai"
+  },
+  "format": true,
+  "free": false,
+  "mx_info": [
+   "mx1.feishu.cn",
+   "mx2.feishu.cn",
+   "mx3.feishu.cn"
+  ],
+  "role": false
+ },
+ "partner-marketing@databricks.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "partner@sensetime.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "partners@stability.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "partnerwithus@coefficientgiving.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "patrik.gayer@silo.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "peter.sarlin@silo.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "platform@stepfun.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr@aminer.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr@cerebras.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr@modelbest.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr@mts.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr@sensetime.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr@yandex-team.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "pr_brand@lgresearch.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "president@sdaia.gov.sa": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@allenai.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@anthropic.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@baai.ac.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@character.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@cohere.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@databricks.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@deepl.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@deepmind.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@dsit.gov.uk": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@futureoflife.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@google.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@huggingface.co": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@liquid.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@meta.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@metr.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@mistral.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@nvidia.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@snowflake.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@stability.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "press@together.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@adept.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@aleph-alpha.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@anthropic.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@contextual.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@fireworks.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@groq.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@huggingface.co": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@imbue.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@inflection.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@nvidia.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@openai.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@reka.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@salesforce.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@sap.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@servicenow.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@stability.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "privacy@stockmark.co.jp": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "product-security@apple.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "product-security@qualcomm.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "psirt@amd.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "psirt@huawei.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "psirt@us.ibm.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "rapidresponse@we-worldwide.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "recruiting@idea.edu.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "recruiting@nousresearch.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "researchinquiries@nvidia.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "richard.press@nist.gov": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "rrt@we-worldwide.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "safety@cohere.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "safety@stability.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "safety@x.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "sberbank@sberbank.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "secure@intel.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@databricks.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@deepseek.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@fireworks.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@groq.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@perplexity.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@qualcomm.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@reka.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@sensetime.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "security@snowflake.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "seed.feedback@bytedance.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "service@deepseek.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "service@zhipuai.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "sff-contact@googlegroups.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "sky@cs.berkeley.edu": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "stanfordhai@signalgroup.co": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support.global@support.mi.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@allenai.org": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@character.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@cohere.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@huawei.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@liquid.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@moonshot.cn": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "support@nomic.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "usersafety@anthropic.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "virginia.jamieson@sambanova.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "vulnerabilities@x.ai": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "web_support@servicenow.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "webmaster@sap.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ },
+ "zhanzhangpingtai@baidu.com": {
+  "error": "Anonymous daily quota exceeded",
+  "limit": 1000,
+  "requested": 1,
+  "reset_at": "2026-09-21T23:59:59+00:00",
+  "upgrade_message": "Create a free account for API keys and higher monthly limits, or upgrade to Pro for production usage.",
+  "upgrade_url": "https://disify.com/pricing",
+  "used": 1000
+ }
+}
