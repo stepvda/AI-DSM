@@ -1,0 +1,58 @@
+146490794+Cagrik34@users.noreply.github.com|Çağrı Giray Keşan|microsoft/Phi-3CookBook
+198982749+Copilot@users.noreply.github.com|Copilot|microsoft/Phi-3CookBook
+198982749+Copilot@users.noreply.github.com|copilot-swe-agent[bot]|microsoft/Phi-3CookBook
+201550280+co-op-translator[bot]@users.noreply.github.com|co-op-translator[bot]|microsoft/Phi-3CookBook
+223556219+Copilot@users.noreply.github.com|Copilot|microsoft/Phi-3CookBook
+229599124+localizeflow[bot]@users.noreply.github.com|localizeflow[bot]|microsoft/Phi-3CookBook
+38705299+jomalsan@users.noreply.github.com|Jon Malsan|microsoft/Phi-3CookBook
+40604067+farzad528@users.noreply.github.com|Farzad Sunavala|microsoft/Phi-3CookBook
+40815708+hyoshioka0128@users.noreply.github.com|Hiroshi Yoshioka|microsoft/Phi-3CookBook
+4857092+LazaUK@users.noreply.github.com|Laziz Turakulov|microsoft/Phi-3CookBook
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|microsoft/Phi-3CookBook
+50542248+manickavela29@users.noreply.github.com|Manickavela|microsoft/Phi-3CookBook
+51131738+Jaylyn-Barbee@users.noreply.github.com|Jaylyn Barbee|microsoft/Phi-3CookBook
+55726097+microsoft-github-operations[bot]@users.noreply.github.com|microsoft-github-operations[bot]|microsoft/Phi-3CookBook
+57071541+Valentina-Alto@users.noreply.github.com|Valentina-Alto|microsoft/Phi-3CookBook
+58849388+danyalahmed1995@users.noreply.github.com|Danyal Ahmed|microsoft/Phi-3CookBook
+93169410+kinfey@users.noreply.github.com|Kinfey|microsoft/Phi-3CookBook
+98839279+cyber-phys@users.noreply.github.com|Luc Chartier|microsoft/Phi-3CookBook
+99078115+skytin1004@users.noreply.github.com|Minseok Song|microsoft/Phi-3CookBook
+Yen-Chun.Chen@microsoft.com|Yen-Chun Chen|microsoft/Phi-3CookBook
+arya@gummadi.net|Arya Gummadi|microsoft/Phi-3CookBook
+ashimine_ikko_bp@tenso.com|Ikko Ashimine|microsoft/Phi-3CookBook
+bcapuano@gmail.com|Bruno Capuano|microsoft/Phi-3CookBook
+behnam.asadi@gmail.com|Behnam Asadi|microsoft/Phi-3CookBook
+brian@bdwarner.com|Brian Warner|microsoft/Phi-3CookBook
+cagrigiraykesan@gmail.com|Cagrik34|microsoft/Phi-3CookBook
+chenjambo@gmail.com|JamboChen|microsoft/Phi-3CookBook
+doggy.huang@gmail.com|Will|microsoft/Phi-3CookBook
+doggy.huang@gmail.com|Will 保哥|microsoft/Phi-3CookBook
+elbruno@users.noreply.github.com|El Bruno|microsoft/Phi-3CookBook
+eltociear@gmail.com|Ikko Eltociear Ashimine|microsoft/Phi-3CookBook
+filip@strathweb.com|Filip W|microsoft/Phi-3CookBook
+filip@strathweb.com|filipw|microsoft/Phi-3CookBook
+hemanthmurugan21@gmail.com|Hemanthkumar2112|microsoft/Phi-3CookBook
+ianchen0524@outlook.com|Ian Chen|microsoft/Phi-3CookBook
+ivan.fioravanti@gmail.com|Ivan Fioravanti|microsoft/Phi-3CookBook
+jadijadi@gmail.com|Jadi|microsoft/Phi-3CookBook
+jennmar@microsoft.com|Jennifer Marsman|microsoft/Phi-3CookBook
+jiapli@microsoft.com|Jiapeng Li|microsoft/Phi-3CookBook
+johnaziz269@gmail.com|John Aziz|microsoft/Phi-3CookBook
+kinfeylo@microsoft.com|Kinfey|microsoft/Phi-3CookBook
+kinfeylo@microsoft.com|kinfey|microsoft/Phi-3CookBook
+leestott@microsoft.com|Lee Stott|microsoft/Phi-3CookBook
+leestott@microsoft.com|LeeStott|microsoft/Phi-3CookBook
+mattroseinbox@gmail.com|Matt Rose|microsoft/Phi-3CookBook
+microsoftopensource@users.noreply.github.com|Microsoft Open Source|microsoft/Phi-3CookBook
+msalemor@microsoft.com|Alex Morales|microsoft/Phi-3CookBook
+nicholasking@microsoft.com|Nicholas King|microsoft/Phi-3CookBook
+noda@free.fr|Yohan Lasorsa|microsoft/Phi-3CookBook
+pamela.fox@gmail.com|Pamela Fox|microsoft/Phi-3CookBook
+poypost@gmail.com|Poy Chang|microsoft/Phi-3CookBook
+samkemp@microsoft.com|samuel100|microsoft/Phi-3CookBook
+sang93@qq.com|桑榆肖物|microsoft/Phi-3CookBook
+shijiong@outlook.com|Jiong Shi|microsoft/Phi-3CookBook
+skytin1004@gmail.com|skytin1004|microsoft/Phi-3CookBook
+skytin1004@users.noreply.github.com|localizeflow[bot]|microsoft/Phi-3CookBook
+topce@users.noreply.github.com|topce|microsoft/Phi-3CookBook
+valentina.alto@outlook.it|Valentina-Alto|microsoft/Phi-3CookBook

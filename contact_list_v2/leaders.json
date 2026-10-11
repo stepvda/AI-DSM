@@ -1,0 +1,844 @@
+{
+ "4paradigm.com": [
+  {
+   "name": "Wenyuan Dai",
+   "title": "Founder & CEO",
+   "page": "about"
+  },
+  {
+   "name": "Qiang Yang",
+   "title": "Co-founder",
+   "page": "about"
+  }
+ ],
+ "ai.sony": [
+  {
+   "name": "Michael Spranger",
+   "title": "President",
+   "page": "about_leadership"
+  }
+ ],
+ "apple.com": [
+  {
+   "name": "The Aerospace Corporation",
+   "title": "CEO",
+   "page": "leadership"
+  },
+  {
+   "name": "Grameen America",
+   "title": "CEO",
+   "page": "leadership"
+  },
+  {
+   "name": "College Futures Foundation",
+   "title": "CEO",
+   "page": "leadership"
+  },
+  {
+   "name": "Northrop Grumman",
+   "title": "Chairman",
+   "page": "leadership"
+  }
+ ],
+ "arcinstitute.org": [
+  {
+   "name": "Joseph Caputo",
+   "title": "Head of Communications",
+   "page": "contact"
+  }
+ ],
+ "bioptimus.com": [
+  {
+   "name": "European Society",
+   "title": "President",
+   "page": "about"
+  },
+  {
+   "name": "Gustave Roussy",
+   "title": "Director of Research",
+   "page": "about"
+  },
+  {
+   "name": "Hugging Face",
+   "title": "Chief Science Officer",
+   "page": "about"
+  },
+  {
+   "name": "European Society",
+   "title": "President",
+   "page": "team"
+  },
+  {
+   "name": "Gustave Roussy",
+   "title": "Director of Research",
+   "page": "team"
+  },
+  {
+   "name": "Hugging Face",
+   "title": "Chief Science Officer",
+   "page": "team"
+  }
+ ],
+ "cims.nyu.edu": [
+  {
+   "name": "Wojciech Zaremba",
+   "title": "Co-Founder",
+   "page": "home"
+  }
+ ],
+ "core42.ai": [
+  {
+   "name": "Mohamed bin Zayed",
+   "title": "President",
+   "page": "contact"
+  }
+ ],
+ "coreweave.com": [
+  {
+   "name": "Strategic Deals",
+   "title": "President",
+   "page": "about_us"
+  }
+ ],
+ "crusoe.ai": [
+  {
+   "name": "Chase Lochmiller",
+   "title": "Co-founder",
+   "page": "home"
+  }
+ ],
+ "d-id.com": [
+  {
+   "name": "Convo AI",
+   "title": "Founder & CEO",
+   "page": "home"
+  }
+ ],
+ "datarobot.com": [
+  {
+   "name": "Enterprise Software",
+   "title": "President",
+   "page": "home"
+  }
+ ],
+ "deci.ai": [
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "about"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "about_us"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "contact"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "people"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "team"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "about_team"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "leadership"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "management"
+  },
+  {
+   "name": "Jensen Huang\u2019s Keynote",
+   "title": "CEO",
+   "page": "our_team"
+  }
+ ],
+ "faculty.ai": [
+  {
+   "name": "Sam Altman",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "fiddler.ai": [
+  {
+   "name": "Insight Partners",
+   "title": "Managing Director",
+   "page": "about"
+  },
+  {
+   "name": "Insight Partners",
+   "title": "Managing Director",
+   "page": "about_us"
+  },
+  {
+   "name": "Karthik Rao",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "fireflies.ai": [
+  {
+   "name": "Sam Udotong",
+   "title": "Co-Founder & CTO",
+   "page": "about_us"
+  }
+ ],
+ "fractal.ai": [
+  {
+   "name": "Executive Vice",
+   "title": "Chairman",
+   "page": "about_us"
+  },
+  {
+   "name": "Fractal USA",
+   "title": "Chief Executive Officer",
+   "page": "about_us"
+  }
+ ],
+ "furiosa.ai": [
+  {
+   "name": "June Paik",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "genmo.ai": [
+  {
+   "name": "Databricks Co",
+   "title": "Founder",
+   "page": "about"
+  }
+ ],
+ "ginkgobioworks.com": [
+  {
+   "name": "Tom Knight",
+   "title": "Founder",
+   "page": "about"
+  },
+  {
+   "name": "Ginkgo Bioworks",
+   "title": "Founder",
+   "page": "about"
+  }
+ ],
+ "glean.com": [
+  {
+   "name": "Intellectual Property",
+   "title": "President",
+   "page": "about"
+  },
+  {
+   "name": "Nimish Panchmatia",
+   "title": "CTO",
+   "page": "home"
+  }
+ ],
+ "gnani.ai": [
+  {
+   "name": "The Hon'ble Vice",
+   "title": "President",
+   "page": "about_us"
+  },
+  {
+   "name": "The Hon'ble Vice",
+   "title": "President",
+   "page": "contact"
+  },
+  {
+   "name": "The Hon'ble Vice",
+   "title": "President",
+   "page": "home"
+  }
+ ],
+ "graphcore.ai": [
+  {
+   "name": "Graphcore Co",
+   "title": "Founder and Executive",
+   "page": "home"
+  }
+ ],
+ "group.ntt": [
+  {
+   "name": "Akira Shimada",
+   "title": "President",
+   "page": "home"
+  }
+ ],
+ "hebbia.com": [
+  {
+   "name": "Divya Suriyan",
+   "title": "President",
+   "page": "home"
+  },
+  {
+   "name": "Thanos Georgiou",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Martin H. Calloway",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Cameron Bready",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Emilio Sorrento",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Alex Chriss",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Aaron Kessler",
+   "title": "Chairman",
+   "page": "home"
+  },
+  {
+   "name": "Taylor Lauber",
+   "title": "Chairman",
+   "page": "home"
+  },
+  {
+   "name": "Taylor Lauber",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Sebastian Gunningham",
+   "title": "Chief Executive Officer",
+   "page": "home"
+  },
+  {
+   "name": "Lukasz Strozek",
+   "title": "Chief Technology Officer",
+   "page": "home"
+  },
+  {
+   "name": "Mike Milotich",
+   "title": "Chief Executive Officer",
+   "page": "home"
+  }
+ ],
+ "hippocraticai.com": [
+  {
+   "name": "Sutter Health",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "iambic.ai": [
+  {
+   "name": "Principia Biopharma",
+   "title": "Co-founder",
+   "page": "about"
+  },
+  {
+   "name": "Machine Learning",
+   "title": "President",
+   "page": "about"
+  },
+  {
+   "name": "Principia Biopharma",
+   "title": "Head of Research",
+   "page": "about"
+  }
+ ],
+ "imperial.ac.uk": [
+  {
+   "name": "Strategic Engagement",
+   "title": "President",
+   "page": "about"
+  }
+ ],
+ "inceptionlabs.ai": [
+  {
+   "name": "Oliver Silverstein",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "Max Brunsfeld",
+   "title": "Co-founder",
+   "page": "home"
+  }
+ ],
+ "lunit.io": [
+  {
+   "name": "Executive Chairman",
+   "title": "Co-founder",
+   "page": "people"
+  },
+  {
+   "name": "Lunit International",
+   "title": "Chief Executive Officer",
+   "page": "people"
+  }
+ ],
+ "merantix-momentum.com": [
+  {
+   "name": "Thomas Wollmann",
+   "title": "CTO",
+   "page": "about"
+  }
+ ],
+ "mongodb.com": [
+  {
+   "name": "Jim Scharf",
+   "title": "Chief Technology Officer",
+   "page": "team"
+  },
+  {
+   "name": "Benjamin Cefalo",
+   "title": "Chief Product Officer",
+   "page": "team"
+  },
+  {
+   "name": "Pablo Stern-Plaza",
+   "title": "Chief Product Officer",
+   "page": "team"
+  },
+  {
+   "name": "May Petry",
+   "title": "Chief Marketing Officer",
+   "page": "team"
+  }
+ ],
+ "multiversecomputing.com": [
+  {
+   "name": "Entanglement Partners. Ex",
+   "title": "President",
+   "page": "home"
+  },
+  {
+   "name": "Entanglement Partners. Ex",
+   "title": "President",
+   "page": "team"
+  },
+  {
+   "name": "Multiverse Computing SAS",
+   "title": "CEO",
+   "page": "team"
+  },
+  {
+   "name": "Entanglement Partners. Ex",
+   "title": "President",
+   "page": "our_team"
+  },
+  {
+   "name": "Multiverse Computing SAS",
+   "title": "CEO",
+   "page": "our_team"
+  }
+ ],
+ "nabla.com": [
+  {
+   "name": "Executive Chairman",
+   "title": "Co-founder",
+   "page": "about_us"
+  },
+  {
+   "name": "Executive Chairman",
+   "title": "Co-founder",
+   "page": "team"
+  }
+ ],
+ "nscale.com": [
+  {
+   "name": "Aker ASA",
+   "title": "CEO",
+   "page": "about"
+  },
+  {
+   "name": "Aker ASA",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "observe.ai": [
+  {
+   "name": "Nexus Venture Partners",
+   "title": "Managing Director",
+   "page": "about_us"
+  }
+ ],
+ "openevidence.com": [
+  {
+   "name": "American Academy",
+   "title": "CEO",
+   "page": "about"
+  },
+  {
+   "name": "Castleman Disease Collaborative Network",
+   "title": "Co-Founder",
+   "page": "about"
+  },
+  {
+   "name": "Hippocrates Advisors",
+   "title": "CEO",
+   "page": "about"
+  }
+ ],
+ "palisaderesearch.org": [
+  {
+   "name": "Jeffrey Ladish",
+   "title": "Executive Director",
+   "page": "home"
+  }
+ ],
+ "photoroom.com": [
+  {
+   "name": "Dan Bacon",
+   "title": "Founder",
+   "page": "home"
+  },
+  {
+   "name": "Sonia Biddle",
+   "title": "Chief Product Officer",
+   "page": "home"
+  }
+ ],
+ "poly-ai.com": [
+  {
+   "name": "Michael Breed",
+   "title": "Chief Marketing Officer",
+   "page": "home"
+  },
+  {
+   "name": "Randy Barnett",
+   "title": "Chief Technology Officer",
+   "page": "home"
+  }
+ ],
+ "primeintellect.ai": [
+  {
+   "name": "Ramp Co",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "profluent.bio": [
+  {
+   "name": "Stanford Professor",
+   "title": "CEO",
+   "page": "team"
+  }
+ ],
+ "qodo.ai": [
+  {
+   "name": "Voi Technology",
+   "title": "Co-Founder",
+   "page": "about"
+  }
+ ],
+ "qure.ai": [
+  {
+   "name": "Prashant Warier",
+   "title": "CEO",
+   "page": "about_us"
+  }
+ ],
+ "rand.org": [
+  {
+   "name": "Dow Jones",
+   "title": "President",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Current Media",
+   "title": "Chief Executive Officer",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Pacific Pension",
+   "title": "President",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Soledad O'Brien Productions",
+   "title": "Chief Executive Officer",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Fidelis Care",
+   "title": "Chief Executive Officer",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Pacific American Fish Company",
+   "title": "Co-founder",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Vulcan Materials Company",
+   "title": "Chief Executive Officer",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Princeton Credit",
+   "title": "Chief Executive Officer",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Value Capture LLC",
+   "title": "Chairman",
+   "page": "about_leadership"
+  }
+ ],
+ "rebellions.ai": [
+  {
+   "name": "Johannes Stahl",
+   "title": "Executive Director",
+   "page": "about"
+  },
+  {
+   "name": "Johannes Stahl",
+   "title": "Executive Director",
+   "page": "home"
+  },
+  {
+   "name": "Johannes Stahl",
+   "title": "Executive Director",
+   "page": "team"
+  },
+  {
+   "name": "Johannes Stahl",
+   "title": "Executive Director",
+   "page": "about_team"
+  }
+ ],
+ "resemble.ai": [
+  {
+   "name": "Tomaz Levak",
+   "title": "CEO",
+   "page": "contact"
+  },
+  {
+   "name": "David Casem",
+   "title": "Co-Founder & CEO",
+   "page": "contact"
+  },
+  {
+   "name": "Jonathan Silber",
+   "title": "Co-founder and Director",
+   "page": "contact"
+  },
+  {
+   "name": "Tomaz Levak",
+   "title": "CEO",
+   "page": "home"
+  },
+  {
+   "name": "David Casem",
+   "title": "Co-Founder & CEO",
+   "page": "home"
+  },
+  {
+   "name": "Jonathan Silber",
+   "title": "Co-founder and Director",
+   "page": "home"
+  }
+ ],
+ "respeecher.com": [
+  {
+   "name": "Oleksandr Serdiuk",
+   "title": "CEO",
+   "page": "about_us"
+  }
+ ],
+ "robinai.com": [
+  {
+   "name": "Richard Robinson.",
+   "title": "Founder",
+   "page": "about_us"
+  }
+ ],
+ "scaleway.com": [
+  {
+   "name": "Mistral AI",
+   "title": "Co-Founder & CEO",
+   "page": "home"
+  }
+ ],
+ "scb10x.com": [
+  {
+   "name": "Compensation Committee",
+   "title": "Chairman",
+   "page": "about"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "about_us"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "home"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "people"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "about_leadership"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "about_team"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "leadership"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "management"
+  },
+  {
+   "name": "Together AI",
+   "title": "Co-Founder & CEO",
+   "page": "our_team"
+  }
+ ],
+ "techmahindra.com": [
+  {
+   "name": "Tech Mahindra",
+   "title": "Managing Director",
+   "page": "leadership"
+  },
+  {
+   "name": "Asia Pacific",
+   "title": "President",
+   "page": "leadership"
+  }
+ ],
+ "transluce.org": [
+  {
+   "name": "Public AI Network",
+   "title": "Co-Founder",
+   "page": "about"
+  },
+  {
+   "name": "Halcyon Futures",
+   "title": "CEO",
+   "page": "about"
+  }
+ ],
+ "turing.com": [
+  {
+   "name": "Google DeepMind",
+   "title": "Chief Scientist",
+   "page": "home"
+  }
+ ],
+ "ut.ee": [
+  {
+   "name": "Petrik Saks",
+   "title": "Executive Director",
+   "page": "contact"
+  }
+ ],
+ "vectorinstitute.ai": [
+  {
+   "name": "Industry Innovation",
+   "title": "President",
+   "page": "team"
+  },
+  {
+   "name": "Applied AI Programs",
+   "title": "Executive Director",
+   "page": "team"
+  }
+ ],
+ "veritone.com": [
+  {
+   "name": "Ryan Steelberg",
+   "title": "CEO",
+   "page": "about"
+  },
+  {
+   "name": "Ryan Steelberg",
+   "title": "CEO",
+   "page": "home"
+  }
+ ],
+ "virtueai.com": [
+  {
+   "name": "Bu Tan",
+   "title": "CEO",
+   "page": "contact"
+  },
+  {
+   "name": "Andrew Chin",
+   "title": "Chief AI Officer",
+   "page": "home"
+  }
+ ],
+ "wandb.com": [
+  {
+   "name": "Mike Maloney",
+   "title": "Co-founder and CDO",
+   "page": "home"
+  }
+ ],
+ "writer.com": [
+  {
+   "name": "Insight Partners",
+   "title": "Managing Director",
+   "page": "about"
+  }
+ ],
+ "wrtn.io": [
+  {
+   "name": "Lee Se-young",
+   "title": "CEO",
+   "page": "people"
+  }
+ ],
+ "zoho.com": [
+  {
+   "name": "Zoho Middle East",
+   "title": "President",
+   "page": "home"
+  }
+ ]
+}

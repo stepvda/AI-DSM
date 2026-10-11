@@ -1,0 +1,166 @@
+10079627+enricoschroeder@users.noreply.github.com|enricoschroeder|NVIDIA/apex
+108759426+vasunvidia@users.noreply.github.com|vasunvidia|NVIDIA/apex
+108822655+arendu@users.noreply.github.com|Adi Renduchintala|NVIDIA/apex
+110073851+nv-joseli@users.noreply.github.com|nv-joseli|NVIDIA/apex
+11532812+Tony-Y@users.noreply.github.com|Tony-Y|NVIDIA/apex
+12886177+justusschock@users.noreply.github.com|Justus Schock|NVIDIA/apex
+1399377+a-y-khan@users.noreply.github.com|Ayla Khan|NVIDIA/apex
+143543872+nWEIdia@users.noreply.github.com|Wei Wang|NVIDIA/apex
+146783525+syedshazli@users.noreply.github.com|Syed Shazli|NVIDIA/apex
+1934379+szmigacz@users.noreply.github.com|Szymon Migacz|NVIDIA/apex
+198982749+Copilot@users.noreply.github.com|Copilot|NVIDIA/apex
+198982749+Copilot@users.noreply.github.com|copilot-swe-agent[bot]|NVIDIA/apex
+20281571+AlongWY@users.noreply.github.com|Feng Yunlong|NVIDIA/apex
+24860335+xwang233@users.noreply.github.com|Wang, Xiao|NVIDIA/apex
+24860335+xwang233@users.noreply.github.com|X Wang|NVIDIA/apex
+2724038+deepakn94@users.noreply.github.com|Deepak Narayanan|NVIDIA/apex
+31858918+Aidyn-A@users.noreply.github.com|Aidyn-A|NVIDIA/apex
+34827865+lly-zero-one@users.noreply.github.com|lly-zero-one|NVIDIA/apex
+35044941+michaelrglass@users.noreply.github.com|Michael Glass|NVIDIA/apex
+35972327+msbaines@users.noreply.github.com|msbaines|NVIDIA/apex
+39144338+WanZzzzzz@users.noreply.github.com|Qiyu Wan|NVIDIA/apex
+39967756+JanuszL@users.noreply.github.com|Janusz Lisiecki|NVIDIA/apex
+42058225+Source-Roc@users.noreply.github.com|SourceRoc|NVIDIA/apex
+43507839+tlogn@users.noreply.github.com|tlogn|NVIDIA/apex
+43824965+yidong72@users.noreply.github.com|Yi Dong|NVIDIA/apex
+4406448+timmoon10@users.noreply.github.com|Tim Moon|NVIDIA/apex
+44225751+BaoHhhhhhan@users.noreply.github.com|hanbao|NVIDIA/apex
+5069709+yuanzhedong@users.noreply.github.com|Yuanzhe Dong|NVIDIA/apex
+54727607+yaoyu-33@users.noreply.github.com|yaoyu-33|NVIDIA/apex
+66853113+pre-commit-ci[bot]@users.noreply.github.com|pre-commit-ci[bot]|NVIDIA/apex
+67203904+JimmyZhang12@users.noreply.github.com|JimmyZhang12|NVIDIA/apex
+67892460+PerkzZheng@users.noreply.github.com|Perkz Zheng|NVIDIA/apex
+80790206+nanz-nv@users.noreply.github.com|Nan Zheng|NVIDIA/apex
+815244047@qq.com|Cathy|NVIDIA/apex
+91456830+ChongyuNVIDIA@users.noreply.github.com|ChongyuNVIDIA|NVIDIA/apex
+92425201+tinglvv@users.noreply.github.com|Ting Lu|NVIDIA/apex
+Bram.Vanroy@UGent.be|Bram Vanroy|NVIDIA/apex
+Deyu.Foo@gmail.com|Deyu Fu|NVIDIA/apex
+Marcin.Chochowski@gmail.com|chochowski|NVIDIA/apex
+RyanDotStark@163.com|rxy1212|NVIDIA/apex
+Tennant_1999@outlook.com|Bingchen Zhao|NVIDIA/apex
+alpha0422@gmail.com|Wil Kong|NVIDIA/apex
+andrew@tullo.ch|Andrew Tulloch|NVIDIA/apex
+ar.nowaczynski@gmail.com|Arkadiusz Nowaczyński|NVIDIA/apex
+aron.m.hoff@gmail.com|Aron Hoffmann|NVIDIA/apex
+aryansudhakar09@gmail.com|Sudhakar Singh|NVIDIA/apex
+asears@users.noreply.github.com|Andrew Sears|NVIDIA/apex
+asit.03in@gmail.com|Asit|NVIDIA/apex
+azazhu@gmail.com|Feiwen|NVIDIA/apex
+bfomitchev@nvidia.com|Boris Fomitchev|NVIDIA/apex
+bonlimezak@gmail.com|bonlime|NVIDIA/apex
+borisfom@users.noreply.github.com|Boris Fomitchev|NVIDIA/apex
+carlc@nvidia.com|Carl Case|NVIDIA/apex
+cbcase@gmail.com|Carl Case|NVIDIA/apex
+cclauss@bluewin.ch|cclauss|NVIDIA/apex
+cclauss@me.com|Christian Clauss|NVIDIA/apex
+chongy@nvidia.com|ChongyuNVIDIA|NVIDIA/apex
+chuanchih@gmail.com|EIFY|NVIDIA/apex
+cliffwoolley@users.noreply.github.com|Cliff Woolley|NVIDIA/apex
+complex451@gmail.com|Eric Harper|NVIDIA/apex
+csarofeen@nvidia.com|Christian Sarofeen|NVIDIA/apex
+cyang.uwa@gmail.com|cyanguwa|NVIDIA/apex
+davidli@nvidia.com|Rundong Li|NVIDIA/apex
+deyuf@nvidia.com|Deyu Fu|NVIDIA/apex
+diggerdu@users.noreply.github.com|Du Xingjian|NVIDIA/apex
+donglixp@gmail.com|Li Dong|NVIDIA/apex
+dremov.me@gmail.com|Aleksandr Dremov|NVIDIA/apex
+dukeleimao@gmail.com|Lei Mao|NVIDIA/apex
+eddiey@nvidia.com|Eddie Yan|NVIDIA/apex
+eddiey@nvidia.com|eqy|NVIDIA/apex
+eddieyan101@gmail.com|eqy|NVIDIA/apex
+ekrimer@nvidia.com|Evgeni Krimer|NVIDIA/apex
+ekrimer@nvidia.com|root|NVIDIA/apex
+ezyang@mit.edu|Edward Z. Yang|NVIDIA/apex
+gdb@openai.com|Greg Brockman|NVIDIA/apex
+george.papandreou@gmail.com|George Papandreou|NVIDIA/apex
+gil.shomron@gmail.com|Gil Shomron|NVIDIA/apex
+github@jan-schlueter.de|Jan Schlüter|NVIDIA/apex
+glenn.jocher@ultralytics.com|Glenn Jocher|NVIDIA/apex
+haak-hu@hotmail.com|Håkon Hukkelås|NVIDIA/apex
+henrymai@users.noreply.github.com|henrymai|NVIDIA/apex
+jasonli9@live.ca|blisc|NVIDIA/apex
+jayrodge@live.com|Jay Rodge|NVIDIA/apex
+jbowles@riskybacon.com|Jeff Bowles|NVIDIA/apex
+jiej@nvidia.com|Jie|NVIDIA/apex
+jiej@nvidia.com|jiej|NVIDIA/apex
+jiej@nvidia.com|jjsjann123|NVIDIA/apex
+joshr@nvidia.com|romerojosh|NVIDIA/apex
+jpool-nv@users.noreply.github.com|jpool-nv|NVIDIA/apex
+kevin.stephano@gmail.com|Kevin Stephano|NVIDIA/apex
+kexiny@nvidia.com|Kexin Yu|NVIDIA/apex
+kexinznzn@gmail.com|Kexin Yu|NVIDIA/apex
+kexinznzn@gmail.com|Kexin Yu|NVIDIA/apex
+koonce@hello.com|brett koonce|NVIDIA/apex
+ksivamani@nvdl-smc-02.nvidia.com|Kirthi Sivamani|NVIDIA/apex
+kumpera@users.noreply.github.com|Rodrigo Kumpera|NVIDIA/apex
+kvareddy@gmail.com|kvareddy|NVIDIA/apex
+mailmannatsingh@gmail.com|Mannat Singh|NVIDIA/apex
+markelsanz14@gmail.com|Markel Sanz Ausin|NVIDIA/apex
+masaki.kozuki.2014@gmail.com|Masaki Kozuki|NVIDIA/apex
+mcarilli@gmail.com|Michael Carilli|NVIDIA/apex
+mcarilli@gmail.com|mcarilli|NVIDIA/apex
+mcarilli@nvidia.com|Michael Carilli|NVIDIA/apex
+minitu77@gmail.com|Jaemin Choi|NVIDIA/apex
+mkolod@gmail.com|Marek Kolodziej|NVIDIA/apex
+mkozuki@nvidia.com|Masaki|NVIDIA/apex
+mkozuki@nvidia.com|Masaki Kozuki|NVIDIA/apex
+myleott@fb.com|Myle Ott|NVIDIA/apex
+ngimel@fb.com|ngimel|NVIDIA/apex
+ngimelshein@nvidia.com|Natalia Gimelshein|NVIDIA/apex
+ngimelshein@nvidia.com|ngimel|NVIDIA/apex
+noreplyspamblackhole@gmail.com|Jerry Ma|NVIDIA/apex
+nouamane98@gmail.com|Nouamane Tazi|NVIDIA/apex
+ntenenz@users.noreply.github.com|Neil Tenenholtz|NVIDIA/apex
+param3456@gmail.com|Cubbee|NVIDIA/apex
+pbialecki@nvidia.com|Piotr Bialecki|NVIDIA/apex
+pbialecki@nvidia.com|pbialecki|NVIDIA/apex
+piotr.bialecki@hotmail.de|ptrblck|NVIDIA/apex
+pooyadavoodi@gmail.com|Pooya Davoodi|NVIDIA/apex
+ptrblck@users.noreply.github.com|ptrblck|NVIDIA/apex
+puririshi98@berkeley.edu|Rishi Puri|NVIDIA/apex
+raulpuric@berkeley.edu|Raul Puri|NVIDIA/apex
+romero.josh@gmail.com|Josh Romero|NVIDIA/apex
+roshan_rao@berkeley.edu|Roshan Rao|NVIDIA/apex
+rui@helixon.com|Rui Wang|NVIDIA/apex
+samuel@mapillary.com|Samuel|NVIDIA/apex
+sandeep.subramanian.1@umontreal.ca|Sandeep Subramanian|NVIDIA/apex
+sandeep.subramanian@gmail.com|Sandeep Subramanian|NVIDIA/apex
+saransh661@gmail.com|Saransh Karira|NVIDIA/apex
+sberyilm@gmail.com|Burc Eryilmaz|NVIDIA/apex
+schetlur@nvidia.com|Sharan Chetlur|NVIDIA/apex
+seryilmaz@computelab-dgx1v-32.nvidia.com|Sukru Eryilmaz|NVIDIA/apex
+sharanyan.chetlur@gmail.com|schetlur|NVIDIA/apex
+shintaro.iwasaki.work@gmail.com|Shintaro Iwasaki|NVIDIA/apex
+shjwudp@gmail.com|Jianbin Chang|NVIDIA/apex
+shoufachen@163.com|Shoufa Chen|NVIDIA/apex
+simplephile@outlook.com|phile|NVIDIA/apex
+slayton58@gmail.com|Simon Layton|NVIDIA/apex
+slym@nvidia.com|Sangkug Lym|NVIDIA/apex
+sshaurya914@gmail.com|Shaurya Singh|NVIDIA/apex
+stas00@users.noreply.github.com|Stas Bekman|NVIDIA/apex
+syeahmed@nvidia.com|Syed Tousif Ahmed|NVIDIA/apex
+syed.ahmed.emails@gmail.com|Syed Tousif Ahmed|NVIDIA/apex
+this@zyc.ai|Zhiyuan Chen|NVIDIA/apex
+timbobel@gmail.com|Tim Zaman|NVIDIA/apex
+timothee.cour2@gmail.com|Timothee Cour|NVIDIA/apex
+tjohnsen@nvidia.com|Thor Johnsen|NVIDIA/apex
+tkurth@nvidia.com|Thorsten Kurth|NVIDIA/apex
+tmoon@nvidia.com|Tim Moon|NVIDIA/apex
+tomasz.grel@gmail.com|Tomasz Grel|NVIDIA/apex
+tunglam.dang@gmail.com|Lam Dang|NVIDIA/apex
+vfdev.5@gmail.com|vfdev|NVIDIA/apex
+vini@fb.com|Vinicius Reis|NVIDIA/apex
+vitalyf@fb.com|Vitaly Fedyunin|NVIDIA/apex
+weiwan@nvidia.com|Wei Wang|NVIDIA/apex
+xeonvs@users.noreply.github.com|Max V. Irgiznov|NVIDIA/apex
+xiny@nvidia.com|Xin Yao|NVIDIA/apex
+yaox12@outlook.com|Xin Yao|NVIDIA/apex
+ybliang8@gmail.com|Yanbo Liang|NVIDIA/apex
+youngeunk@nvidia.com|Youngeun Kwon|NVIDIA/apex
+youngjin.kim@vision.snu.ac.kr|Youngjin Kim|NVIDIA/apex
+youngjun.ko@gmail.com|yjk21|NVIDIA/apex
+yuantailing@gmail.com|Tailing Yuan|NVIDIA/apex
+yuchuangyc@gmail.com|Chuang Yu|NVIDIA/apex
+zonghan2000@gmail.com|Fuzzkatt|NVIDIA/apex
+zonghan2000@gmail.com|Patrick Wang|NVIDIA/apex

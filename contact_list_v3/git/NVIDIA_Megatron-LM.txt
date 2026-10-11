@@ -1,0 +1,725 @@
+100586658+asadbekXodjayev@users.noreply.github.com|Asadbek Xodjayev|NVIDIA/Megatron-LM
+101727556+awsankur@users.noreply.github.com|Ankur Srivastava|NVIDIA/Megatron-LM
+103958965+xrennvidia@users.noreply.github.com|Xiaowei Ren|NVIDIA/Megatron-LM
+104260105+going-song@users.noreply.github.com|going-song|NVIDIA/Megatron-LM
+104912634+CodersAcademy006@users.noreply.github.com|Srijan Upadhyay|NVIDIA/Megatron-LM
+105485498+eternally-z@users.noreply.github.com|eternally-z|NVIDIA/Megatron-LM
+106647990+HaochenYuan@users.noreply.github.com|HaochenYuan|NVIDIA/Megatron-LM
+108285604+Moozy23232@users.noreply.github.com|Moozy|NVIDIA/Megatron-LM
+108759426+vasunvidia@users.noreply.github.com|vasunvidia|NVIDIA/Megatron-LM
+109391026+maanug-nv@users.noreply.github.com|Maanu Grover|NVIDIA/Megatron-LM
+109391026+maanug-nv@users.noreply.github.com|maanug-nv|NVIDIA/Megatron-LM
+109567717+yuweih205@users.noreply.github.com|hyw|NVIDIA/Megatron-LM
+111910568+shanmugamr1992@users.noreply.github.com|Shanmugam Ramasamy|NVIDIA/Megatron-LM
+113010327+Achyuthan-S@users.noreply.github.com|achyuthan.s|NVIDIA/Megatron-LM
+113810510+DaizeDong@users.noreply.github.com|Daize Dong|NVIDIA/Megatron-LM
+11775318+balasaajay@users.noreply.github.com|Ajay|NVIDIA/Megatron-LM
+11775318+balasaajay@users.noreply.github.com|balasaajay|NVIDIA/Megatron-LM
+119144814+adityaghai07@users.noreply.github.com|Aditya Ghai|NVIDIA/Megatron-LM
+125536928+DAISY-gh@users.noreply.github.com|DAISY-gh|NVIDIA/Megatron-LM
+130375321+yhgalaxy@users.noreply.github.com|yhgalaxy|NVIDIA/Megatron-LM
+133159885+jiemingz@users.noreply.github.com|Jimmy Zhang|NVIDIA/Megatron-LM
+13524387014@163.com|Butterfingrz|NVIDIA/Megatron-LM
+136083454+Shreyas-S-809@users.noreply.github.com|Shreyas S|NVIDIA/Megatron-LM
+136645615+sidsingh-nvidia@users.noreply.github.com|Siddharth Singh|NVIDIA/Megatron-LM
+140483453+lvdunlin@users.noreply.github.com|ldl|NVIDIA/Megatron-LM
+140554423+guyueh1@users.noreply.github.com|Guyue Huang|NVIDIA/Megatron-LM
+141424951+c1lovez1@users.noreply.github.com|c1lovez1|NVIDIA/Megatron-LM
+1416101719@qq.com|iTao|NVIDIA/Megatron-LM
+144376261+yashaswikarnati@users.noreply.github.com|Yashaswi Karnati|NVIDIA/Megatron-LM
+145328849+denys-fridman@users.noreply.github.com|denys-fridman|NVIDIA/Megatron-LM
+146086744+edenfunf@users.noreply.github.com|許元豪|NVIDIA/Megatron-LM
+1471127927@qq.com|iiap|NVIDIA/Megatron-LM
+149754374+Devil1716@users.noreply.github.com|Devil1716|NVIDIA/Megatron-LM
+151525321+Deepak-J0shi@users.noreply.github.com|Deepak Joshi|NVIDIA/Megatron-LM
+1520787127@qq.com|ZeldaHuang|NVIDIA/Megatron-LM
+152798700+jeffnvidia@users.noreply.github.com|jeffnvidia|NVIDIA/Megatron-LM
+155158+jaredcasper@users.noreply.github.com|Jared Casper|NVIDIA/Megatron-LM
+158665726+Wohox@users.noreply.github.com|Pingtian Li|NVIDIA/Megatron-LM
+160076886+gdengk@users.noreply.github.com|Gao Deng|NVIDIA/Megatron-LM
+160256912+DhineshPonnarasan@users.noreply.github.com|Dhinesh Ponnarasan|NVIDIA/Megatron-LM
+160587990+hexinw-nvidia@users.noreply.github.com|Hexin Wang|NVIDIA/Megatron-LM
+163500791+QiZhangNV@users.noreply.github.com|QiZhangNV|NVIDIA/Megatron-LM
+166481866+factnn@users.noreply.github.com|Zang Peiyu|NVIDIA/Megatron-LM
+16716991+ko3n1g@users.noreply.github.com|ko3n1g|NVIDIA/Megatron-LM
+1804647152@qq.com|xiaoyao0115|NVIDIA/Megatron-LM
+19699370+jon-barker@users.noreply.github.com|Jon Barker|NVIDIA/Megatron-LM
+20063100+dalgarak@users.noreply.github.com|Jong-hun Shin|NVIDIA/Megatron-LM
+22713281+bobboli@users.noreply.github.com|Bo Li|NVIDIA/Megatron-LM
+23258141+kaimo455@users.noreply.github.com|Kevin|NVIDIA/Megatron-LM
+257642323+thecaptain789@users.noreply.github.com|thecaptain789|NVIDIA/Megatron-LM
+2724038+deepakn94@users.noreply.github.com|Deepak Narayanan|NVIDIA/Megatron-LM
+28916987+kevalmorabia97@users.noreply.github.com|Keval Morabia|NVIDIA/Megatron-LM
+294810125@qq.com|HelloWorldBeginner|NVIDIA/Megatron-LM
+297562586+nemo-autobot-origin[bot]@users.noreply.github.com|nemo-autobot-origin[bot]|NVIDIA/Megatron-LM
+30710061+JF-D@users.noreply.github.com|Jiangfei Duan|NVIDIA/Megatron-LM
+3116935098@qq.com|Castronaut|NVIDIA/Megatron-LM
+31741533+layalir@users.noreply.github.com|Layali R|NVIDIA/Megatron-LM
+31936134+kinjalpatel27@users.noreply.github.com|kinjalpatel27|NVIDIA/Megatron-LM
+33532941+duncanriach@users.noreply.github.com|Duncan Riach|NVIDIA/Megatron-LM
+3364870135@qq.com|ma-jh|NVIDIA/Megatron-LM
+33940270+YangFei1990@users.noreply.github.com|Fei|NVIDIA/Megatron-LM
+33940270+YangFei1990@users.noreply.github.com|Fei Wu|NVIDIA/Megatron-LM
+34819528+tdene@users.noreply.github.com|Teodor-Dumitru Ene|NVIDIA/Megatron-LM
+36626249+chelseajohn@users.noreply.github.com|Chelsea John|NVIDIA/Megatron-LM
+371570000@qq.com|kisseternity|NVIDIA/Megatron-LM
+37850217+dimapihtar@users.noreply.github.com|Dmytro Pykhtar|NVIDIA/Megatron-LM
+37872457+muyihao@users.noreply.github.com|muyihao|NVIDIA/Megatron-LM
+38387286+parthmannan@users.noreply.github.com|Parth Mannan|NVIDIA/Megatron-LM
+39144338+WanZzzzzz@users.noreply.github.com|Qiyu Wan|NVIDIA/Megatron-LM
+39203804+yueshen2016@users.noreply.github.com|yueshen2016|NVIDIA/Megatron-LM
+393780933@qq.com|Yang|NVIDIA/Megatron-LM
+39549453+Baibaifan@users.noreply.github.com|Baibaifan|NVIDIA/Megatron-LM
+40343530+wanyingw@users.noreply.github.com|Wanying Wang|NVIDIA/Megatron-LM
+40660742+ghadiaravi13@users.noreply.github.com|Ravi Ghadia|NVIDIA/Megatron-LM
+4110995+IanBoyanZhang@users.noreply.github.com|Ian Zhang|NVIDIA/Megatron-LM
+41898282+claude[bot]@users.noreply.github.com|claude[bot]|NVIDIA/Megatron-LM
+41898282+claude[bot]@users.noreply.github.com|svcnvidia-nemo-ci|NVIDIA/Megatron-LM
+42691305+zhongbozhu@users.noreply.github.com|Zhongbo Zhu|NVIDIA/Megatron-LM
+43132975+htesd@users.noreply.github.com|yulin li|NVIDIA/Megatron-LM
+43240942+mmarcinkiewicz@users.noreply.github.com|Michał Marcinkiewicz|NVIDIA/Megatron-LM
+435878393@qq.com|zhangshengdong29|NVIDIA/Megatron-LM
+4406448+timmoon10@users.noreply.github.com|Tim Moon|NVIDIA/Megatron-LM
+44509866+cspades@users.noreply.github.com|Cory Ye|NVIDIA/Megatron-LM
+44627253+xuantengh@users.noreply.github.com|Xuanteng Huang|NVIDIA/Megatron-LM
+44701395+returnL@users.noreply.github.com|Lintch|NVIDIA/Megatron-LM
+44895820+cms42@users.noreply.github.com|cms42|NVIDIA/Megatron-LM
+45385219+Connor-XY@users.noreply.github.com|Yan Xu|NVIDIA/Megatron-LM
+45817262+litianjian@users.noreply.github.com|litianjian|NVIDIA/Megatron-LM
+4665475+warpuv@users.noreply.github.com|Yury Parfenov|NVIDIA/Megatron-LM
+46672778+marksverdhei@users.noreply.github.com|Markus / Mark|NVIDIA/Megatron-LM
+46690260+Marks101@users.noreply.github.com|Marks101|NVIDIA/Megatron-LM
+46989091+devrimcavusoglu@users.noreply.github.com|Devrim|NVIDIA/Megatron-LM
+47577437+athitten@users.noreply.github.com|Abhishree Thittenamane|NVIDIA/Megatron-LM
+48655324+amanyagami@users.noreply.github.com|Aman Singh|NVIDIA/Megatron-LM
+48796550+gerayking@users.noreply.github.com|geray|NVIDIA/Megatron-LM
+49278241+ezioliao@users.noreply.github.com|melon|NVIDIA/Megatron-LM
+49656670+DanialTaheri@users.noreply.github.com|Danial Mohseni Taheri|NVIDIA/Megatron-LM
+498703+venmugil@users.noreply.github.com|Venmugil Elango|NVIDIA/Megatron-LM
+505749828@qq.com|Shijie|NVIDIA/Megatron-LM
+51357798+rui23@users.noreply.github.com|Rui WANG|NVIDIA/Megatron-LM
+51477259+zkyue@users.noreply.github.com|zky|NVIDIA/Megatron-LM
+51505092+liuyun7345@users.noreply.github.com|liuyun7345|NVIDIA/Megatron-LM
+5185878+ChenhanYu@users.noreply.github.com|Chenhan D. Yu|NVIDIA/Megatron-LM
+54727607+yaoyu-33@users.noreply.github.com|Yu Yao|NVIDIA/Megatron-LM
+56124251+conver334@users.noreply.github.com|Simiao Zhang|NVIDIA/Megatron-LM
+57336260+rajeshkppt@users.noreply.github.com|Rajesh Koilpillai|NVIDIA/Megatron-LM
+5780122+shyoshyo@users.noreply.github.com|Kaixiang Lei|NVIDIA/Megatron-LM
+58548582+xiaoyao0115@users.noreply.github.com|Tailai Ma|NVIDIA/Megatron-LM
+59426357+adistomar@users.noreply.github.com|Aditya Tomar|NVIDIA/Megatron-LM
+60082699+adityasingh2400@users.noreply.github.com|Aditya Singh|NVIDIA/Megatron-LM
+60565539+Arcana-2236@users.noreply.github.com|Zhengyang Wang|NVIDIA/Megatron-LM
+61059403+Niccolo-Ajroldi@users.noreply.github.com|Niccolò Ajroldi|NVIDIA/Megatron-LM
+61760910+Alvorecer721@users.noreply.github.com|Yixuan Xu|NVIDIA/Megatron-LM
+66017932+1195343015@users.noreply.github.com|Jiayi Yan|NVIDIA/Megatron-LM
+67385896+harryzhou2000@users.noreply.github.com|Harry Zhou|NVIDIA/Megatron-LM
+690912414@qq.com|xiaoxi-wangfj|NVIDIA/Megatron-LM
+690912414@qq.com|xiaoxi.wangfj|NVIDIA/Megatron-LM
+69890511+cluster2600@users.noreply.github.com|Maxime Grenu|NVIDIA/Megatron-LM
+71128095+JavaZeroo@users.noreply.github.com|JavaZero|NVIDIA/Megatron-LM
+73060648+faradawn@users.noreply.github.com|Faradawn Yang|NVIDIA/Megatron-LM
+73254672+wdykas@users.noreply.github.com|wdykas|NVIDIA/Megatron-LM
+74066353+tgkyrie@users.noreply.github.com|tgkyrie|NVIDIA/Megatron-LM
+784819644@qq.com|Fan Kun|NVIDIA/Megatron-LM
+79835960+xuwchen@users.noreply.github.com|xuwchen|NVIDIA/Megatron-LM
+80790206+nanz-nv@users.noreply.github.com|Nan Zheng|NVIDIA/Megatron-LM
+81304757+Rohithmatham12@users.noreply.github.com|Rohith Matam|NVIDIA/Megatron-LM
+82812668+DOGEUNNKIM@users.noreply.github.com|Dogeun Kim|NVIDIA/Megatron-LM
+838474413@qq.com|rkteddy|NVIDIA/Megatron-LM
+83907395+Bias92@users.noreply.github.com|노란토끼|NVIDIA/Megatron-LM
+85179052+lmcafee-nvidia@users.noreply.github.com|Lawrence McAfee|NVIDIA/Megatron-LM
+85314306+aschilling-nv@users.noreply.github.com|Andrew Schilling|NVIDIA/Megatron-LM
+85512758+littlemex@users.noreply.github.com|littlemex|NVIDIA/Megatron-LM
+85801611+kwangjunahn@users.noreply.github.com|Kwangjun Ahn|NVIDIA/Megatron-LM
+86480512+huvunvidia@users.noreply.github.com|Huy Vu|NVIDIA/Megatron-LM
+86812880+zhaoyinglia@users.noreply.github.com|zhaoyingli|NVIDIA/Megatron-LM
+87940629+paul-gibbons@users.noreply.github.com|Paul Gibbons|NVIDIA/Megatron-LM
+88831350+Mattral@users.noreply.github.com|Min Htet Myet|NVIDIA/Megatron-LM
+90239362+Orange-Lv@users.noreply.github.com|Orange-Lv|NVIDIA/Megatron-LM
+908660116@qq.com|DesmonDay|NVIDIA/Megatron-LM
+908660116@qq.com|Siming Dai|NVIDIA/Megatron-LM
+93323717+dndnda@users.noreply.github.com|Ming|NVIDIA/Megatron-LM
+93700456+yuchenwang3@users.noreply.github.com|Yuchen Wang|NVIDIA/Megatron-LM
+9426164+thomasdhc@users.noreply.github.com|Dong Hyuk Chang|NVIDIA/Megatron-LM
+94586211+kunlunl@users.noreply.github.com|Kunlun Li|NVIDIA/Megatron-LM
+95666491+mlzoo@users.noreply.github.com|Ming Liu|NVIDIA/Megatron-LM
+96756894+chengcuiping@users.noreply.github.com|chengcuiping|NVIDIA/Megatron-LM
+975761915@qq.com|Li Jinliang|NVIDIA/Megatron-LM
+975761915@qq.com|jinliangl|NVIDIA/Megatron-LM
+97642706+ssam18@users.noreply.github.com|SamareshSingh|NVIDIA/Megatron-LM
+98097942+jeyaletheia@users.noreply.github.com|jeyaletheia|NVIDIA/Megatron-LM
+98553168+Prachi-kushwaha@users.noreply.github.com|Prachi Kushwaha|NVIDIA/Megatron-LM
+ArEsKay3@users.noreply.github.com|Robert Kirby|NVIDIA/Megatron-LM
+Deyu.Foo@gmail.com|Deyu Fu|NVIDIA/Megatron-LM
+aanoosheh@nvidia.com|Asha Anoosheh|NVIDIA/Megatron-LM
+aasthaj@nvidia.com|Aastha Jhunjhunwala|NVIDIA/Megatron-LM
+abalasa@nvidia.com|Ajay|NVIDIA/Megatron-LM
+abalasa@nvidia.com|Ajay Balasa|NVIDIA/Megatron-LM
+abasant@nvidia.com|Aarti Basant|NVIDIA/Megatron-LM
+abhandare@nvidia.com|Aishwarya Bhandare|NVIDIA/Megatron-LM
+achyuthan.sivasankar@gmail.com|Achyuthan Sivasankar|NVIDIA/Megatron-LM
+adithya.r@gmail.com|Adi Renduchintala|NVIDIA/Megatron-LM
+adityatomar2604@gmail.com|adistomar|NVIDIA/Megatron-LM
+aeker1@binghamton.edu|Ali Arda Eker|NVIDIA/Megatron-LM
+afarjallah@nvidia.com|Asma Farjallah|NVIDIA/Megatron-LM
+agvskanda@gmail.com|Vignesh Skanda|NVIDIA/Megatron-LM
+akamehra@nvidia.com|Akash Mehra|NVIDIA/Megatron-LM
+akazawa-toshinobu+000@outlook.jp|littlemex|NVIDIA/Megatron-LM
+akhattar@nvidia.com|Abhinav Khattar|NVIDIA/Megatron-LM
+akiswani@nvidia.com|Ahmad Kiswani|NVIDIA/Megatron-LM
+aklife97@gmail.com|Abhinav Khattar|NVIDIA/Megatron-LM
+akoumparouli@nvidia.com|Alexandros Koumparoulis|NVIDIA/Megatron-LM
+akshat230405@gmail.com|Akshat8510|NVIDIA/Megatron-LM
+alancucki@nvidia.com|Adrian Lancucki|NVIDIA/Megatron-LM
+alexqdh@foxmail.com|alexqdh|NVIDIA/Megatron-LM
+alexqdh@foxmail.com|alexqin|NVIDIA/Megatron-LM
+amalasanjayd@nvidia.com|Amala Sanjay Deshmukh|NVIDIA/Megatron-LM
+ameyasunilm@nvidia.com|Ameya Sunil Mahabaleshwarkar|NVIDIA/Megatron-LM
+anjoshi@draco-oci-login-01.cm.cluster|Ankur Joshi|NVIDIA/Megatron-LM
+ankurv@nvidia.com|ankurv-nvidia|NVIDIA/Megatron-LM
+anlthms@users.noreply.github.com|Anil Thomas|NVIDIA/Megatron-LM
+anmol20102005@gmail.com|Anmol202005|NVIDIA/Megatron-LM
+anmolg@joc-sc-ws-008.nvidia.com|Anmol Gupta|NVIDIA/Megatron-LM
+anmolg@nvidia.com|ANMOL GUPTA|NVIDIA/Megatron-LM
+anmolg@nvidia.com|Anmol Gupta|NVIDIA/Megatron-LM
+ansubramania@nvidia.com|Ananth Subramaniam|NVIDIA/Megatron-LM
+antai12232931@outlook.com|Tai An|NVIDIA/Megatron-LM
+anthomas@nvidia.com|Anil Thomas|NVIDIA/Megatron-LM
+aot@nvidia.com|Ao Tang|NVIDIA/Megatron-LM
+aoyulong@outlook.com|Yulong Ao|NVIDIA/Megatron-LM
+aroshanghias@nvidia.com|Ali Roshan Ghias|NVIDIA/Megatron-LM
+ashors@nvidia.com|Anna Shors|NVIDIA/Megatron-LM
+asolergibert@nvidia.com|Antoni-Joan Solergibert|NVIDIA/Megatron-LM
+asolergibert@nvidia.com|asolergi-nv|NVIDIA/Megatron-LM
+astrachang@tencent.com|changweiming|NVIDIA/Megatron-LM
+ataghibakhsh@nvidia.com|Ali Taghibakhshi|NVIDIA/Megatron-LM
+atripathy@nvidia.com|Alok Tripathy|NVIDIA/Megatron-LM
+avorontsov@nvidia.com|Anton Vorontsov|NVIDIA/Megatron-LM
+bayan@nvidia.com|Yan Bai|NVIDIA/Megatron-LM
+bbuddharaju@nvidia.com|Balaram Buddharaju|NVIDIA/Megatron-LM
+bfomitchev@nvidia.com|Boris Fomitchev|NVIDIA/Megatron-LM
+bjoern.buschkaemper@gmail.com|Björn Buschkämper|NVIDIA/Megatron-LM
+bnorick@nvidia.com|Brandon Norick|NVIDIA/Megatron-LM
+bobchen@nvidia.com|Bobby Chen|NVIDIA/Megatron-LM
+boxiangw@nvidia.com|Boxiang Wang|NVIDIA/Megatron-LM
+boxin.wbx@gmail.com|Boxin Wang|NVIDIA/Megatron-LM
+boxinw@nvidia.com|Boxin Wang|NVIDIA/Megatron-LM
+carlosmiguel.gomes@live.com.pt|Carlos Gomes|NVIDIA/Megatron-LM
+carlosmiguel.gomes@live.com.pt|CarlosGomes98|NVIDIA/Megatron-LM
+carsonye@connect.hku.hk|Jiacheng Ye|NVIDIA/Megatron-LM
+cepiross@gmail.com|Jinhang Choi|NVIDIA/Megatron-LM
+cgomes@nvidia.com|Carlos Gomes|NVIDIA/Megatron-LM
+cgomes@nvidia.com|CarlosGomes98|NVIDIA/Megatron-LM
+chase@chaseblock.com|Chase Block|NVIDIA/Megatron-LM
+chawkins@nvidia.com|Cole Hawkins|NVIDIA/Megatron-LM
+chcui@nvidia.com|Chen Cui|NVIDIA/Megatron-LM
+chenhany@nvidia.com|Chenhan Yu|NVIDIA/Megatron-LM
+chenjiel@nvidia.com|Chenjie Luo|NVIDIA/Megatron-LM
+chtruong@nvidia.com|Charlie Truong|NVIDIA/Megatron-LM
+chzhu@nvidia.com|Chen Zhu|NVIDIA/Megatron-LM
+cmeurillon@nvidia.com|Cyril Meurillon|NVIDIA/Megatron-LM
+connect.singha@gmail.com|Suryaansh Prithvijit Singh|NVIDIA/Megatron-LM
+creeper_lkf@qq.com|LinearKF|NVIDIA/Megatron-LM
+csathe@nvidia.com|Chaitra Sathe|NVIDIA/Megatron-LM
+csathe@nvidia.com|nvcsathe|NVIDIA/Megatron-LM
+cye@nvidia.com|Cory Ye|NVIDIA/Megatron-LM
+daiyaan172@gmail.com|daiyaanarfeen|NVIDIA/Megatron-LM
+dastokes@nvidia.com|Daniel Stokes|NVIDIA/Megatron-LM
+dasu@selene-login-01.nvidia.com|Dan Su|NVIDIA/Megatron-LM
+david@weekly.org|David E. Weekly|NVIDIA/Megatron-LM
+deepakn94@gmail.com|Deepak Narayanan|NVIDIA/Megatron-LM
+deepujain@gmail.com|dejain|NVIDIA/Megatron-LM
+deif79@gmail.com|Nako Sung|NVIDIA/Megatron-LM
+denliu@denliu-work.nvidia.com|Dennis Liu|NVIDIA/Megatron-LM
+denliu@nvidia.com|Dennis Liu|NVIDIA/Megatron-LM
+denliu@nvidia.com|Dennis(Zhenhuan) Liu|NVIDIA/Megatron-LM
+deshr@nvidia.com|Desh Raj|NVIDIA/Megatron-LM
+devnkong@gmail.com|Kezhi Kong|NVIDIA/Megatron-LM
+deyuf@nvidia.com|Deyu Fu|NVIDIA/Megatron-LM
+dg.akhilesh@gmail.com|Akhilesh Gotmare|NVIDIA/Megatron-LM
+dingqingy@nvidia.com|Dingqing Yang|NVIDIA/Megatron-LM
+dnarayanan@nvidia.com|Deepak Narayanan|NVIDIA/Megatron-LM
+donghyukc@nvidia.com|Dong Hyuk Chang|NVIDIA/Megatron-LM
+dongreanay@gmail.com|ANAY DONGRE|NVIDIA/Megatron-LM
+dpihtar@gmail.com|dimapihtar|NVIDIA/Megatron-LM
+dpontoriero@nvidia.com|Diego Pontoriero|NVIDIA/Megatron-LM
+dpykhtar@nvidia.com|Dmytro Pykhtar|NVIDIA/Megatron-LM
+dpykhtar@nvidia.com|dimapihtar|NVIDIA/Megatron-LM
+drakezhang@tencent.com|drakezhang|NVIDIA/Megatron-LM
+dsachan@nvidia.com|Devendra Singh Sachan|NVIDIA/Megatron-LM
+dstosic@nvidia.com|Dusan Stosic|NVIDIA/Megatron-LM
+duncan@nvidia.com|Duncan Riach|NVIDIA/Megatron-LM
+e.tsykunov@gmail.com|Evgeny Tsykunov|NVIDIA/Megatron-LM
+ebakhturina@nvidia.com|Evelina|NVIDIA/Megatron-LM
+ebakhturina@nvidia.com|Evelina Bakhturina|NVIDIA/Megatron-LM
+eddiey@nvidia.com|Eddie Yan|NVIDIA/Megatron-LM
+eddiey@nvidia.com|eqy|NVIDIA/Megatron-LM
+eharper@nvidia.com|Eric Harper|NVIDIA/Megatron-LM
+eharper@nvidia.com|eharper|NVIDIA/Megatron-LM
+eric.tramel@gmail.com|Eric W. Tramel|NVIDIA/Megatron-LM
+erinh@nvidia.com|Erin Ho|NVIDIA/Megatron-LM
+famingpeng@jmu.edu.cn|pengfaming|NVIDIA/Megatron-LM
+feiw@nvidia.com|YangFei1990|NVIDIA/Megatron-LM
+frsun@nvidia.com|frsun-nvda|NVIDIA/Megatron-LM
+functionhx@gmail.com|Yuchen Fan|NVIDIA/Megatron-LM
+gdeng@nvidia.com|Gao Deng|NVIDIA/Megatron-LM
+geshen@nvidia.com|Gerald Shen|NVIDIA/Megatron-LM
+gh@brunovolpato.com|Bruno Volpato|NVIDIA/Megatron-LM
+ghdbsl98@gmail.com|HoYoun (Julio)|NVIDIA/Megatron-LM
+github-actions[bot]@users.noreply.github.com|GitHub Actions|NVIDIA/Megatron-LM
+github-actions[bot]@users.noreply.github.com|github-actions[bot]|NVIDIA/Megatron-LM
+github@snowchord.com|Haoran Zhang|NVIDIA/Megatron-LM
+gkollu@nvidia.com|Gautham Kollu|NVIDIA/Megatron-LM
+gkollu@nvidia.com|gautham-kollu|NVIDIA/Megatron-LM
+guangshu@alibaba-inc.com|光叔|NVIDIA/Megatron-LM
+guihongl@nvidia.com|Guihong Li|NVIDIA/Megatron-LM
+guihongl@nvidia.com|guihong-nv|NVIDIA/Megatron-LM
+guoqizhou123123@qq.com|wineandchord|NVIDIA/Megatron-LM
+gusdnd852@naver.com|hyunwoongko|NVIDIA/Megatron-LM
+guyueh@nvidia.com|Guyue Huang|NVIDIA/Megatron-LM
+haocheny@nvidia.com|Haochen Yuan|NVIDIA/Megatron-LM
+haocheny@nvidia.com|HaochenYuan|NVIDIA/Megatron-LM
+haoranz@nvidia.com|Haoran Zhang|NVIDIA/Megatron-LM
+haowan@nvidia.com|Hao Wang|NVIDIA/Megatron-LM
+haowan@nvidia.com|Hao Wang (OV Infra)|NVIDIA/Megatron-LM
+helen.ngo14@gmail.com|Helen Ngo|NVIDIA/Megatron-LM
+helenn@nvidia.com|Helen Ngo|NVIDIA/Megatron-LM
+helenn@nvidia.com|helen ngo|NVIDIA/Megatron-LM
+helenn@nvidia.com|mathemakitten|NVIDIA/Megatron-LM
+hello@hgf.sh|Hristo Filaretov|NVIDIA/Megatron-LM
+hersh.godse@gmail.com|Hersh Godse|NVIDIA/Megatron-LM
+heungsub@subl.ee|Heungsub Lee|NVIDIA/Megatron-LM
+hexinw@nvidia.com|Hexin Wang|NVIDIA/Megatron-LM
+hhanyu@nvidia.com|Harry Zhou|NVIDIA/Megatron-LM
+hollowman@opensuse.org|ℍ𝕠𝕝𝕝𝕠𝕨 𝕄𝕒𝕟|NVIDIA/Megatron-LM
+hongbinl@luna-0481.selene.nvidia.com|Hongbin Liu|NVIDIA/Megatron-LM
+hongbinl@nvidia.com|Hongbin Liu|NVIDIA/Megatron-LM
+hongbinl@nvidia.com|hongbinl|NVIDIA/Megatron-LM
+hongxiaob@nvidia.com|Hongxiao Bai|NVIDIA/Megatron-LM
+hongxiaob@nvidia.com|hx|NVIDIA/Megatron-LM
+htsantaclara@163.com|Zhang Haitao|NVIDIA/Megatron-LM
+huangjiaqi@xiaohongshu.com|Geo|NVIDIA/Megatron-LM
+huthvincent@gmail.com|Rui Zhu|NVIDIA/Megatron-LM
+huvu@login-eos02.eos.clusters.nvidia.com|Huy Vu2|NVIDIA/Megatron-LM
+huvu@nvidia.com|Huy Vu|NVIDIA/Megatron-LM
+huvu@nvidia.com|huvu|NVIDIA/Megatron-LM
+hwijeen@gmail.com|hwijeen|NVIDIA/Megatron-LM
+iuyo5678@gmail.com|Zhang GH|NVIDIA/Megatron-LM
+izhongyuchen@gmail.com|vycezhong|NVIDIA/Megatron-LM
+izikg@nvidia.com|Izik Golan|NVIDIA/Megatron-LM
+jaeminc@nvidia.com|Jaemin Choi|NVIDIA/Megatron-LM
+jalbericiola@nvidia.com|Jorge Albericio|NVIDIA/Megatron-LM
+jalbericiola@nvidia.com|Jorge Latorre|NVIDIA/Megatron-LM
+jamesreed@fb.com|James Reed|NVIDIA/Megatron-LM
+jan@bernloehrs.de|Jan Bernlöhr|NVIDIA/Megatron-LM
+janpabloe@nvidia.com|janEbert|NVIDIA/Megatron-LM
+janpublicebert@posteo.net|janEbert|NVIDIA/Megatron-LM
+jasonwan@nvidia.com|Jason Wang|NVIDIA/Megatron-LM
+jasonwan@nvidia.com|Jason Wang (Engrg-Hardware 1)|NVIDIA/Megatron-LM
+jasonwan@nvidia.com|jasonwan|NVIDIA/Megatron-LM
+jaywan@nvidia.com|Shijie|NVIDIA/Megatron-LM
+jbaczek@nvidia.com|Jan Baczek|NVIDIA/Megatron-LM
+jbarker@draco-oci-dc-01.cm.cluster|Jon Barker|NVIDIA/Megatron-LM
+jbarker@draco-oci-dc-3.cm.cluster|Jon Barker|NVIDIA/Megatron-LM
+jbarker@nvidia.com|Jon Barker|NVIDIA/Megatron-LM
+jbarker@selene-login-01.nvidia.com|Jon Barker|NVIDIA/Megatron-LM
+jbieniusiewi@nvidia.com|Jacek Bieniusiewicz|NVIDIA/Megatron-LM
+jc4686@columbia.edu|Jenny Chen|NVIDIA/Megatron-LM
+jcasper@nvidia.com|Jared Casper|NVIDIA/Megatron-LM
+jennifchen@nvidia.com|Jennifer Chen|NVIDIA/Megatron-LM
+jennifchen@nvidia.com|Jenny Chen|NVIDIA/Megatron-LM
+jerome.ku@gmail.com|jeromeku|NVIDIA/Megatron-LM
+jianbinc@nvidia.com|Jack Chang|NVIDIA/Megatron-LM
+jianbinc@nvidia.com|Jianbin Chang|NVIDIA/Megatron-LM
+jianbingd@nvidia.com|Jianbing|NVIDIA/Megatron-LM
+jiangfeid@nvidia.com|Jiangfei Duan|NVIDIA/Megatron-LM
+jiangshuonb@gmail.com|Leo Jiang|NVIDIA/Megatron-LM
+jiaxianyan@gmail.com|seaofocean|NVIDIA/Megatron-LM
+jiemingz@nvidia.com|Jieming Zhang|NVIDIA/Megatron-LM
+jiemingz@nvidia.com|Jimmy Zhang|NVIDIA/Megatron-LM
+jiemingz@nvidia.com|Jimmy Zhang (Engrg-Hardware 1)|NVIDIA/Megatron-LM
+jiemingz@nvidia.com|jiemingz|NVIDIA/Megatron-LM
+jiemingz@oci-hsg-cs-001-vscode-02.cm.cluster|Jieming Zhang|NVIDIA/Megatron-LM
+jingqiny@nvidia.com|Jingqin Yang|NVIDIA/Megatron-LM
+jingqiny@nvidia.com|jingqiny-99|NVIDIA/Megatron-LM
+jingyuew@nvidia.com|Jingyue Wu|NVIDIA/Megatron-LM
+jingyuew@nvidia.com|jingyuew|NVIDIA/Megatron-LM
+jinliangl@nvidia.com|Li Jinliang|NVIDIA/Megatron-LM
+jinliangl@nvidia.com|jinliangl|NVIDIA/Megatron-LM
+jinn.kim@sk.com|Jay|NVIDIA/Megatron-LM
+jkamalu@nvidia.com|John Kamalu|NVIDIA/Megatron-LM
+jkamalu@users.noreply.github.com|John Kamalu|NVIDIA/Megatron-LM
+jlasek@nvidia.com|Jan Lasek|NVIDIA/Megatron-LM
+jmahou@nvidia.com|jeffnvidia|NVIDIA/Megatron-LM
+joapolarbear@gmail.com|Hanpeng|NVIDIA/Megatron-LM
+johanna.reiml@deepl.com|Johanna Reiml|NVIDIA/Megatron-LM
+johanna@reiml.dev|Johanna Reiml|NVIDIA/Megatron-LM
+joosungy@nvidia.com|Joosung Yoon|NVIDIA/Megatron-LM
+jstjohn@nvidia.com|John St John|NVIDIA/Megatron-LM
+jstjohn@nvidia.com|John St. John|NVIDIA/Megatron-LM
+jstjohn@users.noreply.github.com|John St. John|NVIDIA/Megatron-LM
+jszulc@nvidia.com|Jakub Szulc|NVIDIA/Megatron-LM
+juntaow@nvidia.com|Juntao Wang|NVIDIA/Megatron-LM
+jwilber@nvidia.com|Jared Wilber|NVIDIA/Megatron-LM
+jxin@nvidia.com|Jie Xin|NVIDIA/Megatron-LM
+kaiyue.zhou@z.ai|zky|NVIDIA/Megatron-LM
+kajalj@nvidia.com|Kajal Jain|NVIDIA/Megatron-LM
+kajalj@nvidia.com|kajalj22|NVIDIA/Megatron-LM
+kanz@nvidia.com|Kan|NVIDIA/Megatron-LM
+kanz@nvidia.com|Kan Zhu|NVIDIA/Megatron-LM
+kanz@nvidia.com|kanz-nv|NVIDIA/Megatron-LM
+kdg6245@snu.ac.kr|kdg6245|NVIDIA/Megatron-LM
+kevin.j.shih@gmail.com|kevjshih|NVIDIA/Megatron-LM
+kezhik@cw-dfw-cs-001-login-02.cm.cluster|Kezhi Kong|NVIDIA/Megatron-LM
+kezhik@nvidia.com|Kezhi Kong|NVIDIA/Megatron-LM
+kiswani.ahmad@gmail.com|Ahmad Kiswani|NVIDIA/Megatron-LM
+kjafarisadeg@nvidia.com|Kamran Jafari|NVIDIA/Megatron-LM
+kmorabia@nvidia.com|Keval Morabia|NVIDIA/Megatron-LM
+ksanthanam@nvidia.com|Keshav Santhanam|NVIDIA/Megatron-LM
+kshih@nvidia.com|kevjshih|NVIDIA/Megatron-LM
+ksivamani@nvidia.com|Kirthi Shankar Sivamani|NVIDIA/Megatron-LM
+kunlunl@nvidia.com|Kunlun Li|NVIDIA/Megatron-LM
+kunlunl@nvidia.com|kunlunl|NVIDIA/Megatron-LM
+kvtoraman@gmail.com|Kamil Toraman|NVIDIA/Megatron-LM
+kwangjuna@nvidia.com|Kwangjun Ahn|NVIDIA/Megatron-LM
+kwyss@nvidia.com|Keith Wyss|NVIDIA/Megatron-LM
+kwyss@nvidia.com|kwyss-nvidia|NVIDIA/Megatron-LM
+kyamasaki@nvidia.com|Kazuhiro Yamasaki|NVIDIA/Megatron-LM
+ladyrick@qq.com|ladyrick|NVIDIA/Megatron-LM
+laurad@nvidia.com|Laura Dang|NVIDIA/Megatron-LM
+lauradang.2000@gmail.com|Laura Dang|NVIDIA/Megatron-LM
+lbkzman@gmail.com|rj42|NVIDIA/Megatron-LM
+leejianwoo@gmail.com|nathon|NVIDIA/Megatron-LM
+leejianwoo@gmail.com|nathon-lee|NVIDIA/Megatron-LM
+lena.jurkschat@tu-dresden.de|s6690609|NVIDIA/Megatron-LM
+lhb8125@users.noreply.github.com|Hongbin Liu|NVIDIA/Megatron-LM
+liangxuesen@gmail.com|liangxs|NVIDIA/Megatron-LM
+lichenlu_8618@163.com|lichenlu|NVIDIA/Megatron-LM
+liding@nvidia.com|Li Ding|NVIDIA/Megatron-LM
+lifuz@nvidia.com|Lifu Zhang|NVIDIA/Megatron-LM
+linhaibin.eric@gmail.com|Haibin Lin|NVIDIA/Megatron-LM
+lit@nvidia.com|Li Tao|NVIDIA/Megatron-LM
+lit@nvidia.com|lit|NVIDIA/Megatron-LM
+littlemex@users.noreply.github.com|littlemex|NVIDIA/Megatron-LM
+lityangweiguang@163.com|Jack|NVIDIA/Megatron-LM
+liutongt1998@gmail.com|Tong Liu|NVIDIA/Megatron-LM
+liuzhenhai93@outlook.com|liuzhenhai93|NVIDIA/Megatron-LM
+lmcafee@nvidia.com|Lawrence McAfee|NVIDIA/Megatron-LM
+lrashid@.nvidia.com|Layali Rashid|NVIDIA/Megatron-LM
+lrashid@nvidia.com|Layali Rashid|NVIDIA/Megatron-LM
+maanug@nvidia.com|Maanu Grover|NVIDIA/Megatron-LM
+mahonghao1@huawei.com|m00611744|NVIDIA/Megatron-LM
+malayn@malayn-mlt.client.nvidia.com|Malay Nagda|NVIDIA/Megatron-LM
+mare5x.dev@gmail.com|Marko Hostnik|NVIDIA/Megatron-LM
+martin.courtois@protonmail.com|Martin Courtois|NVIDIA/Megatron-LM
+matthieul@nvidia.com|Matthieu|NVIDIA/Megatron-LM
+matthieul@nvidia.com|Matthieu Le|NVIDIA/Megatron-LM
+mausin@nvidia.com|Markel Ausin|NVIDIA/Megatron-LM
+mblaz@nvidia.com|Mikolaj Blaz|NVIDIA/Megatron-LM
+mblaz@nvidia.com|Mikołaj Błaż|NVIDIA/Megatron-LM
+mchochowski@nvidia.com|mchochowski|NVIDIA/Megatron-LM
+mchrzanowski@nvidia.com|Mike Chrzanowski|NVIDIA/Megatron-LM
+mcore-bot@nvidia.com|Mcore Bot|NVIDIA/Megatron-LM
+mfrank@nvidia.com|Matt Frank|NVIDIA/Megatron-LM
+mfutrega@nvidia.com|Michal Futrega|NVIDIA/Megatron-LM
+mike.chrzanowski0@gmail.com|Mike Chrzanowski|NVIDIA/Megatron-LM
+minitu77@gmail.com|Jaemin Choi|NVIDIA/Megatron-LM
+mkhona@nvidia.com|Mikail Khona|NVIDIA/Megatron-LM
+mkhona@nvidia.com|Mikail Khona (NVIDIA)|NVIDIA/Megatron-LM
+mkhona@nvidia.com|mkhona|NVIDIA/Megatron-LM
+mkliegl@nvidia.com|Markus Kliegl|NVIDIA/Megatron-LM
+mkozuki@nvidia.com|Masaki Kozuki|NVIDIA/Megatron-LM
+mmiranda@nvidia.com|Meg Miranda|NVIDIA/Megatron-LM
+mmiranda@nvidia.com|meg miranda|NVIDIA/Megatron-LM
+mmiranda@nvidia.com|megnvidia|NVIDIA/Megatron-LM
+morgane.riviere@mistral.ai|Morgane Riviere|NVIDIA/Megatron-LM
+mostofa.patwary@gmail.com|Mostofa Patwary|NVIDIA/Megatron-LM
+mostofa.patwary@gmail.com|mpatwary|NVIDIA/Megatron-LM
+mpatwary@nvidia.com|Mostofa Patwary|NVIDIA/Megatron-LM
+mpatwary@nvidia.com|mpatwary|NVIDIA/Megatron-LM
+mshoeybi@nvidia.com|Mohammad|NVIDIA/Megatron-LM
+mshoeybi@nvidia.com|Mohammad Shoeybi|NVIDIA/Megatron-LM
+mshoeybi@nvidia.com|mohammad|NVIDIA/Megatron-LM
+mshoeybi@nvidia.com|mshoeybi|NVIDIA/Megatron-LM
+mvirts@gmail.com|mvirts|NVIDIA/Megatron-LM
+mwojcikiewic@nvidia.com|Michael Wojcikiewicz|NVIDIA/Megatron-LM
+mytomlong@gmail.com|Tom Long|NVIDIA/Megatron-LM
+neos960518@gmail.com|Yeonwoo Sung|NVIDIA/Megatron-LM
+ni-ys13@tsinghua.org.cn|Yunsheng Ni|NVIDIA/Megatron-LM
+nick@reflection.ai|Nick Schank|NVIDIA/Megatron-LM
+nicolas.schank@gmail.com|Nick Schank|NVIDIA/Megatron-LM
+nkant@nvidia.com|Neel Kant|NVIDIA/Megatron-LM
+nknight@nvidia.com|Nick Knight|NVIDIA/Megatron-LM
+ntuck@nvidia.com|Nathan Tuck|NVIDIA/Megatron-LM
+nvegesna@nvidia.com|nvegesna-netizen|NVIDIA/Megatron-LM
+okoenig@nvidia.com|Oliver Koenig|NVIDIA/Megatron-LM
+okoenig@nvidia.com|okoenig|NVIDIA/Megatron-LM
+okoenig@nvidia.com|oliver könig|NVIDIA/Megatron-LM
+oleg.sudakov@outlook.com|OlegSudakov|NVIDIA/Megatron-LM
+orybakov@nvidia.com|Oleg Rybakov|NVIDIA/Megatron-LM
+pagaray@nvidia.com|Pablo Garay|NVIDIA/Megatron-LM
+pagaray@nvidia.com|Pablo Garay Fernandez|NVIDIA/Megatron-LM
+palenq@gmail.com|Pablo Garay|NVIDIA/Megatron-LM
+pallabb@nvidia.com|Pallab Bhattacharya|NVIDIA/Megatron-LM
+papakipos@nvidia.com|Matt Papakipos|NVIDIA/Megatron-LM
+paul.wambergue@mistral.ai|Paul Wambergue|NVIDIA/Megatron-LM
+pavelgejn@yandex.ru|Pavel Gein|NVIDIA/Megatron-LM
+pengduhit@gmail.com|pengdurice|NVIDIA/Megatron-LM
+pengx@nvidia.com|Peng Xu|NVIDIA/Megatron-LM
+pengx@nvidia.com|peng xu|NVIDIA/Megatron-LM
+pewpewplay315@gmail.com|Bias92|NVIDIA/Megatron-LM
+pfischer@nvidia.com|Philipp Fischer|NVIDIA/Megatron-LM
+pgibbons@nvidia.com|Paul Gibbons|NVIDIA/Megatron-LM
+pgpetrak@gmail.com|Philip Petrakian|NVIDIA/Megatron-LM
+phil@pcmonk.me|Philip Monk|NVIDIA/Megatron-LM
+phuc.lkh@gmail.com|Phúc Lê Khắc|NVIDIA/Megatron-LM
+phya.ktaebum@gmail.com|Taebum Kim|NVIDIA/Megatron-LM
+pikaminski@nvidia.com|Piotr Kaminski|NVIDIA/Megatron-LM
+pingtianl@nvidia.com|Pingtian Li|NVIDIA/Megatron-LM
+pingtianl@nvidia.com|pingtianl|NVIDIA/Megatron-LM
+pmannan@nvidia.com|Parth Mannan|NVIDIA/Megatron-LM
+pmonk@nvidia.com|Philip Monk|NVIDIA/Megatron-LM
+ppetrakian@nvidia.com|Philip Petrakian|NVIDIA/Megatron-LM
+prajwal1210@gmail.com|Prajwal Singhania|NVIDIA/Megatron-LM
+progyan.das@iitgn.ac.in|Progyan|NVIDIA/Megatron-LM
+project_19378_bot_6bc0dd06d9ddf1ee823ee4774cec8f02@noreply.gitlab-master.nvidia.com|PROJECT_ACCESS_TOKEN_MCORE|NVIDIA/Megatron-LM
+project_19378_bot_ee988e5d79936105a54787b656eaf743@noreply.gitlab-master.nvidia.com|PROJECT_ACCESS_TOKEN_MCORE|NVIDIA/Megatron-LM
+psinghania@nvidia.com|Prajwal Singhania|NVIDIA/Megatron-LM
+pstjohn@nvidia.com|Peter St. John|NVIDIA/Megatron-LM
+pthombre@nvidia.com|Pranav Thombre|NVIDIA/Megatron-LM
+q865809639@gmail.com|laixin|NVIDIA/Megatron-LM
+qiyuw@nvidia.com|Qiyu Wan|NVIDIA/Megatron-LM
+qizhang@nvidia.com|qizhang|NVIDIA/Megatron-LM
+r.desh26@gmail.com|Desh Raj|NVIDIA/Megatron-LM
+rachitg@nvidia.com|Rachit Garg|NVIDIA/Megatron-LM
+rajpututkarsh530@gmail.com|Utkarsh|NVIDIA/Megatron-LM
+ralphmao95@gmail.com|Huizi Mao|NVIDIA/Megatron-LM
+ramichen@tencent.com|ramichen|NVIDIA/Megatron-LM
+randonlang@gmail.com|Dun Liang|NVIDIA/Megatron-LM
+raulp@nvidia.com|Raul Puri|NVIDIA/Megatron-LM
+raulpuric@berkeley.edu|Raul Puri|NVIDIA/Megatron-LM
+raywang@nvidia.com|Ray Wang (HW-Comp DevTech-CN05)|NVIDIA/Megatron-LM
+rchild@nvidia.com|Rewon Child|NVIDIA/Megatron-LM
+rghadia@nvidia.com|Ravi Ghadia|NVIDIA/Megatron-LM
+rhewett@nvidia.com|Russell Hewett|NVIDIA/Megatron-LM
+ripatel@nvidia.com|Ritesh Patel|NVIDIA/Megatron-LM
+rislam@nvidia.com|Riyad Islam|NVIDIA/Megatron-LM
+ritesh88@gmail.com|Ritesh Patel|NVIDIA/Megatron-LM
+rkandu@nvidia.com|Rahul Kandu|NVIDIA/Megatron-LM
+rkarimimahab@nvidia.com|Rabeeh Karimi Mahabadi|NVIDIA/Megatron-LM
+rkarimimahab@nvidia.com|rkarimimahab|NVIDIA/Megatron-LM
+rkirby@nvidia.com|Robert Kirby|NVIDIA/Megatron-LM
+robinz@nvidia.com|Robin Zhang|NVIDIA/Megatron-LM
+robinz@nvidia.com|buptzyb|NVIDIA/Megatron-LM
+roclark@nvidia.com|Robert Clark|NVIDIA/Megatron-LM
+root@batch-p4d-cr3-027.cm.cluster|root|NVIDIA/Megatron-LM
+root@batch-p4d-cr3-029.cm.cluster|root|NVIDIA/Megatron-LM
+root@dgx0042.nsv.rno1.nvmetal.net|root|NVIDIA/Megatron-LM
+root@dgx0092.nsv.rno1.nvmetal.net|root|NVIDIA/Megatron-LM
+root@eos0122.eos.clusters.nvidia.com|root|NVIDIA/Megatron-LM
+root@eos0132.eos.clusters.nvidia.com|root|NVIDIA/Megatron-LM
+root@eos0266.eos.clusters.nvidia.com|root|NVIDIA/Megatron-LM
+root@luna-0006.selene.nvidia.com|root|NVIDIA/Megatron-LM
+root@luna-0194.selene.nvidia.com|root|NVIDIA/Megatron-LM
+root@luna-0198.selene.nvidia.com|root|NVIDIA/Megatron-LM
+root@nvl72065-T18.cm.cluster|root|NVIDIA/Megatron-LM
+root@nvl72076-T17.cm.cluster|root|NVIDIA/Megatron-LM
+root@nvl72098-T17.cm.cluster|root|NVIDIA/Megatron-LM
+root@nvl72152-T18.cm.cluster|root|NVIDIA/Megatron-LM
+root@nvl72160-T13.cm.cluster|root|NVIDIA/Megatron-LM
+root@nvl72163-T05.cm.cluster|root|NVIDIA/Megatron-LM
+rprenger@nvidia.com|Ryan Prenger|NVIDIA/Megatron-LM
+rprenger@nvidia.com|rprenger|NVIDIA/Megatron-LM
+rtabet@nvidia.com|Rostan Tabet|NVIDIA/Megatron-LM
+rui.zhu.rz399@yale.edu|Rui Zhu|NVIDIA/Megatron-LM
+rwaleffe@nvidia.com|Roger Waleffe|NVIDIA/Megatron-LM
+ryanprenger@baidu.com|Ryan Prenger|NVIDIA/Megatron-LM
+ryumin93@gmail.com|Minho Ryu|NVIDIA/Megatron-LM
+rywolf@nvidia.com|Ryan Wolf|NVIDIA/Megatron-LM
+saakshigupta2002@gmail.com|Saakshi Gupta|NVIDIA/Megatron-LM
+saharon@nvidia.com|Shay Aharon|NVIDIA/Megatron-LM
+sajad.n@gmail.com|Sajad Norouzi|NVIDIA/Megatron-LM
+sakgoy2001@gmail.com|Saksham Goyal|NVIDIA/Megatron-LM
+sakshamkapoor2911@gmail.com|SakshamKapoor2911|NVIDIA/Megatron-LM
+salmanmkc@GitHub.com|Salman Chishti|NVIDIA/Megatron-LM
+sandeep.subramanian.1@umontreal.ca|MaximumEntropy|NVIDIA/Megatron-LM
+sandeepsub@nvidia.com|Sandeep Subramanian|NVIDIA/Megatron-LM
+sanshang@nvidia.com|Sanshan Gao|NVIDIA/Megatron-LM
+santosh.bhavani@live.com|Santosh Bhavani|NVIDIA/Megatron-LM
+sasatheesh@nvidia.com|Sanjeev Satheesh|NVIDIA/Megatron-LM
+satpal.code@gmail.com|Satpal Singh Rathore|NVIDIA/Megatron-LM
+sbak@nvidia.com|Seonmyeong Bak|NVIDIA/Megatron-LM
+sbhavani@nvidia.com|Santosh Bhavani|NVIDIA/Megatron-LM
+schakravorty846@gmail.com|Shivanjan Chakravorty|NVIDIA/Megatron-LM
+selvaraja@computelab-frontend-1.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@computelab-frontend-3.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@computelab-frontend-4-ub22.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@login-eos01.eos.clusters.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@login-eos02.eos.clusters.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@login-lyris02.lyris.clusters.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+selvaraja@selene-login-01.nvidia.com|Selvaraj Anandaraj|NVIDIA/Megatron-LM
+shanmugamr1992@gmail.com|Shanmugam Ramasamy|NVIDIA/Megatron-LM
+shanmugamr1992@gmail.com|shanmugamr1992|NVIDIA/Megatron-LM
+shanmugamr@login-eos01.eos.clusters.nvidia.com|Shanmugam Ramasamy|NVIDIA/Megatron-LM
+shanmugamr@nvidia.com|Shanmugam Ramasamy|NVIDIA/Megatron-LM
+shanmugamr@nvidia.com|shanmugamr|NVIDIA/Megatron-LM
+shanmugamr@nvidia.com|shanmugamr1992|NVIDIA/Megatron-LM
+shanmugamr@shanmugamr-mlt.client.nvidia.com|Shanmugam Ramasamy|NVIDIA/Megatron-LM
+shaozhengjiang@gmail.com|Zhengjiang|NVIDIA/Megatron-LM
+sharatht@nvidia.com|Sharath Turuvekere Sreenivas|NVIDIA/Megatron-LM
+shauryasofficial27@gmail.com|ShauryaaSharma|NVIDIA/Megatron-LM
+sheliang@nvidia.com|Sheldon Liang|NVIDIA/Megatron-LM
+shengf@nvidia.com|Sheng Fu|NVIDIA/Megatron-LM
+shibuyanorailgun@foxmail.com|NR Wu|NVIDIA/Megatron-LM
+shifangx@nvidia.com|Shifang Xu|NVIDIA/Megatron-LM
+shifangx@nvidia.com|shifangx|NVIDIA/Megatron-LM
+shiqingf@nvidia.com|Shiqing Fan|NVIDIA/Megatron-LM
+shivanjanc@nvidia.com|Shivanjan Chakravorty|NVIDIA/Megatron-LM
+shjwudp@gmail.com|Jianbin Chang|NVIDIA/Megatron-LM
+shjwudp@gmail.com|jianbinc|NVIDIA/Megatron-LM
+shreyasm@nvidia.com|Shreyas Misra|NVIDIA/Megatron-LM
+shunjiad@nvidia.com|Shunjia Ding|NVIDIA/Megatron-LM
+shunkangz@nvidia.com|Shunkang|NVIDIA/Megatron-LM
+shunkangz@nvidia.com|Shunkang Zhang|NVIDIA/Megatron-LM
+shurkat@nvidia.com|Skand Hurkat|NVIDIA/Megatron-LM
+shurkat@nvidia.com|shurkat-nvidia|NVIDIA/Megatron-LM
+shw20010329@163.com|append-only|NVIDIA/Megatron-LM
+sidsingh@nvidia.com|Siddharth Singh|NVIDIA/Megatron-LM
+sighingnow@gmail.com|Tao He|NVIDIA/Megatron-LM
+skandarkar@nvidia.com|Sayali Kandarkar|NVIDIA/Megatron-LM
+skierat@nvidia.com|Slawek Kierat|NVIDIA/Megatron-LM
+skierat@nvidia.com|Slawomir Kierat|NVIDIA/Megatron-LM
+skyw@nvidia.com|Hao Wu|NVIDIA/Megatron-LM
+skyw@users.noreply.github.com|Hao Wu|NVIDIA/Megatron-LM
+slym@nvidia.com|Sangkug Lym|NVIDIA/Megatron-LM
+slym@nvidia.com|slym|NVIDIA/Megatron-LM
+smigacz@nvidia.com|Szymon Migacz|NVIDIA/Megatron-LM
+smkirthishankar@gmail.com|Kirthi Shankar Sivamani|NVIDIA/Megatron-LM
+snarenthiran@nvidia.com|Sean Narenthiran|NVIDIA/Megatron-LM
+spalsamudram@nvidia.com|Shriya Balaji Palsamudram|NVIDIA/Megatron-LM
+spalsamudram@nvidia.com|Shriya Palsamudram|NVIDIA/Megatron-LM
+spasumarthi@nvidia.com|Satish Pasumarthi|NVIDIA/Megatron-LM
+sraman@nvidia.com|Siddhartha Raman Sundara Raman|NVIDIA/Megatron-LM
+sraman@nvidia.com|sraman-rgb|NVIDIA/Megatron-LM
+srogawski@nvidia.com|Sebastian Rogawski|NVIDIA/Megatron-LM
+sshaurya914@gmail.com|Shaurya Singh|NVIDIA/Megatron-LM
+stas00@users.noreply.github.com|Stas Bekman|NVIDIA/Megatron-LM
+stas@stason.org|Stas Bekman|NVIDIA/Megatron-LM
+ststeinke@nvidia.com|Steven Steinke|NVIDIA/Megatron-LM
+sudhakars@nvidia.com|Sudhakar Singh|NVIDIA/Megatron-LM
+suith27@gmail.com|Shanhao|NVIDIA/Megatron-LM
+suntcrick@gmail.com|Ting SUN|NVIDIA/Megatron-LM
+suntcrick@gmail.com|Ting Sun|NVIDIA/Megatron-LM
+svc-nemo-ci@nvidia.com|svcnvidia-nemo-ci|NVIDIA/Megatron-LM
+svc-nvskills-signing@nvidia.com|nvskills-svc-account|NVIDIA/Megatron-LM
+svcnemo-autobot@nvidia.com|svcnemo-autobot|NVIDIA/Megatron-LM
+svcnvidia-nemo-ci@noreply.github.com|svcnvidia-nemo-ci|NVIDIA/Megatron-LM
+svcnvidia-nemo-ci@nvidia.com|svcnvidia-nemo-ci|NVIDIA/Megatron-LM
+svcnvidia-nemo-ci@users.noreply.github.com|svcnvidia-nemo-ci|NVIDIA/Megatron-LM
+swetymarton123@gmail.com|Martonveghcode|NVIDIA/Megatron-LM
+syurick@nvidia.com|Sarah Yurick|NVIDIA/Megatron-LM
+tailaim@ferries-work.nvidia.com|Tailai Ma|NVIDIA/Megatron-LM
+tailaim@nvidia.com|tailaim|NVIDIA/Megatron-LM
+talora@nvidia.com|Talor Abramovich|NVIDIA/Megatron-LM
+tap91624@gmail.com|Xiaochuan Ye|NVIDIA/Megatron-LM
+tene@nvidia.com|Teo Ene|NVIDIA/Megatron-LM
+teodord.ene@gmail.com|Teodor-Dumitru Ene|NVIDIA/Megatron-LM
+terryk@nvidia.com|Terry Kong|NVIDIA/Megatron-LM
+tmoon@nvidia.com|Tim Moon|NVIDIA/Megatron-LM
+tolong@nvidia.com|Tom Long|NVIDIA/Megatron-LM
+tolong@nvidia.com|ilml|NVIDIA/Megatron-LM
+tomzhanglf@gmail.com|Lifu Zhang|NVIDIA/Megatron-LM
+tongliu@nvidia.com|Tong Liu|NVIDIA/Megatron-LM
+tongliu@nvidia.com|Tong Liu (Engrg-Hardware 1)|NVIDIA/Megatron-LM
+tongliu@nvidia.com|tongliu|NVIDIA/Megatron-LM
+tpoon@nvidia.com|Tyler Poon|NVIDIA/Megatron-LM
+tridpq@gmail.com|Tri Dao|NVIDIA/Megatron-LM
+trintamaki@nvidia.com|Tuomas Rintamaki|NVIDIA/Megatron-LM
+tshiri@nvidia.com|Tal Shiri|NVIDIA/Megatron-LM
+vcui@nvidia.com|Victor Cui|NVIDIA/Megatron-LM
+velango@nvidia.com|Venmugil Elango|NVIDIA/Megatron-LM
+virao@nvidia.com|Vinay Rao|NVIDIA/Megatron-LM
+vitalyk@nvidia.com|Vitaly Kurin|NVIDIA/Megatron-LM
+vkorthikanti@nvidia.com|Vijay Anand Korthikanti|NVIDIA/Megatron-LM
+vkorthikanti@nvidia.com|Vijay Korthikanti|NVIDIA/Megatron-LM
+vmarch@nvidia.com|Verdi March|NVIDIA/Megatron-LM
+vrengasamy@nvidia.com|Vasudevan Rengasamy|NVIDIA/Megatron-LM
+vuhoangminh97@gmail.com|Minh Vu|NVIDIA/Megatron-LM
+wan_nan@foxmail.com|Haixin Nan|NVIDIA/Megatron-LM
+wangxicoding@gmail.com|WangXi|NVIDIA/Megatron-LM
+wanyingw@nvidia.com|Wanying Wang|NVIDIA/Megatron-LM
+wanyingw@nvidia.com|wanyingw|NVIDIA/Megatron-LM
+wdykas@draco-oci-login.cm.cluster|William Dykas|NVIDIA/Megatron-LM
+wdykas@nvidia.com|Peter|NVIDIA/Megatron-LM
+wdykas@nvidia.com|Peter Dykas|NVIDIA/Megatron-LM
+wdykas@nvidia.com|William Dykas|NVIDIA/Megatron-LM
+wdykas@nvidia.com|wdykas|NVIDIA/Megatron-LM
+wdykas@oci-hsg-cs-001-vscode-03.cm.cluster|William Dykas|NVIDIA/Megatron-LM
+wdykas@selene-login-01.nvidia.com|William Dykas|NVIDIA/Megatron-LM
+weijiac@nvidia.com|weijiac0619|NVIDIA/Megatron-LM
+weimingc@nvidia.com|Wei-Ming Chen|NVIDIA/Megatron-LM
+wg247@cornell.edu|GarlGuo|NVIDIA/Megatron-LM
+williamto2048@gmail.com|william|NVIDIA/Megatron-LM
+winklemad@outlook.com|Madan kumar|NVIDIA/Megatron-LM
+winklemad@outlook.com|winklemad|NVIDIA/Megatron-LM
+wkong@nvidia.com|Wil Kong|NVIDIA/Megatron-LM
+wucong25@huawei.com|wucong25|NVIDIA/Megatron-LM
+wujingyue@gmail.com|Jingyue Wu|NVIDIA/Megatron-LM
+wyatuestc@gmail.com|Yang Wang|NVIDIA/Megatron-LM
+xiaodaz@nvidia.com|Xiaoda Zhang|NVIDIA/Megatron-LM
+xiny@nvidia.com|Xin Yao|NVIDIA/Megatron-LM
+xren@nvidia.com|Xiaowei Ren|NVIDIA/Megatron-LM
+xren@nvidia.com|xren|NVIDIA/Megatron-LM
+xuantengh@nvidia.com|Xuanteng Huang|NVIDIA/Megatron-LM
+xueh@nvidia.com|Xue Huang|NVIDIA/Megatron-LM
+xueh@nvidia.com|Xue(Cathy) Huang|NVIDIA/Megatron-LM
+xuesongyey@gmail.com|Xuesong Ye|NVIDIA/Megatron-LM
+xuwenc@nvidia.com|Xuwen Chen|NVIDIA/Megatron-LM
+xuwenc@nvidia.com|xuwchen|NVIDIA/Megatron-LM
+xuwenc@nvidia.com|xuwenc|NVIDIA/Megatron-LM
+yangbofun@163.com|Bo Yang|NVIDIA/Megatron-LM
+yangfan.bai@shopee.com|yangfan.bai|NVIDIA/Megatron-LM
+yangjingyi0730@163.com|sophiayyya|NVIDIA/Megatron-LM
+yanivdorgalron@gmail.com|Yaniv Galron|NVIDIA/Megatron-LM
+yaoyu.094@gmail.com|Yu Yao|NVIDIA/Megatron-LM
+yaoyu.094@gmail.com|yaoyu-33|NVIDIA/Megatron-LM
+yeyu@nvidia.com|Ye Yu|NVIDIA/Megatron-LM
+yeyu@nvidia.com|yeyu-nvidia|NVIDIA/Megatron-LM
+yezhengmaolove@gmail.com|Zhengmao Ye|NVIDIA/Megatron-LM
+yezhengmaolove@gmail.com|yezhengmao|NVIDIA/Megatron-LM
+ygalron@nvidia.com|Yaniv Galron|NVIDIA/Megatron-LM
+yhgalaxy@outlook.com|yhgalaxy|NVIDIA/Megatron-LM
+yifu.wu@gmail.com|Yi-Fu Wu|NVIDIA/Megatron-LM
+yihuih@nvidia.com|Ethan He|NVIDIA/Megatron-LM
+ykarnati@nvidia.com|Yashaswi Karnati|NVIDIA/Megatron-LM
+ykarnati@nvidia.com|ykarnati|NVIDIA/Megatron-LM
+yobibyte@users.noreply.github.com|Vitaly Kurin|NVIDIA/Megatron-LM
+yobibyte@users.noreply.github.com|yobi byte|NVIDIA/Megatron-LM
+yongqiang.seagull@gmail.com|Yongqiang Wang|NVIDIA/Megatron-LM
+youngeunk@nvidia.com|Youngeun Kwon|NVIDIA/Megatron-LM
+yueshen@nvidia.com|James Shen|NVIDIA/Megatron-LM
+yunhsuanc@nvidia.com|Kate Cheng|NVIDIA/Megatron-LM
+yunshengn@gmail.com|Yunsheng Ni|NVIDIA/Megatron-LM
+yunshengn@nvidia.com|Yunsheng Ni|NVIDIA/Megatron-LM
+yuweih205@gmail.com|HuangYuwei|NVIDIA/Megatron-LM
+yuya@nvidia.com|Yu Yao|NVIDIA/Megatron-LM
+yuzhongw@nvidia.com|Yuzhong Wang|NVIDIA/Megatron-LM
+yxu1@nvidia.com|Yan Xu|NVIDIA/Megatron-LM
+zheltonozhskiy@gmail.com|Evgenii Zheltonozhskii|NVIDIA/Megatron-LM
+zhiyul@NVIDIA.com|Zhiyu Li|NVIDIA/Megatron-LM
+zhiyul@nvidia.com|Zhiyu Li|NVIDIA/Megatron-LM
+zhongboz@nvidia.com|Zhongbo Zhu|NVIDIA/Megatron-LM
+zhujiancong23@mails.ucas.ac.cn|Jiancong Zhu|NVIDIA/Megatron-LM
+zhuoliny@draco-aws2-login-01.cm.cluster|Zhuolin Yang|NVIDIA/Megatron-LM
+zhuoliny@nvidia.com|Zhuolin Yang|NVIDIA/Megatron-LM
+zhuoyaow@nvidia.com|Zhuoyao Wang|NVIDIA/Megatron-LM
+zihanl@nvidia.com|Zihan Liu|NVIDIA/Megatron-LM
+zihanl@nvidia.com|zihanl|NVIDIA/Megatron-LM
+zijiey@nvidia.com|Zijie Yan|NVIDIA/Megatron-LM
+zsanghani@nvidia.com|Zephan Sanghani|NVIDIA/Megatron-LM
+zshao@draco-oci-login-01.cm.cluster|Zhengjiang Shao|NVIDIA/Megatron-LM
+zshao@nvidia.com|Zhengjiang Shao|NVIDIA/Megatron-LM
+zshao@nvidia.com|zshao|NVIDIA/Megatron-LM
+zupenwang@gmail.com|Wang Zupeng|NVIDIA/Megatron-LM
+|Philip Petrakian|NVIDIA/Megatron-LM

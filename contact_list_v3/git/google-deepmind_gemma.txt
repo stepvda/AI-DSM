@@ -1,0 +1,49 @@
+198982749+Copilot@users.noreply.github.com|copilot-swe-agent[bot]|google-deepmind/gemma
+62840625+tarunsinghofficial@users.noreply.github.com|Tarun Singh|google-deepmind/gemma
+admin@ihuxu.com|Xiaoxu Hu|google-deepmind/gemma
+agalashov@google.com|Alexandre Galashov|google-deepmind/gemma
+alexisjacq@google.com|Alexis Jacq|google-deepmind/gemma
+alimuldal@google.com|Alistair Muldal|google-deepmind/gemma
+andstein@google.com|Andreas Steiner|google-deepmind/gemma
+biaojiaxing@google.com|Biao Zhang|google-deepmind/gemma
+ccrepy@google.com|Clément CREPY|google-deepmind/gemma
+dadashi@google.com|Robert Dadashi|google-deepmind/gemma
+drmh@google.com|Martin Huschenbett|google-deepmind/gemma
+epot@google.com|Conchylicultor|google-deepmind/gemma
+epot@google.com|Etienne Pot|google-deepmind/gemma
+eziopuhan825@gmail.com|XBastille|google-deepmind/gemma
+fraromano@google.com|Francesco Romano|google-deepmind/gemma
+gmenghani@google.com|Gaurav Menghani|google-deepmind/gemma
+guimax@google.com|Maxime Guigon|google-deepmind/gemma
+haija@google.com|Sami Abu-el-haija|google-deepmind/gemma
+hanajoo@google.com|Hana Joo|google-deepmind/gemma
+hirokifuruta@google.com|Hiroki Furuta|google-deepmind/gemma
+imayank@google.com|Mayank Chaturvedi|google-deepmind/gemma
+jakeharmon@google.com|Jake Harmon|google-deepmind/gemma
+jburnim@google.com|Jacob Burnim|google-deepmind/gemma
+jim@encord.com|Jim Broadbent|google-deepmind/gemma
+jrabary@users.noreply.github.com|Jaonary Rabarisoa|google-deepmind/gemma
+jrru@google.com|Jasper Uijlings|google-deepmind/gemma
+jsnoek@google.com|Jasper Snoek|google-deepmind/gemma
+kkenealy@google.com|Kathleen Kenealy|google-deepmind/gemma
+klausg@google.com|Klaus Greff|google-deepmind/gemma
+ldixon@google.com|Lucas Dixon|google-deepmind/gemma
+maleksandrov@google.com|Matej Aleksandrov|google-deepmind/gemma
+mblondel@google.com|Mathieu Blondel|google-deepmind/gemma
+mconserva@google.com|Michelangelo Conserva|google-deepmind/gemma
+michellecasbon@google.com|Michelle Casbon|google-deepmind/gemma
+mriviere@google.com|Morgane Rivière|google-deepmind/gemma
+nikhilmehta@google.com|Nikhil Mehta|google-deepmind/gemma
+no-reply@google.com|Gemma Team|google-deepmind/gemma
+no-reply@google.com|The gemma Authors|google-deepmind/gemma
+osanseviero@gmail.com|Omar Sanseviero|google-deepmind/gemma
+oscarliswei@google.com|Oscar Li|google-deepmind/gemma
+sarasmoot@google.com|Sara Smoot|google-deepmind/gemma
+saugenst@google.com|Sean Augenstein|google-deepmind/gemma
+shreyapa@google.com|Shreya Pathak|google-deepmind/gemma
+smoalla@google.com|Skander Moalla|google-deepmind/gemma
+somnathbrc@google.com|Somnath Basu Roy Chowdhury|google-deepmind/gemma
+tylerwang@google.com|Tyler Wang|google-deepmind/gemma
+vanderplas@google.com|Jake VanderPlas|google-deepmind/gemma
+vhs180903@gmail.com|Vruddhi Shah|google-deepmind/gemma
+weiweikong@google.com|William Kong|google-deepmind/gemma

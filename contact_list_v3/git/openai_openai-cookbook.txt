@@ -1,0 +1,469 @@
+10074684+danieltprice@users.noreply.github.com|Daniel|openai/openai-cookbook
+101190846+spqw@users.noreply.github.com|Stéphane G|openai/openai-cookbook
+101214403+soferreira@users.noreply.github.com|Sofia Ferreira|openai/openai-cookbook
+102720886+khaled-wsa@users.noreply.github.com|khaled-wsa|openai/openai-cookbook
+103349152+siruizhang30@users.noreply.github.com|Zhang sirui|openai/openai-cookbook
+103690170+royziv11@users.noreply.github.com|royziv11|openai/openai-cookbook
+105683440+CBID2@users.noreply.github.com|Christine Belzie|openai/openai-cookbook
+105786647+dhruv-anand-aintech@users.noreply.github.com|Dhruv Anand|openai/openai-cookbook
+105854074+Darshan016@users.noreply.github.com|Darshan Panchal|openai/openai-cookbook
+10751509+filipeabperes@users.noreply.github.com|Filipe de Avila Belbute-Peres|openai/openai-cookbook
+112654509+minskimm@users.noreply.github.com|Min S Kim|openai/openai-cookbook
+113726590+BasedLukas@users.noreply.github.com|BasedLukas|openai/openai-cookbook
+116137513+sun-zhun@users.noreply.github.com|sun zhun|openai/openai-cookbook
+116417456+OTheDev@users.noreply.github.com|Owain Davies|openai/openai-cookbook
+117690718+joe-at-openai@users.noreply.github.com|joe-at-openai|openai/openai-cookbook
+119888926+colin-openai@users.noreply.github.com|Colin Jarvis|openai/openai-cookbook
+119888926+colin-openai@users.noreply.github.com|colin-openai|openai/openai-cookbook
+120655914+cmurtz-msft@users.noreply.github.com|Christian Mürtz|openai/openai-cookbook
+121684911+Optimized-Coder@users.noreply.github.com|Josh Shepherd|openai/openai-cookbook
+12418963+adhillo@users.noreply.github.com|Alex Dhillon|openai/openai-cookbook
+126461271+CharitySarah09@users.noreply.github.com|Charity|openai/openai-cookbook
+134934501+vrushankportkey@users.noreply.github.com|vrushankportkey|openai/openai-cookbook
+135313292+liuchengshan-lcs@users.noreply.github.com|liuchengshan-lcs|openai/openai-cookbook
+135471798+CharlesCNorton@users.noreply.github.com|CharlesCNorton|openai/openai-cookbook
+138038+joedevon@users.noreply.github.com|Joe Devon|openai/openai-cookbook
+138629783+ridrisa@users.noreply.github.com|ridrisa|openai/openai-cookbook
+14188700+achandmsft@users.noreply.github.com|Arun Chandrasekhar|openai/openai-cookbook
+142409038+PuneetDhimanShorthillsAI@users.noreply.github.com|Puneet Dhiman|openai/openai-cookbook
+149190645+gladstone-openai@users.noreply.github.com|gladstone-openai|openai/openai-cookbook
+149511600+dylanra-openai@users.noreply.github.com|dylanra-openai|openai/openai-cookbook
+150647345+oai-evanweiss@users.noreply.github.com|oai-evanweiss|openai/openai-cookbook
+152395277+katia-openai@users.noreply.github.com|Katia Gil Guzman|openai/openai-cookbook
+152395277+katia-openai@users.noreply.github.com|katia-openai|openai/openai-cookbook
+152562528+Wang22004K@users.noreply.github.com|Wang22004K|openai/openai-cookbook
+156261485+jbeutler-openai@users.noreply.github.com|Joe Beutler|openai/openai-cookbook
+156829031+teomusatoiu@users.noreply.github.com|Teo Musatoiu|openai/openai-cookbook
+156829031+teomusatoiu@users.noreply.github.com|teomusatoiu|openai/openai-cookbook
+157151487+aaronwilkowitz-openai@users.noreply.github.com|Aaron Wilkowitz|openai/openai-cookbook
+1590890+richzw@users.noreply.github.com|richzw|openai/openai-cookbook
+159943201+ankur-oai@users.noreply.github.com|ankur-oai|openai/openai-cookbook
+164391912+eszuhany-openai@users.noreply.github.com|eszuhany-openai|openai/openai-cookbook
+164893837+maxreid-openai@users.noreply.github.com|Max Reid|openai/openai-cookbook
+164957370+charu-openai@users.noreply.github.com|charu-openai|openai/openai-cookbook
+165065123+brianz-openai@users.noreply.github.com|brianz-openai|openai/openai-cookbook
+168678187+msingh-openai@users.noreply.github.com|Mandeep Singh|openai/openai-cookbook
+168678187+msingh-openai@users.noreply.github.com|msingh-openai|openai/openai-cookbook
+171722805+arnaud-openai@users.noreply.github.com|arnaud-openai|openai/openai-cookbook
+171723556+nm-openai@users.noreply.github.com|Noah MacCallum|openai/openai-cookbook
+1810431+apuravchauhan@users.noreply.github.com|Apurav Chauhan|openai/openai-cookbook
+224885554+rory-opanai@users.noreply.github.com|rory-opanai|openai/openai-cookbook
+23kilpatrick23@gmail.com|Logan Kilpatrick|openai/openai-cookbook
+24643741+yhdesai@users.noreply.github.com|Yash Desai|openai/openai-cookbook
+263776704+shreekant-openai@users.noreply.github.com|Shreekant Agrawal|openai/openai-cookbook
+2855358+yoandresaav@users.noreply.github.com|Yoandre Saavedra Gonzalez|openai/openai-cookbook
+28690608+alpsencer@users.noreply.github.com|Yavuz Alp Sencer ÖZTÜRK|openai/openai-cookbook
+31106432+chuongmep@users.noreply.github.com|Chuong Ho|openai/openai-cookbook
+3137106+askmeegs@users.noreply.github.com|Megan O'Keefe|openai/openai-cookbook
+32085836+dongqqcom@users.noreply.github.com|dongqqcom|openai/openai-cookbook
+32779855+leemthompo@users.noreply.github.com|Liam Thompson|openai/openai-cookbook
+33652088+mkchaitanya03@users.noreply.github.com|Krishna Chaitanya Musirippa|openai/openai-cookbook
+35938317+jamescalam@users.noreply.github.com|James Briggs|openai/openai-cookbook
+36019296+viethoangtranduong@users.noreply.github.com|Viet Hoang Tran Duong|openai/openai-cookbook
+36249910+guspan-tanadi@users.noreply.github.com|Guspan Tanadi|openai/openai-cookbook
+36863669+hendrytl@users.noreply.github.com|Todd Hendry|openai/openai-cookbook
+37218067+danishnawab@users.noreply.github.com|Danish Nawab|openai/openai-cookbook
+38466901+Hannibal046@users.noreply.github.com|Hannibal046|openai/openai-cookbook
+38562595+pitmonticone@users.noreply.github.com|Pietro Monticone|openai/openai-cookbook
+39891386+tim0120@users.noreply.github.com|tim0120|openai/openai-cookbook
+40604067+farzad528@users.noreply.github.com|Farzad Sunavala|openai/openai-cookbook
+42414856+jingairpi@users.noreply.github.com|Jing Ai|openai/openai-cookbook
+42594239+joshbickett@users.noreply.github.com|Josh Bickett|openai/openai-cookbook
+43382407+eli64s@users.noreply.github.com|Eli|openai/openai-cookbook
+44072214+rissois@users.noreply.github.com|rissois|openai/openai-cookbook
+44393673+liuliuOD@users.noreply.github.com|liuliu|openai/openai-cookbook
+44616784+anakin87@users.noreply.github.com|Stefano Fiorucci|openai/openai-cookbook
+45602095+SemperDisco@users.noreply.github.com|Marvin|openai/openai-cookbook
+46392+chena@users.noreply.github.com|Alice Chen|openai/openai-cookbook
+47435119+joschkabraun@users.noreply.github.com|Joschka Braun|openai/openai-cookbook
+48529566+jannikmaierhoefer@users.noreply.github.com|Jannik Maierhöfer|openai/openai-cookbook
+49364099+aalmaksour82@users.noreply.github.com|aalmaksour82|openai/openai-cookbook
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|openai/openai-cookbook
+50433979+natsuk4ze@users.noreply.github.com|Midori|openai/openai-cookbook
+51974293+isafulf@users.noreply.github.com|isafulf|openai/openai-cookbook
+53836176+kylecote-tray@users.noreply.github.com|Kyle Cote|openai/openai-cookbook
+55794407+TirendazAcademy@users.noreply.github.com|Tirendaz AI|openai/openai-cookbook
+55930906+saarikabhasi@users.noreply.github.com|Saarika Bhasi|openai/openai-cookbook
+60159831+lionelchg@users.noreply.github.com|Lionel Cheng|openai/openai-cookbook
+60406274+Pookam90@users.noreply.github.com|Pookam90|openai/openai-cookbook
+60753223+OutSystemsAMM@users.noreply.github.com|Ana Martins|openai/openai-cookbook
+62210496+kesku@users.noreply.github.com|Kesku|openai/openai-cookbook
+63385521+Nghiauet@users.noreply.github.com|Nghiauet|openai/openai-cookbook
+64036106+akshayvkt@users.noreply.github.com|Akshay Chintalapati|openai/openai-cookbook
+644074553@qq.com|Haomin Liu|openai/openai-cookbook
+65533512+MrJoeKr@users.noreply.github.com|Jozef Kraus|openai/openai-cookbook
+6709785+dcarpintero@users.noreply.github.com|D. Carpintero|openai/openai-cookbook
+68993968+SmashedFrenzy16@users.noreply.github.com|SmashedFrenzy16|openai/openai-cookbook
+69558553+jerichosy@users.noreply.github.com|Matthew Jericho Go Sy|openai/openai-cookbook
+70035505+jhills20@users.noreply.github.com|James Hills|openai/openai-cookbook
+70035505+jhills20@users.noreply.github.com|jhills20|openai/openai-cookbook
+70315479+SaFaUU@users.noreply.github.com|Safa Asgar|openai/openai-cookbook
+76436993+yashwantjodha@users.noreply.github.com|Yashwant Jodha|openai/openai-cookbook
+815824+ys64@users.noreply.github.com|ys64|openai/openai-cookbook
+81822489+filip-halt@users.noreply.github.com|Filip Haltmayer|openai/openai-cookbook
+81998504+BorisPower@users.noreply.github.com|Boris Power|openai/openai-cookbook
+83899250+LaurentAjdnik@users.noreply.github.com|Laurent AJDNIK|openai/openai-cookbook
+84698472+minh-hoque@users.noreply.github.com|Minhajul Hoque|openai/openai-cookbook
+85517581+CorwinCheung@users.noreply.github.com|Corwin Cheung|openai/openai-cookbook
+86395716+markbigears@users.noreply.github.com|markbigears|openai/openai-cookbook
+87586713+Srijan-D@users.noreply.github.com|Srijan Dubey|openai/openai-cookbook
+88682223+rbk-ncr@users.noreply.github.com|Richard Keller|openai/openai-cookbook
+93145909+ash0ts@users.noreply.github.com|Anish Shah|openai/openai-cookbook
+95656834+ted-at-openai@users.noreply.github.com|Ted Sanders|openai/openai-cookbook
+96567547+justonf@users.noreply.github.com|juston|openai/openai-cookbook
+97747561+prestontuggle@users.noreply.github.com|prestontuggle|openai/openai-cookbook
+978899+bricker@users.noreply.github.com|Bryan Ricker|openai/openai-cookbook
+98219089+suravshresth@users.noreply.github.com|Surav Shrestha|openai/openai-cookbook
+98738585+Mayureshd-18@users.noreply.github.com|Mayuresh Dharwadkar|openai/openai-cookbook
+99514353+devisasari@users.noreply.github.com|İsa Sarı|openai/openai-cookbook
+@openai.com|Anurag Sakhamuri|openai/openai-cookbook
+ChuckHend@users.noreply.github.com|Adam Hendel|openai/openai-cookbook
+DIYer22@users.noreply.github.com|Lei Yang|openai/openai-cookbook
+NirantK@users.noreply.github.com|Nirant|openai/openai-cookbook
+Sean.Palmer.Anderson@gmail.com|Sean Anderson|openai/openai-cookbook
+ShantanuNair@users.noreply.github.com|Shantanu Nair|openai/openai-cookbook
+aa@openai.com|aa-openai|openai/openai-cookbook
+aaronwilkowitz@openai.com|Aaron Wilkowitz|openai/openai-cookbook
+abrundyn@openai.com|Annika Brundyn|openai/openai-cookbook
+abrundyn@openai.com|annikab-oai|openai/openai-cookbook
+adinsmoor@openai.com|Alex Dinsmoor|openai/openai-cookbook
+agnieszkaa.stec@gmail.com|Agnieszka|openai/openai-cookbook
+aijinggao@openai.com|aijinggao|openai/openai-cookbook
+aiqinxuancai@163.com|aiqinxuancai|openai/openai-cookbook
+akshatagrawal@Akshats-MBP.localdomain|Akshat Agrawal|openai/openai-cookbook
+akshatagrawal@Akshats-MacBook-Pro.local|Akshat Agrawal|openai/openai-cookbook
+akshayasok1998@gmail.com|Akshay|openai/openai-cookbook
+alexander.veit@gmx.net|Alexander Veit|openai/openai-cookbook
+alexander@khapaev.ru|Alexander Khapaev|openai/openai-cookbook
+alexey@openai.com|Alexey Ldokov|openai/openai-cookbook
+alexl@openai.com|alexl-oai|openai/openai-cookbook
+alfozan111@gmail.com|Abdulrahman Alfozan|openai/openai-cookbook
+alistairgillespie@openai.com|alistair-openai|openai/openai-cookbook
+alwell-kevin@github.com|Kevin Alwell|openai/openai-cookbook
+alwestmo@openai.com|Anthony|openai/openai-cookbook
+alwestmo@openai.com|alwestmo-openai|openai/openai-cookbook
+andreas@deininger.net|Andreas Deininger|openai/openai-cookbook
+andrei.cristea@gmail.com|ancri|openai/openai-cookbook
+andriy.mulyar@gmail.com|Andriy Mulyar|openai/openai-cookbook
+ani@openai.com|ani-oai|openai/openai-cookbook
+ankrgyl@gmail.com|Ankur Goyal|openai/openai-cookbook
+anoop@openai.com|Anoop Kotha|openai/openai-cookbook
+anoop@openai.com|anoop-openai|openai/openai-cookbook
+ansh@openai.com|Ansh Gupta|openai/openai-cookbook
+antonio_clarke-smith@hotmail.com|AntonioClarke|openai/openai-cookbook
+anurag@openai.com|anurag-openai|openai/openai-cookbook
+apeng@berkeley.edu|Andrew Peng|openai/openai-cookbook
+arastogi@openai.com|Ankur Rastogi|openai/openai-cookbook
+arinbjorn@gmail.com|Arinbjörn|openai/openai-cookbook
+arno756@users.noreply.github.com|arno756|openai/openai-cookbook
+ashokmanghat@gmail.com|DevilsWorkShop|openai/openai-cookbook
+atroyn@users.noreply.github.com|Anton Troynikov|openai/openai-cookbook
+atty@openai.com|Atty Eleti|openai/openai-cookbook
+averykhoo@gmail.com|Avery Khoo|openai/openai-cookbook
+ayman@openai.com|Ayman Farhat|openai/openai-cookbook
+barqawi.88@outlook.com|Albarqawi|openai/openai-cookbook
+bcstyle@gmail.com|Piaoyang Cui|openai/openai-cookbook
+belbute@openai.com|Filipe de Avila Belbute Peres|openai/openai-cookbook
+bfioca@openai.com|Brian Fioca|openai/openai-cookbook
+billchen@openai.com|Bill Chen|openai/openai-cookbook
+billchen@openai.com|billchen-openai|openai/openai-cookbook
+bookholt@openai.com|Chris Bookholt|openai/openai-cookbook
+boris@openai.com|Boris Power|openai/openai-cookbook
+brandonbaker@openai.com|Brandon Baker|openai/openai-cookbook
+brazhenko.dmitry@gmail.com|dmitry-brazhenko|openai/openai-cookbook
+by@openai.com|by-openai|openai/openai-cookbook
+caiocuritiba@gmail.com|Caio Curitiba Marcellos|openai/openai-cookbook
+can@cantaspinar.com|Can Taşpınar|openai/openai-cookbook
+carter@openai.com|carter-oai|openai/openai-cookbook
+casper@openai.com|casper-oai|openai/openai-cookbook
+catav.amnon1@gmail.com|Amnon Catav|openai/openai-cookbook
+cathykaichen@gmail.com|Cathy Chen|openai/openai-cookbook
+cathykaichen@gmail.com|Kai Chen|openai/openai-cookbook
+cguo@openai.com|Charlie Guo|openai/openai-cookbook
+cguo@openai.com|cguo-oai|openai/openai-cookbook
+changgeng@nyu.edu|Changgeng Zhao|openai/openai-cookbook
+charlesgong@openai.com|charlesgong-openai|openai/openai-cookbook
+charlie@openai.com|Charlie Weems|openai/openai-cookbook
+charu@openai.com|Your Name|openai/openai-cookbook
+chelseahu@openai.com|Chelsea Hu|openai/openai-cookbook
+chentienan@CTN-MBP.local|chentienan|openai/openai-cookbook
+chk0ndanger@gmail.com|Soonoh|openai/openai-cookbook
+colin.jarvis@oai-colin.jarvis|Colin Jarvis|openai/openai-cookbook
+colin.jarvis@openai.com|Colin Jarvis|openai/openai-cookbook
+colin.jarvis@openai.com|colin-openai|openai/openai-cookbook
+colintjarvis@gmail.com|Colin Jarvis|openai/openai-cookbook
+collin@collingreen.com|Collin Green|openai/openai-cookbook
+condronscott@gmail.com|Scott|openai/openai-cookbook
+condronscott@gmail.com|Scott Condron|openai/openai-cookbook
+contact@zanie.dev|Zanie Blue|openai/openai-cookbook
+corbin@openai.com|corbin-oai|openai/openai-cookbook
+daisyshe@openai.com|daisyshe-oai|openai/openai-cookbook
+damon@openai.com|damon-openai|openai/openai-cookbook
+dan@weaviate.io|Dan Dascalescu|openai/openai-cookbook
+danbell@openai.com|Dan Bell|openai/openai-cookbook
+danh@openai.com|dan-openai|openai/openai-cookbook
+danial@openai.com|Danial Mirza|openai/openai-cookbook
+danial@openai.com|danial-openai|openai/openai-cookbook
+daniel.erickson@airtable.com|Dan Erickson|openai/openai-cookbook
+daniel.zhukovsky@gmail.com|Daniel Zhukovsky|openai/openai-cookbook
+daniel@gimenes.dev|Danizord|openai/openai-cookbook
+davidwu@openai.com|David Wu|openai/openai-cookbook
+dazza@civics.com|Dazza Greenwood|openai/openai-cookbook
+deb2@illinois.edu|Akashdeep Deb|openai/openai-cookbook
+deepakj@openai.com|Deepak Jain|openai/openai-cookbook
+deepakj@openai.com|deepakjain108|openai/openai-cookbook
+degeneracypressure@gmail.com|Eliah Kagan|openai/openai-cookbook
+derrickchoi@openai.com|Derrick Choi|openai/openai-cookbook
+discover.prakul@gmail.com|Prakul|openai/openai-cookbook
+dkundel@openai.com|Dominik Kundel|openai/openai-cookbook
+dmitry@openai.com|Dmitry Pimenov|openai/openai-cookbook
+doug.blank@gmail.com|Douglas Blank|openai/openai-cookbook
+dp@openai.com|Daniel Piet|openai/openai-cookbook
+ds3638@columbia.edu|Dhruv Singh|openai/openai-cookbook
+dwigg@openai.com|Danny Wigg|openai/openai-cookbook
+dylanjcastillo@users.noreply.github.com|Dylan Castillo|openai/openai-cookbook
+e@eriklp.com|Erik Peterson|openai/openai-cookbook
+ed@edspencer.net|Ed Spencer|openai/openai-cookbook
+elmira.ghorbani96@gmail.com|Elmira Ghorbani|openai/openai-cookbook
+eltociear@gmail.com|Ikko Eltociear Ashimine|openai/openai-cookbook
+emilsedgh@kde.org|Emil Sedgh|openai/openai-cookbook
+emmanuelferdman@gmail.com|Emmanuel Ferdman|openai/openai-cookbook
+emre@openai.com|emre-openai|openai/openai-cookbook
+enoch@enochc.com|Enoch Cheung|openai/openai-cookbook
+ericning@openai.com|Eric Ning|openai/openai-cookbook
+erikakettleson@openai.com|Erika Kettleson|openai/openai-cookbook
+erikakettleson@openai.com|erikakettleson-openai|openai/openai-cookbook
+ethanknights@hotmail.co.uk|ethanknights|openai/openai-cookbook
+eugeneyanziyou@gmail.com|Eugene Yan|openai/openai-cookbook
+fabiofranco.php@gmail.com|fabiofranco85|openai/openai-cookbook
+fatjyc@gmail.com|Jiang Yucheng|openai/openai-cookbook
+fayazrahman4u@gmail.com|Fayaz Rahman|openai/openai-cookbook
+filip.haltmayer@zilliz.com|Filip Haltmayer|openai/openai-cookbook
+francesco.belacca@hotmail.it|Francesco Belacca|openai/openai-cookbook
+friel@openai.com|friel-openai|openai/openai-cookbook
+fwph@openai.com|fwph-oai|openai/openai-cookbook
+gabor@openai.com|Gabor Cselle|openai/openai-cookbook
+gaborcselle@users.noreply.github.com|Gabor Cselle|openai/openai-cookbook
+geoff@geoffhill.org|Geoff Hill|openai/openai-cookbook
+ger.dupont@gmail.com|ggdupont|openai/openai-cookbook
+gerardo.lecaros.e@gmail.com|Gerardo Lecaros|openai/openai-cookbook
+girish@girishdusane.com|Girish D|openai/openai-cookbook
+girishd@openai.com|Girish D|openai/openai-cookbook
+girishd@openai.com|Girish Dusane|openai/openai-cookbook
+github@ahesse.dev|Andrew|openai/openai-cookbook
+github@apitman.com|Anders Pitman|openai/openai-cookbook
+glory@openai.com|Glory Jain|openai/openai-cookbook
+glory@openai.com|gloryjain|openai/openai-cookbook
+gloryjain@gmail.com|gloryjain|openai/openai-cookbook
+greg.nmr@gmail.com|Greg Richardson|openai/openai-cookbook
+guillaumeroux@openai.com|guillaume-openai|openai/openai-cookbook
+hack-r@users.noreply.github.com|Jason M|openai/openai-cookbook
+hannahmbmoraes@gmail.com|gusmally|openai/openai-cookbook
+heejin@openai.com|heejingithub|openai/openai-cookbook
+hello@williambuck.dev|William Buck|openai/openai-cookbook
+hemidactylus@users.noreply.github.com|Stefano Lottini|openai/openai-cookbook
+henzelmann@openai.com|Brian Henzelmann|openai/openai-cookbook
+herobs@herobs.cn|Herobs|openai/openai-cookbook
+himadri@openai.com|himadri|openai/openai-cookbook
+himadri@openai.com|himadri-openai|openai/openai-cookbook
+himself65@outlook.com|Alex Yang|openai/openai-cookbook
+hintz@openai.com|Drew Hintz|openai/openai-cookbook
+hmittal@openai.com|Harshit Mittal|openai/openai-cookbook
+hmittal@openai.com|hmittal-oai|openai/openai-cookbook
+hreh@openai.com|hreh-oai|openai/openai-cookbook
+hsg@openai.com|HSG-OAI|openai/openai-cookbook
+hunkim@gmail.com|Sung Kim|openai/openai-cookbook
+ilan@openai.com|Ilan Bigio|openai/openai-cookbook
+ilanbigio@gmail.com|Ilan Bigio|openai/openai-cookbook
+ilanbigio@gmail.com|ibigio|openai/openai-cookbook
+imorganmarshall@gmail.com|Morgan Marshall|openai/openai-cookbook
+isabelaconstantin19@gmail.com|isabelaconstantin|openai/openai-cookbook
+ishida@openai.com|ishida-openai|openai/openai-cookbook
+james.briggs@hotmail.com|jamescalam|openai/openai-cookbook
+james.hills@openai.com|jhills20|openai/openai-cookbook
+jayrodge@live.com|Jay Rodge|openai/openai-cookbook
+jensen.frode@gmail.com|Frode Jensen|openai/openai-cookbook
+jerryjliu98@gmail.com|Jerry Liu|openai/openai-cookbook
+jhall@openai.com|Josh Hall|openai/openai-cookbook
+jingxin@berkeley.edu|Xin(Leo) Jing|openai/openai-cookbook
+jiri.hofman@gmail.com|Jiří Hofman|openai/openai-cookbook
+jizhang.work@gmail.com|Ji|openai/openai-cookbook
+jjtt0926@gmail.com|JJ|openai/openai-cookbook
+joanneshin@openai.com|Joanne Shin|openai/openai-cookbook
+joe@openai.com|joe-at-openai|openai/openai-cookbook
+joe@redstar.com|josephtchung|openai/openai-cookbook
+joecasson@openai.com|joecasson-openai|openai/openai-cookbook
+joey.whelan@redis.com|joeywhelan|openai/openai-cookbook
+johannes.bauer@openai.com|Johannes Bauer|openai/openai-cookbook
+johnoctubre7@gmail.com|john|openai/openai-cookbook
+jonlim@openai.com|jonlim-openai|openai/openai-cookbook
+jordanellis@openai.com|Jordan Ellis|openai/openai-cookbook
+josiah@openai.com|josiah-openai|openai/openai-cookbook
+julian@openai.com|julian-openai|openai/openai-cookbook
+kacperlukawski@users.noreply.github.com|Kacper Łukawski|openai/openai-cookbook
+kang-jingu@naver.com|kibitzing|openai/openai-cookbook
+karenmarkosyan@gmail.com|ogostos|openai/openai-cookbook
+kashyap@tribe.ai|kashyapm-tribe|openai/openai-cookbook
+kathylau@openai.com|Kathy Lau|openai/openai-cookbook
+kathylau@openai.com|kathylau-oai|openai/openai-cookbook
+katia@openai.com|Katia Gil Guzman|openai/openai-cookbook
+keelan@openai.com|Keelan Schule|openai/openai-cookbook
+keelan@openai.com|keelan-openai|openai/openai-cookbook
+kevinv@openai.com|Kevin Verdieck|openai/openai-cookbook
+kevleininger@gmail.com|kevleininger|openai/openai-cookbook
+khoahv92@gmail.com|Hoang Viet Khoa|openai/openai-cookbook
+kkahadze@openai.com|Konstantine Kahadze|openai/openai-cookbook
+kmeelu@openai.com|Bobby Meelu|openai/openai-cookbook
+krivergo3@gmail.com|jiangying|openai/openai-cookbook
+krpratic@microsoft.com|Krista Pratico|openai/openai-cookbook
+krrishdholakia@gmail.com|Krish Dholakia|openai/openai-cookbook
+kwhinnery@openai.com|Kevin Whinnery|openai/openai-cookbook
+lale.devrii321@gmail.com|Daniela Pavlenco|openai/openai-cookbook
+lara@openai.com|Lara Rachidi|openai/openai-cookbook
+lee.spacagna@openai.com|Lee Spacagna|openai/openai-cookbook
+liuliugit@gmail.com|liuliu|openai/openai-cookbook
+lkbgift@gmail.com|Leonard Bogdonoff|openai/openai-cookbook
+logan@openai.com|Logan Kilpatrick|openai/openai-cookbook
+lonely829@gmail.com|HowardChan|openai/openai-cookbook
+lovre.pesut@gmail.com|Lovre Pešut|openai/openai-cookbook
+lucabeurerkellner@gmail.com|Luca Beurer-Kellner|openai/openai-cookbook
+lucie@openai.com|loop|openai/openai-cookbook
+lukawski.kacper@gmail.com|Kacper Łukawski|openai/openai-cookbook
+lxing@openai.com|Luke Xing|openai/openai-cookbook
+lxing@openai.com|lxing-oai|openai/openai-cookbook
+mail@jasonbos.co|Jason Bosco|openai/openai-cookbook
+makai_no_kamen_benshi@hotmail.com|OHSAWA Masashi|openai/openai-cookbook
+mannadomenico2849@gmail.com|Domenico Manna|openai/openai-cookbook
+marcuswood@openai.com|Marcus Wood|openai/openai-cookbook
+mdheaton@gmail.com|Mike Heaton|openai/openai-cookbook
+me@simonepizzamiglio.com|Simone Pizzamiglio|openai/openai-cookbook
+mhendricks1290@gmail.com|Matthew|openai/openai-cookbook
+michael.yuan@michael.yuan-G96T9N063R|Michael Yuan|openai/openai-cookbook
+michaelskyuan@users.noreply.github.com|Michael Yuan|openai/openai-cookbook
+mike@openai.com|Mike Heaton|openai/openai-cookbook
+minh.hoque@openai.com|minh-hoque|openai/openai-cookbook
+mitchwelzen@openai.com|MW-OAI|openai/openai-cookbook
+moizsajid619@gmail.com|Moiz Sajid|openai/openai-cookbook
+mrefish@users.noreply.github.com|Eric Fish|openai/openai-cookbook
+msingh@openai.com|Mandeep Singh|openai/openai-cookbook
+mwu1993@users.noreply.github.com|Michael Wu|openai/openai-cookbook
+naren@openai.com|narenoai|openai/openai-cookbook
+neelk@openai.com|neelk-oai|openai/openai-cookbook
+neil.chowdhury@outlook.com|Neil Chowdhury|openai/openai-cookbook
+neilh@openai.com|Neil Hansaria|openai/openai-cookbook
+nelson@auner.org|Nelson Auner|openai/openai-cookbook
+nezaj@openai.com|Joe Averbukh|openai/openai-cookbook
+nikhils@openai.com|nikhils-oai|openai/openai-cookbook
+nimus@openai.com|nimus-oai|openai/openai-cookbook
+nm@openai.com|Noah MacCallum|openai/openai-cookbook
+noa@vellum.ai|Noa Flaherty|openai/openai-cookbook
+ozzie@monarchmoney.com|Osman A. Osman|openai/openai-cookbook
+pankajisadeveloper@gmail.com|Pankaj|openai/openai-cookbook
+pap@openai.com|pap|openai/openai-cookbook
+pap@openai.com|pap-openai|openai/openai-cookbook
+pasfield@openai.com|Wesley Pasfield|openai/openai-cookbook
+paul@mcmillan.ws|Paul McMillan|openai/openai-cookbook
+pavel.pavlov1990@gmail.com|pavlovp|openai/openai-cookbook
+pedro@huggingface.co|Pedro Cuenca|openai/openai-cookbook
+perhborgen@gmail.com|Per Harald Borgen|openai/openai-cookbook
+phundal@openai.com|Patrick Hundal|openai/openai-cookbook
+ps4534@nyu.edu|Pratyush Shukla|openai/openai-cookbook
+qingdizhang@gmail.com|qingdi|openai/openai-cookbook
+rajpathak@openai.com|rajpathak-openai|openai/openai-cookbook
+ravi03071991@gmail.com|Ravi Theja|openai/openai-cookbook
+ray@openai.com|ray-openai|openai/openai-cookbook
+reachtotj@gmail.com|Taranjeet Singh|openai/openai-cookbook
+recordcrash@users.noreply.github.com|recordcrash|openai/openai-cookbook
+renothingg@gmail.com|ReNothing|openai/openai-cookbook
+rkoenig@openai.com|Robin Koenig|openai/openai-cookbook
+roberttinn@openai.com|Robert Tinn|openai/openai-cookbook
+roberttinn@openai.com|rob-openai|openai/openai-cookbook
+roberttinn@openai.com|robtinn|openai/openai-cookbook
+robin.richtsfeld@gmail.com|Robin Richtsfeld|openai/openai-cookbook
+rohan@eliza.com|rohan-eliza|openai/openai-cookbook
+roy@openai.com|Roy Ziv|openai/openai-cookbook
+rtaylor-oai@openai.com|Ryan Taylor|openai/openai-cookbook
+rupert@openai.com|rupert-openai|openai/openai-cookbook
+ruth@openai.com|ruth-openai|openai/openai-cookbook
+rzhao@openai.com|rzhao-openai|openai/openai-cookbook
+sam.partee@redis.com|Sam Partee|openai/openai-cookbook
+samarth@openai.com|samarth|openai/openai-cookbook
+samarth@openai.com|samarth-oai|openai/openai-cookbook
+samtang@openai.com|Sam Tang|openai/openai-cookbook
+saptob@openai.com|Sapto|openai/openai-cookbook
+saptob@openai.com|Sapto Banerjee|openai/openai-cookbook
+sargouet@openai.com|Samuel Argouet|openai/openai-cookbook
+sargouet@openai.com|sargouet-oai|openai/openai-cookbook
+schnerd@users.noreply.github.com|David Schnurr|openai/openai-cookbook
+scottleibrand@gmail.com|Scott Leibrand|openai/openai-cookbook
+sdiaoaa@connect.ust.hk|shizhediao|openai/openai-cookbook
+seandiacono@gmail.com|Sean Diacono|openai/openai-cookbook
+sebawita@users.noreply.github.com|Sebastian Witalec|openai/openai-cookbook
+seratch@openai.com|Kazuhiro Sera|openai/openai-cookbook
+sergiopaniegoblanco@gmail.com|Sergio Paniego Blanco|openai/openai-cookbook
+seth.kimmel3@gmail.com|Seth Kimmel|openai/openai-cookbook
+seth@sethweidman.com|Seth Weidman|openai/openai-cookbook
+sharmaanshul@microsoft.com|Anshul Sharma|openai/openai-cookbook
+shauryr@gmail.com|Shaurya Rohatgi|openai/openai-cookbook
+shayarnett@gmail.com|shayarnett|openai/openai-cookbook
+shikhar@openai.com|Shikhar|openai/openai-cookbook
+shikhar@openai.com|shikhar|openai/openai-cookbook
+shivamsupr@gmail.com|Shivam Rastogi|openai/openai-cookbook
+shreekant@openai.com|shreekant-openai|openai/openai-cookbook
+shyamal.anadkat@duke.edu|Shyamal H Anadkat|openai/openai-cookbook
+shyamal@openai.com|Shyamal H Anadkat|openai/openai-cookbook
+simcoea@gmail.com|simister|openai/openai-cookbook
+simon@openai.com|simonpfish|openai/openai-cookbook
+simonpfish@gmail.com|Simón Fishman|openai/openai-cookbook
+simonpfish@gmail.com|Simón Posada Fishman|openai/openai-cookbook
+simonpfish@gmail.com|simonpfish|openai/openai-cookbook
+simonsdsuo@gmail.com|Simon Suo|openai/openai-cookbook
+sks@openai.com|sks-oai|openai/openai-cookbook
+sophiaqin@openai.com|sophiaqin-openai|openai/openai-cookbook
+sorin.suciu@microsoft.com|Sorin Suciu|openai/openai-cookbook
+sperry@openai.com|David Sperry|openai/openai-cookbook
+stefano.fabbri@openai.com|stefanofabbri-oai|openai/openai-cookbook
+steve.pousty@gmail.com|Steven Pousty|openai/openai-cookbook
+stsuruno@openai.com|stsuruno-openai|openai/openai-cookbook
+suryakari@openai.com|Surya Kari|openai/openai-cookbook
+swastik_banerjee07@yahoo.co.in|Swastik Banerjee|openai/openai-cookbook
+t-cmurtz@microsoft.com|Christian Muertz|openai/openai-cookbook
+takuyafjp+develop@gmail.com|nikkie|openai/openai-cookbook
+talaniz@openai.com|Tony Alaniz|openai/openai-cookbook
+ted@openai.com|Ted Sanders|openai/openai-cookbook
+termosa.stanislav@gmail.com|Stanislav Termosa|openai/openai-cookbook
+tgregoir@openai.com|Theophane Gregoir|openai/openai-cookbook
+tgregoir@openai.com|tgregoir-openai|openai/openai-cookbook
+the@openai.com|Tiger He|openai/openai-cookbook
+the@openai.com|the-OAI|openai/openai-cookbook
+theophile@openai.com|theophile-oai|openai/openai-cookbook
+thli@openai.com|Thomas Li|openai/openai-cookbook
+tobelwubshet@gmail.com|Tobel|openai/openai-cookbook
+today.is.sky.blue.sky@gmail.com|Spring_MT|openai/openai-cookbook
+tomasdulka@gmail.com|Tomas Dulka|openai/openai-cookbook
+tompakeman@openai.com|Tom Pakeman|openai/openai-cookbook
+tongyuxuan361@gmail.com|Shawn Yuxuan Tong|openai/openai-cookbook
+vaibhavs10@gmail.com|vb|openai/openai-cookbook
+vb@openai.com|Vaibhav Srivastav|openai/openai-cookbook
+videlalvaro@gmail.com|Alvaro Videla|openai/openai-cookbook
+vince@bighire.io|Vince Fulco--Bighire.tools|openai/openai-cookbook
+vishnu@openai.com|vishnu-oai|openai/openai-cookbook
+vol@openai.com|vol@|openai/openai-cookbook
+weege007@gmail.com|weedge|openai/openai-cookbook
+weyl.gu@gmail.com|Wey Gu|openai/openai-cookbook
+will@depue.net|Will DePue|openai/openai-cookbook
+willhath@openai.com|willhath-openai|openai/openai-cookbook
+wptady@gmail.com|Tad|openai/openai-cookbook
+xavier.amatriain@gmail.com|Xavier Amatriain|openai/openai-cookbook
+xiaozilin1@gmail.com|Zilin Xiao|openai/openai-cookbook
+xingjian.git@gmail.com|Xingjian (Jimmy) Zhang|openai/openai-cookbook
+xuqi.wxq@alibaba-inc.com|xuqi.wxq|openai/openai-cookbook
+yagil@elementlabs.ai|Yagil Burowski|openai/openai-cookbook
+ykoh@student.42seoul.kr|Ykoh|openai/openai-cookbook
+yoav@farhi.org|Yoav Farhi|openai/openai-cookbook
+ys.kim@greenlabs.co.kr|Youshin Kim|openai/openai-cookbook
+yuichielectric@github.com|Yuichi Tanaka|openai/openai-cookbook
+zeyuan.gu@adzviser.com|Zeyuan Gu|openai/openai-cookbook
+zhenwei.gao@cerebras.net|zhenweig-cerebras|openai/openai-cookbook
+zurawiki@users.noreply.github.com|Roger Zurawicki|openai/openai-cookbook
+zvictor@users.noreply.github.com|Victor Duarte|openai/openai-cookbook

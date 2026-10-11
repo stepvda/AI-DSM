@@ -1,0 +1,55 @@
+101069205+matdou@users.noreply.github.com|Mathis Doutre|mistralai/mistral-common
+128635000+pandora-s-git@users.noreply.github.com|pandora|mistralai/mistral-common
+135471798+CharlesCNorton@users.noreply.github.com|CharlesCNorton|mistralai/mistral-common
+139494549+PrasanaaV@users.noreply.github.com|Ichan|mistralai/mistral-common
+257642323+thecaptain789@users.noreply.github.com|thecaptain789|mistralai/mistral-common
+40604584+juliendenize@users.noreply.github.com|Julien Denize|mistralai/mistral-common
+56539593+jean-malo@users.noreply.github.com|Jean-Malo Delignon|mistralai/mistral-common
+60883781+haoruilee@users.noreply.github.com|0x4C33|mistralai/mistral-common
+62213284+arthi-arumugam-git@users.noreply.github.com|Arthi Arumugam|mistralai/mistral-common
+73189720+Chocolatine75@users.noreply.github.com|Matteo ATKINSON|mistralai/mistral-common
+78342516+shubhangi013@users.noreply.github.com|Shubhangi Choudhary|mistralai/mistral-common
+835733+gaby@users.noreply.github.com|Juan Calderon-Perez|mistralai/mistral-common
+91300605+amosyou@users.noreply.github.com|Amos You|mistralai/mistral-common
+abdelhadisalmaoui0909@outlook.fr|abdelhadi703|mistralai/mistral-common
+admin@sasha0552.org|sasha0552|mistralai/mistral-common
+alexandre.abouchahine@mistral.ai|Alexandre Abou Chahine|mistralai/mistral-common
+bam4d@mistral.ai|Bam4d|mistralai/mistral-common
+bam4d@mistral.ai|Chris Bamford|mistralai/mistral-common
+barneychambers@hotmail.com|Barnyard|mistralai/mistral-common
+barneychambers@hotmail.com|barneychambers|mistralai/mistral-common
+broz@mistral.ai|Baptiste Roziere|mistralai/mistral-common
+chrisbam4d@gmail.com|Chris Bamford|mistralai/mistral-common
+danjsaund@gmail.com|Dan Saunders|mistralai/mistral-common
+eltociear@gmail.com|Ikko Eltociear Ashimine|mistralai/mistral-common
+fram.souza14@gmail.com|framsouza|mistralai/mistral-common
+grey.forever.ever@gmail.com|pandora|mistralai/mistral-common
+harikp2002@gmail.com|hari|mistralai/mistral-common
+jean-hadrien.chabran@mistral.ai|JH Chabran|mistralai/mistral-common
+jean-hadrien.chabran@mistral.ai|Jean-Hadrien Chabran|mistralai/mistral-common
+jeff@jeffcook.io|Jeff Cook|mistralai/mistral-common
+jeremy@shoemoney.com|Jeremy Schoemaker|mistralai/mistral-common
+jm@mistral.ai|jean-malo|mistralai/mistral-common
+joachim@mistral.ai|Joachim Studnia|mistralai/mistral-common
+julien.denize@mistral.ai|Julien Denize|mistralai/mistral-common
+juliendenize@users.noreply.github.com|juliendenize|mistralai/mistral-common
+kevinvong@rocketmail.com|NanoCode012|mistralai/mistral-common
+lerela@users.noreply.github.com|Lé|mistralai/mistral-common
+machineelv@gmail.com|CharlesCNorton|mistralai/mistral-common
+manoharpaturi777@gmail.com|Manohar Paturi|mistralai/mistral-common
+matheus@neospace.ai|Matheus Prandini|mistralai/mistral-common
+mingfang@mac.com|Ming Fang|mistralai/mistral-common
+nishchaymahor@gmail.com|Nishchay Mahor|mistralai/mistral-common
+nison.mael@gmail.com|Maël Nison|mistralai/mistral-common
+orapandrei@gmail.com|Andrii Orap|mistralai/mistral-common
+orapandrei@gmail.com|andriiorap|mistralai/mistral-common
+patrick.v.platen@gmail.com|Patrick von Platen|mistralai/mistral-common
+pragnyanramtha@gmail.com|Pragnyan Ramtha|mistralai/mistral-common
+sarathfrancis90@gmail.com|Sarath Francis|mistralai/mistral-common
+sophimyang@gmail.com|Sophia Yang|mistralai/mistral-common
+t@mistral.ai|Timothée Lacroix|mistralai/mistral-common
+t@mistral.ai|timlacroix|mistralai/mistral-common
+tobrun.van.nuland@gmail.com|Tobrun|mistralai/mistral-common
+vibe@mistral.ai|Vibe Nuage Agent|mistralai/mistral-common
+winklemad@outlook.com|WinkleMad|mistralai/mistral-common
+ywang@roblox.com|Roger Wang|mistralai/mistral-common

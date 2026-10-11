@@ -1,0 +1,70 @@
+105894172+Ahmet-Dedeler@users.noreply.github.com|Ahmet Dedeler|openai/gpt-oss
+108620445+hukurou0@users.noreply.github.com|huku|openai/gpt-oss
+115166877+JustinTong0323@users.noreply.github.com|Xinyuan Tong|openai/gpt-oss
+142930063+scott-oai@users.noreply.github.com|Scott Lessans|openai/gpt-oss
+24277297+nsburbank@users.noreply.github.com|Niles Burbank|openai/gpt-oss
+30999153+sBobHuang@users.noreply.github.com|BobHuang|openai/gpt-oss
+31465304+draczer01@users.noreply.github.com|draczer01|openai/gpt-oss
+44226809+micic-mihajlo@users.noreply.github.com|Mihajlo Micic|openai/gpt-oss
+44583199+adarsh-crafts@users.noreply.github.com|Adarsh|openai/gpt-oss
+52027937+liuzhiqi71@users.noreply.github.com|Will|openai/gpt-oss
+58778103+sumitaryal@users.noreply.github.com|Sumit Aryal|openai/gpt-oss
+69777842+jjestrada2@users.noreply.github.com|Juan José Estrada|openai/gpt-oss
+70165677+hasanerdemak@users.noreply.github.com|Hasan Erdem AK|openai/gpt-oss
+76434265+hewliyang@users.noreply.github.com|Li Yang|openai/gpt-oss
+79796271+cwhitelam@users.noreply.github.com|cwhitelam|openai/gpt-oss
+89132160+Mirza-Samad-Ahmed-Baig@users.noreply.github.com|MirzaSamadAhmedBaig|openai/gpt-oss
+89282414+hemenduroy@users.noreply.github.com|Hemendu Roy|openai/gpt-oss
+90501474+SyedaAnshrahGillani@users.noreply.github.com|SyedaAnshrahGillani|openai/gpt-oss
+95188570+NinoRisteski@users.noreply.github.com|Nino Risteski|openai/gpt-oss
+98655324+CivaaBTW@users.noreply.github.com|CivaaBTW|openai/gpt-oss
+LucasWilkinson@users.noreply.github.com|Lucas Wilkinson|openai/gpt-oss
+Tomoya.Fujita@sony.com|Tomoya Fujita|openai/gpt-oss
+anthony@shoumikh.in|Anthony Shoumikhin|openai/gpt-oss
+buddhsent19@gmail.com|Buddhsen Tripathi|openai/gpt-oss
+danielhanchen@gmail.com|Daniel Han|openai/gpt-oss
+dkundel@openai.com|Dominik Kundel|openai/gpt-oss
+gbabun@gmail.com|bojanbabic|openai/gpt-oss
+grf0503@gmail.com|Park Woorak|openai/gpt-oss
+harshalmore2468@gmail.com|harshalmore31|openai/gpt-oss
+hey@yoginth.com|Yoginth|openai/gpt-oss
+hi@lysand.re|Lysandre Debut|openai/gpt-oss
+hinoshita1992@gmail.com|mkusaka|openai/gpt-oss
+hintz@openai.com|Drew Hintz|openai/gpt-oss
+hiyouga@buaa.edu.cn|Yaowei Zheng|openai/gpt-oss
+holand.daniel@gmail.com|Daniel Holanda|openai/gpt-oss
+hrithik.sagar@tihiitb.org|hrithiksagar-tih|openai/gpt-oss
+ibahmed@openai.com|ibahmed-oai|openai/gpt-oss
+ignaciocorrecher@hotmail.com|Ignacio Correcher|openai/gpt-oss
+ishangoswami315@gmail.com|Ishan Goswami|openai/gpt-oss
+jackos@me.com|Jack Clayton|openai/gpt-oss
+jayw@openai.com|Jay Wang|openai/gpt-oss
+kanxx030@gmail.com|3n0chK4n|openai/gpt-oss
+mangkad.bsdsba2027@aim.edu|Mohammad Miadh Angkad|openai/gpt-oss
+marat@openai.com|Marat Dukhan|openai/gpt-oss
+maratek@gmail.com|Maratyszcza|openai/gpt-oss
+meladnaieem@yahoo.com|melad|openai/gpt-oss
+nchan87@gmail.com|Nate Chan|openai/gpt-oss
+oa.akachi@stu.unizik.edu.ng|Okey Amy|openai/gpt-oss
+omalve8174@gmail.com|Om Alve|openai/gpt-oss
+palenciavik@gmail.com|palenciavik|openai/gpt-oss
+peterbell10@live.co.uk|peterbell10|openai/gpt-oss
+peterbell10@openai.com|peterbell10|openai/gpt-oss
+ricky.saull@gmail.com|Ricky Saull|openai/gpt-oss
+romain.huet@gmail.com|Romain Huet|openai/gpt-oss
+romain@openai.com|Romain Huet|openai/gpt-oss
+samagra14@gmail.com|Samagra Sharma|openai/gpt-oss
+scl@openai.com|Scott Lessans|openai/gpt-oss
+sebastiansarco20@gmail.com|Sebastian Sarco|openai/gpt-oss
+shubhankar.dixit.work@gmail.com|Shubhankar Dixit|openai/gpt-oss
+simon.mo@hey.com|Simon Mo|openai/gpt-oss
+smallem@gmail.com|sudhir|openai/gpt-oss
+swillison@gmail.com|Simon Willison|openai/gpt-oss
+tyler@you.com|Tyler Eastman|openai/gpt-oss
+vol@openai.com|Volodymyr Kyrylov|openai/gpt-oss
+vol@openai.com|vol@|openai/gpt-oss
+whlbx@hotmail.com|wuhang|openai/gpt-oss
+xiejw0217@gmail.com|xiejw|openai/gpt-oss
+xuzh1002@gmail.com|neoReMinD|openai/gpt-oss
+zhangch99@outlook.com|Chen Zhang|openai/gpt-oss
+zhuohan@openai.com|Zhuohan Li|openai/gpt-oss

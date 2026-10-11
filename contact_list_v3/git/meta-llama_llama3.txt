@@ -1,0 +1,34 @@
+10227643+gitkwr@users.noreply.github.com|Rohit|meta-llama/llama3
+10227643+rohit-ptl@users.noreply.github.com|Rohit Patel|meta-llama/llama3
+165874125+hyungupark@users.noreply.github.com|hyungupark|meta-llama/llama3
+22279212+astonzhang@users.noreply.github.com|Aston Zhang|meta-llama/llama3
+39668651+xingjia01@users.noreply.github.com|xingjia01|meta-llama/llama3
+44657691+hinskip92@users.noreply.github.com|hinskip92|meta-llama/llama3
+5676233+subramen@users.noreply.github.com|Suraj Subramanian|meta-llama/llama3
+77834681+RealWorga@users.noreply.github.com|Hamed Haghjo|meta-llama/llama3
+82674371+fbnav@users.noreply.github.com|Navyata Bawa|meta-llama/llama3
+868159+agvaughan@users.noreply.github.com|Alex Vaughan|meta-llama/llama3
+875100501@qq.com|Dr. Artificial曾小健|meta-llama/llama3
+aakashapoorv@users.noreply.github.com|Aakash Apoorv|meta-llama/llama3
+albertodepaola@gmail.com|albertodepaola|meta-llama/llama3
+amit.sangani@gmail.com|amitsangani|meta-llama/llama3
+antonio.ramos@adyen.com|antoniora|meta-llama/llama3
+bnavyata@fb.com|Navyata Bawa|meta-llama/llama3
+carljparker@meta.com|Carl Parker|meta-llama/llama3
+charlesdavidhernandez@gmail.com|HDCharles|meta-llama/llama3
+eltociear@gmail.com|Ikko Eltociear Ashimine|meta-llama/llama3
+hamid.nazeri2010@gmail.com|Hamid Shojanazeri|meta-llama/llama3
+jelmervdl@meta.com|Jelmer|meta-llama/llama3
+jelmervdl@meta.com|Jelmer van der Linde|meta-llama/llama3
+john@johnshaughnessy.com|John Shaughnessy|meta-llama/llama3
+lovish@meta.com|Lovish Madaan|meta-llama/llama3
+lukedeo@meta.com|Luke de Oliveira|meta-llama/llama3
+patelrohit@devgpu011.eag5.facebook.com|patelrohit|meta-llama/llama3
+pc6411@gmail.com|Peter Chng|meta-llama/llama3
+pedro@huggingface.co|Pedro Cuenca|meta-llama/llama3
+ruanslv@gmail.com|ruanrms|meta-llama/llama3
+ruanslv@gmail.com|ruanslv|meta-llama/llama3
+spisakjo@gmail.com|Joseph Spisak|meta-llama/llama3
+tangbinhna@gmail.com|Binh Tang|meta-llama/llama3
+vasanth.rs@proton.me|Vasanth RS|meta-llama/llama3
+zsmeditation@users.noreply.github.com|Shun Zhang|meta-llama/llama3

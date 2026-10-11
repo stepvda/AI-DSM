@@ -1,0 +1,538 @@
+{
+ "mark@openai.com": {
+  "names": [
+   "Mark Chen"
+  ],
+  "orgs": [
+   "OpenAI"
+  ],
+  "papers": [
+   "2107.03374"
+  ],
+  "models": [
+   "Codex"
+  ]
+ },
+ "jt@openai.com": {
+  "names": [],
+  "orgs": [
+   "OpenAI"
+  ],
+  "papers": [
+   "2107.03374"
+  ],
+  "models": [
+   "Codex"
+  ]
+ },
+ "heewoo@openai.com": {
+  "names": [
+   "Heewoo Jun"
+  ],
+  "orgs": [
+   "OpenAI"
+  ],
+  "papers": [
+   "2107.03374"
+  ],
+  "models": [
+   "Codex"
+  ]
+ },
+ "qiming@openai.com": {
+  "names": [
+   "Qiming Yuan"
+  ],
+  "orgs": [
+   "OpenAI"
+  ],
+  "papers": [
+   "2107.03374"
+  ],
+  "models": [
+   "Codex"
+  ]
+ },
+ "gpt4-report@openai.com": {
+  "names": [],
+  "orgs": [
+   "OpenAI"
+  ],
+  "papers": [
+   "2303.08774"
+  ],
+  "models": [
+   "GPT-4 Technical Report"
+  ]
+ },
+ "palm2-technical-report@google.com": {
+  "names": [],
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2305.10403"
+  ],
+  "models": [
+   "PaLM 2"
+  ]
+ },
+ "daniel@baichuan-inc.com": {
+  "names": [],
+  "orgs": [
+   "Baichuan AI"
+  ],
+  "papers": [
+   "2309.10305"
+  ],
+  "models": [
+   "Baichuan 2"
+  ]
+ },
+ "falconllm@tii.ae": {
+  "names": [],
+  "orgs": [
+   "TII (Technology Innovation Institute)"
+  ],
+  "papers": [
+   "2311.16867"
+  ],
+  "models": [
+   "Falcon"
+  ]
+ },
+ "gemini-1report@google.com": {
+  "names": [],
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2312.11805"
+  ],
+  "models": [
+   "Gemini"
+  ]
+ },
+ "ahmet@cohere.com": {
+  "names": [
+   "Ahmet Üstün"
+  ],
+  "orgs": [
+   "Cohere"
+  ],
+  "papers": [
+   "2402.07827",
+   "2412.04261"
+  ],
+  "models": [
+   "Aya",
+   "Aya Expanse"
+  ]
+ },
+ "sarahooker@cohere.com": {
+  "names": [
+   "Sara Hooker"
+  ],
+  "orgs": [
+   "Cohere"
+  ],
+  "papers": [
+   "2402.07827",
+   "2412.04261"
+  ],
+  "models": [
+   "Aya",
+   "Aya Expanse"
+  ]
+ },
+ "gemini-1_5-report@google.com": {
+  "names": [],
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2403.05530"
+  ],
+  "models": [
+   "Gemini 1.5"
+  ]
+ },
+ "internlm@pjlab.org.cn": {
+  "names": [],
+  "orgs": [
+   "Shanghai AI Laboratory"
+  ],
+  "papers": [
+   "2403.17297"
+  ],
+  "models": [
+   "InternLM2"
+  ]
+ },
+ "rpanda@ibm.com": {
+  "names": [
+   "Rameswar Panda"
+  ],
+  "orgs": [
+   "IBM"
+  ],
+  "papers": [
+   "2405.04324"
+  ],
+  "models": [
+   "Granite Code"
+  ]
+ },
+ "ruchir@us.ibm.com": {
+  "names": [
+   "Ruchir Puri"
+  ],
+  "orgs": [
+   "IBM"
+  ],
+  "papers": [
+   "2405.04324"
+  ],
+  "models": [
+   "Granite Code"
+  ]
+ },
+ "research@deepseek.com": {
+  "names": [],
+  "orgs": [
+   "DeepSeek"
+  ],
+  "papers": [
+   "2405.04434",
+   "2412.19437",
+   "2501.12948"
+  ],
+  "models": [
+   "DeepSeek-R1",
+   "DeepSeek-V2",
+   "DeepSeek-V3"
+  ]
+ },
+ "qinglinlu@tencent.com": {
+  "names": [
+   "Qinglin Lu"
+  ],
+  "orgs": [
+   "Tencent"
+  ],
+  "papers": [
+   "2405.08748"
+  ],
+  "models": [
+   "Hunyuan-DiT"
+  ]
+ },
+ "kapanipa@us.ibm.com": {
+  "names": [],
+  "orgs": [
+   "IBM"
+  ],
+  "papers": [
+   "2407.00121"
+  ],
+  "models": [
+   "Granite Function Calling"
+  ]
+ },
+ "gemma-2-report@google.com": {
+  "names": [],
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2408.00118"
+  ],
+  "models": [
+   "Gemma 2"
+  ]
+ },
+ "tulu@allenai.org": {
+  "names": [],
+  "orgs": [
+   "Allen Institute for AI (AI2)"
+  ],
+  "papers": [
+   "2411.15124"
+  ],
+  "models": [
+   "Tulu 3"
+  ]
+ },
+ "evan@anthropic.com": {
+  "names": [
+   "Evan Hubinger"
+  ],
+  "orgs": [
+   "Anthropic"
+  ],
+  "papers": [
+   "2412.14093"
+  ],
+  "models": [
+   "Alignment faking in large language models"
+  ]
+ },
+ "ryan@rdwrs.com": {
+  "names": [
+   "Ryan Greenblatt"
+  ],
+  "orgs": [
+   "Anthropic"
+  ],
+  "papers": [
+   "2412.14093"
+  ],
+  "models": [
+   "Alignment faking in large language models"
+  ]
+ },
+ "olmo@allenai.org": {
+  "names": [
+   "Team OLMo"
+  ],
+  "orgs": [
+   "Allen Institute for AI (AI2)"
+  ],
+  "papers": [
+   "2501.00656"
+  ],
+  "models": [
+   "OLMo 2"
+  ]
+ },
+ "model@minimaxi.com": {
+  "names": [],
+  "orgs": [
+   "MiniMax"
+  ],
+  "papers": [
+   "2501.08313"
+  ],
+  "models": [
+   "MiniMax-01"
+  ]
+ },
+ "mrinank@anthropic.com": {
+  "names": [
+   "Mrinank Sharma"
+  ],
+  "orgs": [
+   "Anthropic"
+  ],
+  "papers": [
+   "2501.18837"
+  ],
+  "models": [
+   "Constitutional Classifiers"
+  ]
+ },
+ "granite-inquiries@ibm.com": {
+  "names": [],
+  "orgs": [
+   "IBM"
+  ],
+  "papers": [
+   "2502.09927"
+  ],
+  "models": [
+   "Granite Vision"
+  ]
+ },
+ "kanana-llm@kakaocorp.com": {
+  "names": [],
+  "orgs": [
+   "Kakao"
+  ],
+  "papers": [
+   "2502.18934"
+  ],
+  "models": [
+   "Kanana"
+  ]
+ },
+ "youki@microsoft.com": {
+  "names": [],
+  "orgs": [
+   "Microsoft AI"
+  ],
+  "papers": [
+   "2503.01743"
+  ],
+  "models": [
+   "Phi-4-Mini"
+  ]
+ },
+ "hanyh@microsoft.com": {
+  "names": [],
+  "orgs": [
+   "Microsoft AI"
+  ],
+  "papers": [
+   "2503.01743"
+  ],
+  "models": [
+   "Phi-4-Mini"
+  ]
+ },
+ "gemma-3-report@google.com": {
+  "names": [],
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2503.19786"
+  ],
+  "models": [
+   "Gemma 3"
+  ]
+ },
+ "phi-research@microsoft.com": {
+  "names": [],
+  "orgs": [
+   "Microsoft AI"
+  ],
+  "papers": [
+   "2504.21318"
+  ],
+  "models": [
+   "Phi-4-reasoning"
+  ]
+ },
+ "model@minimax.io": {
+  "names": [],
+  "orgs": [
+   "MiniMax"
+  ],
+  "papers": [
+   "2506.13585",
+   "2605.26494"
+  ],
+  "models": [
+   "MiniMax-M1",
+   "MiniMax-M2"
+  ]
+ },
+ "longcat-team@meituan.com": {
+  "names": [],
+  "orgs": [
+   "Meituan"
+  ],
+  "papers": [
+   "2509.01322",
+   "2509.18883",
+   "2511.00279"
+  ],
+  "models": [
+   "LongCat-Flash",
+   "LongCat-Flash-Omni",
+   "LongCat-Flash-Thinking"
+  ]
+ },
+ "monte@anthropic.com": {
+  "names": [
+   "Monte MacDiarmid"
+  ],
+  "orgs": [
+   "Anthropic"
+  ],
+  "papers": [
+   "2511.18397"
+  ],
+  "models": [
+   "Natural Emergent Misalignment from Reward Hacking"
+  ]
+ },
+ "mathias@liquid.ai": {
+  "names": [
+   "Mathias Lechner"
+  ],
+  "orgs": [
+   "Liquid AI"
+  ],
+  "papers": [
+   "2511.23404"
+  ],
+  "models": [
+   "LFM2"
+  ]
+ },
+ "fuwei@microsoft.com": {
+  "names": [],
+  "orgs": [
+   "Microsoft AI"
+  ],
+  "papers": [
+   "2601.18184"
+  ],
+  "models": [
+   "VibeVoice-ASR"
+  ]
+ },
+ "ernie@baidu.com": {
+  "names": [],
+  "orgs": [
+   "Baidu"
+  ],
+  "papers": [
+   "2602.04705",
+   "2605.25347"
+  ],
+  "models": [
+   "ERNIE 5.0",
+   "ERNIE-Image"
+  ]
+ },
+ "diffusiongemma-external@google.com": {
+  "names": [],
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2608.00146"
+  ],
+  "models": [
+   "DiffusionGemma"
+  ]
+ },
+ "pywang24@m.fudan.edu.cn": {
+  "names": [],
+  "orgs": [
+   "OpenMOSS (Fudan University)"
+  ],
+  "papers": [
+   "2608.15045"
+  ],
+  "models": [
+   "MOSS-VL"
+  ]
+ },
+ "xpqiu@fudan.edu.cn": {
+  "names": [],
+  "orgs": [
+   "OpenMOSS (Fudan University)"
+  ],
+  "papers": [
+   "2608.15045"
+  ],
+  "models": [
+   "MOSS-VL"
+  ]
+ },
+ "sealion@aisingapore.org": {
+  "names": [],
+  "orgs": [
+   "AI Singapore"
+  ],
+  "papers": [
+   "2609.18310"
+  ],
+  "models": [
+   "SEA-LION v4.8"
+  ]
+ }
+}

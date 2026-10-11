@@ -1,0 +1,31 @@
+49240599+younesbelkada@users.noreply.github.com|Younes Belkada|microsoft/BitNet
+54800242+potassiummmm@users.noreply.github.com|potassiummmm|microsoft/BitNet
+57054352+isHuangXin@users.noreply.github.com|Xin Huang|microsoft/BitNet
+59006636+sd983527@users.noreply.github.com|Yan Xia|microsoft/BitNet
+84831885+tsong-ms@users.noreply.github.com|tsong-ms|microsoft/BitNet
+ZeonfaiHo@yeah.net|Junhui He|microsoft/BitNet
+ZeonfaiHo@yeah.net|ZeonfaiHo|microsoft/BitNet
+azureuser@a100dev2.vmlraidoxzcexnpbwxrwjxjste.px.internal.cloudapp.net|deva100|microsoft/BitNet
+azureuser@vmservice.vmlraidoxzcexnpbwxrwjxjste.px.internal.cloudapp.net|Ubuntu|microsoft/BitNet
+dawnmsg@163.com|Shaoguang Mao|microsoft/BitNet
+huangxin.hust@gmail.com|isHuangXin|microsoft/BitNet
+jason@jasondavies.com|Jason Davies|microsoft/BitNet
+jcgoran@protonmail.com|Goran Jelic-Cizmek|microsoft/BitNet
+junhui-he@outlook.com|Junhui He|microsoft/BitNet
+junhui-he@outlook.com|junhuihe|microsoft/BitNet
+junhuihe.hjh@outlook.com|Junhui He|microsoft/BitNet
+lfoppiano@users.noreply.github.com|Luca Foppiano|microsoft/BitNet
+rip95_95@mail.ru|Yury|microsoft/BitNet
+shumingma@pku.edu.cn|Shuming Ma|microsoft/BitNet
+super_squirrel@sjtu.edu.cn|XSquirrelC|microsoft/BitNet
+super_squirrel@sjtu.edu.cn|XsquirrelC|microsoft/BitNet
+themrecco@gmail.com|Andre Buryndin|microsoft/BitNet
+tsong@microsoft.com|Ting Song|microsoft/BitNet
+tsong@microsoft.com|tsong|microsoft/BitNet
+tsong@microsoft.com|tsong-ms|microsoft/BitNet
+wangjinheng1120@163.com|Eddie-Wang|microsoft/BitNet
+wangjinheng1120@163.com|Eddie-Wang1120|microsoft/BitNet
+wegeneredv@gmail.com|Benjamin Wegener|microsoft/BitNet
+younes.belkada@tii.ae|younesbelkada|microsoft/BitNet
+younesbelkada@gmail.com|younesbelkada|microsoft/BitNet
+zhou.hansong@outlook.com|potassiummmm|microsoft/BitNet

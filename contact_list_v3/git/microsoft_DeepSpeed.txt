@@ -1,0 +1,648 @@
+100237675+jpvillam-amd@users.noreply.github.com|Juan Villamizar|microsoft/DeepSpeed
+1038790@gmail.com|KaiChen1008|microsoft/DeepSpeed
+105249360+akshansh47@users.noreply.github.com|FNU AKSHANSH|microsoft/DeepSpeed
+105435745+alek6kun@users.noreply.github.com|Alexis Limozin|microsoft/DeepSpeed
+106061964+yiliu30@users.noreply.github.com|Yi30|microsoft/DeepSpeed
+106524776+ooooo-create@users.noreply.github.com|ooo oo|microsoft/DeepSpeed
+1066864+fasterinnerlooper@users.noreply.github.com|Shafiq Jetha|microsoft/DeepSpeed
+1090179959@qq.com|Zhewen Tan|microsoft/DeepSpeed
+109224573@qq.com|谭九鼎|microsoft/DeepSpeed
+110755803+FreyaRao@users.noreply.github.com|FreyaRao|microsoft/DeepSpeed
+112220543+molly-smith@users.noreply.github.com|Molly Smith|microsoft/DeepSpeed
+112720551+lokoppakmsft@users.noreply.github.com|LOK CHAND KOPPAKA|microsoft/DeepSpeed
+112720551+lokoppakmsft@users.noreply.github.com|lokoppakmsft|microsoft/DeepSpeed
+112830596+Thomas-MMJ@users.noreply.github.com|Thomas-MMJ|microsoft/DeepSpeed
+113010327+Achyuthan-S@users.noreply.github.com|achyuthan.s|microsoft/DeepSpeed
+113481193+lekurile@users.noreply.github.com|Lev Kurilenko|microsoft/DeepSpeed
+113481193+lekurile@users.noreply.github.com|lekurile|microsoft/DeepSpeed
+11399+adk9@users.noreply.github.com|Abhishek Kulkarni|microsoft/DeepSpeed
+114769929+jomayeri@users.noreply.github.com|Joe Mayer|microsoft/DeepSpeed
+114770087+loadams@users.noreply.github.com|Logan Adams|microsoft/DeepSpeed
+114770087+loadams@users.noreply.github.com|loadams|microsoft/DeepSpeed
+115716986+WoosungMyung@users.noreply.github.com|WoosungMyung|microsoft/DeepSpeed
+116392778+ShijieZZZZ@users.noreply.github.com|ShijieZZZZ|microsoft/DeepSpeed
+118277438+fabiosanger@users.noreply.github.com|Fabio Geraci|microsoft/DeepSpeed
+11869756+bgr8@users.noreply.github.com|Buğra|microsoft/DeepSpeed
+1191689945@qq.com|bincheng.xiong|microsoft/DeepSpeed
+121242164+LiRunGuo@users.noreply.github.com|Gawr Gura 0721|microsoft/DeepSpeed
+122029913+yongzhe-wang@users.noreply.github.com|Andrew Wang 汪晨曦|microsoft/DeepSpeed
+122809228+kaiksi-bb@users.noreply.github.com|kaiksi-bb|microsoft/DeepSpeed
+123994504+baremetaldevx86@users.noreply.github.com|Vedant Chauhan|microsoft/DeepSpeed
+12756472+wangruohui@users.noreply.github.com|WRH|microsoft/DeepSpeed
+128463336+mingjielu@users.noreply.github.com|MingjieLuAMD|microsoft/DeepSpeed
+132277730+mmhab@users.noreply.github.com|mmhab|microsoft/DeepSpeed
+132638637+heurry@users.noreply.github.com|heurry|microsoft/DeepSpeed
+132897193+JoshWoo2003@users.noreply.github.com|JoshWoo2003|microsoft/DeepSpeed
+135115931+Andy666G@users.noreply.github.com|andyG|microsoft/DeepSpeed
+13525892+stephen-youn@users.noreply.github.com|stephen youn|microsoft/DeepSpeed
+13534540+pacman100@users.noreply.github.com|Sourab Mangrulkar|microsoft/DeepSpeed
+137808163+pinstripe-potoroo@users.noreply.github.com|Pinstripe Potoroo|microsoft/DeepSpeed
+13913992+zjjMaiMai@users.noreply.github.com|Hang|microsoft/DeepSpeed
+140345230+jstan327@users.noreply.github.com|jstan327|microsoft/DeepSpeed
+1426353+VHellendoorn@users.noreply.github.com|Vincent Hellendoorn|microsoft/DeepSpeed
+142979319+oelayan7@users.noreply.github.com|Omar Elayan|microsoft/DeepSpeed
+143004859+instantraaamen@users.noreply.github.com|instantraaamen|microsoft/DeepSpeed
+143126772+Kymi808@users.noreply.github.com|Kyle|microsoft/DeepSpeed
+144032789+nguyen599@users.noreply.github.com|Manh Nguyen|microsoft/DeepSpeed
+147894621+sowndappan5@users.noreply.github.com|Sowndappan S|microsoft/DeepSpeed
+152926435+sfc-gh-reyazda@users.noreply.github.com|Reza Yazdani|microsoft/DeepSpeed
+1601677496@qq.com|Venus-Tzz|microsoft/DeepSpeed
+1615405@qq.com|cherry77-cloud|microsoft/DeepSpeed
+164326079+Gr0g0@users.noreply.github.com|Georg Herstein|microsoft/DeepSpeed
+165135449+gaoxiaomo@users.noreply.github.com|gaoxiaomo|microsoft/DeepSpeed
+165311345+loscrossos@users.noreply.github.com|LosCrossOS|microsoft/DeepSpeed
+165311345+loscrossos@users.noreply.github.com|LosCrossos|microsoft/DeepSpeed
+167664334+haosenwang1018@users.noreply.github.com|Sense_wang|microsoft/DeepSpeed
+167781426+Jhonso7393@users.noreply.github.com|Jhonso7393|microsoft/DeepSpeed
+168085522+harygo2@users.noreply.github.com|harygo2|microsoft/DeepSpeed
+1787648106@qq.com|Lun Zhongwang|microsoft/DeepSpeed
+1790690514@qq.com|Armin Zhu|microsoft/DeepSpeed
+18641481+maxyu1115@users.noreply.github.com|Max Yu|microsoft/DeepSpeed
+1906710196@qq.com|Liangliang Ma|microsoft/DeepSpeed
+1906710196@qq.com|Liangliang-Ma|microsoft/DeepSpeed
+19394655+costin-eseanu@users.noreply.github.com|Costin Eseanu|microsoft/DeepSpeed
+198982749+Copilot@users.noreply.github.com|copilot-swe-agent[bot]|microsoft/DeepSpeed
+20281571+AlongWY@users.noreply.github.com|Feng Yunlong|microsoft/DeepSpeed
+2277278452@qq.com|trajep|microsoft/DeepSpeed
+23509131+ncilfone@users.noreply.github.com|Nicholas Cilfone|microsoft/DeepSpeed
+24695242+thomasw21@users.noreply.github.com|Thomas Wang|microsoft/DeepSpeed
+2512762+dwyatte@users.noreply.github.com|Dean Wyatte|microsoft/DeepSpeed
+2779410+BramVanroy@users.noreply.github.com|Bram Vanroy|microsoft/DeepSpeed
+2994114386@qq.com|Yuchen Fan|microsoft/DeepSpeed
+30485581+flutist@users.noreply.github.com|flutist-alibaba|microsoft/DeepSpeed
+30859191+starkhu@users.noreply.github.com|starkhu|microsoft/DeepSpeed
+30946547+abhilash1910@users.noreply.github.com|Abhilash Majumder|microsoft/DeepSpeed
+3116935098@qq.com|Castronaut|microsoft/DeepSpeed
+31414860+jfc4050@users.noreply.github.com|Justin Chiu|microsoft/DeepSpeed
+31498041+hughpu@users.noreply.github.com|Hugh Pu|microsoft/DeepSpeed
+31959740+ImaGoodFella@users.noreply.github.com|Rahul Steiger|microsoft/DeepSpeed
+32317100+enneamer@users.noreply.github.com|Hongjiu "Enneamer" Zhang|microsoft/DeepSpeed
+3237254+gasparitiago@users.noreply.github.com|Tiago De Gaspari|microsoft/DeepSpeed
+32936898+Freed-Wu@users.noreply.github.com|wzy|microsoft/DeepSpeed
+32954280+mayank31398@users.noreply.github.com|Mayank Mishra|microsoft/DeepSpeed
+33092912+hwchen2017@users.noreply.github.com|Hongwei Chen|microsoft/DeepSpeed
+33426676+1rahul1@users.noreply.github.com|Rahul Prasad|microsoft/DeepSpeed
+33713995+minjiaz@users.noreply.github.com|Frank Zhang|microsoft/DeepSpeed
+33713995+minjiaz@users.noreply.github.com|Minjia Zhang|microsoft/DeepSpeed
+33718736+Cursx@users.noreply.github.com|Cursx|microsoft/DeepSpeed
+34806644+cupertank@users.noreply.github.com|Ilya Vologin|microsoft/DeepSpeed
+34998703+MrZhengXin@users.noreply.github.com|MrZhengXin|microsoft/DeepSpeed
+35059704+penn513@users.noreply.github.com|penn513|microsoft/DeepSpeed
+35491698+KMFODA@users.noreply.github.com|Karim Foda|microsoft/DeepSpeed
+35650601+saurabhkoshatwar@users.noreply.github.com|saurabhkoshatwar|microsoft/DeepSpeed
+359577025@qq.com|jinghanhu|microsoft/DeepSpeed
+36355462+garrett4wade@users.noreply.github.com|Wei Fu|microsoft/DeepSpeed
+36994684+LZHgrla@users.noreply.github.com|Zhihao Lin|microsoft/DeepSpeed
+371570000@qq.com|kisseternity|microsoft/DeepSpeed
+37884920+jithunnair-amd@users.noreply.github.com|Jithun Nair|microsoft/DeepSpeed
+39079736+oushu1zhangxiangxuan1@users.noreply.github.com|JohnSaxon|microsoft/DeepSpeed
+39188949+ksugama@users.noreply.github.com|Kento Sugama|microsoft/DeepSpeed
+3959842@qq.com|bobowwb|microsoft/DeepSpeed
+39776179+savitamittal1@users.noreply.github.com|savitamittal1|microsoft/DeepSpeed
+39963896+DT6A@users.noreply.github.com|Denis Tarasov|microsoft/DeepSpeed
+40006668+rpengms@users.noreply.github.com|rpengms|microsoft/DeepSpeed
+40085740+he-yufeng@users.noreply.github.com|Yufeng He|microsoft/DeepSpeed
+41275405+OAfzal@users.noreply.github.com|Osama Afzal|microsoft/DeepSpeed
+41529995+beep-bebop@users.noreply.github.com|beep-bebop|microsoft/DeepSpeed
+42359489+gcooper-isi@users.noreply.github.com|gcooper-isi|microsoft/DeepSpeed
+43397551+Micuks@users.noreply.github.com|Micuks|microsoft/DeepSpeed
+43514747+poorpaper@users.noreply.github.com|poorpaper|microsoft/DeepSpeed
+43774355+Colanim@users.noreply.github.com|Cola|microsoft/DeepSpeed
+44502768+RezaYazdaniAminabadi@users.noreply.github.com|Reza Yazdani|microsoft/DeepSpeed
+44502768+RezaYazdaniAminabadi@users.noreply.github.com|RezaYazdaniAminabadi|microsoft/DeepSpeed
+44945378+yewentao256@users.noreply.github.com|Wentao Ye|microsoft/DeepSpeed
+45259695+sbwww@users.noreply.github.com|B. Shen|microsoft/DeepSpeed
+45323446+U-rara@users.noreply.github.com|Wei Wu|microsoft/DeepSpeed
+45468127+acforvs@users.noreply.github.com|Vlad|microsoft/DeepSpeed
+45557362+qgallouedec@users.noreply.github.com|Quentin Gallouédec|microsoft/DeepSpeed
+45711841+darkdi@users.noreply.github.com|Dmitry|microsoft/DeepSpeed
+45830328+michaelroyzen@users.noreply.github.com|Michael Royzen|microsoft/DeepSpeed
+46097299+frozenleaves@users.noreply.github.com|浮梦|microsoft/DeepSpeed
+46172032+sdtblck@users.noreply.github.com|sdtblck|microsoft/DeepSpeed
+47371259+lucasleesw@users.noreply.github.com|swli|microsoft/DeepSpeed
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|microsoft/DeepSpeed
+50068224+zhiruiluo@users.noreply.github.com|Bill Luo|microsoft/DeepSpeed
+50972773+kyoto7250@users.noreply.github.com|kyoto7250|microsoft/DeepSpeed
+52263376+Eugene29@users.noreply.github.com|Eugene29|microsoft/DeepSpeed
+52418106+excepshenal@users.noreply.github.com|Daniel Shen|microsoft/DeepSpeed
+52665042+yzhblind@users.noreply.github.com|yzhblind|microsoft/DeepSpeed
+54557097+leogao2@users.noreply.github.com|Leo Gao|microsoft/DeepSpeed
+54814569+lostmygithubaccount@users.noreply.github.com|Cody|microsoft/DeepSpeed
+54884406+raza-sikander@users.noreply.github.com|Raza Sikander|microsoft/DeepSpeed
+55339926+Yejing-Lai@users.noreply.github.com|Yejing-Lai|microsoft/DeepSpeed
+55744355+huanyuqu@users.noreply.github.com|huanyuqu|microsoft/DeepSpeed
+56068245+Crispig@users.noreply.github.com|ChangyueLiao|microsoft/DeepSpeed
+56379056+skpig@users.noreply.github.com|Baizhou Huang|microsoft/DeepSpeed
+56556451+alexk101@users.noreply.github.com|Alexander Kiefer|microsoft/DeepSpeed
+56836461+Jackmin801@users.noreply.github.com|Jackmin801|microsoft/DeepSpeed
+57566630+HAOCHENYE@users.noreply.github.com|Mashiro|microsoft/DeepSpeed
+57584045+weeknan@users.noreply.github.com|weeknan|microsoft/DeepSpeed
+57925599+Lzhang-hub@users.noreply.github.com|Lzhang-hub|microsoft/DeepSpeed
+58251866+terry-for-github@users.noreply.github.com|Jinxing Pan|microsoft/DeepSpeed
+58378553+Hiromasa-H@users.noreply.github.com|Hiromasa|microsoft/DeepSpeed
+58739961+zhouzaida@users.noreply.github.com|Zaida Zhou|microsoft/DeepSpeed
+60082699+adityasingh2400@users.noreply.github.com|Aditya Singh|microsoft/DeepSpeed
+60243342+niumanar@users.noreply.github.com|niumanar|microsoft/DeepSpeed
+6035284+Borda@users.noreply.github.com|Jirka Borovec|microsoft/DeepSpeed
+60373874+YudiZh@users.noreply.github.com|Yudi Zhang|microsoft/DeepSpeed
+61218792+foin6@users.noreply.github.com|Zixu Wang|microsoft/DeepSpeed
+62301037+noabauma@users.noreply.github.com|noabauma|microsoft/DeepSpeed
+62723901+rraminen@users.noreply.github.com|Ramya Ramineni|microsoft/DeepSpeed
+65316544+MaxTretikov@users.noreply.github.com|Max Tretikov|microsoft/DeepSpeed
+65563625+haileyschoelkopf@users.noreply.github.com|Hailey Schoelkopf|microsoft/DeepSpeed
+65882655+segyges@users.noreply.github.com|segyges|microsoft/DeepSpeed
+66227218+Rohan138@users.noreply.github.com|Rohan Potdar|microsoft/DeepSpeed
+672982+maximegmd@users.noreply.github.com|Maxime|microsoft/DeepSpeed
+67908712+xiexbing@users.noreply.github.com|Bing Xie|microsoft/DeepSpeed
+68278821+okoge-kaz@users.noreply.github.com|Kazuki Fujii|microsoft/DeepSpeed
+68768969+NovusEdge@users.noreply.github.com|Aliasgar Khimani|microsoft/DeepSpeed
+70597027+LYMDLUT@users.noreply.github.com|YiMing Liu|microsoft/DeepSpeed
+71580390+zupengwang@users.noreply.github.com|Zupeng Wang|microsoft/DeepSpeed
+72335504+shiyuan680@users.noreply.github.com|shiyuan680|microsoft/DeepSpeed
+73142299+li-yi-dong@users.noreply.github.com|li-yi-dong|microsoft/DeepSpeed
+73311224+cassieesvelt@users.noreply.github.com|cassieesvelt|microsoft/DeepSpeed
+73705010+ZyEng-Art@users.noreply.github.com|Deng Zengyong|microsoft/DeepSpeed
+73890534+ShellyNR@users.noreply.github.com|Shelly Nahir|microsoft/DeepSpeed
+75629718+deepcharm@users.noreply.github.com|Max Kovalenko|microsoft/DeepSpeed
+7656532+VisionTheta@users.noreply.github.com|TongXU|microsoft/DeepSpeed
+76744114+Kwen-Chen@users.noreply.github.com|Kun Chen|microsoft/DeepSpeed
+78332687+l4d2boomer@users.noreply.github.com|Saeyeol Lee|microsoft/DeepSpeed
+81309834+amathews-amd@users.noreply.github.com|Aswin John Mathews|microsoft/DeepSpeed
+81312776+tohtana@users.noreply.github.com|Masahiro Tanaka|microsoft/DeepSpeed
+82225080+sakogan@users.noreply.github.com|Alex Kogan|microsoft/DeepSpeed
+82258699+kunheek@users.noreply.github.com|Kunhee Kim|microsoft/DeepSpeed
+824040212@qq.com|iLeGend|microsoft/DeepSpeed
+83907395+Bias92@users.noreply.github.com|Bias29|microsoft/DeepSpeed
+83907395+Bias92@users.noreply.github.com|Bias92|microsoft/DeepSpeed
+841470897@qq.com|senwang|microsoft/DeepSpeed
+84232793+CaffreyR@users.noreply.github.com|Guorun|microsoft/DeepSpeed
+8515462+albertvillanova@users.noreply.github.com|Albert Villanova del Moral|microsoft/DeepSpeed
+86327865+bmedishe@users.noreply.github.com|Bhavya Medishetty|microsoft/DeepSpeed
+867153576@qq.com|CoinCheung|microsoft/DeepSpeed
+86844847+NripeshN@users.noreply.github.com|Nripesh Niketan|microsoft/DeepSpeed
+87332510+rahilbathwal5@users.noreply.github.com|Rahil Bathwal|microsoft/DeepSpeed
+87745938+lvhoaa@users.noreply.github.com|Hoa La|microsoft/DeepSpeed
+88962733+nelyahu@users.noreply.github.com|Nadav Elyahu|microsoft/DeepSpeed
+914814442@qq.com|浮梦|microsoft/DeepSpeed
+92413813+TideDra@users.noreply.github.com|Geary.Z|microsoft/DeepSpeed
+93904671+hablb@users.noreply.github.com|hablb|microsoft/DeepSpeed
+94406484+xiaoxiawu-microsoft@users.noreply.github.com|Xiaoxia (Shirley) Wu|microsoft/DeepSpeed
+95188570+NinoRisteski@users.noreply.github.com|Nino Risteski|microsoft/DeepSpeed
+97054789+matherit@users.noreply.github.com|matherit|microsoft/DeepSpeed
+97384583+tosemml@users.noreply.github.com|Dom|microsoft/DeepSpeed
+98702584+alexkuzmik@users.noreply.github.com|Aliaksandr Kuzmik|microsoft/DeepSpeed
+Anes.Benmerzoug@gmail.com|Anes Benmerzoug|microsoft/DeepSpeed
+Flamefire@users.noreply.github.com|Alexander Grund|microsoft/DeepSpeed
+Ivan.Komarov@dfyz.info|Ivan Komarov|microsoft/DeepSpeed
+Justin1904@live.com|Zhun|microsoft/DeepSpeed
+M-Chris@users.noreply.github.com|Chris M|microsoft/DeepSpeed
+MannyKayy@users.noreply.github.com|Emmanuel Kahembwe|microsoft/DeepSpeed
+MrCull@users.noreply.github.com|Mark|microsoft/DeepSpeed
+PicoCreator@users.noreply.github.com|Eugene Cheah|microsoft/DeepSpeed
+SayedHadiHashemi@gmail.com|Sayed Hadi Hashemi|microsoft/DeepSpeed
+Shaden.Smith@microsoft.com|Shaden Smith|microsoft/DeepSpeed
+ShadenTSmith@gmail.com|Shaden Smith|microsoft/DeepSpeed
+SukantK2002@outlook.com|Shukant Pal|microsoft/DeepSpeed
+XuehaiPan@outlook.com|Xuehai Pan|microsoft/DeepSpeed
+XuehaiPan@pku.edu.cn|Xuehai Pan|microsoft/DeepSpeed
+abhishekjindal002@gmail.com|Abhishek Jindal|microsoft/DeepSpeed
+abkulkarni@microsoft.com|Abhishek Kulkarni|microsoft/DeepSpeed
+aedu.waelchli@gmail.com|Adrian Wälchli|microsoft/DeepSpeed
+aeeeeeep@proton.me|aeeeeeep|microsoft/DeepSpeed
+ahpoddar@redhat.com|Aheli Poddar|microsoft/DeepSpeed
+ajinkyajawale14499@gmail.com|Ajinkya|microsoft/DeepSpeed
+akeshet@gmail.com|Aviv Keshet|microsoft/DeepSpeed
+alanhuangyoo@gmail.com|alanhuangyoo|microsoft/DeepSpeed
+alex.morehead@gmail.com|Alex Morehead|microsoft/DeepSpeed
+alex@x-all.nl|Alexander van Eck|microsoft/DeepSpeed
+alexander.jipa@gmail.com|Alexander Jipa|microsoft/DeepSpeed
+alexwgh333@gmail.com|Guanhua Wang|microsoft/DeepSpeed
+alexwgh333@gmail.com|GuanhuaWang|microsoft/DeepSpeed
+alitosis@gmail.com|Alejandro Dubrovsky|microsoft/DeepSpeed
+alvieirajr@gmail.com|Antônio Vieira|microsoft/DeepSpeed
+alwaysxd666@gmail.com|Theo|microsoft/DeepSpeed
+amanrsanger@gmail.com|Aman Sanger|microsoft/DeepSpeed
+ammar.awan@microsoft.com|Ammar Ahmad Awan|microsoft/DeepSpeed
+andr3.storhaug@gmail.com|André Storhaug|microsoft/DeepSpeed
+andrew.chernyh@gmail.com|Andrey Chernykh|microsoft/DeepSpeed
+andriyorehov@gmail.com|Andrii Oriekhov|microsoft/DeepSpeed
+antai12232931@outlook.com|Tai An|microsoft/DeepSpeed
+aphedges@users.noreply.github.com|Alex Hedges|microsoft/DeepSpeed
+arash.ashari@gmail.com|arashashari|microsoft/DeepSpeed
+arash@bakhtiari.org|Arash Bakhtiari|microsoft/DeepSpeed
+arashari@microsoft.com|Arash Ashari|microsoft/DeepSpeed
+arashashari@ArashMSLaptop.redmond.corp.microsoft.com|arashashari|microsoft/DeepSpeed
+arashb@users.noreply.github.com|Arash Bakhtiari|microsoft/DeepSpeed
+arpan.jain1405@gmail.com|Arpan Jain|microsoft/DeepSpeed
+artem.kuzmitckii@amd.com|Artem Kuzmitckii|microsoft/DeepSpeed
+arunshar@umn.edu|Arun Sharma|microsoft/DeepSpeed
+aryansputta@gmail.com|aryan|microsoft/DeepSpeed
+avicooper007@gmail.com|avicooper1|microsoft/DeepSpeed
+awan-10@users.noreply.github.com|Ammar Ahmad Awan|microsoft/DeepSpeed
+ax.muzio@gmail.com|alexandremuzio|microsoft/DeepSpeed
+ayushtanwar1729@gmail.com|Ayush|microsoft/DeepSpeed
+bingxie@BINGHYPC103.redmond.corp.microsoft.com|Bing Xie|microsoft/DeepSpeed
+bingxie@microsoft.com|Bing Xie|microsoft/DeepSpeed
+bjoern.pl@outlook.de|Björn Plüster|microsoft/DeepSpeed
+blaine.w.rogers@gmail.com|Blaine Rogers|microsoft/DeepSpeed
+brataodream@gmail.com|Bruno|microsoft/DeepSpeed
+bruno.magalhaes@synthesia.io|Bruno Magalhaes|microsoft/DeepSpeed
+byronhsu1230@gmail.com|ByronHsu|microsoft/DeepSpeed
+c8ef@outlook.com|Connector Switch|microsoft/DeepSpeed
+calogerozarbo88@gmail.com|Calogero Zarbo|microsoft/DeepSpeed
+caoyuhang@fwerkor.com|Castronaut|microsoft/DeepSpeed
+carlossmocholi@gmail.com|Carlos Mocholí|microsoft/DeepSpeed
+chakshu.dhannawat1@gmail.com|Chakshu Dhannawat|microsoft/DeepSpeed
+chengfu.wcy@antfin.com|Chunyang Wen|microsoft/DeepSpeed
+chenzhh3671@gmail.com|Dino Chen|microsoft/DeepSpeed
+chunyang.wen@gmail.com|Chunyang Wen|microsoft/DeepSpeed
+cl5743590921@gmail.com|A-transformer|microsoft/DeepSpeed
+codedecde@users.noreply.github.com|Barun Patra|microsoft/DeepSpeed
+codle@outlook.com|Zhengqiang Yin|microsoft/DeepSpeed
+conglong.li@gmail.com|Conglong Li|microsoft/DeepSpeed
+connorholmes@microsoft.com|Connor Holmes|microsoft/DeepSpeed
+connorholmes@microsoft.com|cmikeh2|microsoft/DeepSpeed
+costineseanu@gmail.com|Costin Eseanu|microsoft/DeepSpeed
+csjg.heo@gmail.com|jg-heo|microsoft/DeepSpeed
+csycfl@gmail.com|cctry|microsoft/DeepSpeed
+cynricfu@gmail.com|Xinyu Fu|microsoft/DeepSpeed
+cyyever@outlook.com|Yuanyuan Chen|microsoft/DeepSpeed
+damow890@gmail.com|jiahao su|microsoft/DeepSpeed
+dannysem@gmail.com|Danny Semiat|microsoft/DeepSpeed
+dawei-wang@users.noreply.github.com|dawei-wang|microsoft/DeepSpeed
+deepspeed@H100-VM2.shlnn55tgwve1eacvp21ie45dg.jx.internal.cloudapp.net|Ubuntu|microsoft/DeepSpeed
+deepspeed@H100-VM2.shlnn55tgwve1eacvp21ie45dg.jx.internal.cloudapp.net|jomayeri|microsoft/DeepSpeed
+deepspeed@deepspeed-login.2d1icxc5dsxehnpuwt3ifc34ph.gvxx.internal.cloudapp.net|Ubuntu|microsoft/DeepSpeed
+development@cmikeh2.me|Connor Holmes|microsoft/DeepSpeed
+dezhen.lu@student.uni-tuebingen.de|0z5a|microsoft/DeepSpeed
+di.bao@intel.com|baodi|microsoft/DeepSpeed
+digger-yu@outlook.com|digger yu|microsoft/DeepSpeed
+digger-yu@outlook.com|digger-yu|microsoft/DeepSpeed
+digger@meshbox.io|digger-yu|microsoft/DeepSpeed
+dinadegttyarenko6@gmail.com|0z5a|microsoft/DeepSpeed
+dipetm@gmail.com|Mikhail Druzhinin|microsoft/DeepSpeed
+disk2id@gmail.com|diskkid|microsoft/DeepSpeed
+dogacan.colak@kensho.com|Dogacan Colak|microsoft/DeepSpeed
+dogukanuraztuna@gmail.com|Dogukan Uraz Tuna|microsoft/DeepSpeed
+donfine.lee@gmail.com|Alienfeel|microsoft/DeepSpeed
+donglinzhuang@outlook.com|Donglin Zhuang|microsoft/DeepSpeed
+dstander@protonmail.com|Dashiell Stander|microsoft/DeepSpeed
+du.li@microsoft.com|Du Li|microsoft/DeepSpeed
+duli1@microsoft.com|Du Li|microsoft/DeepSpeed
+eeisenst@gmail.com|Eugene Eisenstein|microsoft/DeepSpeed
+eelxpeng@gmail.com|eelxpeng|microsoft/DeepSpeed
+eltociear@gmail.com|Ikko Ashimine|microsoft/DeepSpeed
+eltociear@gmail.com|Ikko Eltociear Ashimine|microsoft/DeepSpeed
+eltonz@microsoft.com|Elton Zheng|microsoft/DeepSpeed
+eltonz@microsoft.com|eltonzheng|microsoft/DeepSpeed
+emmanuelferdman@gmail.com|Emmanuel Ferdman|microsoft/DeepSpeed
+erc8gx@virginia.edu|Tingfeng Lan|microsoft/DeepSpeed
+etienne.bonnafoux@laposte.net|Etienne.bfx|microsoft/DeepSpeed
+eyolfson@gmail.com|Jon Eyolfson|microsoft/DeepSpeed
+f.cariaggi4@gmail.com|Francesco Cariaggi|microsoft/DeepSpeed
+fabiendupont@fabiendupont.fr|Fabien Dupont|microsoft/DeepSpeed
+farzantaj@outlook.com|Farzan Taj|microsoft/DeepSpeed
+fastrunner10090@gmail.com|Jupiter-Guy|microsoft/DeepSpeed
+feng.tian@intel.com|Tian, Feng|microsoft/DeepSpeed
+fengzhoutian@hotmail.com|StrayWarrior|microsoft/DeepSpeed
+ffheyy0017@gmail.com|Glaceon-Hyy|microsoft/DeepSpeed
+frank16874@gmail.com|Ziyang|microsoft/DeepSpeed
+frank@bheu.net|bheu|microsoft/DeepSpeed
+fumihwh@gmail.com|Wenhao Hu|microsoft/DeepSpeed
+ganinz@hotmail.com|Gani Nazirov|microsoft/DeepSpeed
+ganmei.you@intel.com|gyou2021|microsoft/DeepSpeed
+garymm@garymm.org|Gary Miguel|microsoft/DeepSpeed
+gaurav.menghani@gmail.com|Gaurav Menghani|microsoft/DeepSpeed
+gbranaa4@gmail.com|tritsystem|microsoft/DeepSpeed
+gcooper@isi.edu|George Cooper|microsoft/DeepSpeed
+gdst_czh@163.com|Zhihong Chen|microsoft/DeepSpeed
+github-actions@github.com|github-actions|microsoft/DeepSpeed
+giulio97.leone@gmail.com|Giulio Leone|microsoft/DeepSpeed
+gjj2828@sina.com|gjj2828|microsoft/DeepSpeed
+gondwefelix8@gmail.com|Felix Gondwe|microsoft/DeepSpeed
+gopitk@users.noreply.github.com|zenlytix|microsoft/DeepSpeed
+guanhua@cs.berkeley.edu|GuanhuaWang|microsoft/DeepSpeed
+guanhuawang@microsoft.com|GuanhuaWang|microsoft/DeepSpeed
+guokai.ma@gmail.com|Guokai Ma|microsoft/DeepSpeed
+guokai.ma@gmail.com|Ma, Guokai|microsoft/DeepSpeed
+guokai.ma@intel.com|Guokai Ma|microsoft/DeepSpeed
+guokai.ma@intel.com|Ma, Guokai|microsoft/DeepSpeed
+gusdnd852@naver.com|Hyunwoong Ko|microsoft/DeepSpeed
+gusdnd852@naver.com|Kevin Ko|microsoft/DeepSpeed
+gvvvv@163.com|hamlet|microsoft/DeepSpeed
+h4ri.prasad@gmail.com|Hari Prasad|microsoft/DeepSpeed
+hanlin.tang@gmail.com|Hanlin Tang|microsoft/DeepSpeed
+harikp2002@gmail.com|Harikrishna KP|microsoft/DeepSpeed
+harrydrippin@gmail.com|Seunghwan Hong|microsoft/DeepSpeed
+hayden.barnes@hpe.com|Hayden|microsoft/DeepSpeed
+he.yujiao@sanechips.com.cn|heyujiao99|microsoft/DeepSpeed
+helloyu0903@gmail.com|Han Yu|microsoft/DeepSpeed
+heyangqin@microsoft.com|Heyang Qin|microsoft/DeepSpeed
+heyangqin@microsoft.com|HeyangQiin|microsoft/DeepSpeed
+heyangqin@microsoft.com|HeyangQin|microsoft/DeepSpeed
+himanshuwindows8.1@gmail.com|Himanshu Sekhar Nayak|microsoft/DeepSpeed
+hjwei_xd@163.com|hj-wei|microsoft/DeepSpeed
+hollowman@opensuse.org|ℍ𝕠𝕝𝕝𝕠𝕨 𝕄𝕒𝕟|microsoft/DeepSpeed
+hongweichen@microsoft.com|Hongwei Chen|microsoft/DeepSpeed
+hope5487@gmail.com|Sung Hyun Cho|microsoft/DeepSpeed
+ht3fudatou@163.com|Fu Xiaonan|microsoft/DeepSpeed
+huafengchun@gmail.com|hipudding|microsoft/DeepSpeed
+incomplete@aixon.co|Incomplete|microsoft/DeepSpeed
+ivan.chelombiev@synthesia.io|ic-synth|microsoft/DeepSpeed
+jagadish.krishnamoorthy@amd.com|Jagadish Krishnamoorthy|microsoft/DeepSpeed
+jahnaviyelamanchi03@gmail.com|Jahnavi Yelamanchi|microsoft/DeepSpeed
+jain.chirag925@gmail.com|Chirag Jain|microsoft/DeepSpeed
+jakehemmerle@gmail.com|Jake Hemmerle|microsoft/DeepSpeed
+jamesreed@fb.com|James Reed|microsoft/DeepSpeed
+janpublicebert@posteo.net|janEbert|microsoft/DeepSpeed
+jcrandall@alum.mit.edu|Joshua C. Randall|microsoft/DeepSpeed
+jean-louis.queguiner@gadz.org|Jean-Louis Queguiner|microsoft/DeepSpeed
+jeff.daily@amd.com|Jeff Daily|microsoft/DeepSpeed
+jeff.rasley@snowflake.com|Jeff Rasley|microsoft/DeepSpeed
+jeffra45@gmail.com|Jeff Rasley|microsoft/DeepSpeed
+jeffra@cs.brown.edu|Jeff Rasley|microsoft/DeepSpeed
+jeffra@users.noreply.github.com|jeffra|microsoft/DeepSpeed
+jerasley@microsoft.com|Jeff Rasley|microsoft/DeepSpeed
+jerrymannil@gmail.com|Jerry Mannil|microsoft/DeepSpeed
+jianan.gu@intel.com|jianan-gu|microsoft/DeepSpeed
+jianfengliu@microsoft.com|Jianfeng Liu|microsoft/DeepSpeed
+jihnenglin@gmail.com|Jih-neng Lin|microsoft/DeepSpeed
+jim.wu6@outlook.com|Jim Wu|microsoft/DeepSpeed
+jing3jour@gmail.com|Jing Zhang|microsoft/DeepSpeed
+jithun.nair@amd.com|Jithun Nair|microsoft/DeepSpeed
+jli@circularly.org|john li|microsoft/DeepSpeed
+jmannil@amazon.com|Jerry Mannil|microsoft/DeepSpeed
+jomayeri@microsoft.com|Joe Mayer|microsoft/DeepSpeed
+jomayeri@microsoft.com|Ubuntu|microsoft/DeepSpeed
+jomayeri@microsoft.com|jomayeri|microsoft/DeepSpeed
+jomayeri@microsoft.com|jomayeri (aider)|microsoft/DeepSpeed
+jsalmeron@vmware.com|Javier J. Salmerón-García|microsoft/DeepSpeed
+jsb10121249@gmail.com|jp|microsoft/DeepSpeed
+jskang@lablup.com|Jeongseok Kang|microsoft/DeepSpeed
+jszjgtws@163.com|Jiangang Zhu|microsoft/DeepSpeed
+jun.xu.cs@gmail.com|junxu|microsoft/DeepSpeed
+junjie.mao@hotmail.com|Junjie Mao|microsoft/DeepSpeed
+junjie.mao@linux.alibaba.com|Junjie Mao|microsoft/DeepSpeed
+justchiu@amazon.com|Justin Chiu|microsoft/DeepSpeed
+jvarma@habana.ai|Polisetty V R K Jyothendra Varma|microsoft/DeepSpeed
+kaixuan.liu@intel.com|kaixuanliu|microsoft/DeepSpeed
+kamalraj97@gmail.com|Kamal Raj|microsoft/DeepSpeed
+kashif.rasul@gmail.com|Kashif Rasul|microsoft/DeepSpeed
+kdoddakuncha@microsoft.com|keshavkowshik|microsoft/DeepSpeed
+key.mtrgtring@gmail.com|kouml|microsoft/DeepSpeed
+keyboardAnt@users.noreply.github.com|Nadav Timor|microsoft/DeepSpeed
+kit1980@gmail.com|Sergii Dymchenko|microsoft/DeepSpeed
+kobindra@users.noreply.github.com|Kobie Crawford|microsoft/DeepSpeed
+koonce@gmail.com|brett koonce|microsoft/DeepSpeed
+krishnabkc15@gmail.com|Krishna Chaitanya|microsoft/DeepSpeed
+kublin@it8.ru|igeni|microsoft/DeepSpeed
+kytimmylai@gmail.com|Kuan-Ying Lai|microsoft/DeepSpeed
+lbachar@habana.ai|BacharL|microsoft/DeepSpeed
+lbachar@habana.ai|Liran Bachar|microsoft/DeepSpeed
+lbachar@habana.ai|hablb|microsoft/DeepSpeed
+leejianwoo@gmail.com|nathon|microsoft/DeepSpeed
+leiwen83@users.noreply.github.com|leiwen83|microsoft/DeepSpeed
+lekurile@example.com|Lev Kurilenko|microsoft/DeepSpeed
+lekurile@microsoft.com|Lev Kurilenko|microsoft/DeepSpeed
+li.chunyu0412@gmail.com|Earlee|microsoft/DeepSpeed
+liam@determined.ai|liamcli|microsoft/DeepSpeed
+lian7@illinois.edu|Xinyu Lian|microsoft/DeepSpeed
+liangliang.ma@intel.com|Liangliang Ma|microsoft/DeepSpeed
+liangliang.ma@intel.com|Liangliang-Ma|microsoft/DeepSpeed
+limjcst@163.com|limjcst|microsoft/DeepSpeed
+linhaibin.eric@gmail.com|Haibin Lin|microsoft/DeepSpeed
+linjinzhen@hotmail.com|Jinzhen Lin|microsoft/DeepSpeed
+liplus17@163.com|Jiahao Li|microsoft/DeepSpeed
+ljcc0930@gmail.com|Jiancheng Liu|microsoft/DeepSpeed
+llychinalz@gmail.com|Liyuan Liu|microsoft/DeepSpeed
+loadams@microsoft.com|Logan Adams|microsoft/DeepSpeed
+loadams@users.noreply.github.com|loadams|microsoft/DeepSpeed
+lokoppak@microsoft.com|Lok Chand Koppaka|microsoft/DeepSpeed
+lostfreeman@gmail.com|Victor|microsoft/DeepSpeed
+lpnpcs@vip.qq.com|lpnpcs|microsoft/DeepSpeed
+lucas@pirola.eu|lucaspirola|microsoft/DeepSpeed
+luliyucoordinate@outlook.com|LiYu Lu|microsoft/DeepSpeed
+lvhaodong630@163.com|Haodong Lyu|microsoft/DeepSpeed
+mailanu98@gmail.com|Anurag Kumar|microsoft/DeepSpeed
+mailofphalani@gmail.com|Phalani Paladugu|microsoft/DeepSpeed
+mailofphalani@gmail.com|phalani|microsoft/DeepSpeed
+manuelrciosici@gmail.com|Manuel R. Ciosici|microsoft/DeepSpeed
+marco.bellagente@gmail.com|marcobellagente93|microsoft/DeepSpeed
+markcl_chang@adata.com|MarkCLChang|microsoft/DeepSpeed
+marksaroufim@gmail.com|Mark Saroufim|microsoft/DeepSpeed
+martincai@users.noreply.github.com|Martin Cai|microsoft/DeepSpeed
+matrix.yao@intel.com|Yao Matrix|microsoft/DeepSpeed
+matt@mjksmith.com|Matt Smith|microsoft/DeepSpeed
+matthew@protopia.ai|Matthew Hoffman|microsoft/DeepSpeed
+mauryaavinash95@gmail.com|Avinash Maurya|microsoft/DeepSpeed
+mediratta01.pally@gmail.com|OrbisAI Security|microsoft/DeepSpeed
+metarufolds@gmail.com|szlent|microsoft/DeepSpeed
+micah@zoltu.net|Micah Zoltu|microsoft/DeepSpeed
+michael.wyatt@snowflake.com|Michael Wyatt|microsoft/DeepSpeed
+michaelwyatt@microsoft.com|Michael Wyatt|microsoft/DeepSpeed
+microsoftinc@Sams-iMac-2.local|Microsoft Inc|microsoft/DeepSpeed
+microsoftopensource@users.noreply.github.com|Microsoft Open Source|microsoft/DeepSpeed
+minchao.sun@outlook.com|minchao|microsoft/DeepSpeed
+ming123zhen456@gmail.com|Mingzhen WANG|microsoft/DeepSpeed
+mingzhi.liu@amd.com|inkcherry|microsoft/DeepSpeed
+mingzhi.liu@intel.com|AGUL|microsoft/DeepSpeed
+mingzhi.liu@intel.com|inkcherry|microsoft/DeepSpeed
+mingzhi.liu@intel.com|mzl|microsoft/DeepSpeed
+minjiaz@microsoft.com|Minjia Zhang|microsoft/DeepSpeed
+mkovalenko@habana.ai|Max Kovalenko|microsoft/DeepSpeed
+moody20@llnl.gov|Adam Moody|microsoft/DeepSpeed
+mor.zusmann@gmail.com|Mor Zusman|microsoft/DeepSpeed
+moshe.island@gmail.com|Moshe Island|microsoft/DeepSpeed
+mosm@microsoft.com|Molly Smith|microsoft/DeepSpeed
+mosm@microsoft.com|molly-smith|microsoft/DeepSpeed
+mrwyattii@gmail.com|Michael Wyatt|microsoft/DeepSpeed
+msgoodship1@gmail.com|Gavin Goodship|microsoft/DeepSpeed
+mtanaka@anyscale.com|Masahiro Tanaka|microsoft/DeepSpeed
+mtanaka@microsoft.com|Masahiro Tanaka|microsoft/DeepSpeed
+nadav2282@gmail.com|Nadav Chen|microsoft/DeepSpeed
+ncfrey@users.noreply.github.com|Nathan Frey|microsoft/DeepSpeed
+neel.git@gmail.com|Sohail(Neel) Sarkar|microsoft/DeepSpeed
+neeldani98@gmail.com|Neel Dani|microsoft/DeepSpeed
+nelyahu@habana.ai|Nadav Elyahu|microsoft/DeepSpeed
+nikita.shulga@gmail.com|Nikita Shulga|microsoft/DeepSpeed
+nir.sonnenschein@gmail.com|Nir Sonnenschein|microsoft/DeepSpeed
+niumanar@microsoft.com|Niranjan Uma Naresh|microsoft/DeepSpeed
+nletcher@gmail.com|Ned Letcher|microsoft/DeepSpeed
+nmeia@qq.com|CurryRice233|microsoft/DeepSpeed
+nn2012@hw.ac.uk|NripeshN|microsoft/DeepSpeed
+noctiselara0@gmail.com|Atirna|microsoft/DeepSpeed
+npufranklin@gmail.com|Tianyi Wang|microsoft/DeepSpeed
+nsonnenschein@habana.ai|Nir Sonnenschein|microsoft/DeepSpeed
+obs0811@gmail.com|Byungsoo Oh|microsoft/DeepSpeed
+oelayan@habana.ai|Omar Elayan|microsoft/DeepSpeed
+ohg3417@gmail.com|Hyogeun Oh (오효근)|microsoft/DeepSpeed
+okakarpa@amd.com|okakarpa|microsoft/DeepSpeed
+olruwase@microsoft.com|Olatunji Ruwase|microsoft/DeepSpeed
+olruwase@microsoft.com|Tunji Ruwase|microsoft/DeepSpeed
+omgtech@gmail.com|Oleg Klimov|microsoft/DeepSpeed
+oraluben@outlook.com|Yichen Yan|microsoft/DeepSpeed
+p2417631@mpu.edu.mo|keiwoo|microsoft/DeepSpeed
+p72090395@gmail.com|promptsmith1990|microsoft/DeepSpeed
+pablosud025@gmail.com|Pablo Emídio S.S|microsoft/DeepSpeed
+panjunhan_0622@163.com|pencil-hub|microsoft/DeepSpeed
+pengduhit@gmail.com|pengdurice|microsoft/DeepSpeed
+pengmeng@tencent.com|Meng, Peng|microsoft/DeepSpeed
+pilotflyer824@gmail.com|Daniel Huang|microsoft/DeepSpeed
+pistasable@gmail.com|Cheng Li|microsoft/DeepSpeed
+pkhanna@habana.ai|Puneesh Khanna|microsoft/DeepSpeed
+pmagundu@amd.com|Pruthvi Madugundu|microsoft/DeepSpeed
+pop.atry@gmail.com|Yang, Bo|microsoft/DeepSpeed
+pwstegman@gmail.com|Pierce Stegman|microsoft/DeepSpeed
+py.oss.ml@gmail.com|py-ai-dev|microsoft/DeepSpeed
+qganthony@yahoo.com|Quentin Anthony|microsoft/DeepSpeed
+qibin0506@users.noreply.github.com|Qi Bin|microsoft/DeepSpeed
+qun.yang@intel.com|YangQun|microsoft/DeepSpeed
+raamjad@amazon.com|Rana Ali Amjad|microsoft/DeepSpeed
+rahulkumar713rk@gmail.com|Rahul Kumar|microsoft/DeepSpeed
+ratanase@microsoft.com|Razvan Tanase|microsoft/DeepSpeed
+realbarkhordar@gmail.com|Ehsan|microsoft/DeepSpeed
+reyazda@microsoft.com|Reza|microsoft/DeepSpeed
+reyazda@microsoft.com|Reza Yazani|microsoft/DeepSpeed
+reyazda@microsoft.com|Reza Yazdani|microsoft/DeepSpeed
+reyazda@microsoft.com|Reza Yazdani Aminabadi|microsoft/DeepSpeed
+rladhkstn8@gmail.com|marload|microsoft/DeepSpeed
+robin.k.dong@gmail.com|Robin Dong|microsoft/DeepSpeed
+roger.feng@intel.com|Roger Feng|microsoft/DeepSpeed
+romaactor@gmail.com|Roman Fitzjalen|microsoft/DeepSpeed
+root@GCRAMDRR1-MI100-081.redmond.corp.microsoft.com|root|microsoft/DeepSpeed
+root@deepspeed-c000004.2d1icxc5dsxehnpuwt3ifc34ph.gvxx.internal.cloudapp.net|root|microsoft/DeepSpeed
+root@loadams-dev.redmond.corp.microsoft.com|root|microsoft/DeepSpeed
+rraminen@amd.com|rraminen|microsoft/DeepSpeed
+rvarm1@gmail.com|Rohan Varma|microsoft/DeepSpeed
+ryan_innerpeace@foxmail.com|RyanInnerpeace|microsoft/DeepSpeed
+saforem2@gmail.com|Sam Foreman|microsoft/DeepSpeed
+samjacobs@microsoft.com|Sam Ade Jacobs|microsoft/DeepSpeed
+samyamr@microsoft.com|Samyam|microsoft/DeepSpeed
+samyamr@microsoft.com|Samyam Rajbhandari|microsoft/DeepSpeed
+samyamrb@gmail.com|Samyam Rajbhandari|microsoft/DeepSpeed
+satpal.code@gmail.com|Satpal Singh Rathore|microsoft/DeepSpeed
+sdvillal@users.noreply.github.com|Santi Villalba|microsoft/DeepSpeed
+sean@grid.ai|Sean Naren|microsoft/DeepSpeed
+shaden.smith@microsoft.com|Shaden Smith|microsoft/DeepSpeed
+sharm485@umn.edu|Arun Sharma|microsoft/DeepSpeed
+sheikheddy@gmail.com|sheikheddy|microsoft/DeepSpeed
+shibuyanorailgun@foxmail.com|Nr Wu|microsoft/DeepSpeed
+shidongxing@foxmail.com|KimmiShi|microsoft/DeepSpeed
+shifa.abu.akell@intel.com|ShifaAbu|microsoft/DeepSpeed
+shiyang.weng@intel.com|shiyang-weng|microsoft/DeepSpeed
+shizho@microsoft.com|Shijie Zhou|microsoft/DeepSpeed
+shjwudp@gmail.com|shjwudp|microsoft/DeepSpeed
+shravanibharatnikam@gmail.com|Shravani Nikam|microsoft/DeepSpeed
+siddartha@abacus.ai|Siddartha Naidu|microsoft/DeepSpeed
+siddharth9820@gmail.com|Siddharth Singh|microsoft/DeepSpeed
+siqi202311@163.com|siqi654321|microsoft/DeepSpeed
+sisodiarakshit456@gmail.com|Rakshit Sisodiya|microsoft/DeepSpeed
+srsikander@habana.ai|Raza Sikander|microsoft/DeepSpeed
+st.bang@dgist.ac.kr|st-bang97|microsoft/DeepSpeed
+stas.bekman@snowflake.com|Stas Bekman|microsoft/DeepSpeed
+stas00@users.noreply.github.com|Stas Bekman|microsoft/DeepSpeed
+stas@stason.org|Stas Bekman|microsoft/DeepSpeed
+styoun@microsoft.com|Stephen Youn|microsoft/DeepSpeed
+swigls1@gmail.com|Hyeonseung Lee|microsoft/DeepSpeed
+syameimaru_kurumi@pku.edu.cn|carefree0910|microsoft/DeepSpeed
+syhm@mail.ustc.edu.cn|YiSheng5|microsoft/DeepSpeed
+sylwester.klocek@uj.edu.pl|Sylwester Klocek|microsoft/DeepSpeed
+szhengac@users.noreply.github.com|Shuai Zheng|microsoft/DeepSpeed
+t-arpanjain@microsoft.com|Arpan Jain|microsoft/DeepSpeed
+tafflann@outlook.com|Tingfeng Lan|microsoft/DeepSpeed
+takuyamakino15@gmail.com|Takuya Makino|microsoft/DeepSpeed
+tanggf@xiaopeng.com|Guofang.Tang|microsoft/DeepSpeed
+taozhiweigis@163.com|taozhiwei|microsoft/DeepSpeed
+thedudefromci@gmail.com|TheDudeFromCI|microsoft/DeepSpeed
+therealnaveenkamal@gmail.com|Naveenraj Kamalakannan|microsoft/DeepSpeed
+thong.nguyen@snowflake.com|Thong Nguyen|microsoft/DeepSpeed
+tim+github@emrys-merlin.de|Tim Adler|microsoft/DeepSpeed
+tir.karthi@gmail.com|Karthikeyan Singaravelan|microsoft/DeepSpeed
+tjruwase@gmail.com|Olatunji Ruwase|microsoft/DeepSpeed
+tl_tj_jan@163.com|tensor-tang|microsoft/DeepSpeed
+trajepl@gmail.com|trajep|microsoft/DeepSpeed
+trivsohum@gmail.com|Sohum Trivedi|microsoft/DeepSpeed
+trix@redhat.com|trixirt|microsoft/DeepSpeed
+tunji.ruwase@snowflake.com|Olatunji Ruwase|microsoft/DeepSpeed
+tunji.ruwase@snowflake.com|Tunji Ruwase|microsoft/DeepSpeed
+tunji.ruwase@snowflake.com|tunji-ruwase_snow|microsoft/DeepSpeed
+umchand@microsoft.com|Umesh Chand|microsoft/DeepSpeed
+v.g.prudhvi38@gmail.com|Gowtham Prudhvi|microsoft/DeepSpeed
+vensenmu@gmail.com|Vensen|microsoft/DeepSpeed
+vfdev.5@gmail.com|vfdev|microsoft/DeepSpeed
+vidushv@gmail.com|Vidush Vishwanath|microsoft/DeepSpeed
+vineethsai4444@gmail.com|Vineeth Sai|microsoft/DeepSpeed
+vineethsai4444@gmail.com|Vineeth Sai Varikuntla|microsoft/DeepSpeed
+vshekhawat@habana.ai|vikram singh shekhawat|microsoft/DeepSpeed
+wangyan.blaze@bytedance.com|Wang Yan|microsoft/DeepSpeed
+wangyiou12@163.com|wyooyw|microsoft/DeepSpeed
+wbuchwalter@gmail.com|William Buchwalter|microsoft/DeepSpeed
+welsper@qq.com|Welsper|microsoft/DeepSpeed
+wenbin.chen@intel.com|ChenWenbin|microsoft/DeepSpeed
+wenji.yyc@alibaba-inc.com|Yichen Yan|microsoft/DeepSpeed
+will@willjessup.com|Will Jessup|microsoft/DeepSpeed
+wing@axolotl.ai|Wing Lian|microsoft/DeepSpeed
+winklemad@outlook.com|WinkleMad|microsoft/DeepSpeed
+wkaisertexas@gmail.com|William Kaiser|microsoft/DeepSpeed
+wkcn@live.cn|JackieWu|microsoft/DeepSpeed
+woctordho@outlook.com|woctordho|microsoft/DeepSpeed
+wpq4869@163.com|Paige Wang|microsoft/DeepSpeed
+wukong1992@users.noreply.github.com|wukong1992|microsoft/DeepSpeed
+xi.yang5@lilly.com|Xi Yang|microsoft/DeepSpeed
+xia.weiwen@hotmail.com|Xia Weiwen|microsoft/DeepSpeed
+xianyao.jiang@gmail.com|jxysoft|microsoft/DeepSpeed
+xiaoxiawu@microsoft.com|xiaoxiawu-microsoft|microsoft/DeepSpeed
+xiazeyu@users.noreply.github.com|Zeyu|microsoft/DeepSpeed
+xiezej@gmail.com|Xie Zejian|microsoft/DeepSpeed
+xinyu.lian@snowflake.com|Xinyu Lian|microsoft/DeepSpeed
+xinyu.lian@snowflake.com|xinyu-lian_snow|microsoft/DeepSpeed
+xiongjyu@gmail.com|xiongjyu|microsoft/DeepSpeed
+xiongying152@gmail.com|Ying Xiong|microsoft/DeepSpeed
+xshiab@connect.ust.hk|Xingjian Shi|microsoft/DeepSpeed
+xuanhuapku@163.com|xuanhua|microsoft/DeepSpeed
+xusong.vip@gmail.com|Xu Song|microsoft/DeepSpeed
+xusong28@jd.com|Xu Song|microsoft/DeepSpeed
+xyxie@pku.edu.cn|xyxie|microsoft/DeepSpeed
+yahao.he@gmail.com|billishyahao|microsoft/DeepSpeed
+yao.877@osu.edu|Jinghan Yao|microsoft/DeepSpeed
+yasyfm@gmail.com|Yasyf Mohamedali|microsoft/DeepSpeed
+yejing.lai@intel.com|Yejing Lai|microsoft/DeepSpeed
+yejing.lai@intel.com|Yejing-Lai|microsoft/DeepSpeed
+yejun.guo@intel.com|Guo Yejun|microsoft/DeepSpeed
+yetiansh@gmail.com|TIAN Ye|microsoft/DeepSpeed
+yi.a.wang@intel.com|Wang, Yi|microsoft/DeepSpeed
+yi.sheng@intel.com|YiSheng5|microsoft/DeepSpeed
+yifan0610@foxmail.com|Huang Yifan|microsoft/DeepSpeed
+yizhou.wang@intel.com|Yizhou Wang|microsoft/DeepSpeed
+yjhmitweb@ascend-rw01.ten.osc.edu|Jinghan Yao|microsoft/DeepSpeed
+yjhmitweb@ascend-rw02.ten.osc.edu|Jinghan Yao|microsoft/DeepSpeed
+yjhmitweb@cardinal-rw02.ten.osc.edu|Jinghan Yao|microsoft/DeepSpeed
+yl2967@cornell.edu|Yucheng Lu|microsoft/DeepSpeed
+youzhi.jin@intel.com|iLeGend|microsoft/DeepSpeed
+yundai424@gmail.com|Yun Dai|microsoft/DeepSpeed
+yuxhe@microsoft.com|yuxionghe|microsoft/DeepSpeed
+yuxiang630.wei@gmail.com|Yuxiang Wei|microsoft/DeepSpeed
+yzs981130@126.com|叶志晟|microsoft/DeepSpeed
+zafarsadiq120@gmail.com|zafarsadiq|microsoft/DeepSpeed
+zeyugao@outlook.com|Elsa Granger|microsoft/DeepSpeed
+zhangninja@gmail.com|Minjia Zhang|microsoft/DeepSpeed
+zhangsmallshark@gmail.com|Chengming Zhang|microsoft/DeepSpeed
+zhangzhen.dev@gmail.com|Zhen Zhang|microsoft/DeepSpeed
+zhao_mengxin@sjtu.edu.cn|Zihan Zhao|microsoft/DeepSpeed
+zhejiang.ran@intel.com|ranzhejiang|microsoft/DeepSpeed
+zhengchenyu16@163.com|zhengchenyu|microsoft/DeepSpeed
+zhengzhen.z@qq.com|ZHENG, Zhen|microsoft/DeepSpeed
+zhenhuan.chen@intel.com|Dino Chen|microsoft/DeepSpeed
+zheweiy@berkeley.edu|Zhewei Yao|microsoft/DeepSpeed
+zheweiy@berkeley.edu|yaozhewei|microsoft/DeepSpeed
+zheweiyao@gmail.com|Zhewei Yao|microsoft/DeepSpeed
+zheweiyao@gmail.com|yaozhewei|microsoft/DeepSpeed
+zhipeng.rainbowserie@gmail.com|PKUWZP|microsoft/DeepSpeed
+zhipeng.rainbowserie@gmail.com|Zhipeng Wang|microsoft/DeepSpeed
+zhipengbayern@gmail.com|Zhipeng Wang|microsoft/DeepSpeed
+zionwu3@gmail.com|Zion Wu|microsoft/DeepSpeed
+zmxdream@pku.edu.cn|zmx|microsoft/DeepSpeed
+zonepg666@gmail.com|Peng Zou|microsoft/DeepSpeed
+zonepg666@gmail.com|Perry Zou|microsoft/DeepSpeed
+zupenwang@gmail.com|Zupeng Wang|microsoft/DeepSpeed
+zwanga@wustl.edu|Zhipeng Wang|microsoft/DeepSpeed

@@ -1,0 +1,306 @@
+18078609+pakornvs@users.noreply.github.com|Pakorn Vongseela|facebookresearch/detectron2
+20610905+akihironitta@users.noreply.github.com|Akihiro Nitta|facebookresearch/detectron2
+20629897+craymichael@users.noreply.github.com|Zach Carmichael|facebookresearch/detectron2
+221826+supershabam@users.noreply.github.com|Ian Hansen|facebookresearch/detectron2
+27231912+eungbean@users.noreply.github.com|Eungbean Lee|facebookresearch/detectron2
+31109774+Mandroide@users.noreply.github.com|Manuel Garcia|facebookresearch/detectron2
+32122722+jakobu5@users.noreply.github.com|Jakobu5|facebookresearch/detectron2
+32738583+ohadmen@users.noreply.github.com|Ohad Menashe|facebookresearch/detectron2
+33824408+eric-yoo@users.noreply.github.com|유용환|facebookresearch/detectron2
+33824408+yoosful@users.noreply.github.com|유용환|facebookresearch/detectron2
+34646553+viven12138@users.noreply.github.com|Wei Wenhui|facebookresearch/detectron2
+346693350@qq.com|Jerry Lin|facebookresearch/detectron2
+34710621+Gabrysse@users.noreply.github.com|Gabriele|facebookresearch/detectron2
+34787245+jordan-bonecutter@users.noreply.github.com|Jordan Bonecutter|facebookresearch/detectron2
+362914124@qq.com|Trouble404|facebookresearch/detectron2
+39835850+constiDisch@users.noreply.github.com|consti|facebookresearch/detectron2
+42498900+srishti-nema@users.noreply.github.com|Srishti Nema|facebookresearch/detectron2
+48727989+rentainhe@users.noreply.github.com|Ren Tianhe|facebookresearch/detectron2
+4n5hulr41@gmail.com|Anshul Rai|facebookresearch/detectron2
+530288+JeGa@users.noreply.github.com|JeGa|facebookresearch/detectron2
+62354758+hiyyg@users.noreply.github.com|hiyyg|facebookresearch/detectron2
+79456372+Programmer-RD-AI@users.noreply.github.com|Ranuga-Disansa|facebookresearch/detectron2
+879468+amandle@users.noreply.github.com|Aaron Mandle|facebookresearch/detectron2
+ArutyunovG@yandex.ru|grisha|facebookresearch/detectron2
+Cykey@live.com|David Murray|facebookresearch/detectron2
+JloveU@users.noreply.github.com|yuqiang|facebookresearch/detectron2
+Johnqczhang@gmail.com|Johnqczhang|facebookresearch/detectron2
+NDH00584@Nmcorp.Nissan.Biz|ABRAHAM|facebookresearch/detectron2
+aaronlou@fb.com|Aaron Lou|facebookresearch/detectron2
+abhay.gyanbharati@gmail.com|Abhay Kaushik|facebookresearch/detectron2
+adursun@outlook.com.tr|Abdullah Dursun|facebookresearch/detectron2
+ajideo@meta.com|Ajinkya Deogade|facebookresearch/detectron2
+akirillov@fb.com|Alexander Kirillov|facebookresearch/detectron2
+alansli@meta.com|Alan Li|facebookresearch/detectron2
+alcinos@fb.com|Nicolas Carion|facebookresearch/detectron2
+aleksey@vcvision.ca|Aleksey Nozdryn-Plotnicki|facebookresearch/detectron2
+alexander.n.kirillov@gmail.com|Alexander Kirillov|facebookresearch/detectron2
+alexander.soare159@gmail.com|Alexander Soare|facebookresearch/detectron2
+alican@ece.neu.edu|Alican Bozkurt|facebookresearch/detectron2
+amirkatz@fb.com|Amir Katz|facebookresearch/detectron2
+anatoly@arcturus.industries|Anatoly Baksheev|facebookresearch/detectron2
+angelayi@meta.com|Angela Yi|facebookresearch/detectron2
+apivovarov@gmail.com|Alexander Pivovarov|facebookresearch/detectron2
+arjun.majum@gmail.com|Arjun Majumdar|facebookresearch/detectron2
+arutyunovg@yandex.ru|g-arutyunov|facebookresearch/detectron2
+asaliou@fb.com|Antoine Saliou|facebookresearch/detectron2
+asanakoy@fb.com|Artsiom Sanakoyeu|facebookresearch/detectron2
+ash1995@gmail.com|Ashwin|facebookresearch/detectron2
+ash1995@gmail.com|Ashwin Nair|facebookresearch/detectron2
+asuarez@fb.com|Andres Suarez|facebookresearch/detectron2
+atharvaaingle@gmail.com|Atharva Ingle|facebookresearch/detectron2
+ayushid@meta.com|Ayushi Dalmia|facebookresearch/detectron2
+b.j.dejong@hotmail.com|crisp-snakey|facebookresearch/detectron2
+bernhard.schaefer@sap.com|Bernhard Schäfer|facebookresearch/detectron2
+bert.leroy@sitemark.com|Bert Leroy|facebookresearch/detectron2
+bfromm@fb.com|Bart Fromm|facebookresearch/detectron2
+bohua.cbh@alibaba-inc.com|bohua.cbh|facebookresearch/detectron2
+botos.official@gmail.com|botcs|facebookresearch/detectron2
+bowenc0221@gmail.com|Bowen Cheng|facebookresearch/detectron2
+bowiechen@meta.com|Bowie Chen|facebookresearch/detectron2
+brad.ezard@hotmail.com.au|Brad|facebookresearch/detectron2
+bxhshjp2000@yahoo.co.jp|Yuta Kawabe|facebookresearch/detectron2
+bxiong@fb.com|Bo Xiong|facebookresearch/detectron2
+carolynsoo@fb.com|Carolyn Soo|facebookresearch/detectron2
+caswognum@hotmail.com|cwognum|facebookresearch/detectron2
+charlieyan@meta.com|Charlie Yan|facebookresearch/detectron2
+chen_bohua@hotmail.com|chenbohua3|facebookresearch/detectron2
+chengyangfu@fb.com|Cheng-Yang Fu|facebookresearch/detectron2
+chengyangfu@meta.com|Cheng-Yang Fu|facebookresearch/detectron2
+cheryl.danner@exptechinc.com|Cheryl Danner|facebookresearch/detectron2
+chirag.codes@gmail.com|ArtistBanda|facebookresearch/detectron2
+claverru@gmail.com|Claudio Verdú Ruiz|facebookresearch/detectron2
+connernilsen@meta.com|Conner Nilsen|facebookresearch/detectron2
+cory@saildrone.com|Cory Schillaci|facebookresearch/detectron2
+cwq1913@gmail.com|Qing|facebookresearch/detectron2
+dan.morozoff@gmail.com|Dan Morozoff|facebookresearch/detectron2
+dannyfeliz08@gmail.com|Danny Feliz|facebookresearch/detectron2
+daranhe@fb.com|Daran He|facebookresearch/detectron2
+david.biertimpel@protonmail.com|David Biertimpel|facebookresearch/detectron2
+davinan@fb.com|Davi Nakajima An|facebookresearch/detectron2
+ddetone@meta.com|Daniel DeTone|facebookresearch/detectron2
+dennis.park@tri.global|Dennis Park|facebookresearch/detectron2
+denxx@meta.com|Denis Savenkov|facebookresearch/detectron2
+dhaziza@fb.com|Daniel Haziza|facebookresearch/detectron2
+diligensloth@gmail.com|Jaesun Park|facebookresearch/detectron2
+dmitryvinn@gmail.com|dmitryvinn|facebookresearch/detectron2
+dmitryvinn@users.noreply.github.com|Dmitry Vinnik|facebookresearch/detectron2
+don.cricketsss@gmail.com|donnytsao|facebookresearch/detectron2
+dschnizlein@fb.com|Dave Schnizlein|facebookresearch/detectron2
+dyz@meta.com|Gary Zheng|facebookresearch/detectron2
+elbekkhoshimjonov@gmail.com|Elbek Khoshimjonov|facebookresearch/detectron2
+elipe@meta.com|Eli Peker|facebookresearch/detectron2
+erik.parlstrand@gmail.com|MrParosk|facebookresearch/detectron2
+ezyang@meta.com|Edward Yang|facebookresearch/detectron2
+ezyang@meta.com|Edward Z. Yang|facebookresearch/detectron2
+facebook-github-bot@users.noreply.github.com|facebook-github-bot|facebookresearch/detectron2
+feisun@meta.com|Fei Sun|facebookresearch/detectron2
+feiyangchen98@gmail.com|Feiyang Chen|facebookresearch/detectron2
+frabu@meta.com|Francisc Bungiu|facebookresearch/detectron2
+fuchen@fb.com|Fu-Chen Chen|facebookresearch/detectron2
+gaosiqi@baidu.com|gaosiqi|facebookresearch/detectron2
+generatedunixname89002005232357@fb.com|generatedunixname89002005232357|facebookresearch/detectron2
+generatedunixname89002005232357@meta.com|generatedunixname89002005232357|facebookresearch/detectron2
+generatedunixname89002005287564@meta.com|generatedunixname89002005287564|facebookresearch/detectron2
+generatedunixname89002005307016@fb.com|generatedunixname89002005307016|facebookresearch/detectron2
+generatedunixname89002005307016@meta.com|generatedunixname89002005307016|facebookresearch/detectron2
+generatedunixname89002005325676@fb.com|generatedunixname89002005325676|facebookresearch/detectron2
+generatedunixname89002005365794@meta.com|generatedunixname89002005365794|facebookresearch/detectron2
+gkioxari@fb.com|Georgia Gkioxari|facebookresearch/detectron2
+goolhanrry@gmail.com|c1aris|facebookresearch/detectron2
+grievejia@meta.com|Jia Chen|facebookresearch/detectron2
+gurpreet.dhami@amd.com|Gurpreet Singh Dhami|facebookresearch/detectron2
+guwang12@foxmail.com|Gu Wang|facebookresearch/detectron2
+haak-hu@hotmail.com|Håkon Hukkelås|facebookresearch/detectron2
+hamzaj@meta.com|Hamza Jazmati|facebookresearch/detectron2
+han_hans@apple.com|han_hans|facebookresearch/detectron2
+hannamao@fb.com|Hanzi Mao|facebookresearch/detectron2
+hanzhipeng9@gmail.com|Zhipeng Han|facebookresearch/detectron2
+harishsg99@gmail.com|Harish S.G|facebookresearch/detectron2
+harris.gasparakis@amd.com|Harris Gasparakis|facebookresearch/detectron2
+harris.gasparakis@amd.com|harris gasparakis|facebookresearch/detectron2
+hartb@us.ibm.com|Brian W. Hart|facebookresearch/detectron2
+higumachan@users.noreply.github.com|Yuta Hinokuma|facebookresearch/detectron2
+ianormy@gmail.com|ianormy|facebookresearch/detectron2
+ibelyalov@yandex.ru|ibelyalov@yandex.ru|facebookresearch/detectron2
+ilyakavalerov@gmail.com|Ilya Kavalerov|facebookresearch/detectron2
+invisprints@outlook.com|invisprints|facebookresearch/detectron2
+j.moustafa@sialitech.com|JaledMC|facebookresearch/detectron2
+jackphelan@meta.com|Jack Phelan|facebookresearch/detectron2
+jackzhxng@meta.com|Jack Zhang|facebookresearch/detectron2
+jahaniam@ualberta.ca|a-jahani|facebookresearch/detectron2
+jakub.klus@innovatrics.com|Jakub Klus|facebookresearch/detectron2
+jamorton@fb.com|Jon Morton|facebookresearch/detectron2
+jcenzano@meta.com|Jordi Cenzano Ferret|facebookresearch/detectron2
+jeremy.fix@gmail.com|Jeremy Fix|facebookresearch/detectron2
+jerryzh@fb.com|Jerry Zhang|facebookresearch/detectron2
+jguerin@fb.com|Jon Guerin|facebookresearch/detectron2
+jiaxuzhu@meta.com|Jiaxu Zhu|facebookresearch/detectron2
+jinghuang@fb.com|Jing Huang|facebookresearch/detectron2
+jithun.nair@amd.com|Jithun Nair|facebookresearch/detectron2
+jreese@fb.com|John Reese|facebookresearch/detectron2
+jsoref@users.noreply.github.com|Josh Soref|facebookresearch/detectron2
+julius.simonelli@gmail.com|Julius Simonelli|facebookresearch/detectron2
+jvlmdr@users.noreply.github.com|Jack Valmadre|facebookresearch/detectron2
+jzhang17@fb.com|Jeffrey Zhang|facebookresearch/detectron2
+kaizh@fb.com|Kai Zhang|facebookresearch/detectron2
+kanchen18@fb.com|Kan Chen|facebookresearch/detectron2
+kddeskar@gmail.com|Karan Desai|facebookresearch/detectron2
+kdexd@fb.com|Karan Desai|facebookresearch/detectron2
+keleiwhu@gmail.com|Lei Ke|facebookresearch/detectron2
+kit1980@gmail.com|Sergii Dymchenko|facebookresearch/detectron2
+konwook@fb.com|Konwoo Kim|facebookresearch/detectron2
+koonce@hello.com|Brett Koonce|facebookresearch/detectron2
+kosaraju@fb.com|Raj Prateek Kosaraju|facebookresearch/detectron2
+kumar_harshit@outlook.com|Harshit Kumar|facebookresearch/detectron2
+kunalb@meta.com|Kunal Bhalla|facebookresearch/detectron2
+lawrencechen@fb.com|Lawrence Chen|facebookresearch/detectron2
+lbin@outlook.com|Li Bin|facebookresearch/detectron2
+leond@meta.com|Leon Dong|facebookresearch/detectron2
+lingevan0208@gmail.com|levan92|facebookresearch/detectron2
+liuyc@mit.edu|Yingcheng Liu|facebookresearch/detectron2
+lope@usal.es|Daniel|facebookresearch/detectron2
+lsrock1@naver.com|lsrock1|facebookresearch/detectron2
+luka@fb.com|Luka Sterbic|facebookresearch/detectron2
+lxy12350@126.com|SkeletonOne|facebookresearch/detectron2
+lycao@meta.com|Ly Cao|facebookresearch/detectron2
+lydiachan@fb.com|Lydia Chan|facebookresearch/detectron2
+lyttonhao@fb.com|Yanghao Li|facebookresearch/detectron2
+m.kondela@me.com|Milos|facebookresearch/detectron2
+m.kondela@me.com|Milos Kondela|facebookresearch/detectron2
+max.frei@uni-due.de|Max Frei|facebookresearch/detectron2
+meghanl@fb.com|Meghan Lele|facebookresearch/detectron2
+miguelmartin@fb.com|Miguel Martin|facebookresearch/detectron2
+mintun@fb.com|Eric Mintun|facebookresearch/detectron2
+mitranopeter@gmail.com|Peter Mitrano|facebookresearch/detectron2
+mlop@meta.com|Manuel Lopez Antequera|facebookresearch/detectron2
+mortzur@fb.com|Mor Tzur|facebookresearch/detectron2
+mruberry@fb.com|Mike Ruberry|facebookresearch/detectron2
+mszafraniec@fb.com|Marc Szafraniec|facebookresearch/detectron2
+mxz@meta.com|Xiaozhu Meng|facebookresearch/detectron2
+nagadomi@nurs.or.jp|nagadomi|facebookresearch/detectron2
+naveensuda@meta.com|Naveen Suda|facebookresearch/detectron2
+naver7731@gmail.com|Yoongi Kim|facebookresearch/detectron2
+nga@fb.com|Stiopa Koltsov|facebookresearch/detectron2
+nijkah@gmail.com|nijkah|facebookresearch/detectron2
+njebastin10@gmail.com|SamFC10|facebookresearch/detectron2
+nlutsenko@meta.com|Nikita Lutsenko|facebookresearch/detectron2
+noreply+1431085361989520@fb.com|generatedunixname1431085361989520|facebookresearch/detectron2
+noreply+1435320781521086@fb.com|generatedunixname1435320781521086|facebookresearch/detectron2
+noreply+915440834509264@fb.com|generatedunixname915440834509264|facebookresearch/detectron2
+nshulga@fb.com|Nikita Shulga|facebookresearch/detectron2
+ojwang@fb.com|Owen Wang|facebookresearch/detectron2
+olgagerasimova@meta.com|Olga Gerasimova|facebookresearch/detectron2
+ouail.bendidi@gmail.com|Ouail|facebookresearch/detectron2
+ouail.bendidi@sterblue.com|Ouail Bendidi|facebookresearch/detectron2
+patrick.zhang@ocado.com|Patrick Zhang|facebookresearch/detectron2
+pauldeveau@meta.com|Paul Deveau|facebookresearch/detectron2
+pivovaa@amazon.com|Alexander Pivovarov|facebookresearch/detectron2
+pjbull@gmail.com|Peter Bull|facebookresearch/detectron2
+pkadubandi@fb.com|Pradeep Kadubandi|facebookresearch/detectron2
+plabatut@fb.com|Patrick Labatut|facebookresearch/detectron2
+ppwwyyxx@users.noreply.github.com|Yuxin Wu|facebookresearch/detectron2
+ppwwyyxxc@gmail.com|Yuxin Wu|facebookresearch/detectron2
+projwi@gmail.com|wooil|facebookresearch/detectron2
+psethi@meta.com|Pooja Sethi|facebookresearch/detectron2
+psnape@meta.com|Patrick Snape|facebookresearch/detectron2
+quarrying@qq.com|quarrying|facebookresearch/detectron2
+ray.tunstill@live.co.uk|RaymondKirk|facebookresearch/detectron2
+rbarnes@meta.com|Richard Barnes|facebookresearch/detectron2
+rbg@fb.com|Ross Girshick|facebookresearch/detectron2
+rladhkstn8@gmail.com|olramde|facebookresearch/detectron2
+rodrigo.berriel@gmail.com|Rodrigo Berriel|facebookresearch/detectron2
+romansh@fb.com|Roman Shapovalov|facebookresearch/detectron2
+romansh@meta.com|Roman Shapovalov|facebookresearch/detectron2
+rongr@fb.com|Rong Rong (AI Infra)|facebookresearch/detectron2
+ruiw@fb.com|Rui Wang|facebookresearch/detectron2
+rupesh95903@gmail.com|RUPESH|facebookresearch/detectron2
+sacastro@umich.edu|Santiago Castro|facebookresearch/detectron2
+sampepose@fb.com|Sam Pepose|facebookresearch/detectron2
+sarthakkhandelwal032000@gmail.com|sarthakforwet|facebookresearch/detectron2
+shahnh19@gmail.com|NeelayS|facebookresearch/detectron2
+shangdiy@meta.com|Shangdi Yu|facebookresearch/detectron2
+shawn_jiang@sfu.ca|Shawn Jiang|facebookresearch/detectron2
+shenberg@gmail.com|shenberg|facebookresearch/detectron2
+shenyunhang01@gmail.com|Yunhang Shen|facebookresearch/detectron2
+shenyunhang01@gmail.com|shenyunhang|facebookresearch/detectron2
+siddshah@fb.com|Siddharth Shah|facebookresearch/detectron2
+simon.hollis@fb.com|Simon Hollis|facebookresearch/detectron2
+siyuan.feng@tri.global|siyuanfeng-tri|facebookresearch/detectron2
+sj.hwang@yonsei.ac.kr|Sukjun Hwang|facebookresearch/detectron2
+sofeeys@outlook.com|QingQiz|facebookresearch/detectron2
+sstsai@fb.com|Sam Tsai|facebookresearch/detectron2
+stash@fb.com|Stanislau Hlebik|facebookresearch/detectron2
+stefanklut12@gmail.com|Stefan Klut|facebookresearch/detectron2
+stevebranson@fb.com|Steve Branson|facebookresearch/detectron2
+stzpz@fb.com|Peizhao Zhang|facebookresearch/detectron2
+stzpz@meta.com|Peizhao Zhang|facebookresearch/detectron2
+sugak@meta.com|Igor Sugak|facebookresearch/detectron2
+sujitv@fb.com|Sujit Verma|facebookresearch/detectron2
+suneeta.mall@nearmap.com|Suneeta Mall|facebookresearch/detectron2
+sunpeize@foxmail.com|Peize Sun|facebookresearch/detectron2
+tarang27@gmail.com|Tarang Shah|facebookresearch/detectron2
+thenormanmu@gmail.com|Norman Mu|facebookresearch/detectron2
+thiago.crepaldi@microsoft.com|Thiago Crepaldi|facebookresearch/detectron2
+tim.gates@iress.com|Tim Gates|facebookresearch/detectron2
+timo.furrer@roche.com|Timo Furrer|facebookresearch/detectron2
+tsahi@meta.com|Tsahi Glik|facebookresearch/detectron2
+tugruls@fb.com|Tugrul Savran|facebookresearch/detectron2
+vaibhava@fb.com|Vaibhav Aggarwal|facebookresearch/detectron2
+vandrei@fb.com|Valentin Andrei|facebookresearch/detectron2
+vigneshr@fb.com|Vignesh Ramanathan|facebookresearch/detectron2
+violin1229@163.com|Xiaolin Wang|facebookresearch/detectron2
+violin1229@163.com|tkhe|facebookresearch/detectron2
+vkhalidov@fb.com|Vasil Khalidov|facebookresearch/detectron2
+vmik@meta.com|Mik Vyatskov|facebookresearch/detectron2
+wangfeng02@megvii.com|王枫02-BaseDetection|facebookresearch/detectron2
+wangfeng19950315@163.com|Feng Wang|facebookresearch/detectron2
+wangg12@users.noreply.github.com|Gu Wang|facebookresearch/detectron2
+wangzhao2013tsinghua@gmail.com|Zhao Wang|facebookresearch/detectron2
+wawe@meta.com|Wei Wang|facebookresearch/detectron2
+wenliangzhao@fb.com|Wenliang Zhao|facebookresearch/detectron2
+wer2774@gmail.com|Kwon|facebookresearch/detectron2
+wetr235@gmail.com|puhuk|facebookresearch/detectron2
+wjzhang@meta.com|Wenjing Zhang|facebookresearch/detectron2
+wlo@fb.com|Wan-Yen Lo|facebookresearch/detectron2
+xfw@fb.com|Xiaofang Wang|facebookresearch/detectron2
+xfw@meta.com|Xiaofang Wang|facebookresearch/detectron2
+xiaohuzc@gmail.com|Hu Ye|facebookresearch/detectron2
+xiaoliangdai@fb.com|Xiaoliang Dai|facebookresearch/detectron2
+xiaot@fb.com|Tong Xiao|facebookresearch/detectron2
+xinleic@fb.com|Xinlei Chen|facebookresearch/detectron2
+xinyao.wang3@jd.com|Xinyao Wang|facebookresearch/detectron2
+xinzhou1@meta.com|Devin Zhou|facebookresearch/detectron2
+xkszltl@gmail.com|Tongliang Liao|facebookresearch/detectron2
+xmyqsh@gmail.com|xmyqsh|facebookresearch/detectron2
+xuefeng0578@gmail.com|XueFeng Zeng|facebookresearch/detectron2
+xuling.chang@live.com|X.Chang|facebookresearch/detectron2
+xutao@fb.com|Tao Xu|facebookresearch/detectron2
+yang2023@meta.com|Yang Liu|facebookresearch/detectron2
+yanghan@fb.com|Yanghan Wang|facebookresearch/detectron2
+yanghan@fb.com|wat3rBro|facebookresearch/detectron2
+yanghan@meta.com|Yanghan Wang|facebookresearch/detectron2
+yanick.landry@gmail.com|Yanick Landry|facebookresearch/detectron2
+yanjunchen@meta.com|Anthony Chen|facebookresearch/detectron2
+yeliudev@gmail.com|c1aris|facebookresearch/detectron2
+yfeldblum@fb.com|Yedidya Feldblum|facebookresearch/detectron2
+yiannisd@meta.com|Yiannis Douratsos|facebookresearch/detectron2
+yichaol@meta.com|Yichao Lu|facebookresearch/detectron2
+yinanzhao@fb.com|Yinan Zhao|facebookresearch/detectron2
+ymao1@fb.com|Yu Mao|facebookresearch/detectron2
+yulin0077@meta.com|Alan Lin|facebookresearch/detectron2
+yuxinwu@fb.com|Yuxin Wu|facebookresearch/detectron2
+yzhao30@fb.com|Yue (R) Zhao|facebookresearch/detectron2
+yzhao30@meta.com|Yue (R) Zhao|facebookresearch/detectron2
+zechengh@meta.com|Zecheng He|facebookresearch/detectron2
+zenglifa@msu.edu|LeafyLi|facebookresearch/detectron2
+zhang0@meta.com|Eric Zhang|facebookresearch/detectron2
+zhanghang@fb.com|Hang Zhang|facebookresearch/detectron2
+zhipengfan@fb.com|Zhipeng Fan|facebookresearch/detectron2
+zhiqwang@outlook.com|zhiqwang|facebookresearch/detectron2
+zsef123@gmail.com|unknown|facebookresearch/detectron2
+zxiong@enthought.com|Zubiao Xiong|facebookresearch/detectron2
+zyan3@fb.com|Zhicheng Yan|facebookresearch/detectron2
+zyan3@meta.com|Zhicheng Yan|facebookresearch/detectron2
+|CodemodService FBSourceClangFormatLinterBot|facebookresearch/detectron2
+|Pyre Bot Jr|facebookresearch/detectron2

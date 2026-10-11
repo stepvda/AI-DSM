@@ -1,0 +1,127 @@
+{
+ "austria.at@atos.net": {
+  "name": "Austria GmbH Wagramer Straße",
+  "title": "",
+  "page": "atos.net__impressum.html"
+ },
+ "jinnai_yu@cyberagent.co.jp": {
+  "name": "Jinnai",
+  "title": "",
+  "page": "cyberagent_calm2-7b-chat-dpo-experimental.md"
+ },
+ "sakamoto_mitsuki@cyberagent.co.jp": {
+  "name": "Sakamoto",
+  "title": "",
+  "page": "cyberagent_calm3-22b-chat-selfimprove-experimental.md"
+ },
+ "agi_code@deepseek.com": {
+  "name": "Agi Code",
+  "title": "",
+  "page": "deepseek-ai_deepseek-coder-1.3b-base.md"
+ },
+ "andreas.puy@telekom.de": {
+  "name": "Andreas Puy",
+  "title": "",
+  "page": "telekom.com__contact.html"
+ },
+ "christoph.greitemann@telekom.de": {
+  "name": "Christoph Greitemann",
+  "title": "Senior IR Manager",
+  "page": "telekom.com__contact.html"
+ },
+ "hannes.wittig@telekom.de": {
+  "name": "Hannes Wittig",
+  "title": "",
+  "page": "telekom.com__contact.html"
+ },
+ "renate.pohler@telekom.de": {
+  "name": "Renate Pohler",
+  "title": "",
+  "page": "telekom.com__contact.html"
+ },
+ "simone.schlief@telekom.de": {
+  "name": "Simone Schlief",
+  "title": "Senior Expert",
+  "page": "telekom.com__contact.html"
+ },
+ "thomas.ris@telekom.de": {
+  "name": "Thomas Ris",
+  "title": "",
+  "page": "telekom.com__contact.html"
+ },
+ "cloud-platform@e2enetworks.com": {
+  "name": "Cloud Platform",
+  "title": "Team",
+  "page": "e2enetworks.com__contact_us.html"
+ },
+ "romania.hardware@ro.ibm.com": {
+  "name": "Romania",
+  "title": "General",
+  "page": "ibm.com__contact.html"
+ },
+ "granite.preview@ibm.com": {
+  "name": "Granite Preview",
+  "title": "",
+  "page": "ibm-granite_granite-4.0-tiny-preview.md"
+ },
+ "marc.tuscher@sereact.ai": {
+  "name": "Marc Tuscher Sereact GmbH",
+  "title": "",
+  "page": "sereact.ai__privacy.html"
+ },
+ "andreas.hagset@sigma2.no": {
+  "name": "Andreas Halberg Hagset Project",
+  "title": "Leader National AI Factory (KI-fabrikken)",
+  "page": "sigma2.no__contact.html"
+ },
+ "hildegunn.vada@sigma2.no": {
+  "name": "Hildegunn Vada",
+  "title": "Managing Director",
+  "page": "sigma2.no__contact.html"
+ },
+ "adnana.pidro@visium.com": {
+  "name": "Adnana Pidro",
+  "title": "Marketing Director",
+  "page": "visium.ch__contact.html"
+ },
+ "dani.matharu@visium.com": {
+  "name": "Dani Kaur Matharu",
+  "title": "Head",
+  "page": "visium.ch__contact.html"
+ },
+ "florian.feicht@visium.com": {
+  "name": "Florian Feicht",
+  "title": "Head of Platform Engineering Linkedin Phone",
+  "page": "visium.ch__contact.html"
+ },
+ "pascal.rodriguez@visium.com": {
+  "name": "Pascal Rodriguez",
+  "title": "Partner & CTO Linkedin Phone",
+  "page": "visium.ch__contact.html"
+ },
+ "pierre-antoine.peigne@visium.com": {
+  "name": "Pierre-Antoine Peigné",
+  "title": "CFO Linkedin",
+  "page": "visium.ch__contact.html"
+ },
+ "tara.leven@visium.com": {
+  "name": "Tara Leven",
+  "title": "AI Director",
+  "page": "visium.ch__contact.html"
+ },
+ "vuk.vegezzi@visium.com": {
+  "name": "Vuk Vegezzi",
+  "title": "Partner Head of AI Management Consulting Linkedin Phone",
+  "page": "visium.ch__contact.html"
+ },
+ "vivo.serviceph@ph.vivo.com": {
+  "name": "Vivo Serviceph",
+  "title": "",
+  "page": "vivo.com__support.html"
+ },
+ "red.ad@xiaohongshu.com": {
+  "name": "RED.AD",
+  "title": "",
+  "page": "xiaohongshu.com__contact.html"
+ }
+}

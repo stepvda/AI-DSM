@@ -1,0 +1,59 @@
+109224573@qq.com|谭九鼎|QwenLM/Qwen2.5
+109841416+Artessay@users.noreply.github.com|Rihong Qiu|QwenLM/Qwen2.5
+17811943+jklj077@users.noreply.github.com|Ren Xuancheng|QwenLM/Qwen2.5
+206010154+jojomanar@users.noreply.github.com|jojomanar|QwenLM/Qwen2.5
+22713281+bobboli@users.noreply.github.com|Bo Li|QwenLM/Qwen2.5
+3236488847@qq.com|THU-LIJX|QwenLM/Qwen2.5
+32371937+jackzhxng@users.noreply.github.com|Jack|QwenLM/Qwen2.5
+359577025@qq.com|jinghanhu|QwenLM/Qwen2.5
+37433392+tuhahaha@users.noreply.github.com|Jianhong Tu|QwenLM/Qwen2.5
+38108242+xianbaoqian@users.noreply.github.com|Tiezhen WANG|QwenLM/Qwen2.5
+51609737+bug-orz@users.noreply.github.com|bug-orz|QwenLM/Qwen2.5
+55008898+BearBiscuit05@users.noreply.github.com|BearBiscuit|QwenLM/Qwen2.5
+57669023+arch-btw@users.noreply.github.com|arch-btw|QwenLM/Qwen2.5
+65327072+Sherlock113@users.noreply.github.com|Sherlock Xu|QwenLM/Qwen2.5
+angle3817@gmail.com|donghee choi|QwenLM/Qwen2.5
+binyuan.hby@alibaba-inc.com|Binyuan Hui|QwenLM/Qwen2.5
+binyuan.hby@alibaba-inc.com|出蛰|QwenLM/Qwen2.5
+bohr.y@outlook.com|bug-orz|QwenLM/Qwen2.5
+chenzhengwei@sd.chinamobile.com|sniperking1234|QwenLM/Qwen2.5
+chywang2013@gmail.com|chywang|QwenLM/Qwen2.5
+cnyarx@gmail.com|Yarx|QwenLM/Qwen2.5
+eltociear@gmail.com|Ikko Eltociear Ashimine|QwenLM/Qwen2.5
+ethan.yang@intel.com|Ethan Yang|QwenLM/Qwen2.5
+feihu.hf@alibaba-inc.com|HUANG Fei|QwenLM/Qwen2.5
+feihu.hf@alibaba-inc.com|feihu.hf|QwenLM/Qwen2.5
+github@alphasigma.com.au|Ganesh Krishnan|QwenLM/Qwen2.5
+gringocl@users.noreply.github.com|Miles Starkenburg|QwenLM/Qwen2.5
+hiyouga@buaa.edu.cn|hoshi-hiyouga|QwenLM/Qwen2.5
+huangjintao@mail.ustc.edu.cn|Jintao|QwenLM/Qwen2.5
+jason.mjx@alibaba-inc.com|兼欣|QwenLM/Qwen2.5
+jimmy.zhang@enflame.cn|章思齐_Jimmy|QwenLM/Qwen2.5
+jklj077@users.noreply.github.com|Ren Xuancheng|QwenLM/Qwen2.5
+justinlin930319@hotmail.com|Junyang Lin|QwenLM/Qwen2.5
+justinlin930319@hotmail.com|JustinLin610|QwenLM/Qwen2.5
+kayden@lmstudio.ai|kaydenlms|QwenLM/Qwen2.5
+kevinvong@rocketmail.com|NanoCode012|QwenLM/Qwen2.5
+khj.application@aliyun.com|tpoisonooo|QwenLM/Qwen2.5
+majx13fromthu@gmail.com|Jianxin Ma|QwenLM/Qwen2.5
+mao.looper@qq.com|Yunnglin|QwenLM/Qwen2.5
+me@zhyncs.com|Yineng Zhang|QwenLM/Qwen2.5
+menrui.mr@alibaba-inc.com|Iurnem|QwenLM/Qwen2.5
+nhrhowe@gmail.com|Niki|QwenLM/Qwen2.5
+noumaanahamed2@gmail.com|Mohammed Noumaan Ahamed|QwenLM/Qwen2.5
+osanseviero@gmail.com|Omar Sanseviero|QwenLM/Qwen2.5
+peteryschneider@gmail.com|Peter Schneider|QwenLM/Qwen2.5
+renxuancheng.rxc@alibaba-inc.com|renxuancheng.rxc|QwenLM/Qwen2.5
+shizhi.yjx@alibaba-inc.com|yangjianxin1|QwenLM/Qwen2.5
+sjbbihan@gmail.com|Bihan Rana|QwenLM/Qwen2.5
+skyisno.1@gmail.com|Kaiyu Shi|QwenLM/Qwen2.5
+suyang.fy@alibaba-inc.com|Yang Fan|QwenLM/Qwen2.5
+suyang.fy@alibaba-inc.com|苏阳|QwenLM/Qwen2.5
+xianbao.qian@gmail.com|Xianbao QIAN|QwenLM/Qwen2.5
+xingjun.wxj@alibaba-inc.com|Xingjun.Wang|QwenLM/Qwen2.5
+yangapku@gmail.com|Yang An|QwenLM/Qwen2.5
+yangjianxin1@foxmail.com|Yang JianXin|QwenLM/Qwen2.5
+yangjianxin1@foxmail.com|yangjianxin1|QwenLM/Qwen2.5
+yanhaiqiang.yhq@alibaba-inc.com|贺弘|QwenLM/Qwen2.5
+yijia2413@gmail.com|yijia|QwenLM/Qwen2.5
+zhanghao.wu@outlook.com|Zhanghao Wu|QwenLM/Qwen2.5

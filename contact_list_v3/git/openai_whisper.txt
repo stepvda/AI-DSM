@@ -1,0 +1,87 @@
+101987068+roman-vasi1enko@users.noreply.github.com|Roman Vasilenko|openai/whisper
+113616657+brett-b112@users.noreply.github.com|Brett Balquist|openai/whisper
+123409429+Kayvan-Zahiri@users.noreply.github.com|Kayvan Zahiri|openai/whisper
+146999853+mcgrew-oai@users.noreply.github.com|mcgrew-oai|openai/whisper
+146999853+mcgrew-oai@users.noreply.github.com|michael mcgrew|openai/whisper
+16121857+funboarder13920@users.noreply.github.com|Valentin Berkes|openai/whisper
+1633398+xingjianan@users.noreply.github.com|Jianan Xing|openai/whisper
+16992603+zuccon@users.noreply.github.com|Marco Zucconelli|openai/whisper
+2590984+VulumeCode@users.noreply.github.com|VulumeCode|openai/whisper
+308045164+adwaitm1301@users.noreply.github.com|Adwait M.|openai/whisper
+32536264+mzamini92@users.noreply.github.com|Mohamad Zamini|openai/whisper
+34196005+fcakyon@users.noreply.github.com|fatih|openai/whisper
+34576126+Learpcs@users.noreply.github.com|Learpcs|openai/whisper
+3909752+ExtReMLapin@users.noreply.github.com|ExtReMLapin|openai/whisper
+45274855+mj-kh@users.noreply.github.com|mj-kh|openai/whisper
+45334274+eindenbom@users.noreply.github.com|Eugene Indenbom|openai/whisper
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|openai/whisper
+51906812+Aaryan369@users.noreply.github.com|Aaryan YVS|openai/whisper
+60937565+bottledmind@users.noreply.github.com|Nick Konovalchuk|openai/whisper
+6395915+engnadeau@users.noreply.github.com|Nicholas Nadeau, Ph.D., P.Eng.|openai/whisper
+65136727+zer0-x@users.noreply.github.com|zer0-x|openai/whisper
+69023953+Purfview@users.noreply.github.com|Purfview|openai/whisper
+71207078+YuZekai@users.noreply.github.com|f1sh|openai/whisper
+73611344+yaslack@users.noreply.github.com|Dridi Yassin|openai/whisper
+92194484+sawadata@users.noreply.github.com|sawadata|openai/whisper
+95188570+NinoRisteski@users.noreply.github.com|Nino Risteski|openai/whisper
+Niels.Mayer@gmail.com|Niels Mayer|openai/whisper
+adamhreis@gmail.com|adamreis|openai/whisper
+ain-soph@live.com|Local State|openai/whisper
+akash7190@gmail.com|Akash Mahajan|openai/whisper
+amolinasalazar@gmail.com|amosal|openai/whisper
+andrew.chernyh@gmail.com|Andrey Chernykh|openai/whisper
+arseniybushyn@gmail.com|Arseniy Bushyn|openai/whisper
+bob401710@gmail.com|Bob Lin|openai/whisper
+boyert@protonmail.com|Théo BOYER|openai/whisper
+bquast@gmail.com|Bastiaan Quast|openai/whisper
+bubthegreat@gmail.com|Micheal Taylor|openai/whisper
+cclauss@me.com|Christian Clauss|openai/whisper
+codebycaleb@users.noreply.github.com|Caleb McQuillin|openai/whisper
+codex@openai.com|Codex|openai/whisper
+corentin.jemine@gmail.com|Corentin Jemine|openai/whisper
+david.marx84@gmail.com|David Marx|openai/whisper
+ddt07a@acu.edu|kittsil|openai/whisper
+dorian.magasic@turintech.ai|Dorijan10|openai/whisper
+drdaxxy@googlemail.com|Niklas K|openai/whisper
+f.ortega.gallego@gmail.com|Fernando O. Gallego|openai/whisper
+fabianosoriani@gmail.com|Fabiano|openai/whisper
+farooqiumar@rocketmail.com|Umar Farooqi|openai/whisper
+gglanzani@users.noreply.github.com|Giovanni Lanzani|openai/whisper
+git@alexw.me|altryne|openai/whisper
+github@doxos.eu|eudoxos|openai/whisper
+guillaumekln@users.noreply.github.com|Guillaume Klein|openai/whisper
+hanacchi@users.noreply.github.com|hanacchi|openai/whisper
+haoshengqiang79@163.com|sqhao|openai/whisper
+hi@tomstu.art|Tom Stuart|openai/whisper
+hintz@openai.com|Drew Hintz|openai/whisper
+jdgebauer@gmx.de|BotMaster3000|openai/whisper
+jibinmathew.69@gmail.com|Jibin Mathew|openai/whisper
+jmas@softcatala.org|Jordi Mas|openai/whisper
+johnnync13@gmail.com|Johnny|openai/whisper
+jongwook@nyu.edu|Jong Wook Kim|openai/whisper
+jongwook@openai.com|Jong Wook Kim|openai/whisper
+jumon.nozaki@gmail.com|jumon|openai/whisper
+kbdharunkrishna@gmail.com|K.B.Dharun Krishna|openai/whisper
+kimdwkimdw@gmail.com|Arthur Kim|openai/whisper
+kiwi.pwillot@gmail.com|Paul Willot|openai/whisper
+ldanilov@users.noreply.github.com|Lev Danilov|openai/whisper
+lowell@vaughnresearch.com|Lowell Vaughn|openai/whisper
+markushennerbichler@gmail.com|Markus Hennerbichler|openai/whisper
+michael@neuralmagic.com|Michael Goin|openai/whisper
+mikko.vedru@gmail.com|Mikko Vedru|openai/whisper
+mmb@ya.ru|Michael Monashev|openai/whisper
+nmharmon8@gmail.com|Nathan Harmon|openai/whisper
+paul@glowinthedark.co.uk|Paul Harter|openai/whisper
+pere-github@hungry.com|petterreinholdtsen|openai/whisper
+philippe@human.space|Philippe Hebert|openai/whisper
+pushpatripathi1111@gmail.com|Ashutosh Tripathi|openai/whisper
+ram@rachum.com|Ram Rachum|openai/whisper
+romain.rom1@gmail.com|Romain Beaumont|openai/whisper
+ryan@ryanheise.com|ryanheise|openai/whisper
+sh@changeset.nyc|Sumana Harihareswara|openai/whisper
+sradc@users.noreply.github.com|Sidney Radcliffe|openai/whisper
+subanimehd@gmail.com|EliEron|openai/whisper
+szabolcs@basislabs.co|Szabolcs Pasztor|openai/whisper
+tailinchu@gmail.com|taylorchu|openai/whisper
+vicki_anand@hotmail.com|Vicki Anand|openai/whisper
+wangchou@users.noreply.github.com|WangChou Lu|openai/whisper

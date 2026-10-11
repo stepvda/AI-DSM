@@ -1,0 +1,57 @@
+10227643+rohit-ptl@users.noreply.github.com|Rohit Patel|meta-llama/llama-models
+115941608+noah23olsen@users.noreply.github.com|noah olsen|meta-llama/llama-models
+30296397+ShishirPatil@users.noreply.github.com|Shishir Patil|meta-llama/llama-models
+30943549+yufengzh@users.noreply.github.com|Yufeng Zhang|meta-llama/llama-models
+30946105+knibesh@users.noreply.github.com|Nibesh Kiran Adhikari|meta-llama/llama-models
+39009375+garvsl@users.noreply.github.com|Garv|meta-llama/llama-models
+42705691+Rags1080@users.noreply.github.com|Rags1080|meta-llama/llama-models
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|meta-llama/llama-models
+57108820+markjeli@users.noreply.github.com|Marek Jeliński|meta-llama/llama-models
+58921460+machina-source@users.noreply.github.com|machina-source|meta-llama/llama-models
+6599399+dltn@users.noreply.github.com|Dalton Flanagan|meta-llama/llama-models
+6599399+dltn@users.noreply.github.com|dltn|meta-llama/llama-models
+66362098+marklysze@users.noreply.github.com|Mark Sze|meta-llama/llama-models
+82674371+fbnav@users.noreply.github.com|Navyata Bawa|meta-llama/llama-models
+9705880+liyunlu0618@users.noreply.github.com|liyunlu0618|meta-llama/llama-models
+JaxkDev@gmail.com|Jack|meta-llama/llama-models
+anordin@butterflynetinc.com|Alexander Nordin|meta-llama/llama-models
+ashwin.bharambe@gmail.com|Ashwin Bharambe|meta-llama/llama-models
+ashwin@meta.com|Ashwin Bharambe|meta-llama/llama-models
+connorhack10@gmail.com|Chacksu|meta-llama/llama-models
+connorhack@meta.com|Chacksu|meta-llama/llama-models
+connorhack@meta.com|Connor Hack|meta-llama/llama-models
+connortreacy@users.noreply.github.com|Connor Treacy|meta-llama/llama-models
+dineshyv@meta.com|Dinesh Yeduguru|meta-llama/llama-models
+dmitry.v.rogozhkin@intel.com|Dmitry Rogozhkin|meta-llama/llama-models
+ehhuang@users.noreply.github.com|ehhuang|meta-llama/llama-models
+eltociear@gmail.com|Ikko Eltociear Ashimine|meta-llama/llama-models
+erichuang@meta.com|Eric Huang|meta-llama/llama-models
+exxxmachina@protonmail.com|machina-source|meta-llama/llama-models
+git@minimalic.com|minimalic|meta-llama/llama-models
+github-actions[bot]@users.noreply.github.com|github-actions[bot]|meta-llama/llama-models
+hamid.nazeri2010@gmail.com|Hamid Shojanazeri|meta-llama/llama-models
+hjshah@fb.com|Hardik Shah|meta-llama/llama-models
+hjshah@meta.com|Hardik Shah|meta-llama/llama-models
+jasonkrone@me.com|Jason Krone|meta-llama/llama-models
+jiawenl@meta.com|Jiawen Liu|meta-llama/llama-models
+jiawenl@meta.com|jiawenliu64|meta-llama/llama-models
+jon@jonjanzen.com|Jon Janzen|meta-llama/llama-models
+kaiwu@meta.com|Kai Wu|meta-llama/llama-models
+kit1980@gmail.com|Sergii Dymchenko|meta-llama/llama-models
+mariotapra@gmail.com|Mario Apra|meta-llama/llama-models
+matt@cs.wisc.edu|Matthew Farrellee|meta-llama/llama-models
+matthew@acrossthecloud.net|Matthew Berryman|meta-llama/llama-models
+me@pmysl.dev|pmysl|meta-llama/llama-models
+prabhu.samuel@gmail.com|Samuel Selvan|meta-llama/llama-models
+raghotham@gmail.com|raghotham|meta-llama/llama-models
+rsm@meta.com|raghotham|meta-llama/llama-models
+sbrugman@users.noreply.github.com|Simon Brugman|meta-llama/llama-models
+seb@redhat.com|Sébastien Han|meta-llama/llama-models
+skamenan@redhat.com|Sumanth Kamenani|meta-llama/llama-models
+spisakjo@gmail.com|Joseph Spisak|meta-llama/llama-models
+suraj813@gmail.com|Suraj Subramanian|meta-llama/llama-models
+vontimitta@fb.com|varunfb|meta-llama/llama-models
+wukaixingxp@gmail.com|Kai Wu|meta-llama/llama-models
+wysuperfly@gmail.com|wysuperfly|meta-llama/llama-models
+xiyan@meta.com|Xi Yan|meta-llama/llama-models
+yll@meta.com|Yunlu Li|meta-llama/llama-models

@@ -1,0 +1,211 @@
+100279393+t-asutedjo@users.noreply.github.com|t-asutedjo|openai/openai-python
+10702007+scottaddie@users.noreply.github.com|Scott Addie|openai/openai-python
+10751509+filipeabperes@users.noreply.github.com|Filipe de Avila Belbute-Peres|openai/openai-python
+107565488+stainless-bot@users.noreply.github.com|Stainless Bot|openai/openai-python
+10774221+BastianZim@users.noreply.github.com|Bastian Zimmermann|openai/openai-python
+116417456+OTheDev@users.noreply.github.com|Owain Davies|openai/openai-python
+117690718+joe-at-openai@users.noreply.github.com|joe-at-openai|openai/openai-python
+120655914+cmurtz-msft@users.noreply.github.com|Christian Mürtz|openai/openai-python
+132003136+ashjeanbird@users.noreply.github.com|ashjeanbird|openai/openai-python
+138078584+yutian-openai@users.noreply.github.com|Yutian Liu|openai/openai-python
+138108569+maesta7@users.noreply.github.com|Pon Pongwachirin|openai/openai-python
+142633134+stainless-app[bot]@users.noreply.github.com|stainless-app[bot]|openai/openai-python
+146999853+mcgrew-oai@users.noreply.github.com|mcgrew-oai|openai/openai-python
+146999853+mcgrew-oai@users.noreply.github.com|michael mcgrew|openai/openai-python
+157847713+pstern-sl@users.noreply.github.com|pstern-sl|openai/openai-python
+16242628+sylvesterkaczmarek@users.noreply.github.com|Sylvester Kaczmarek|openai/openai-python
+17161397+KanchiShimono@users.noreply.github.com|kanchi|openai/openai-python
+1733443062@qq.com|nil957|openai/openai-python
+1762087+kennyhsu5@users.noreply.github.com|kennyhsu5|openai/openai-python
+181558744+Rohan5commit@users.noreply.github.com|Rohan Santhosh Kumar|openai/openai-python
+1945079+hallacy@users.noreply.github.com|hallacy|openai/openai-python
+228803254+apcha-oai@users.noreply.github.com|apcha-oai|openai/openai-python
+246350779+cameron-mcateer@users.noreply.github.com|Cameron McAteer|openai/openai-python
+26625900+thiswillbeyourgithub@users.noreply.github.com|thiswillbeyourgithub|openai/openai-python
+284451331+openai-sdks[bot]@users.noreply.github.com|openai-sdks[bot]|openai/openai-python
+30519287+thejaminator@users.noreply.github.com|James Chua|openai/openai-python
+31526669+tkppro@users.noreply.github.com|Thang Dang|openai/openai-python
+32305867+Someet-Git@users.noreply.github.com|Someet_Sahoo|openai/openai-python
+323302876+markstuart-oai@users.noreply.github.com|markstuart-oai|openai/openai-python
+36249910+guspan-tanadi@users.noreply.github.com|Guspan Tanadi|openai/openai-python
+37798125+RobPasMue@users.noreply.github.com|Roberto Pastor Muela|openai/openai-python
+39408646+hynky1999@users.noreply.github.com|Hynek Kydlíček|openai/openai-python
+40085740+he-yufeng@users.noreply.github.com|Yufeng He|openai/openai-python
+41898282+github-actions[bot]@users.noreply.github.com|github-actions[bot]|openai/openai-python
+42048900+serinamarie@users.noreply.github.com|Serina Grill|openai/openai-python
+43457338+kenjihikmatullah@users.noreply.github.com|Kenji Hikmatullah|openai/openai-python
+44393673+liuliuOD@users.noreply.github.com|liuliu|openai/openai-python
+44907675+Ynng@users.noreply.github.com|Kevin Huang|openai/openai-python
+4857092+LazaUK@users.noreply.github.com|Laziz Turakulov|openai/openai-python
+49053649+kantasv@users.noreply.github.com|Kanta Yamaoka (山岡幹太)|openai/openai-python
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|openai/openai-python
+51058514+Sanjays2402@users.noreply.github.com|Sanjay Santhanam|openai/openai-python
+51296866+Ygnys@users.noreply.github.com|Agnieszka Stec|openai/openai-python
+5161098+fedeoliv@users.noreply.github.com|Fernando de Oliveira|openai/openai-python
+5236035+fzyzcjy@users.noreply.github.com|fzyzcjy|openai/openai-python
+52986595+FizzyAgent@users.noreply.github.com|Pinxi|openai/openai-python
+53483608+andreasjl@users.noreply.github.com|Andreas Lachenmann|openai/openai-python
+54907921+max-schaefer@users.noreply.github.com|Max Schaefer|openai/openai-python
+56265583+fengjikui@users.noreply.github.com|冯基魁|openai/openai-python
+58882758+zafross@users.noreply.github.com|zafros|openai/openai-python
+60190294+Andrew-Chen-Wang@users.noreply.github.com|Andrew Chen Wang|openai/openai-python
+63565275+michaelfeil@users.noreply.github.com|Michael Feil|openai/openai-python
+64215+codefromthecrypt@users.noreply.github.com|Adrian Cole|openai/openai-python
+66224841+mustafa-nom@users.noreply.github.com|Mustafa|openai/openai-python
+67018871+whysage@users.noreply.github.com|whysage|openai/openai-python
+72118729+yu2001-s@users.noreply.github.com|yu|openai/openai-python
+81072379+vuittont60@users.noreply.github.com|vuittont60|openai/openai-python
+81998504+BorisPower@users.noreply.github.com|Boris Power|openai/openai-python
+85900811+aryanmotgi@users.noreply.github.com|Aryan Motgi|openai/openai-python
+891456+rjoshi@users.noreply.github.com|Rohit Joshi|openai/openai-python
+89645338+simpleqt@users.noreply.github.com|陈志谦|openai/openai-python
+91600753+MuleHakim@users.noreply.github.com|Muluken Hakim|openai/openai-python
+92274156+karpetrosyan@users.noreply.github.com|Kar Petrosyan|openai/openai-python
+94279692+raashish1601@users.noreply.github.com|Raashish Aggarwal|openai/openai-python
+95188570+NinoRisteski@users.noreply.github.com|Nino Risteski|openai/openai-python
+95656834+ted-at-openai@users.noreply.github.com|Ted Sanders|openai/openai-python
+97478325+Konnor-Young@users.noreply.github.com|Konnor-Young|openai/openai-python
+Chris.W.Carucci@Gmail.com|Chris|openai/openai-python
+Craq@users.noreply.github.com|Alex Protsyk|openai/openai-python
+aa9736195201@gmail.com|Eden|openai/openai-python
+adel.basli.ecp@gmail.com|Adel Basli|openai/openai-python
+adlternative@gmail.com|ZheNing Hu|openai/openai-python
+agamble@openai.com|Alex Gamble|openai/openai-python
+ahmedammarnaseer@gmail.com|A. Ammar Naseer|openai/openai-python
+andrew.chernyh@gmail.com|andrewchernyh|openai/openai-python
+anthony.p.shaw@gmail.com|Anthony Shaw|openai/openai-python
+apcha@openai.com|Alex Chang|openai/openai-python
+atty@openai.com|Atty Eleti|openai/openai-python
+aurishhammad@gmail.com|Aurish Hammad Hafeez|openai/openai-python
+baballev@users.noreply.github.com|Vincent Josse|openai/openai-python
+bojieli@gmail.com|Bojie Li|openai/openai-python
+boris.dayma@gmail.com|Boris Dayma|openai/openai-python
+browniebroke@users.noreply.github.com|Bruno Alla|openai/openai-python
+by@openai.com|Brian Yu|openai/openai-python
+cameron@stainless.com|cameron-stainless|openai/openai-python
+cenhao123@gmail.com|Hao Cen|openai/openai-python
+cguo@openai.com|Charlie Guo|openai/openai-python
+chiptuned@users.noreply.github.com|Vincent|openai/openai-python
+chris.sims510@gmail.com|creasetopher|openai/openai-python
+chriscellphonerepair@gmail.com|Christian Malpass|openai/openai-python
+christinahkim1@gmail.com|Christina Kim|openai/openai-python
+christinakim@openai.com|Christina Kim|openai/openai-python
+code@mweiss.ch|Michael Weiss|openai/openai-python
+damien@openai.com|Damien Deville|openai/openai-python
+danmartins@openai.com|Dan Martins|openai/openai-python
+dannymccormick@google.com|Danny McCormick|openai/openai-python
+david.thayer@gmail.com|David Thayer|openai/openai-python
+davor@airt.ai|Davor Runje|openai/openai-python
+dcorin6@gmail.com|Dan Corin|openai/openai-python
+dev+git@stainlessapi.com|Stainless Bot|openai/openai-python
+dev@stainlessapi.com|Stainless Bot|openai/openai-python
+dkundel@openai.com|Dominik Kundel|openai/openai-python
+dmeadows@stainless.com|David Meadows|openai/openai-python
+eavanvalkenburg@users.noreply.github.com|Eduard van Valkenburg|openai/openai-python
+ekublin@gmail.com|Evgenii|openai/openai-python
+eltociear@gmail.com|Ikko Eltociear Ashimine|openai/openai-python
+em@openai.com|Evan Morikawa|openai/openai-python
+eric@stainless.com|meorphis|openai/openai-python
+ethanknights@hotmail.co.uk|Ethan Knights|openai/openai-python
+fkrekeler@gmail.com|franz101|openai/openai-python
+furai@thd.vg|Lucas Grzegorczyk|openai/openai-python
+gdb@gregbrockman.com|Greg Brockman|openai/openai-python
+gerardo.lecaros.e@gmail.com|Gerardo Lecaros|openai/openai-python
+giovannidiblasi198@gmail.com|giovx|openai/openai-python
+git@bigly.dog|dogisgreat|openai/openai-python
+gojira@users.noreply.github.com|Keiji Kanazawa|openai/openai-python
+guaguaguaxia@Gmail.com|guaguaguaxia|openai/openai-python
+hallacy@openai.com|Chris Hallacy|openai/openai-python
+hallacy@openai.com|hallacy|openai/openai-python
+hayden@openai.com|Hayden|openai/openai-python
+henrysu4707@gmail.com|Henry Su|openai/openai-python
+heriberto.espinomo@udlap.mx|Heriberto Espino Montelongo|openai/openai-python
+hintz@openai.com|Drew Hintz|openai/openai-python
+hkawamura0130@gmail.com|Harutaka Kawamura|openai/openai-python
+hponde@openai.com|Henrique Oliveira Pinto|openai/openai-python
+iaalmsimon@gmail.com|iaalm|openai/openai-python
+iainst0409@gmail.com|Jhen-Jie Hong|openai/openai-python
+jackchen@haloailabs.com|nightcityblade|openai/openai-python
+jackcool1989@outlook.com|JackYu|openai/openai-python
+jakub@roztocil.co|Jakub Roztocil|openai/openai-python
+jbeckwith@openai.com|Justin Beckwith|openai/openai-python
+jeff@clutch.engineering|Jeff Verkoeyen|openai/openai-python
+jim@openai.com|Jim Blomo|openai/openai-python
+johan.stenberg@microsoft.com|Johan Stenberg (MSFT)|openai/openai-python
+john@jhallard.com|John Allard|openai/openai-python
+john@jhallard.com|jhallard|openai/openai-python
+jon@bringhurst.org|Jon Bringhurst|openai/openai-python
+joshbode@fastmail.com|Josh Bode|openai/openai-python
+josiah.altschuler@gmail.com|Josiah Altschuler|openai/openai-python
+jtian@openai.com|Jingjing Tian|openai/openai-python
+jtian@openai.com|jtian-oai|openai/openai-python
+kingychiu@gmail.com|Anthony Chiu|openai/openai-python
+kkm1447@naver.com|Kyungmin Kim|openai/openai-python
+krpratic@microsoft.com|Krista Pratico|openai/openai-python
+kwhinnery@openai.com|Kevin Whinnery|openai/openai-python
+landim.arthur@gmail.com|Arthur Costa|openai/openai-python
+leejh9226@gmail.com|JeongHoon Lee|openai/openai-python
+lichao_chen@outlook.com|Lichao Chen|openai/openai-python
+lilian@openai.com|Lilian|openai/openai-python
+lilian@openai.com|Lilian Weng|openai/openai-python
+lim.rachelys@gmail.com|Rachel Lim|openai/openai-python
+logan@openai.com|Logan Kilpatrick|openai/openai-python
+loomb@openai.com|loomb-oai|openai/openai-python
+luke.s.metz@gmail.com|Luke|openai/openai-python
+madeleine@openai.com|Madeleine Thompson|openai/openai-python
+mail@marcelpetrick.it|Marcel Petrick|openai/openai-python
+marcuswood@openai.com|Marcus Wood|openai/openai-python
+markstuart@openai.com|Mark Stuart|openai/openai-python
+mattt@openai.com|Matt Tescher|openai/openai-python
+meorphis@gmail.com|meorphis|openai/openai-python
+michal@vasilek.cz|Michal Vasilek|openai/openai-python
+michelle@openai.com|Michelle Pokrass|openai/openai-python
+mikeamycoder@gmail.com|Mike Amy|openai/openai-python
+mikeldking@gmail.com|Mikyo King|openai/openai-python
+morganmcg1@users.noreply.github.com|Morgan McGuire|openai/openai-python
+morgante@grit.io|Morgante Pell|openai/openai-python
+muhammed.aldulaimi98@gmail.com|Muhammed Al-Dulaimi|openai/openai-python
+mukunda.vjcs6@gmail.com|Mukunda Rao Katta|openai/openai-python
+mwu1993@users.noreply.github.com|Michael Wu|openai/openai-python
+naotaka1128@gmail.com|ML_Bear|openai/openai-python
+noreply@openai.com|Castiron|openai/openai-python
+npismenniy@gmail.com|Nikolai Pismennyi|openai/openai-python
+nsugarman@openai.com|nsugarman-oai|openai/openai-python
+nuno@boringbits.io|Nuno Campos|openai/openai-python
+oscar-king@users.noreply.github.com|oscar-king|openai/openai-python
+pamela.fox@gmail.com|Pamela Fox|openai/openai-python
+peter.zhong@repl.it|peter-zhong-replit|openai/openai-python
+pranjal.bhatia710@gmail.com|pranjalthebhatia|openai/openai-python
+rachel@openai.com|Rachel Lim|openai/openai-python
+rasmus@rasmusrygaard.com|Rasmus Rygaard|openai/openai-python
+ravwojdyla@gmail.com|Rafal Wojdyla|openai/openai-python
+rishirandhawa@yahoo.com|Rishi Randhawa|openai/openai-python
+robert@craigie.dev|Robert Craigie|openai/openai-python
+rohitdeppi38@gmail.com|Rohit kuwarbi|openai/openai-python
+romain@openai.com|Romain Huet|openai/openai-python
+sam@elborai.me|Sam El-Borai|openai/openai-python
+schnerd@users.noreply.github.com|David Schnurr|openai/openai-python
+schuellerf@users.noreply.github.com|Florian Schüller|openai/openai-python
+selimwalyy@gmail.com|Selim Waly|openai/openai-python
+seth@sethgilchrist.com|Seth Gilchrist|openai/openai-python
+shapor@gmail.com|Shapor Naghibzadeh|openai/openai-python
+showmickdas75@gmail.com|Showmick Das|openai/openai-python
+shreehari9481@gmail.com|Shreehari|openai/openai-python
+skozlovf@gmail.com|Sergey Kozlov|openai/openai-python
+sorin.suciu@microsoft.com|Sorin Suciu|openai/openai-python
+sshaurya914@gmail.com|Shaurya Singh|openai/openai-python
+ssojoodi@gmail.com|Sahand Sojoodi|openai/openai-python
+takuyafjp+develop@gmail.com|nikkie|openai/openai-python
+thinkersloop@gmail.com|Lucky Verma|openai/openai-python
+tomer.kaftan@gmail.com|Tomer Kaftan|openai/openai-python
+tot0@users.noreply.github.com|Lucas Pickup|openai/openai-python
+tuliren@gmail.com|Liren Tu|openai/openai-python
+vikash.a.goel@gmail.com|Vik Goel|openai/openai-python
+wdt.horton@gmail.com|William Horton|openai/openai-python
+wendyjiao@openai.com|wendy|openai/openai-python
+ww@openai.com|William Woodruff|openai/openai-python
+xuanqi@openai.com|xuanqi-oai|openai/openai-python
+yang_yapo@126.com|Arthur|openai/openai-python
+yufei@openai.com|YufeiG|openai/openai-python
+zafercavdar@yahoo.com|Zafer Cavdar|openai/openai-python
+zeeland4work@gmail.com|Zeeland|openai/openai-python

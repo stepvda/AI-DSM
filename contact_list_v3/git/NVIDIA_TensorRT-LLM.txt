@@ -1,0 +1,618 @@
+100599594+xiaoweiw-nv@users.noreply.github.com|Xiaowei Wang|NVIDIA/TensorRT-LLM
+10105175+Tabrizian@users.noreply.github.com|Iman Tabrizian|NVIDIA/TensorRT-LLM
+10105175+tabrizian@users.noreply.github.com|Iman Tabrizian|NVIDIA/TensorRT-LLM
+101670481+nv-kmcgill53@users.noreply.github.com|Kyle McGill|NVIDIA/TensorRT-LLM
+102355066+KleinBlueC@users.noreply.github.com|KleinBlueC|NVIDIA/TensorRT-LLM
+103117813+peaceh-nv@users.noreply.github.com|peaceh-nv|NVIDIA/TensorRT-LLM
+10434017+Tracin@users.noreply.github.com|Qi Zhang (qizh)|NVIDIA/TensorRT-LLM
+10434017+Tracin@users.noreply.github.com|Tracin|NVIDIA/TensorRT-LLM
+104912634+CodersAcademy006@users.noreply.github.com|Srijan Upadhyay|NVIDIA/TensorRT-LLM
+105831528+govind-ramnarayan@users.noreply.github.com|Govind Ramnarayan|NVIDIA/TensorRT-LLM
+105831528+govind-ramnarayan@users.noreply.github.com|gramnarayan|NVIDIA/TensorRT-LLM
+105915352+guan404ming@users.noreply.github.com|Guan-Ming (Wesley) Chiu|NVIDIA/TensorRT-LLM
+106840466+shengliangxu@users.noreply.github.com|Shengliang Xu|NVIDIA/TensorRT-LLM
+107457950+JadoTu@users.noreply.github.com|JadoTu|NVIDIA/TensorRT-LLM
+107457950+JadoTu@users.noreply.github.com|Jian Tu|NVIDIA/TensorRT-LLM
+108295447+jingyu-ml@users.noreply.github.com|jingyu-ml|NVIDIA/TensorRT-LLM
+108499334+lancelly@users.noreply.github.com|Liao Lanyu|NVIDIA/TensorRT-LLM
+108515797+Saddss@users.noreply.github.com|Saddss|NVIDIA/TensorRT-LLM
+108829653+cjluo-nv@users.noreply.github.com|Chenjie Luo|NVIDIA/TensorRT-LLM
+109242046+yibinl-nvidia@users.noreply.github.com|Yibin Li|NVIDIA/TensorRT-LLM
+109828133+SimengLiu-nv@users.noreply.github.com|Simeng Liu|NVIDIA/TensorRT-LLM
+110799725+jaedeok-nvidia@users.noreply.github.com|Jaedeok Kim|NVIDIA/TensorRT-LLM
+11156568+lucaslie@users.noreply.github.com|Lucas Liebenwein|NVIDIA/TensorRT-LLM
+111838961+chuangz0@users.noreply.github.com|Chuang Zhu|NVIDIA/TensorRT-LLM
+1127155+tijyojwad@users.noreply.github.com|Joyjit Daw|NVIDIA/TensorRT-LLM
+112724366+musvaage@users.noreply.github.com|musvaage|NVIDIA/TensorRT-LLM
+11360707+byshiue@users.noreply.github.com|bhsueh_NV|NVIDIA/TensorRT-LLM
+113712354+alyosha-swamy@users.noreply.github.com|Raghav Ravishankar|NVIDIA/TensorRT-LLM
+11447840+jdemouth-nvidia@users.noreply.github.com|Julien Demouth|NVIDIA/TensorRT-LLM
+1147802470@qq.com|ZhichenJiang|NVIDIA/TensorRT-LLM
+11580164+minwhoo@users.noreply.github.com|Minwoo Lee|NVIDIA/TensorRT-LLM
+11663212+limin2021@users.noreply.github.com|Li Min|NVIDIA/TensorRT-LLM
+11665257+MartinMarciniszyn@users.noreply.github.com|Martin Marciniszyn Mehringer|NVIDIA/TensorRT-LLM
+116769508+schetlur-nv@users.noreply.github.com|Sharan Chetlur|NVIDIA/TensorRT-LLM
+117647511+tianyuxbear@users.noreply.github.com|Tianyu Xiong|NVIDIA/TensorRT-LLM
+117682710+asfiyab-nvidia@users.noreply.github.com|asfiyab-nvidia|NVIDIA/TensorRT-LLM
+117727156+Ransiki@users.noreply.github.com|Ransiki|NVIDIA/TensorRT-LLM
+118735753+omera-nv@users.noreply.github.com|Omer Ullman Argov|NVIDIA/TensorRT-LLM
+121143971+MinaHuai@users.noreply.github.com|MinaHuai|NVIDIA/TensorRT-LLM
+1219151854@qq.com|Lingjie Wu|NVIDIA/TensorRT-LLM
+122948981+xueweilnvidia@users.noreply.github.com|xueweilnvidia|NVIDIA/TensorRT-LLM
+125171826+baize97@users.noreply.github.com|Chao Ni|NVIDIA/TensorRT-LLM
+12673503+wojciech-wais@users.noreply.github.com|Wojciech Wais|NVIDIA/TensorRT-LLM
+127761168+tcherckez-nvidia@users.noreply.github.com|tcherckez-nvidia|NVIDIA/TensorRT-LLM
+13075180+tongyuantongyu@users.noreply.github.com|Yuan Tong|NVIDIA/TensorRT-LLM
+131806219+ajrasane@users.noreply.github.com|Ajinkya Rasane|NVIDIA/TensorRT-LLM
+131806219+ajrasane@users.noreply.github.com|ajrasane|NVIDIA/TensorRT-LLM
+132010255+1MrazorT1@users.noreply.github.com|Med Toujani|NVIDIA/TensorRT-LLM
+13230610+VALLIS-NERIA@users.noreply.github.com|Xiwen Yu|NVIDIA/TensorRT-LLM
+13230610+VALLIS-NERIA@users.noreply.github.com|xiweny|NVIDIA/TensorRT-LLM
+132911331+BatshevaBlack@users.noreply.github.com|BatshevaBlack|NVIDIA/TensorRT-LLM
+133224895+David-Wu1119@users.noreply.github.com|David Wu|NVIDIA/TensorRT-LLM
+133824995+2ez4bz@users.noreply.github.com|2ez4bz|NVIDIA/TensorRT-LLM
+133824995+2ez4bz@users.noreply.github.com|William Zhang|NVIDIA/TensorRT-LLM
+134339030+amukkara@users.noreply.github.com|Anurag Mukkara|NVIDIA/TensorRT-LLM
+13463932+jmydurant@users.noreply.github.com|jmydurant|NVIDIA/TensorRT-LLM
+13583761+lucifer1004@users.noreply.github.com|Gabriel Wu|NVIDIA/TensorRT-LLM
+137257613+nv-guomingz@users.noreply.github.com|Guoming Zhang|NVIDIA/TensorRT-LLM
+137257613+nv-guomingz@users.noreply.github.com|nv-guomingz|NVIDIA/TensorRT-LLM
+140748220+xuanzic@users.noreply.github.com|Vivian Chen|NVIDIA/TensorRT-LLM
+140748220+xuanzic@users.noreply.github.com|Vivian Chen NV|NVIDIA/TensorRT-LLM
+141791095+JennyLiu-nv@users.noreply.github.com|JennyLiu|NVIDIA/TensorRT-LLM
+141879860+sklevtsov-nvidia@users.noreply.github.com|Sergey Klevtsov|NVIDIA/TensorRT-LLM
+142763828+yuxianq@users.noreply.github.com|Yuxian Qiu|NVIDIA/TensorRT-LLM
+142763828+yuxianq@users.noreply.github.com|yuxianq|NVIDIA/TensorRT-LLM
+1432185+reasonsolo@users.noreply.github.com|Lizhi Zhou|NVIDIA/TensorRT-LLM
+14355239+nekorobov@users.noreply.github.com|Nikita Korobov|NVIDIA/TensorRT-LLM
+143764042+juney-nvidia@users.noreply.github.com|Jun Yang|NVIDIA/TensorRT-LLM
+143764042+juney-nvidia@users.noreply.github.com|juney-nvidia|NVIDIA/TensorRT-LLM
+144095383+ojas4414@users.noreply.github.com|ojas4414|NVIDIA/TensorRT-LLM
+145532724+zhhuang-nv@users.noreply.github.com|zhhuang-nv|NVIDIA/TensorRT-LLM
+146086744+edenfunf@users.noreply.github.com|Eden|NVIDIA/TensorRT-LLM
+146482179+gracehonv@users.noreply.github.com|Grace Ho|NVIDIA/TensorRT-LLM
+14718778+hchings@users.noreply.github.com|Erin|NVIDIA/TensorRT-LLM
+14718778+hchings@users.noreply.github.com|Erin Ho|NVIDIA/TensorRT-LLM
+14827759+hlu1@users.noreply.github.com|hlu1|NVIDIA/TensorRT-LLM
+148707922+aashirvad08@users.noreply.github.com|aashirvad|NVIDIA/TensorRT-LLM
+149187752+brnguyen2@users.noreply.github.com|brnguyen2|NVIDIA/TensorRT-LLM
+149515905+sestephens-nv@users.noreply.github.com|Sean Stephens|NVIDIA/TensorRT-LLM
+153418515+JintaoPengCS@users.noreply.github.com|彭晋韬(jtao peng)|NVIDIA/TensorRT-LLM
+154768711+jinyangyuan-nvidia@users.noreply.github.com|Jinyang Yuan|NVIDIA/TensorRT-LLM
+156319763+vadiklyutiy@users.noreply.github.com|Vadim Gimpelson|NVIDIA/TensorRT-LLM
+157551214+yinggeh@users.noreply.github.com|Yingge He|NVIDIA/TensorRT-LLM
+157742537+lkomali@users.noreply.github.com|Harshini Komali|NVIDIA/TensorRT-LLM
+158103197+NVShreyas@users.noreply.github.com|NVShreyas|NVIDIA/TensorRT-LLM
+158609015+jellysnack@users.noreply.github.com|jellysnack|NVIDIA/TensorRT-LLM
+159101675+sunnyqgg@users.noreply.github.com|sunnyqgg|NVIDIA/TensorRT-LLM
+160256912+DhineshPonnarasan@users.noreply.github.com|Dhinesh Ponnarasan|NVIDIA/TensorRT-LLM
+16055533+ChunhuanLin@users.noreply.github.com|forrestl|NVIDIA/TensorRT-LLM
+16055533+forrestl111@users.noreply.github.com|forrestl|NVIDIA/TensorRT-LLM
+161090975+zihaok@users.noreply.github.com|zihaok|NVIDIA/TensorRT-LLM
+161510941+v-shobhit@users.noreply.github.com|v-shobhit|NVIDIA/TensorRT-LLM
+161688079+yechank-nvidia@users.noreply.github.com|Yechan Kim|NVIDIA/TensorRT-LLM
+16302010009@fudan.edu.cn|zhanghaotong|NVIDIA/TensorRT-LLM
+165803633+RoeyAzran1992@users.noreply.github.com|Roey Azran|NVIDIA/TensorRT-LLM
+1679090+lazykyama@users.noreply.github.com|Kazuhiro Yamasaki|NVIDIA/TensorRT-LLM
+169953907+brb-nv@users.noreply.github.com|Balaram Buddharaju|NVIDIA/TensorRT-LLM
+169953907+brb-nv@users.noreply.github.com|brb-nv|NVIDIA/TensorRT-LLM
+17088876+shaharmor98@users.noreply.github.com|shaharmor98|NVIDIA/TensorRT-LLM
+171526537+yumin066@users.noreply.github.com|Min Yu|NVIDIA/TensorRT-LLM
+173873397+jiahanc@users.noreply.github.com|Jiahan Chang (Cyrus)|NVIDIA/TensorRT-LLM
+173873397+jiahanc@users.noreply.github.com|jiahanc|NVIDIA/TensorRT-LLM
+17487689+abc99lr@users.noreply.github.com|Rui Lan|NVIDIA/TensorRT-LLM
+17592131+meenchen@users.noreply.github.com|Wei-Ming Chen|NVIDIA/TensorRT-LLM
+176802681+binghanc@users.noreply.github.com|binghanc|NVIDIA/TensorRT-LLM
+176893526+Kefeng-Duan@users.noreply.github.com|Kefeng-Duan|NVIDIA/TensorRT-LLM
+178320438+sugunav14@users.noreply.github.com|sugunav14|NVIDIA/TensorRT-LLM
+179191831+pamelap-nvidia@users.noreply.github.com|Pamela|NVIDIA/TensorRT-LLM
+179191831+pamelap-nvidia@users.noreply.github.com|Pamela Peng|NVIDIA/TensorRT-LLM
+182541032+Shunkangz@users.noreply.github.com|Shunkangz|NVIDIA/TensorRT-LLM
+18275976+yilin-void@users.noreply.github.com|Void|NVIDIA/TensorRT-LLM
+184402041+ZhanruiSunCh@users.noreply.github.com|Zhanrui Sun|NVIDIA/TensorRT-LLM
+184402041+ZhanruiSunCh@users.noreply.github.com|ZhanruiSunCh|NVIDIA/TensorRT-LLM
+18545893+mzweilz@users.noreply.github.com|Abby Wei|NVIDIA/TensorRT-LLM
+186021327+CarstyYou@users.noreply.github.com|CarstyYou|NVIDIA/TensorRT-LLM
+187001205+yizhang-nv@users.noreply.github.com|Yi Zhang|NVIDIA/TensorRT-LLM
+190317771+StanleySun639@users.noreply.github.com|Stanley Sun|NVIDIA/TensorRT-LLM
+191843203+DylanChen-NV@users.noreply.github.com|DylanChen-NV|NVIDIA/TensorRT-LLM
+19356972+yifjiang@users.noreply.github.com|Yifan Jiang|NVIDIA/TensorRT-LLM
+19427718+Funatiq@users.noreply.github.com|Robin Kobus|NVIDIA/TensorRT-LLM
+19514940+MrGeva@users.noreply.github.com|Eran Geva|NVIDIA/TensorRT-LLM
+195370667+tburt-nv@users.noreply.github.com|tburt-nv|NVIDIA/TensorRT-LLM
+197832395+yuanjingx87@users.noreply.github.com|Yuanjing Xue|NVIDIA/TensorRT-LLM
+197832395+yuanjingx87@users.noreply.github.com|yuanjingx87|NVIDIA/TensorRT-LLM
+197874197+LarryXFly@users.noreply.github.com|Larry Xu|NVIDIA/TensorRT-LLM
+200703406+qsang-nv@users.noreply.github.com|qsang-nv|NVIDIA/TensorRT-LLM
+200704041+zhengd-nv@users.noreply.github.com|Zheng Duan|NVIDIA/TensorRT-LLM
+200704525+xinhe-nv@users.noreply.github.com|xinhe-nv|NVIDIA/TensorRT-LLM
+200874449+ruodil@users.noreply.github.com|ruodil|NVIDIA/TensorRT-LLM
+201670829+Fridah-nv@users.noreply.github.com|Frida Hou|NVIDIA/TensorRT-LLM
+201670829+Fridah-nv@users.noreply.github.com|Fridah-nv|NVIDIA/TensorRT-LLM
+203170375+qixiang-99@users.noreply.github.com|qixiang-99|NVIDIA/TensorRT-LLM
+203507526+amirkl94@users.noreply.github.com|amirkl94|NVIDIA/TensorRT-LLM
+203509407+amitz-nv@users.noreply.github.com|amitz-nv|NVIDIA/TensorRT-LLM
+20381269+zongfeijing@users.noreply.github.com|Zongfei Jing|NVIDIA/TensorRT-LLM
+20514172+WeiHaocheng@users.noreply.github.com|WeiHaocheng|NVIDIA/TensorRT-LLM
+205571022+yunruis@users.noreply.github.com|yunruis|NVIDIA/TensorRT-LLM
+206748156+ixlmar@users.noreply.github.com|ixlmar|NVIDIA/TensorRT-LLM
+206748156+ixlmar@users.noreply.github.com|mpikulski|NVIDIA/TensorRT-LLM
+206948969+nv-yilinf@users.noreply.github.com|Yilin Fan|NVIDIA/TensorRT-LLM
+211069071+nvchenghaoz@users.noreply.github.com|Chenghao Zhang|NVIDIA/TensorRT-LLM
+211069071+nvchenghaoz@users.noreply.github.com|nvchenghaoz|NVIDIA/TensorRT-LLM
+21126786+syuoni@users.noreply.github.com|Enwei Zhu|NVIDIA/TensorRT-LLM
+212485788+ameynaik-hub@users.noreply.github.com|ameynaik-hub|NVIDIA/TensorRT-LLM
+213329731+greg-kwasniewski1@users.noreply.github.com|Grzegorz Kwasniewski|NVIDIA/TensorRT-LLM
+215764518+davidclark-nv@users.noreply.github.com|davidclark-nv|NVIDIA/TensorRT-LLM
+218031328+dhansen-nvidia@users.noreply.github.com|dhansen-nvidia|NVIDIA/TensorRT-LLM
+219235043+elvischenv@users.noreply.github.com|elvischenv|NVIDIA/TensorRT-LLM
+219237550+JunyiXu-nv@users.noreply.github.com|JunyiXu-nv|NVIDIA/TensorRT-LLM
+219238287+ziyixiong-nv@users.noreply.github.com|Ziyi Xiong|NVIDIA/TensorRT-LLM
+219273404+yifeizhang-c@users.noreply.github.com|Yifei Zhang|NVIDIA/TensorRT-LLM
+219273404+yifeizhang-c@users.noreply.github.com|yifeizhang-c|NVIDIA/TensorRT-LLM
+219646547+shuyixiong@users.noreply.github.com|shuyixiong|NVIDIA/TensorRT-LLM
+22017000+QiJune@users.noreply.github.com|QI JUN|NVIDIA/TensorRT-LLM
+221450789+pengbowang-nv@users.noreply.github.com|Pengbo Wang|NVIDIA/TensorRT-LLM
+221450789+pengbowang-nv@users.noreply.github.com|Pengbo Wang @ NVIDIA|NVIDIA/TensorRT-LLM
+22306219+zbpatel@users.noreply.github.com|Zac Patel|NVIDIA/TensorRT-LLM
+22525902+ruoqianguo@users.noreply.github.com|Ruoqian Guo|NVIDIA/TensorRT-LLM
+226039983+fredricz-20070104@users.noreply.github.com|fredricz-20070104|NVIDIA/TensorRT-LLM
+22713281+bobboli@users.noreply.github.com|Bo Li|NVIDIA/TensorRT-LLM
+23023424+venkywonka@users.noreply.github.com|Venky|NVIDIA/TensorRT-LLM
+230315618+yufeiwu-nv@users.noreply.github.com|yufeiwu-nv|NVIDIA/TensorRT-LLM
+230885705+arekay-nv@users.noreply.github.com|arekay-nv|NVIDIA/TensorRT-LLM
+23156053+hyukn@users.noreply.github.com|Yukun He|NVIDIA/TensorRT-LLM
+23290157+lfr-0531@users.noreply.github.com|Fanrong Li|NVIDIA/TensorRT-LLM
+2345434+ming-wei@users.noreply.github.com|Ming Wei|NVIDIA/TensorRT-LLM
+243710427+longcheng-nv@users.noreply.github.com|longcheng-nv|NVIDIA/TensorRT-LLM
+244492186+yingguo-trt@users.noreply.github.com|yingguo-trt|NVIDIA/TensorRT-LLM
+245287810+o-stoner@users.noreply.github.com|o-stoner|NVIDIA/TensorRT-LLM
+246387390+bmarimuthu-nv@users.noreply.github.com|Bala Marimuthu|NVIDIA/TensorRT-LLM
+24860335+xwang233@users.noreply.github.com|Wang, Xiao|NVIDIA/TensorRT-LLM
+24860335+xwang233@users.noreply.github.com|Xiao Wang|NVIDIA/TensorRT-LLM
+248773860+nv-yna@users.noreply.github.com|Yuewei Na|NVIDIA/TensorRT-LLM
+249353502+hnover-nv@users.noreply.github.com|Harris Nover|NVIDIA/TensorRT-LLM
+249374542+taylor-yb-lee@users.noreply.github.com|Taylor Yeonbok Lee|NVIDIA/TensorRT-LLM
+25103990+yweng0828@users.noreply.github.com|Yue Weng|NVIDIA/TensorRT-LLM
+25103990+yweng0828@users.noreply.github.com|YueWeng|NVIDIA/TensorRT-LLM
+25222398+crazydemo@users.noreply.github.com|Ivy Zhang|NVIDIA/TensorRT-LLM
+256585945+marinayanov@users.noreply.github.com|Marina Yanovskiy|NVIDIA/TensorRT-LLM
+2567591+achartier@users.noreply.github.com|Aurelien Chartier|NVIDIA/TensorRT-LLM
+2569548856@qq.com|Fan - Yunfan|NVIDIA/TensorRT-LLM
+257409031+yijingl-nvidia@users.noreply.github.com|yijingl-nvidia|NVIDIA/TensorRT-LLM
+259410613+peihu-nv@users.noreply.github.com|peihengh|NVIDIA/TensorRT-LLM
+26294424+kaiyux@users.noreply.github.com|Kaiyu Xie|NVIDIA/TensorRT-LLM
+2679986+chienchunhung@users.noreply.github.com|Chien-Chun Hung|NVIDIA/TensorRT-LLM
+26897207+AlessioNetti@users.noreply.github.com|Alessio Netti|NVIDIA/TensorRT-LLM
+269394165+YihuiLu512@users.noreply.github.com|YihuiLu512|NVIDIA/TensorRT-LLM
+27950904+rosenrodt@users.noreply.github.com|Anthony Chang|NVIDIA/TensorRT-LLM
+28771492+aalanwyr@users.noreply.github.com|aalanwyr|NVIDIA/TensorRT-LLM
+289617005+nv-xtf@users.noreply.github.com|Tingfeng Xian|NVIDIA/TensorRT-LLM
+29116997+guqiqi@users.noreply.github.com|Qiqi Gu|NVIDIA/TensorRT-LLM
+294044352+xguannv@users.noreply.github.com|xguannv|NVIDIA/TensorRT-LLM
+296075020+trtllm-agent@users.noreply.github.com|TensorRT LLM AI Agent|NVIDIA/TensorRT-LLM
+29906817+Tom-Zheng@users.noreply.github.com|Tian Zheng|NVIDIA/TensorRT-LLM
+300454435+GuanhuaWang2001@users.noreply.github.com|GaunhuaWang-nv|NVIDIA/TensorRT-LLM
+30051912+dominicshanshan@users.noreply.github.com|dominicshanshan|NVIDIA/TensorRT-LLM
+301118019+weiminwang-nv@users.noreply.github.com|Weimin Wang|NVIDIA/TensorRT-LLM
+301118019+weiminwang-nv@users.noreply.github.com|weiminwang-nv|NVIDIA/TensorRT-LLM
+30465912+lkm2835@users.noreply.github.com|Kyungmin Lee|NVIDIA/TensorRT-LLM
+31215515+aswinvisva@users.noreply.github.com|Aswin Visva|NVIDIA/TensorRT-LLM
+31998628+symphonylyh@users.noreply.github.com|Haohang Huang|NVIDIA/TensorRT-LLM
+32279172+wjueyao@users.noreply.github.com|Wangjue Yao|NVIDIA/TensorRT-LLM
+32552866+anurags25@users.noreply.github.com|Anurag Saykar|NVIDIA/TensorRT-LLM
+32609676+zoheth@users.noreply.github.com|杨凯旋|NVIDIA/TensorRT-LLM
+32806476+chinamaoge@users.noreply.github.com|chinamaoge|NVIDIA/TensorRT-LLM
+328693+Superjomn@users.noreply.github.com|Yan Chunwei|NVIDIA/TensorRT-LLM
+32944717+Hudayday@users.noreply.github.com|Hudayday|NVIDIA/TensorRT-LLM
+32944717+Hudayday@users.noreply.github.com|Tianrui 'Hudayday' Hu|NVIDIA/TensorRT-LLM
+34030136+kris1025@users.noreply.github.com|kris1025|NVIDIA/TensorRT-LLM
+34030136+kris1025@users.noreply.github.com|linquanh|NVIDIA/TensorRT-LLM
+3429989+FrankD412@users.noreply.github.com|Frank|NVIDIA/TensorRT-LLM
+34339487+peter941221@users.noreply.github.com|Peter Chen J.|NVIDIA/TensorRT-LLM
+34803073+attack204@users.noreply.github.com|Gaoji Liu|NVIDIA/TensorRT-LLM
+35160485+Wanli-Jiang@users.noreply.github.com|Wanli Jiang|NVIDIA/TensorRT-LLM
+35588167+timothygao8710@users.noreply.github.com|Timothy Gao|NVIDIA/TensorRT-LLM
+37280700+yuhyao@users.noreply.github.com|Yuhao Yao|NVIDIA/TensorRT-LLM
+38289304+zerollzeng@users.noreply.github.com|Zero Zeng|NVIDIA/TensorRT-LLM
+3886319+DomBrown@users.noreply.github.com|Dom Brown|NVIDIA/TensorRT-LLM
+39286932+wu1du2@users.noreply.github.com|Kunyao Wu|NVIDIA/TensorRT-LLM
+39303645+Shixiaowei02@users.noreply.github.com|Shi Xiaowei|NVIDIA/TensorRT-LLM
+39303645+Shixiaowei02@users.noreply.github.com|Shixiaowei02|NVIDIA/TensorRT-LLM
+39303645+Shixiaowei02@users.noreply.github.com|Xiaowei Shi|NVIDIA/TensorRT-LLM
+39303645+Shixiaowei02@users.noreply.github.com|石晓伟|NVIDIA/TensorRT-LLM
+40067028+JyChang012@users.noreply.github.com|Jiayu Chang|NVIDIA/TensorRT-LLM
+40156487+djns99@users.noreply.github.com|Daniel Stokes|NVIDIA/TensorRT-LLM
+40156487+djns99@users.noreply.github.com|djns99|NVIDIA/TensorRT-LLM
+40435395+macrocell@users.noreply.github.com|Macrocell|NVIDIA/TensorRT-LLM
+405194527@qq.com|kanghui0204|NVIDIA/TensorRT-LLM
+4079439+arekay@users.noreply.github.com|Rashid Kaleem|NVIDIA/TensorRT-LLM
+41447211+suyoggupta@users.noreply.github.com|Suyog Gupta|NVIDIA/TensorRT-LLM
+41452870+sychen52@users.noreply.github.com|sychen52|NVIDIA/TensorRT-LLM
+41591019+thorjohnsen@users.noreply.github.com|Thor Johnsen|NVIDIA/TensorRT-LLM
+43644113+Barry-Delaney@users.noreply.github.com|Barry Kang|NVIDIA/TensorRT-LLM
+43767763+lianakoleva@users.noreply.github.com|Liana Koleva|NVIDIA/TensorRT-LLM
+44627253+xuantengh@users.noreply.github.com|Xuanteng Huang|NVIDIA/TensorRT-LLM
+44649959+amemov@users.noreply.github.com|Anton|NVIDIA/TensorRT-LLM
+45691845+danielafrimi@users.noreply.github.com|danielafrimi|NVIDIA/TensorRT-LLM
+45886021+kevinch-nv@users.noreply.github.com|Kevin Chen|NVIDIA/TensorRT-LLM
+46273019+fyf2016@users.noreply.github.com|Yunfan Fan|NVIDIA/TensorRT-LLM
+46752251+gkswns0531@users.noreply.github.com|Hanjun Cho|NVIDIA/TensorRT-LLM
+469657736@qq.com|WeiHaocheng|NVIDIA/TensorRT-LLM
+47877520+arthurrasmusson@users.noreply.github.com|Arthur Rasmusson|NVIDIA/TensorRT-LLM
+47931571+farshadghodsian@users.noreply.github.com|Farshad Ghodsian|NVIDIA/TensorRT-LLM
+48605845+DanBlanaru@users.noreply.github.com|Dan Blanaru|NVIDIA/TensorRT-LLM
+48624909+Erfandarzi@users.noreply.github.com|Erfan|NVIDIA/TensorRT-LLM
+4936589+zhenhuaw-me@users.noreply.github.com|Zhenhua Wang|NVIDIA/TensorRT-LLM
+498703+venmugil@users.noreply.github.com|Venmugil Elango|NVIDIA/TensorRT-LLM
+504849766@qq.com|Zhou Yuxin|NVIDIA/TensorRT-LLM
+505749828@qq.com|Shijie|NVIDIA/TensorRT-LLM
+50653373+a5hwinjs@users.noreply.github.com|Ashwinkumar J S|NVIDIA/TensorRT-LLM
+51736452+liyuhannnnn@users.noreply.github.com|alel|NVIDIA/TensorRT-LLM
+51831161+nikJ13@users.noreply.github.com|Niket Jain|NVIDIA/TensorRT-LLM
+522169030@qq.com|Xiao Xuan|NVIDIA/TensorRT-LLM
+53919306+nvpohanh@users.noreply.github.com|Po-Han Huang (NVIDIA)|NVIDIA/TensorRT-LLM
+53919306+nvpohanh@users.noreply.github.com|nvpohanh|NVIDIA/TensorRT-LLM
+5393905+michael132@users.noreply.github.com|Yu Chi Li|NVIDIA/TensorRT-LLM
+54051230+hhzhang16@users.noreply.github.com|hhzhang16|NVIDIA/TensorRT-LLM
+5410381+qiaoxj07@users.noreply.github.com|Xianjie Qiao|NVIDIA/TensorRT-LLM
+55059536+Naveassaf@users.noreply.github.com|Nave Assaf|NVIDIA/TensorRT-LLM
+55059536+Naveassaf@users.noreply.github.com|Naveassaf|NVIDIA/TensorRT-LLM
+55233584+luyiyun1021@users.noreply.github.com|Yiyun Lu|NVIDIA/TensorRT-LLM
+5560074+jgangani@users.noreply.github.com|Jatin Gangani|NVIDIA/TensorRT-LLM
+55748270+pcastonguay@users.noreply.github.com|Patrice Castonguay|NVIDIA/TensorRT-LLM
+55748270+pcastonguay@users.noreply.github.com|pcastonguay|NVIDIA/TensorRT-LLM
+56932502+tp5uiuc@users.noreply.github.com|Tejaswin Parthasarathy|NVIDIA/TensorRT-LLM
+56944310+yali-arch@users.noreply.github.com|Yang Li|NVIDIA/TensorRT-LLM
+57313761+tomeras91@users.noreply.github.com|tomeras91|NVIDIA/TensorRT-LLM
+57756729+Linda-Stadter@users.noreply.github.com|Linda|NVIDIA/TensorRT-LLM
+58057652+raayandhar@users.noreply.github.com|Raayan Dhar|NVIDIA/TensorRT-LLM
+58161490+heyuhhh@users.noreply.github.com|Yuhang He|NVIDIA/TensorRT-LLM
+58161490+heyuhhh@users.noreply.github.com|heyuhhh|NVIDIA/TensorRT-LLM
+58161490+heyuhhh@users.noreply.github.com|yuhangh|NVIDIA/TensorRT-LLM
+582909902@qq.com|narutolhy|NVIDIA/TensorRT-LLM
+5833013+pcicotti@users.noreply.github.com|Pietro Cicotti|NVIDIA/TensorRT-LLM
+58580514+farazkh80@users.noreply.github.com|Faraz|NVIDIA/TensorRT-LLM
+58580514+farazkh80@users.noreply.github.com|Faraz Khoubsirat|NVIDIA/TensorRT-LLM
+58580514+farazkh80@users.noreply.github.com|list|NVIDIA/TensorRT-LLM
+58652339+netanel-haber@users.noreply.github.com|Netanel Haber|NVIDIA/TensorRT-LLM
+59594262+liji-nv@users.noreply.github.com|Jin Li|NVIDIA/TensorRT-LLM
+59594262+liji-nv@users.noreply.github.com|liji-nv|NVIDIA/TensorRT-LLM
+6110159+longlee0622@users.noreply.github.com|Jonas Li|NVIDIA/TensorRT-LLM
+61328285+mikekgfb@users.noreply.github.com|Michael Gschwind|NVIDIA/TensorRT-LLM
+6158008+mikeiovine@users.noreply.github.com|Mike Iovine|NVIDIA/TensorRT-LLM
+62227368+Yuening-wa@users.noreply.github.com|Yuening Li|NVIDIA/TensorRT-LLM
+63357890+Maurits-de-Groot@users.noreply.github.com|Maurits de Groot|NVIDIA/TensorRT-LLM
+65336694+hello-11@users.noreply.github.com|Junhong Liu|NVIDIA/TensorRT-LLM
+66981761+Fsanic@users.noreply.github.com|Zheyu Fu|NVIDIA/TensorRT-LLM
+67324523+Kambili@users.noreply.github.com|KAMBILI NWANKWO|NVIDIA/TensorRT-LLM
+67671475+h-guo18@users.noreply.github.com|h-guo18|NVIDIA/TensorRT-LLM
+67892460+PerkzZheng@users.noreply.github.com|Perkz Zheng|NVIDIA/TensorRT-LLM
+67936769+mayani-nv@users.noreply.github.com|mayani-nv|NVIDIA/TensorRT-LLM
+6831097+niukuo@users.noreply.github.com|Yiteng Niu|NVIDIA/TensorRT-LLM
+6831097+niukuo@users.noreply.github.com|niukuo|NVIDIA/TensorRT-LLM
+68881590+nvzhihanj@users.noreply.github.com|Zhihan Jiang|NVIDIA/TensorRT-LLM
+69230184+Jackch-NV@users.noreply.github.com|Jackch-NV|NVIDIA/TensorRT-LLM
+69391549+HeAndres@users.noreply.github.com|HeAndres|NVIDIA/TensorRT-LLM
+707042815@qq.com|Pernyyang|NVIDIA/TensorRT-LLM
+7135567+cascade812@users.noreply.github.com|Guiju Zhang|NVIDIA/TensorRT-LLM
+71635218+Nic-bit@users.noreply.github.com|Nic-bit|NVIDIA/TensorRT-LLM
+7252598+eagle705@users.noreply.github.com|Joosung Yoon|NVIDIA/TensorRT-LLM
+73060648+faradawn@users.noreply.github.com|Faradawn Yang|NVIDIA/TensorRT-LLM
+74808231+sam-india-007@users.noreply.github.com|Samriddha Sinha|NVIDIA/TensorRT-LLM
+75154854+chungen04@users.noreply.github.com|Chung-En Ho|NVIDIA/TensorRT-LLM
+75512761+Wokzy@users.noreply.github.com|Yegor|NVIDIA/TensorRT-LLM
+76780849+jieli-matrix@users.noreply.github.com|Jie Li|NVIDIA/TensorRT-LLM
+77467499+wilyan09007@users.noreply.github.com|William Yang|NVIDIA/TensorRT-LLM
+77491544+shikicloud@users.noreply.github.com|Junpan Wu|NVIDIA/TensorRT-LLM
+78518666+dongxuy04@users.noreply.github.com|dongxuy04|NVIDIA/TensorRT-LLM
+7891482+xrq-phys@users.noreply.github.com|RuQing Xu|NVIDIA/TensorRT-LLM
+80493424+kxdc@users.noreply.github.com|kxdc|NVIDIA/TensorRT-LLM
+81065165+LinPoly@users.noreply.github.com|Pengyun Lin|NVIDIA/TensorRT-LLM
+81483067+johncalesp@users.noreply.github.com|John Calderon|NVIDIA/TensorRT-LLM
+81696642+tshmilnvidia@users.noreply.github.com|Tomer Shmilovich|NVIDIA/TensorRT-LLM
+82932102+stnie@users.noreply.github.com|Stefan Niebler|NVIDIA/TensorRT-LLM
+82932102+stnie@users.noreply.github.com|stnie|NVIDIA/TensorRT-LLM
+83400082+ChristinaZ@users.noreply.github.com|ChristinaZ|NVIDIA/TensorRT-LLM
+83907395+Bias92@users.noreply.github.com|노란토끼|NVIDIA/TensorRT-LLM
+854803517@qq.com|Cheng Hang|NVIDIA/TensorRT-LLM
+85702008+ncomly-nvidia@users.noreply.github.com|Nick Comly|NVIDIA/TensorRT-LLM
+861393+karljang@users.noreply.github.com|Kanghwan|NVIDIA/TensorRT-LLM
+87179612+bonginn@users.noreply.github.com|bonginn|NVIDIA/TensorRT-LLM
+87467313+dcaox@users.noreply.github.com|Cao Dong|NVIDIA/TensorRT-LLM
+87510204+dongjiyingdjy@users.noreply.github.com|dongjiyingdjy|NVIDIA/TensorRT-LLM
+875274671@qq.com|Mengmeng Sun|NVIDIA/TensorRT-LLM
+8965168+shivghai@users.noreply.github.com|shivghai|NVIDIA/TensorRT-LLM
+90828364+tensorrt-cicd@users.noreply.github.com|TensorRT LLM|NVIDIA/TensorRT-LLM
+90828364+tensorrt-cicd@users.noreply.github.com|TensorRT LLM Release|NVIDIA/TensorRT-LLM
+90828364+tensorrt-cicd@users.noreply.github.com|tensorrt-cicd|NVIDIA/TensorRT-LLM
+90828364+tensorrt-cicd@users.noreply.github.com|trtllm-release|NVIDIA/TensorRT-LLM
+91270701+StudyingShao@users.noreply.github.com|NVJiangShao|NVIDIA/TensorRT-LLM
+93107928+AdamzNV@users.noreply.github.com|Adamz-nvidia|NVIDIA/TensorRT-LLM
+93207655+Fallenpetal@users.noreply.github.com|Fallenpetal|NVIDIA/TensorRT-LLM
+95479277+hNSBQZ@users.noreply.github.com|Han Qingzhe|NVIDIA/TensorRT-LLM
+95570942+lonexreb@users.noreply.github.com|Shubhankar Tripathy|NVIDIA/TensorRT-LLM
+95731198+xxi-nv@users.noreply.github.com|xingfei xi|NVIDIA/TensorRT-LLM
+95731198+xxi-nv@users.noreply.github.com|xxi|NVIDIA/TensorRT-LLM
+961215+dcampora@users.noreply.github.com|Daniel Cámpora|NVIDIA/TensorRT-LLM
+96368689+galagam@users.noreply.github.com|Gal Hubara-Agam|NVIDIA/TensorRT-LLM
+9713593+chang-l@users.noreply.github.com|Chang Liu|NVIDIA/TensorRT-LLM
+97642706+ssam18@users.noreply.github.com|SamareshSingh|NVIDIA/TensorRT-LLM
+98001977+wili-65535@users.noreply.github.com|wili|NVIDIA/TensorRT-LLM
+98612013+Boreas618@users.noreply.github.com|Yi Sun|NVIDIA/TensorRT-LLM
+98781921+plapagesse@users.noreply.github.com|plapagesse|NVIDIA/TensorRT-LLM
+99041270+dongfengy@users.noreply.github.com|dongfengy|NVIDIA/TensorRT-LLM
+Alcanderian@users.noreply.github.com|JieXin Liang|NVIDIA/TensorRT-LLM
+BowenFu@users.noreply.github.com|Bowen Fu|NVIDIA/TensorRT-LLM
+Handong-Lee@sjtu.edu.cn|Handong Li|NVIDIA/TensorRT-LLM
+Mgluhovskoi@nvidia.com|Mgluhovskoi|NVIDIA/TensorRT-LLM
+Thachnh@users.noreply.github.com|Thach Nguyen|NVIDIA/TensorRT-LLM
+abasiccoder@gmail.com|BasicCoder|NVIDIA/TensorRT-LLM
+achartier@nvidia.com|Aurelien Chartier|NVIDIA/TensorRT-LLM
+ahmetfatihinci@hotmail.com|Ahmet Inci|NVIDIA/TensorRT-LLM
+allim@nvidia.com|allisonlim-nv|NVIDIA/TensorRT-LLM
+amyt@nvidia.com|nvamyt|NVIDIA/TensorRT-LLM
+ando.cavallari@gmail.com|Sandro Cavallari|NVIDIA/TensorRT-LLM
+anikaj@nvidia.com|anikaj-eng|NVIDIA/TensorRT-LLM
+anish.shanbhag@yahoo.com|Anish Shanbhag|NVIDIA/TensorRT-LLM
+ashanbhag@nvidia.com|Anish Shanbhag|NVIDIA/TensorRT-LLM
+asrivastava274@gmail.com|Anu|NVIDIA/TensorRT-LLM
+athenac@NVIDIA.com|athena-nv|NVIDIA/TensorRT-LLM
+belgarten@nvidia.com|belgarten-nv|NVIDIA/TensorRT-LLM
+benjaminbraun@google.com|BenjaminBraunDev|NVIDIA/TensorRT-LLM
+benzh@nvidia.com|benzh-2025|NVIDIA/TensorRT-LLM
+berryz@nvidia.com|BoyueZ|NVIDIA/TensorRT-LLM
+bhsueh@nvidia.com|byshiue_NV|NVIDIA/TensorRT-LLM
+bobboli0202@gmail.com|Bo Li|NVIDIA/TensorRT-LLM
+bofengl@nvidia.com|roborluo|NVIDIA/TensorRT-LLM
+briannli233@gmail.com|Brian Li|NVIDIA/TensorRT-LLM
+brnguyen@aws-cmh-slurm-1-vscode-01.cm.cluster|Brian Nguyen|NVIDIA/TensorRT-LLM
+brnguyen@nvidia.com|Brian Nguyen|NVIDIA/TensorRT-LLM
+brnguyen@nvidia.com|Brian Nguyen (TensorRT)|NVIDIA/TensorRT-LLM
+brnguyen@nvidia.com|brnguyen2|NVIDIA/TensorRT-LLM
+bryu@nvidia.com|Brian K. Ryu|NVIDIA/TensorRT-LLM
+bstefaniak@nvidia.com|bastefaniak|NVIDIA/TensorRT-LLM
+capyun007@gmail.com|capyun007|NVIDIA/TensorRT-LLM
+carlipp176@gmail.com|Izzy Putterman|NVIDIA/TensorRT-LLM
+ccs96307@gmail.com|Clay|NVIDIA/TensorRT-LLM
+chang.s.su@oracle.com|Chang Su|NVIDIA/TensorRT-LLM
+chang@nvidia.com|Cheng Hang|NVIDIA/TensorRT-LLM
+chenfeiz@nvidia.com|chenfeiz0326|NVIDIA/TensorRT-LLM
+chenopis@users.noreply.github.com|Andrew Chen|NVIDIA/TensorRT-LLM
+chenzhh3671@gmail.com|Zhenhuan Chen|NVIDIA/TensorRT-LLM
+cheshirekow@users.noreply.github.com|cheshirekow|NVIDIA/TensorRT-LLM
+chunweiy@nvidia.com|Yan Chunwei|NVIDIA/TensorRT-LLM
+coldwaterq@users.noreply.github.com|coldwaterq|NVIDIA/TensorRT-LLM
+connorcarpenter15@gmail.com|Connor Carpenter|NVIDIA/TensorRT-LLM
+daominhtri0503@gmail.com|Tri Dao|NVIDIA/TensorRT-LLM
+darraghdog@users.noreply.github.com|Darragh Hanley|NVIDIA/TensorRT-LLM
+dastokes@nvidia.com|Daniel Stokes|NVIDIA/TensorRT-LLM
+davidli@nvidia.com|Rundong Li|NVIDIA/TensorRT-LLM
+dbari@users.noreply.github.com|Dimitrios Bariamis|NVIDIA/TensorRT-LLM
+deemod@nvidia.com|Bo Deng|NVIDIA/TensorRT-LLM
+depaulmillz@users.noreply.github.com|dePaul Miller|NVIDIA/TensorRT-LLM
+dogacel@gmail.com|Doğaç Eldenk|NVIDIA/TensorRT-LLM
+dominicwangshanshan@hotmail.com|dominicshanshan|NVIDIA/TensorRT-LLM
+dongfengy@nvidia.com|Dongfeng Yu|NVIDIA/TensorRT-LLM
+dorian.magasic@turintech.ai|Dorian Donaj Magasic|NVIDIA/TensorRT-LLM
+dpitman@nvidia.com|dpitman-nvda|NVIDIA/TensorRT-LLM
+ekou@nvidia.com|Ethan Kou|NVIDIA/TensorRT-LLM
+ertsai@NVIDIA.com|erictsai-nv|NVIDIA/TensorRT-LLM
+evezhier@users.noreply.github.com|Olya Kozlova|NVIDIA/TensorRT-LLM
+evgueni.s.petrov@gmail.com|Evgueni Petrov|NVIDIA/TensorRT-LLM
+faucct@gmail.com|Nikita Sokolov|NVIDIA/TensorRT-LLM
+forrestl@nvidia.com|forrestl|NVIDIA/TensorRT-LLM
+fredw@nvidia.com|WeiHaocheng|NVIDIA/TensorRT-LLM
+fsaady@nvidia.com|Fadi Saady|NVIDIA/TensorRT-LLM
+fuergaosi@gmail.com|Holegots|NVIDIA/TensorRT-LLM
+fusiyuan2000@gmail.com|Lain|NVIDIA/TensorRT-LLM
+gadian88@gmail.com|김재억|NVIDIA/TensorRT-LLM
+gavin.z@gmicloud.ai|GavinZhu-GMI|NVIDIA/TensorRT-LLM
+gkswns0531@gmail.com|Hanjun Cho|NVIDIA/TensorRT-LLM
+guijuz@login-lyris01.lyris.clusters.nvidia.com|Guiju Zhang|NVIDIA/TensorRT-LLM
+halex623@gmail.com|Hrithvik Alex|NVIDIA/TensorRT-LLM
+hanjingt@nvidia.com|Hanjing Tian|NVIDIA/TensorRT-LLM
+hanjingt@nvidia.com|hanjingtian|NVIDIA/TensorRT-LLM
+haow@nvidia.com|haow-nv|NVIDIA/TensorRT-LLM
+hongkuanz@nvidia.com|Hongkuan Zhou|NVIDIA/TensorRT-LLM
+huig@nvidia.com|HuiGao-NV|NVIDIA/TensorRT-LLM
+hvagadia@nvidia.com|hvagadia|NVIDIA/TensorRT-LLM
+iamchangsu96@gmail.com|Chang Su|NVIDIA/TensorRT-LLM
+iamindrajitb@gmail.com|Indrajit Bhosale|NVIDIA/TensorRT-LLM
+igshov@gmail.com|Igor Shovkun|NVIDIA/TensorRT-LLM
+iman.tabrizian@gmail.com|Iman Tabrizian|NVIDIA/TensorRT-LLM
+iputterman@nvidia.com|Izzy Putterman|NVIDIA/TensorRT-LLM
+ishovkun@nvidia.com|Igor Shovkun|NVIDIA/TensorRT-LLM
+isorokin@nvidia.com|Ivan Sorokin|NVIDIA/TensorRT-LLM
+itabrizian@nvidia.com|Iman Tabrizian|NVIDIA/TensorRT-LLM
+jacohu@NVIDIA.com|Jianbo Hu|NVIDIA/TensorRT-LLM
+jan@bernloehrs.de|Jan Bernlöhr|NVIDIA/TensorRT-LLM
+jaywan@nvidia.com|Shijie|NVIDIA/TensorRT-LLM
+jdebache@nvidia.com|Julien Debache|NVIDIA/TensorRT-LLM
+jesonxiang@tencent.com|qianbiao|NVIDIA/TensorRT-LLM
+jhaotingc@nvidia.com|Jhao-Ting Chen|NVIDIA/TensorRT-LLM
+jhaotingc@users.noreply.github.com|Jhao-Ting Chen|NVIDIA/TensorRT-LLM
+jiaganc@nvidia.com|Jiagan Cheng|NVIDIA/TensorRT-LLM
+jiahanc@nvidia.com|jiahanc|NVIDIA/TensorRT-LLM
+jloftin@nvidia.com|Joseph Loftin|NVIDIA/TensorRT-LLM
+joe@poolside.ai|Joe Rowell|NVIDIA/TensorRT-LLM
+joerowell4@gmail.com|Joe Rowell|NVIDIA/TensorRT-LLM
+joyang@nvidia.com|Jonas Yang CN|NVIDIA/TensorRT-LLM
+julien.debache@hotmail.com|Julien Debache|NVIDIA/TensorRT-LLM
+julien.demouth@gmail.com|Julien Demouth|NVIDIA/TensorRT-LLM
+juney@nvidia.com|June Yang|NVIDIA/TensorRT-LLM
+junliu@nvidia.com|Junhong Liu|NVIDIA/TensorRT-LLM
+junyix@nvidia.com|JunyiXu-nv|NVIDIA/TensorRT-LLM
+jupiterz@umich.edu|Jupiter|NVIDIA/TensorRT-LLM
+jwillthomson19@gmail.com|jthomson04|NVIDIA/TensorRT-LLM
+kaiyue.zhou@z.ai|zky|NVIDIA/TensorRT-LLM
+karenc@nvidia.com|Karen Chung|NVIDIA/TensorRT-LLM
+kduan@nvidia.com|Kefeng-Duan|NVIDIA/TensorRT-LLM
+kenzhangyanxin@gmail.com|Yanxin Zhang|NVIDIA/TensorRT-LLM
+kevinbi075@gmail.com|Kevin Bi|NVIDIA/TensorRT-LLM
+kevxie@nvidia.com|Kaiyu Xie|NVIDIA/TensorRT-LLM
+kevxie@nvidia.com|Kevin Xie|NVIDIA/TensorRT-LLM
+krish@nvidia.com|Kris Hung|NVIDIA/TensorRT-LLM
+kulkodaniil@gmail.com|Daniil|NVIDIA/TensorRT-LLM
+kvetrivel@nvidia.com|Karthik|NVIDIA/TensorRT-LLM
+kvvetrivel@gmail.com|Karthik|NVIDIA/TensorRT-LLM
+laikhtewari1@gmail.com|Laikh Tewari|NVIDIA/TensorRT-LLM
+lancelly@users.noreply.github.com|Lanyu Liao|NVIDIA/TensorRT-LLM
+lc9114@gmail.com|Chang Liu|NVIDIA/TensorRT-LLM
+lch_xdu@163.com|forrestl|NVIDIA/TensorRT-LLM
+leslief@nvidia.com|Leslie Fang|NVIDIA/TensorRT-LLM
+lingjiew@nvidia.com|Lingjie Wu|NVIDIA/TensorRT-LLM
+linsimo.mark@gmail.com|Simo Lin|NVIDIA/TensorRT-LLM
+liquanfeng7@foxmail.com|Quanfeng Li|NVIDIA/TensorRT-LLM
+liuc@nvidia.com|Chang Liu|NVIDIA/TensorRT-LLM
+liuxiangyang@mail.ustc.edu.cn|Necofish|NVIDIA/TensorRT-LLM
+liweim@nvidia.com|Liwei Ma|NVIDIA/TensorRT-LLM
+liyong.tsinghua@gmail.com|Bruce-Lee-LY|NVIDIA/TensorRT-LLM
+lorir@nvidia.com|Lori Ren|NVIDIA/TensorRT-LLM
+lowsfer@users.noreply.github.com|Yao Yao|NVIDIA/TensorRT-LLM
+lschneider@nvidia.com|Ludwig Schneider|NVIDIA/TensorRT-LLM
+ltewari@nvidia.com|Laikh Tewari|NVIDIA/TensorRT-LLM
+matthewelefebvre@gmail.com|Matt Lefebvre|NVIDIA/TensorRT-LLM
+matthias.kohl@hotmail.de|Matthias Jouanneaux|NVIDIA/TensorRT-LLM
+maxilevi77@gmail.com|Maximiliano Levi|NVIDIA/TensorRT-LLM
+mengzew@nvidia.com|Abby Wei|NVIDIA/TensorRT-LLM
+mguzek@nvidia.com|Michal Guzek|NVIDIA/TensorRT-LLM
+mhao1999@outlook.com|Mingyang|NVIDIA/TensorRT-LLM
+mihai.v.chiorean@gmail.com|Mihai Chiorean|NVIDIA/TensorRT-LLM
+mike.iovine7@gmail.com|Mike Iovine|NVIDIA/TensorRT-LLM
+milesial@users.noreply.github.com|milesial|NVIDIA/TensorRT-LLM
+mingyangh@nvidia.com|Mingyang|NVIDIA/TensorRT-LLM
+mingyangh@nvidia.com|Mingyang Hao|NVIDIA/TensorRT-LLM
+miovine@nvidia.com|Mike Iovine|NVIDIA/TensorRT-LLM
+mjoux@nvidia.com|Matthias Jouanneaux|NVIDIA/TensorRT-LLM
+moraxu@users.noreply.github.com|Michal Guzek|NVIDIA/TensorRT-LLM
+nafis@deepinfra.com|nafis271|NVIDIA/TensorRT-LLM
+netti.alessio@gmail.com|Alessio Netti|NVIDIA/TensorRT-LLM
+nkorobov@nvidia.com|Nikita Korobov|NVIDIA/TensorRT-LLM
+nzmora@nvidia.com|Neta Zmora|NVIDIA/TensorRT-LLM
+ovuruska@outlook.com|Oguz Vuruskaner|NVIDIA/TensorRT-LLM
+pamelap@nvidia.com|pamelap-nvidia|NVIDIA/TensorRT-LLM
+pdrake@nvidia.com|pdrake-nv|NVIDIA/TensorRT-LLM
+peganoff2@mail.ru|PeganovAnton|NVIDIA/TensorRT-LLM
+poweiw@nvidia.com|Po-Wei (Vincent)|NVIDIA/TensorRT-LLM
+pradeepraj18062002@gmail.com|Pradeep Raj Prabhu Raj|NVIDIA/TensorRT-LLM
+pshrestha@nvidia.com|Pranav Shrestha|NVIDIA/TensorRT-LLM
+pst2154@users.noreply.github.com|Alex Steiner|NVIDIA/TensorRT-LLM
+qgai@nvidia.com|qgai|NVIDIA/TensorRT-LLM
+qixiangl@nvidia.com|qixiang-99|NVIDIA/TensorRT-LLM
+qqbbnease1004@126.com|Gabriel Wu|NVIDIA/TensorRT-LLM
+qqiao@nvidia.com|Emma Qiao|NVIDIA/TensorRT-LLM
+rashid.kaleem@gmail.com|Rashid Kaleem|NVIDIA/TensorRT-LLM
+razzormandar@gmail.com|Mandar Deshpande|NVIDIA/TensorRT-LLM
+rhasan@nvidia.com|rakib-hasan|NVIDIA/TensorRT-LLM
+rihuo@nvidia.com|Richard Huo|NVIDIA/TensorRT-LLM
+rizzzhik@gmail.com|Dmitry Barsukoff|NVIDIA/TensorRT-LLM
+rkaleem@nvidia.com|Rashid Kaleem|NVIDIA/TensorRT-LLM
+rmeghwal@nvidia.com|Rameshwar Prasad Meghwal|NVIDIA/TensorRT-LLM
+rmeghwal@nvidia.com|rmeghwal-nv|NVIDIA/TensorRT-LLM
+roger.hsu.sol@outlook.com|RuQing Xu|NVIDIA/TensorRT-LLM
+rohanjoshi@berkeley.edu|Rohan Joshi|NVIDIA/TensorRT-LLM
+rohanv@nvidia.com|Rohan Varma|NVIDIA/TensorRT-LLM
+rosong@NVIDIA.com|Song Rong|NVIDIA/TensorRT-LLM
+rosong@nvidia.com|rosong11|NVIDIA/TensorRT-LLM
+rsteiger@nvidia.com|Rahul Steiger|NVIDIA/TensorRT-LLM
+ruochengj@nvidia.com|Ruocheng Jia|NVIDIA/TensorRT-LLM
+ruoqiang@nvidia.com|Ruoqian Guo|NVIDIA/TensorRT-LLM
+salmanmkc@GitHub.com|Salman Chishti|NVIDIA/TensorRT-LLM
+sandirispurthi@gmail.com|Spurthi|NVIDIA/TensorRT-LLM
+saperiyasamy@nvidia.com|Saravana Periyasamy|NVIDIA/TensorRT-LLM
+sephw@nvidia.com|Pengbo Wang|NVIDIA/TensorRT-LLM
+serli@nvidia.com|wanqian-nv|NVIDIA/TensorRT-LLM
+shaharmor98@gmail.com|shaharmor98|NVIDIA/TensorRT-LLM
+shicli@login-lyris02.lyris.clusters.nvidia.com|Shicheng Li|NVIDIA/TensorRT-LLM
+shicli@nvidia.com|Shicheng Li|NVIDIA/TensorRT-LLM
+shicli@nvidia.com|lishicheng1996-nv|NVIDIA/TensorRT-LLM
+shili@nvidia.com|Shiyu Li|NVIDIA/TensorRT-LLM
+sicheng.pan.chn@gmail.com|pansicheng|NVIDIA/TensorRT-LLM
+sihan@deepinfra.com|sopwg612|NVIDIA/TensorRT-LLM
+simengl@nvidia.com|Simeng Liu|NVIDIA/TensorRT-LLM
+siyid@nvidia.com|siyidNV|NVIDIA/TensorRT-LLM
+siyuanf@nvidia.com|Lain|NVIDIA/TensorRT-LLM
+sjbae1999@gmail.com|Seongjong Bae|NVIDIA/TensorRT-LLM
+sjtu.zg123@gmail.com|Zhang Ge|NVIDIA/TensorRT-LLM
+slshen@tensormesh.ai|Samuel Shen|NVIDIA/TensorRT-LLM
+smor@nvidia.com|shaharmor98|NVIDIA/TensorRT-LLM
+sorenwu@tencent.com|jianweiwu|NVIDIA/TensorRT-LLM
+spolisetty@nvidia.com|Sai Kiran Polisetty|NVIDIA/TensorRT-LLM
+stefanpantic13@gmail.com|Stefan Pantic|NVIDIA/TensorRT-LLM
+taianz@nvidia.com|taianz-nv|NVIDIA/TensorRT-LLM
+tali@nvidia.com|Tao Li|NVIDIA/TensorRT-LLM
+tali@nvidia.com|Tao Li @ NVIDIA|NVIDIA/TensorRT-LLM
+talor19@gmail.com|Talor Abramovich|NVIDIA/TensorRT-LLM
+tanmay2592@gmail.com|Tanmay Verma|NVIDIA/TensorRT-LLM
+tburt@nvidia.com|tburt-nv|NVIDIA/TensorRT-LLM
+tedzhouhk@gmail.com|Hongkuan Zhou|NVIDIA/TensorRT-LLM
+therealnaveenkamal@gmail.com|Naveenraj Kamalakannan|NVIDIA/TensorRT-LLM
+tianyuz@nvidia.com|tianyuz-nv|NVIDIA/TensorRT-LLM
+timlee0212@outlook.com|Shiyu Li|NVIDIA/TensorRT-LLM
+tingyang.kao@gmail.com|Ting-Yang Kao|NVIDIA/TensorRT-LLM
+tingyangk@nvidia.com|Ting-Yang Kao|NVIDIA/TensorRT-LLM
+tinyinl@nvidia.com|Tin-Yin Lai|NVIDIA/TensorRT-LLM
+tongyuan200097@gmail.com|Yuan Tong|NVIDIA/TensorRT-LLM
+topenkoff@gmail.com|Denis Kayshev|NVIDIA/TensorRT-LLM
+torotoki@users.noreply.github.com|Hiroyoshi Komatsu|NVIDIA/TensorRT-LLM
+tzulingk@nvidia.com|Tzu-Ling Kan|NVIDIA/TensorRT-LLM
+ubospica@gmail.com|Yixin Dong|NVIDIA/TensorRT-LLM
+vcheungyi@163.com|Vincent Zhang|NVIDIA/TensorRT-LLM
+vedula@fireworks.ai|Raghavendra Vedula|NVIDIA/TensorRT-LLM
+vegaluisjose@users.noreply.github.com|Luis Vega|NVIDIA/TensorRT-LLM
+venky911@gatech.edu|Venky|NVIDIA/TensorRT-LLM
+vincenth@nvidia.com|Vincent Huang|NVIDIA/TensorRT-LLM
+vincenth@nvidia.com|Xiaodong (Vincent) Huang|NVIDIA/TensorRT-LLM
+vuhoangminh97@gmail.com|Minh Vu|NVIDIA/TensorRT-LLM
+weikuo0506@gmail.com|Kuo Wei|NVIDIA/TensorRT-LLM
+whitelok@163.com|Karl Lok (Zhaokai Luo)|NVIDIA/TensorRT-LLM
+william.tambellini@gmail.com|William Tambellini|NVIDIA/TensorRT-LLM
+wlaud9805@gmail.com|백지명|NVIDIA/TensorRT-LLM
+wm2012011492@users.noreply.github.com|wm2012011492|NVIDIA/TensorRT-LLM
+wtambellini@sdl.com|William Tambellini|NVIDIA/TensorRT-LLM
+xiaow@nvidia.com|Xiao Wang|NVIDIA/TensorRT-LLM
+xiaoweis@login-lyris02.lyris.clusters.nvidia.com|Xiaowei Shi|NVIDIA/TensorRT-LLM
+xiningd@nvidia.com|xd-nv|NVIDIA/TensorRT-LLM
+xiweny@nvidia.com|Xiwen Yu|NVIDIA/TensorRT-LLM
+xiweny@nvidia.com|xiweny|NVIDIA/TensorRT-LLM
+xq25478@qq.com|xiaoqi|NVIDIA/TensorRT-LLM
+xsimmons@nvidia.com|xavier-nvidia|NVIDIA/TensorRT-LLM
+xuanyuc@nvidia.com|Xuanyu Chen|NVIDIA/TensorRT-LLM
+xuanyuc@nvidia.com|nvxuanyuc|NVIDIA/TensorRT-LLM
+yanchaol@nvidia.com|Yanchao Lu|NVIDIA/TensorRT-LLM
+yanchunwei@outlook.com|Yan Chunwei|NVIDIA/TensorRT-LLM
+yhcheng846@gmail.com|katec846|NVIDIA/TensorRT-LLM
+yi.wang.2005@gmail.com|Yi Wang|NVIDIA/TensorRT-LLM
+yifei.w@bytedance.com|Yifei Wang|NVIDIA/TensorRT-LLM
+yifezhang@nvidia.com|Yifei Zhang|NVIDIA/TensorRT-LLM
+yigiterdogan023@gmail.com|Yiğit ERDOĞAN|NVIDIA/TensorRT-LLM
+yihwang@nvidia.com|Yihan Wang|NVIDIA/TensorRT-LLM
+yiqingy@nvidia.com|Yiqing Yan|NVIDIA/TensorRT-LLM
+yizhan@nvidia.com|Yi Zhang (Engrg-Hardware 1)|NVIDIA/TensorRT-LLM
+yocox@nvidia.com|nvyocox|NVIDIA/TensorRT-LLM
+yorayz@nvidia.com|Yoray Zack|NVIDIA/TensorRT-LLM
+yorayz@nvidia.com|zackyoray|NVIDIA/TensorRT-LLM
+yuanjings@nvidia.com|yuanjings-nvda|NVIDIA/TensorRT-LLM
+yuantailing@gmail.com|Tailing Yuan|NVIDIA/TensorRT-LLM
+yueh.ting.chen@gmail.com|Yueh-Ting (eop) Chen|NVIDIA/TensorRT-LLM
+yuehtingc@nvidia.com|Yueh-Ting (eop) Chen|NVIDIA/TensorRT-LLM
+yunhsuanc@nvidia.com|Kate Cheng|NVIDIA/TensorRT-LLM
+yunruis@nvidia.com|yunruis|NVIDIA/TensorRT-LLM
+yutwu@nvidia.com|yutwu|NVIDIA/TensorRT-LLM
+yuxinz@nvidia.com|Zhou Yuxin|NVIDIA/TensorRT-LLM
+zeyuw@nvidia.com|Zeyu WANG|NVIDIA/TensorRT-LLM
+zhanga5@users.noreply.github.com|Alex Zhang|NVIDIA/TensorRT-LLM
+zhangcl@users.noreply.github.com|Chulian Zhang|NVIDIA/TensorRT-LLM
+zhanghaotong.zht@antgroup.com|zhanghaotong|NVIDIA/TensorRT-LLM
+zhanruis@nvidia.com|Zhanrui Sun|NVIDIA/TensorRT-LLM
+zhaoyangw@nvidia.com|zhaoyangwang-nvidia|NVIDIA/TensorRT-LLM
+zhaoyangw@nvidia.com|王朝阳|NVIDIA/TensorRT-LLM
+zhaoyuanh@nvidia.com|zhaoyuanh-nvidia|NVIDIA/TensorRT-LLM
+zheluo@nvidia.com|Zheng Luo|NVIDIA/TensorRT-LLM
+zheyuf@nvidia.com|Zheyu Fu|NVIDIA/TensorRT-LLM
+zhichenj@NVIDIA.com|ZhichenJiang|NVIDIA/TensorRT-LLM
+zhongdongmin@nvidia.com|Zhongdongming Dai|NVIDIA/TensorRT-LLM
+zhysishu@gmail.com|Ye Zhang|NVIDIA/TensorRT-LLM
+zihuaw@nvidia.com|Gabriel Wu|NVIDIA/TensorRT-LLM
+zyang@modular.com|Zhu Yang|NVIDIA/TensorRT-LLM

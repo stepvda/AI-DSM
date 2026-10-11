@@ -1,0 +1,117 @@
+01.AI	01.ai	China	Yi	open
+Adept AI	adept.ai	United States	ACT-1, Fuyu	closed
+Adobe	adobe.com	United States	Firefly	closed
+AI21 Labs	ai21.com	Israel	Jamba	both
+AI71	ai71.ai	UAE	Falcon-based enterprise models	both
+Aleph Alpha	aleph-alpha.com	Germany	Luminous, Pharia	both
+Alibaba Cloud / Qwen	alibabacloud.com	China	Qwen, Qwen2.5	open
+Allen Institute for AI (AI2)	allenai.org	United States	OLMo, Tulu, Molmo, Asta	open
+Amazon (AGI Lab and AWS)	amazon.com	United States	Nova, Titan	both
+AMD	amd.com	United States	AMD-OLMo, Instella	open
+Ant Group	antgroup.com	China	Bailing, Ling	open
+Anthropic	anthropic.com	United States	Claude	closed
+Apple	apple.com	United States	Apple Intelligence, open research models	both
+BAAI (Beijing Academy of AI)	baa.ac.cn	China	Aquila, Emu, FlagAI	open
+Baichuan AI	baichuan-ai.com	China	Baichuan	both
+Baidu	baidu.com	China	ERNIE	closed
+ByteDance (Seed)	bytedance.com	China	Doubao, Seed models	both
+Cerebras	cerebras.ai	United States	Cerebras inference models	open
+Character.AI	character.ai	United States	in-house LLMs	closed
+Cohere	cohere.com	Canada	Command, Aya	both
+Contextual AI	contextual.ai	United States	RAG and enterprise context agents	closed
+CyberAgent	cyberagent.co.jp	Japan	CyberAgentLM	open
+Databricks	databricks.com	United States	DBRX, Mosaic	open
+DeepL	deepl.com	Germany	DeepL translation LLMs	closed
+DeepSeek	deepseek.com	China	DeepSeek-V3, R1	open
+EleutherAI	eleuther.ai	United States	GPT-NeoX, Pythia, Common Pile	open
+Essential AI	essential.ai	United States	Rnj-1, essential-web	both
+Fireworks AI	fireworks.ai	United States	inference platform, open models	open
+G42	g42.ai	UAE	Jais, Compass	both
+Google DeepMind	deepmind.google	United Kingdom	Gemini, Gemma	both
+Groq	groq.com	United States	LPU inference, open models	open
+Huawei	huawei.com	China	Pangu, openPangu	both
+Hugging Face	huggingface.co	United States	Transformers, Hub hosting, SmolLM	open
+IBM	ibm.com	United States	Granite	open
+IDEA Research	idea.edu.cn	China	IDEA-LLM, SeaLLM	open
+iFlytek	iflytek.com	China	Spark	closed
+Imbue	imbue.com	United States	in-house reasoning research	closed
+Inflection AI	inflection.ai	United States	Inflection-2.5, Pi	closed
+Intel	intel.com	United States	Neural Chat	open
+JD.com	jd.com	China	ChatRhino, JoyAI	both
+Kakao	kakaocorp.com	South Korea	KoGPT, Kanana	both
+Krutrim (Ola)	krutrim.ai	India	Krutrim	open
+Kunlun Tech / Skywork	kunlun.com	China	Skywork	open
+LAION	laion.ai	Germany	LAION-5B, OpenAssistant, CLIP	open
+LG AI Research	lgresearch.ai	South Korea	EXAONE	both
+LightOn	lighton.ai	France	Paradigm, Alfred	both
+Liquid AI	liquid.ai	United States	LFM	open
+MBZUAI	mbzuai.ac.ae	UAE	K2, Jais collaboration	open
+Meituan	meituan.com	China	LongCat	both
+Meta AI	ai.meta.com	United States	Llama	open
+Microsoft AI	microsoft.com	United States	MAI, Phi, Copilot	both
+MiniMax	minimax.io	China	MiniMax-01, abab	both
+Mistral AI	mistral.ai	France	Mistral, Magistral, Codestral	both
+Moonshot AI	moonshot.cn	China	Kimi	both
+MTS AI	mts.ai	Russia	Cotype	open
+Naver	navercorp.com	South Korea	HyperCLOVA X	both
+NIST / Center for AI Standards and Innovation (CAISI)	nist.gov	United States	N/A	N/A
+Nomic AI	nomic.ai	United States	Nomic Embed, GPT4All	both
+Nous Research	nousresearch.com	United States	Hermes, DisTrO	open
+NVIDIA	nvidia.com	United States	Nemotron	open
+OpenAI	openai.com	United States	GPT-5, o-series, gpt-oss	both
+OpenBMB / ModelBest	modelbest.cn	China	MiniCPM	open
+Oracle	oracle.com	United States	OCI Generative AI	closed
+Perplexity AI	perplexity.ai	United States	Sonar	both
+Preferred Networks	preferred.jp	Japan	PLaMo	open
+Qualcomm	qualcomm.com	United States	On-device LLMs, Qualcomm AI Research	both
+Rakuten	rakuten.com	Japan	Rakuten AI 2.0, 3.0	open
+Reka AI	reka.ai	United States	Reka Core, Reka Flash	both
+Sakana AI	sakana.ai	Japan	Fugu, Namazu, Marlin	both
+Salesforce	salesforce.com	United States	xGen, Einstein, Agentforce	both
+SambaNova	sambanova.ai	United States	SN40L, Samba-1	both
+Samsung Research	research.samsung.com	South Korea	Samsung Gauss	closed
+SAP	sap.com	Germany	Joule, SAP-RPT	closed
+Sarvam AI	sarvam.ai	India	Sarvam-1, OpenHathi	open
+Sber / GigaChat	sber.ru	Russia	GigaChat	closed
+SDAIA	sdaia.gov.sa	Saudi Arabia	ALLaM	open
+SenseTime	sensetime.com	China	SenseNova	both
+ServiceNow	servicenow.com	United States	Now LLM	closed
+Shanghai AI Laboratory	shlab.org.cn	China	InternLM, InternVL	open
+Silo AI (AMD)	silo.ai	Finland	Poro, Viking	open
+Snowflake	snowflake.com	United States	Arctic	open
+Stability AI	stability.ai	United Kingdom	StableLM	open
+Stanford CRFM / HAI	crfm.stanford.edu	United States	HELM, Alpaca, FMTI	open
+StepFun	stepfun.com	China	Step, Step-1	both
+Stockmark	stockmark.co.jp	Japan	Stockmark-LLM	open
+Tencent	tencent.com	China	Hunyuan, Hunyuan-Large	both
+TII (Technology Innovation Institute)	tii.ae	UAE	Falcon	open
+Together AI	together.ai	United States	RedPajama, open-model hosting	open
+UC Berkeley SkyLab / LMSYS	lmsys.org	United States	Vicuna, SGLang, Chatbot Arena	open
+Upstage	upstage.ai	South Korea	Solar	open
+xAI	x.ai	United States	Grok	both
+Xiaomi	mi.com	China	MiMo	open
+Yandex	yandex.com	Russia	YandexGPT, YandexGPT 5	closed
+Zhipu AI / Z.ai	zhipuai.cn	China	GLM, ChatGLM	both
+Ada Lovelace Institute	adalovelaceinstitute.org	United Kingdom	N/A	N/A
+Apollo Research	apolloresearch.ai	United States	scheming and loss-of-control research	N/A
+ARC (Alignment Research Center)	alignment.org	United States	alignment theory and mechanistic estimation	N/A
+Center for AI Safety (CAIS)	safe.ai	United States	AI safety research, benchmarks, field-building	N/A
+Centre for Long-Term Resilience	longtermresilience.org	United Kingdom	N/A	N/A
+Centre for the Study of Existential Risk (CSER)	cser.ac.uk	United Kingdom	N/A	N/A
+Cooperative AI Foundation	cooperativeai.com	United Kingdom	N/A	N/A
+Future of Life Institute	futureoflife.org	United States	policy, advocacy and grantmaking	N/A
+GovAI (Centre for the Governance of AI)	governance.ai	United Kingdom	AI governance research	N/A
+Institute for AI Policy and Strategy (IAPS)	iaps.ai	United States	AI policy and strategy research	N/A
+International Association for Safe and Ethical AI (IASEAI)	iaseai.org	International	N/A	N/A
+Longview Philanthropy	longview.org	United Kingdom	N/A	N/A
+Manifund	manifund.org	United States	N/A	N/A
+METR (Model Evaluation and Threat Research)	metr.org	United States	evaluations of frontier model autonomous capabilities	N/A
+MIRI (Machine Intelligence Research Institute)	intelligence.org	United States	safety and alignment research	N/A
+Open Philanthropy (Coefficient Giving)	openphilanthropy.org	United States	N/A	N/A
+Partnership on AI	partnershiponai.org	United States	multi-stakeholder AI research and policy	N/A
+RAND Corporation	rand.org	United States	N/A	N/A
+Redwood Research	redwoodresearch.org	United States	AI control and alignment-faking research	N/A
+Safe AI Forum	safeaiforum.org	United States	N/A	N/A
+Survival and Flourishing Fund	survivalandflourishing.fund	United States	N/A	N/A
+The Alan Turing Institute	turing.ac.uk	United Kingdom	data science and AI research	N/A
+UK AI Security Institute (AISI)	aisi.gov.uk	United Kingdom	government evaluations of frontier AI models	N/A

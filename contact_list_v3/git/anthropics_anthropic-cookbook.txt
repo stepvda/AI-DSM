@@ -1,0 +1,137 @@
+100530254+kevintang513@users.noreply.github.com|Kevin Tang|anthropics/anthropic-cookbook
+103616381+jsham042@users.noreply.github.com|Joe Shamon|anthropics/anthropic-cookbook
+1045990+PedramNavid@users.noreply.github.com|Pedram Navid|anthropics/anthropic-cookbook
+121939664+ashprabaker@users.noreply.github.com|Ash Prabaker|anthropics/anthropic-cookbook
+122662504+rlancemartin@users.noreply.github.com|Lance Martin|anthropics/anthropic-cookbook
+126135409+etd-23@users.noreply.github.com|Ethan Dixon|anthropics/anthropic-cookbook
+126135409+etd-23@users.noreply.github.com|etd-23|anthropics/anthropic-cookbook
+128750560+jenan-anthropic@users.noreply.github.com|Jenan Wise|anthropics/anthropic-cookbook
+134018949+stellardave@users.noreply.github.com|stellardave|anthropics/anthropic-cookbook
+143411590+maggie-vo@users.noreply.github.com|Maggie|anthropics/anthropic-cookbook
+147726001+kunalatmosoft@users.noreply.github.com|Kunal Singh|anthropics/anthropic-cookbook
+153818647+nielskaspers@users.noreply.github.com|nielskaspers|anthropics/anthropic-cookbook
+157540744+cal-anthropic@users.noreply.github.com|cal-anthropic|anthropics/anthropic-cookbook
+203725+cvan@users.noreply.github.com|Christopher Van Wiemeersch|anthropics/anthropic-cookbook
+216956+mikez@users.noreply.github.com|Michael|anthropics/anthropic-cookbook
+33628402+JiriDeJonghe@users.noreply.github.com|Jiri De Jonghe|anthropics/anthropic-cookbook
+34638987+alexalbertt@users.noreply.github.com|Alex|anthropics/anthropic-cookbook
+34638987+alexalbertt@users.noreply.github.com|Alex Albert|anthropics/anthropic-cookbook
+36120076+ItsBarryZ@users.noreply.github.com|Yijing Barry Zhang|anthropics/anthropic-cookbook
+43142465+saflamini@users.noreply.github.com|saflamini|anthropics/anthropic-cookbook
+44481408+Briiick@users.noreply.github.com|Alexander Bricken|anthropics/anthropic-cookbook
+46854522+allenzhou101@users.noreply.github.com|Allen Zhou|anthropics/anthropic-cookbook
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|anthropics/anthropic-cookbook
+547858+jtcorbett@users.noreply.github.com|John Corbett|anthropics/anthropic-cookbook
+59523662+DhruvTilva@users.noreply.github.com|DT|anthropics/anthropic-cookbook
+6099578+kevinc13@users.noreply.github.com|Kevin Chen|anthropics/anthropic-cookbook
+63783894+costiash@users.noreply.github.com|Constantin Shafranski|anthropics/anthropic-cookbook
+64036106+akshayvkt@users.noreply.github.com|Akshay Chintalapati|anthropics/anthropic-cookbook
+64937816+rgb-prithvi@users.noreply.github.com|Prithvi Rajasekaran|anthropics/anthropic-cookbook
+64937816+rgb-prithvi@users.noreply.github.com|rgb-prithvi|anthropics/anthropic-cookbook
+93547612+HamidOna@users.noreply.github.com|Abdulhamid Onawole|anthropics/anthropic-cookbook
+adriaan@anthropic.com|Adriaan|anthropics/anthropic-cookbook
+adriaan@anthropic.com|Adriaan Engelbrecht|anthropics/anthropic-cookbook
+ai-agent@example.com|AI Agent|anthropics/anthropic-cookbook
+alex@zealoushacker.com|Alex Notov|anthropics/anthropic-cookbook
+alexalbert@anthropic.com|alexalbertt|anthropics/anthropic-cookbook
+alexander@anthropic.com|Alexander Bricken|anthropics/anthropic-cookbook
+alexander@anthropic.com|alexander|anthropics/anthropic-cookbook
+aravind@anthropic.com|Aravind Singirikonda|anthropics/anthropic-cookbook
+aravind@anthropic.com|aravind-ant|anthropics/anthropic-cookbook
+ashvin@anthropic.com|Ash Prabaker|anthropics/anthropic-cookbook
+barisbayburtlu33@gmail.com|barış|anthropics/anthropic-cookbook
+barryz@anthropic.com|Barry Zhang|anthropics/anthropic-cookbook
+ben.epstein97@gmail.com|Ben Epstein|anthropics/anthropic-cookbook
+benkomalo@anthropic.com|Ben Komalo|anthropics/anthropic-cookbook
+benlehrburger@anthropic.com|benlehrburger|anthropics/anthropic-cookbook
+benlehrburger@anthropic.com|benlehrburger-ant|anthropics/anthropic-cookbook
+bmorris@anthropic.com|Benjamin Morris|anthropics/anthropic-cookbook
+bmorris@anthropic.com|benmap-anthropic|anthropics/anthropic-cookbook
+brad@anthropic.com|Brad Abrams|anthropics/anthropic-cookbook
+brchristian@gmail.com|brchristian|anthropics/anthropic-cookbook
+cal@anthropic.com|Cal Rueb|anthropics/anthropic-cookbook
+charmaine@anthropic.com|Charmaine Lee|anthropics/anthropic-cookbook
+cj@anthropic.com|CJ Avilla|anthropics/anthropic-cookbook
+cj@anthropic.com|cj|anthropics/anthropic-cookbook
+coltsteele1@gmail.com|Colt Steele|anthropics/anthropic-cookbook
+contact@sumedh.info|Sumedh K|anthropics/anthropic-cookbook
+dsetzer@enervare.com|Daniel Setzer|anthropics/anthropic-cookbook
+elie@anthropic.com|Elie Schoppik|anthropics/anthropic-cookbook
+elie@users.noreply.github.com|Elie Schoppik|anthropics/anthropic-cookbook
+eltociear@gmail.com|Ikko Eltociear Ashimine|anthropics/anthropic-cookbook
+eric.harmeling@outlook.com|Eric Harmeling|anthropics/anthropic-cookbook
+ethandixon@anthropic.com|Ethan Dixon|anthropics/anthropic-cookbook
+gagan@anthropic.com|Gagan Bhat|anthropics/anthropic-cookbook
+gagan@anthropic.com|gaganb-ant|anthropics/anthropic-cookbook
+garvan@anthropic.com|Garvan Doyle|anthropics/anthropic-cookbook
+garvandoyle@gmail.com|Garvan Doyle|anthropics/anthropic-cookbook
+github@carsonkahn.com|Carson Kahn|anthropics/anthropic-cookbook
+harmeling@anthropic.com|Eric Harmeling|anthropics/anthropic-cookbook
+henry@anthropic.com|Henry Tay|anthropics/anthropic-cookbook
+henry@anthropic.com|henrykeetay|anthropics/anthropic-cookbook
+hershey@anthropic.com|David Hershey|anthropics/anthropic-cookbook
+isabella@anthropic.com|Isabella He|anthropics/anthropic-cookbook
+jakenoble@anthropic.com|Jake Noble|anthropics/anthropic-cookbook
+james.briggs@hotmail.com|James Briggs|anthropics/anthropic-cookbook
+jannet@anthropic.com|Jannet Park|anthropics/anthropic-cookbook
+jasonnoll@anthropic.com|Jason Noll|anthropics/anthropic-cookbook
+jeremyh@anthropic.com|jerhadf|anthropics/anthropic-cookbook
+jhadfield129@gmail.com|Jeremy Hadfield|anthropics/anthropic-cookbook
+jiri@anthropic.com|Jiri De Jonghe|anthropics/anthropic-cookbook
+jkim@anthropic.com|Jason Kim|anthropics/anthropic-cookbook
+jkim@anthropic.com|Jason Kim MacBook|anthropics/anthropic-cookbook
+john.vajda@deepgram.com|John Vajda|anthropics/anthropic-cookbook
+john.vajda@gmail.com|John Vajda (JV)|anthropics/anthropic-cookbook
+jportner@anthropic.com|jportner|anthropics/anthropic-cookbook
+jshamon@anthropic.com|Joe Shamon|anthropics/anthropic-cookbook
+kc@anthropic.com|Kevin Chen|anthropics/anthropic-cookbook
+kenaizawa@anthropic.com|Ken Aizawa|anthropics/anthropic-cookbook
+kenaizawa@anthropic.com|ant-ken|anthropics/anthropic-cookbook
+kevintang@anthropic.com|Kevin Tang|anthropics/anthropic-cookbook
+kevintang@anthropic.com|kevintang|anthropics/anthropic-cookbook
+korakot@gmail.com|Korakot Chaovavanich|anthropics/anthropic-cookbook
+lance@anthropic.com|Lance Martin|anthropics/anthropic-cookbook
+lhgiang149@gmail.com|GiangHLe|anthropics/anthropic-cookbook
+llebttam@gmail.com|Matt Bell|anthropics/anthropic-cookbook
+mahesh@anthropic.com|Mahesh Murag|anthropics/anthropic-cookbook
+maheshmmurag@gmail.com|Mahesh Murag|anthropics/anthropic-cookbook
+matthias@endler.dev|Matthias Endler|anthropics/anthropic-cookbook
+mattmccarley@anthropic.com|Matt McCarley|anthropics/anthropic-cookbook
+mattmccarley@anthropic.com|mattmccarley-ant|anthropics/anthropic-cookbook
+me@charmaineklee.com|Charmaine Lee|anthropics/anthropic-cookbook
+mengtingli@anthropic.com|Mengting Li|anthropics/anthropic-cookbook
+mengtingli@anthropic.com|mengtingli-ant|anthropics/anthropic-cookbook
+michaelcohen@anthropic.com|Michael Cohen|anthropics/anthropic-cookbook
+mnowicki@anthropic.com|markn|anthropics/anthropic-cookbook
+mnowicki@anthropic.com|mnowicki|anthropics/anthropic-cookbook
+moeseifan@anthropic.com|Mo Eseifan|anthropics/anthropic-cookbook
+mohammaddaoud.farooqi@mongodb.com|mohammaddaoudfarooqi|anthropics/anthropic-cookbook
+montana@anthropic.com|Montana Low|anthropics/anthropic-cookbook
+montanalow@users.noreply.github.com|Montana Low|anthropics/anthropic-cookbook
+nadineyh@anthropic.com|Nadine Yasser|anthropics/anthropic-cookbook
+nikblanchet@anthropic.com|Nik Blanchet|anthropics/anthropic-cookbook
+nikblanchet@users.noreply.github.com|Nik Blanchet|anthropics/anthropic-cookbook
+noreply@anthropic.com|Claude|anthropics/anthropic-cookbook
+paulchen@anthropic.com|Paul Chen|anthropics/anthropic-cookbook
+paulchen@anthropic.com|paulchen-go|anthropics/anthropic-cookbook
+pedram@anthropic.com|Pedram Navid|anthropics/anthropic-cookbook
+pedram@anthropic.com|pedram|anthropics/anthropic-cookbook
+periclestheo@gmail.com|Pericles Theodorou|anthropics/anthropic-cookbook
+pierre@ph7.me|Pierre-Henry Soria|anthropics/anthropic-cookbook
+qing@anthropic.com|Qing Wang|anthropics/anthropic-cookbook
+ravi03071991@gmail.com|Ravi Theja|anthropics/anthropic-cookbook
+ravi03071991@gmail.com|ravi03071991|anthropics/anthropic-cookbook
+richmond.alake@gmail.com|RichmondAlake|anthropics/anthropic-cookbook
+rodrigoolivares@anthropic.com|rodrigo olivares|anthropics/anthropic-cookbook
+rodrigoolivares@anthropic.com|rodrigo-olivares|anthropics/anthropic-cookbook
+salmanmkc@GitHub.com|Salman Chishti|anthropics/anthropic-cookbook
+salt-e2e@anthropic.com|SALT E2E|anthropics/anthropic-cookbook
+sean@takats.org|Sean Takats|anthropics/anthropic-cookbook
+sflamini@anthropic.com|Sam Flamini|anthropics/anthropic-cookbook
+speedbunny@gmail.com|Sarah Eaglesfield|anthropics/anthropic-cookbook
+ste.grider@gmail.com|Stephen Grider|anthropics/anthropic-cookbook
+zack@anthropic.com|Zack Witten|anthropics/anthropic-cookbook
+zack@anthropic.com|zack-anthropic|anthropics/anthropic-cookbook
+zenexer@anthropic.com|zenexer|anthropics/anthropic-cookbook
+zenexer@anthropic.com|zenexer-ant|anthropics/anthropic-cookbook
+zh@anthropic.com|Alex Notov|anthropics/anthropic-cookbook

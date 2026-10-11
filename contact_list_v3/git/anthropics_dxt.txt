@@ -1,0 +1,27 @@
+113358559+erik-at-flipside@users.noreply.github.com|Erik Brakke|anthropics/dxt
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|anthropics/dxt
+53200638+localden@users.noreply.github.com|Den Delimarsky|anthropics/dxt
+Flux159@gmail.com|Suyog Sonwalkar|anthropics/dxt
+adamj+git@anthropic.com|Adam Jones|anthropics/dxt
+ajohnson@flur.ee|Andrew A. Johnson|anthropics/dxt
+asklar@microsoft.com|Alexander Sklar|anthropics/dxt
+bthompson@anthropic.com|Bryan Thompson|anthropics/dxt
+cookiejlim@gmail.com|Jacob|anthropics/dxt
+david@daviddworken.com|David Dworken|anthropics/dxt
+domdomegg+git@gmail.com|adam jones|anthropics/dxt
+dworken@anthropic.com|David Dworken|anthropics/dxt
+f@anthropic.com|Felix Rieseberg|anthropics/dxt
+guyrutenberg@gmail.com|guyru|anthropics/dxt
+himself65@outlook.com|Alex Yang|anthropics/dxt
+joan@anthropic.com|Joan Xie|anthropics/dxt
+joan@anthropic.com|joan-anthropic|anthropics/dxt
+jwei@anthropic.com|Justin Wei|anthropics/dxt
+loc@anthropic.com|Andy Locascio|anthropics/dxt
+n.favrefelix@gmail.com|Nicolas Favre-Felix|anthropics/dxt
+nooknb@gmail.com|Bhargav Nookala|anthropics/dxt
+noreply@anthropic.com|Claude|anthropics/dxt
+ochafik@anthropic.com|Olivier Chafik|anthropics/dxt
+sattard@anthropic.com|Samuel Attard|anthropics/dxt
+tobin.south@gmail.com|Tobin South|anthropics/dxt
+vicolina@microsoft.com|vcolin7|anthropics/dxt
+victor.y.asi@gmail.com|vcolin7|anthropics/dxt

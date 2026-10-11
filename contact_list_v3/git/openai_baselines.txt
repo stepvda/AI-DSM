@@ -1,0 +1,129 @@
+14846501+solaris33@users.noreply.github.com|SOLARIS|openai/baselines
+16824835+VladislavZavadskyy@users.noreply.github.com|Vladislav Zavadskyy|openai/baselines
+31038265+DamienLancry@users.noreply.github.com|Damien Lancry|openai/baselines
+38243078+DylanHaiyangChen@users.noreply.github.com|Haiyang Chen|openai/baselines
+38724381+R1ckF@users.noreply.github.com|R1ckF|openai/baselines
+43953203+NicoBach@users.noreply.github.com|NicoBach|openai/baselines
+45348789+timeous@users.noreply.github.com|Timothy Lee|openai/baselines
+7622839+Srizzle@users.noreply.github.com|Srizzle|openai/baselines
+8316182+haochihlin@users.noreply.github.com|Hao-Chih, Lin|openai/baselines
+HelgeS@users.noreply.github.com|HelgeS|openai/baselines
+JohannesAck@users.noreply.github.com|JohannesAck|openai/baselines
+Pastafarianist@users.noreply.github.com|Pastafarianist|openai/baselines
+a1019nakata@gmail.com|Yusuke Nakata|openai/baselines
+a@machinaut.com|Alex Ray|openai/baselines
+aaorris@live.com|Aaron Morris|openai/baselines
+adam@gleave.me|Adam Gleave|openai/baselines
+agrigoryev95@gmail.com|Anton Grigoryev|openai/baselines
+alfredo.canziani@gmail.com|Alfredo Canziani|openai/baselines
+andrew@ei-grad.ru|Andrew Grigorev|openai/baselines
+andrewliao11@gmail.com|Andrew|openai/baselines
+andrewliao11@gmail.com|andrew|openai/baselines
+andy.twigg@gmail.com|Andy Twigg|openai/baselines
+anika.huhn@gmail.com|ahuhn|openai/baselines
+ankeshanand1994@gmail.com|Ankesh Anand|openai/baselines
+antonin.raffin@ensta-paristech.fr|Antonin RAFFIN|openai/baselines
+aprimadi@gmail.com|Armin Primadi|openai/baselines
+bhatiaabhinav93@gmail.com|Abhinav Bhatia|openai/baselines
+brent.komer@gmail.com|Brent Komer|openai/baselines
+brett-daley@users.noreply.github.com|Brett Daley|openai/baselines
+bshlegeris@gmail.com|Buck Shlegeris|openai/baselines
+cclauss@bluewin.ch|cclauss|openai/baselines
+christopherhesse@users.noreply.github.com|Christopher Hesse|openai/baselines
+cxxgtxy@gmail.com|cxx|openai/baselines
+cyfra@users.noreply.github.com|Marcin Michalski|openai/baselines
+dani_angelov@yahoo.com|Daniel Angelov|openai/baselines
+dmz@mit.edu|Daniel Ziegler|openai/baselines
+elman.mansimov@gmail.com|Elman Mansimov|openai/baselines
+elzinomaster@gmail.com|Jinho Lee|openai/baselines
+erik.doffagne@gmail.com|Erik Doffagne|openai/baselines
+ethan.waldie@mail.utoronto.ca|ethanwaldie|openai/baselines
+fernando.arbeiza@gmail.com|Fernando Arbeiza|openai/baselines
+gdb@gregbrockman.com|Greg Brockman|openai/baselines
+hannes765@gmail.com|johannespitz|openai/baselines
+harryu@live.co.uk|Harry Uglow|openai/baselines
+hello@simoninithomas.com|Thomas Simonini|openai/baselines
+hmerzic@tuebingen.mpg.de|Hamza Merzic|openai/baselines
+inoryy@gmail.com|Roman Ring|openai/baselines
+irving@naml.us|Geoffrey Irving|openai/baselines
+isaaclascasas@gmail.com|Isaac Lascasas|openai/baselines
+jacob.hilton@gmail.com|Jacob Hilton|openai/baselines
+jamesalanpreiss@gmail.com|James Alan Preiss|openai/baselines
+jamesdilorenzo@gmail.com|AurelianTactics|openai/baselines
+jangirrishabh@gmail.com|Rishabh Jangir|openai/baselines
+jhilton@openai.com|Jacob Hilton|openai/baselines
+jhumplik@ist.ac.at|Jan Humplik|openai/baselines
+jmeier@fb.com|Joshua Meier|openai/baselines
+john.d.schulman@gmail.com|John Schulman|openai/baselines
+jonas@openai.com|Jonas Schneider|openai/baselines
+jonathanraiman@gmail.com|Jonathan Raiman|openai/baselines
+joschu@openai.com|John Schulman|openai/baselines
+joshim5@gmail.com|Joshua Meier|openai/baselines
+julianotusi@gmail.com|Juliano Laganá|openai/baselines
+jvmancuso87@gmail.com|jvmancuso|openai/baselines
+karl@openai.com|Karl Cobbe|openai/baselines
+kashin.andrej@gmail.com|Andrei Kashin|openai/baselines
+lbertge@gmail.com|albert|openai/baselines
+learnercys@gmail.com|Carlos Hernandez|openai/baselines
+lhelm@umich.edu|Louie Helm|openai/baselines
+linzichuan12@163.com|Zichuan Lin|openai/baselines
+magallania@gmail.com|Darío Hereñú|openai/baselines
+malcolm_karutz@live.com|Malcolm Karutz|openai/baselines
+mathieu.poliquin@gmail.com|Mathieu Poliquin|openai/baselines
+matthew.rahtz@gmail.com|Matthew Rahtz|openai/baselines
+matthias@openai.com|Matthias Plappert|openai/baselines
+matthiasplappert@me.com|Matthias Plappert|openai/baselines
+me@coord-e.com|coord.e|openai/baselines
+mingfei.sun.hk@gmail.com|Mingfei|openai/baselines
+mircea.mironenco@gmail.com|MironencoMircea|openai/baselines
+myairia@gmail.com|uronce-cc|openai/baselines
+ngc92@users.noreply.github.com|ngc92|openai/baselines
+nikhilbarhate99@gmail.com|Nikhil Barhate|openai/baselines
+omegastick@hotmail.co.uk|Isaac Poulton|openai/baselines
+omgtech@gmail.com|Oleg Klimov|openai/baselines
+omoindrot@gmail.com|Olivier Moindrot|openai/baselines
+peter.welinder@gmail.com|Peter Welinder|openai/baselines
+peterz@openai.com|Peter Zhokhov|openai/baselines
+peterz@openai.com|pzhokhov|openai/baselines
+peterzhokhoff@gmail.com|peter|openai/baselines
+peterzhokhoff@gmail.com|pzhokhov|openai/baselines
+pimdehaan@gmail.com|Pim de Haan|openai/baselines
+ppwwyyxxc@gmail.com|Yuxin Wu|openai/baselines
+prabhat.nagarajan@gmail.com|Prabhat Nagarajan|openai/baselines
+quan.vuong@nyu.edu|Quan Vuong|openai/baselines
+rainwoodman@gmail.com|Yu Feng|openai/baselines
+rishav.chourasia@gmail.com|Rishav1|openai/baselines
+rjulian@usc.edu|Ryan Julian|openai/baselines
+saikirann94@gmail.com|definitelyuncertain|openai/baselines
+sailbafan@gmail.com|XFFXFF|openai/baselines
+sedandgit@gmail.com|sedand|openai/baselines
+seungjaeryanlee@gmail.com|Seungjae Ryan Lee|openai/baselines
+simon.hakenes@tu-dortmund.de|simontudo|openai/baselines
+stevenschmatz@users.noreply.github.com|Steven Schmatz|openai/baselines
+szymon.sidor@gmail.com|Szymon Sidor|openai/baselines
+szymon@openai.com|Szymon Sidor|openai/baselines
+tanzheny@google.com|tanzhenyu|openai/baselines
+thiagarajan14111@mech.ssn.edu.in|Sridhar Thiagarajan|openai/baselines
+thorrez@umich.edu|Clayton Thorrez|openai/baselines
+tiagosgc@gmail.com|Tiago Carvalho|openai/baselines
+tianhongdai914@gmail.com|Tianhong Dai|openai/baselines
+timbobel@gmail.com|Tim Zaman|openai/baselines
+timokau@zoho.com|Timo Kaufmann|openai/baselines
+tingxiangfan@gmail.com|20chase|openai/baselines
+tinkerbell@tinkerbell.0laqwrevtseunh3cqub0htztdd.syx.internal.cloudapp.net|Ubuntu|openai/baselines
+tomasz@wrona.me|Tomasz Wrona|openai/baselines
+truth0233@gmail.com|JongGyun Kim|openai/baselines
+tsaoyu@users.noreply.github.com|Tony Yu Cao|openai/baselines
+u1mail2me@gmail.com|Xiaoquan Kong|openai/baselines
+unixpickle@gmail.com|Alex Nichol|openai/baselines
+wangjksjtu_01@sjtu.edu.cn|wangjksjtu|openai/baselines
+wrona.tomasz@windowslive.com|Tomasz Wrona|openai/baselines
+wsjsmlxg@gmail.com|Tom|openai/baselines
+wwiiiii@naver.com|Taeyeong Jeong|openai/baselines
+xsong@berkeley.edu|Xingyou Song|openai/baselines
+yenchenlin1994@gmail.com|Yen-Chen Lin|openai/baselines
+yenchenlin1994@gmail.com|YenChenLin|openai/baselines
+youngjin.kim@vision.snu.ac.kr|Youngjin Kim|openai/baselines
+zach.dwiel@intel.com|Zach Dwiel|openai/baselines
+zlsh80826@gmail.com|zlsh80826|openai/baselines
+zuoxingdong@users.noreply.github.com|Xingdong Zuo|openai/baselines

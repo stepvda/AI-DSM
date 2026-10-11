@@ -1,0 +1,333 @@
+101208641+azhurkevich@users.noreply.github.com|azhurkevich|NVIDIA/cutlass
+103552181+anakinxc@users.noreply.github.com|Anakin(Yancheng) Zheng|NVIDIA/cutlass
+1039105206@qq.com|103yiran|NVIDIA/cutlass
+108714369+veritas-Qiu@users.noreply.github.com|veritas-Qiu|NVIDIA/cutlass
+109492464+zfmmmm@users.noreply.github.com|zfm|NVIDIA/cutlass
+114795525+qqwqqw689@users.noreply.github.com|qqwqqw689|NVIDIA/cutlass
+115043072+wenxin0319@users.noreply.github.com|Wenxin Cheng|NVIDIA/cutlass
+115986737+alexsamardzic@users.noreply.github.com|Aleksandar Samardžić|NVIDIA/cutlass
+11663212+limin2021@users.noreply.github.com|Mindy Li|NVIDIA/cutlass
+122081726+ChangyouSiom@users.noreply.github.com|ChangyouSiom|NVIDIA/cutlass
+12969966+whatdhack@users.noreply.github.com|whatdhack|NVIDIA/cutlass
+132130345+Noperi0r@users.noreply.github.com|Yonghyun Gwon|NVIDIA/cutlass
+13583761+lucifer1004@users.noreply.github.com|Gabriel Wu|NVIDIA/cutlass
+141879860+sklevtsov-nvidia@users.noreply.github.com|Sergey Klevtsov|NVIDIA/cutlass
+142055114+wenlei-bao@users.noreply.github.com|Wenlei Bao|NVIDIA/cutlass
+144024179+TLescoatTFX@users.noreply.github.com|TLescoatTFX|NVIDIA/cutlass
+14827759+hlu1@users.noreply.github.com|hlu1|NVIDIA/cutlass
+15601910741@163.com|chenwei|NVIDIA/cutlass
+162148077+mihir-awatramani@users.noreply.github.com|mihir-awatramani|NVIDIA/cutlass
+17877678+MKimiSH@users.noreply.github.com|Xianyao Zhang|NVIDIA/cutlass
+21087696+oleksandr-pavlyk@users.noreply.github.com|Oleksandr Pavlyk|NVIDIA/cutlass
+22525902+ruoqianguo@users.noreply.github.com|Ruoqian Guo|NVIDIA/cutlass
+25750030+SystemPanic@users.noreply.github.com|Javier|NVIDIA/cutlass
+26556534+milesvant@users.noreply.github.com|milesvant|NVIDIA/cutlass
+28486541+IwakuraRein@users.noreply.github.com|Lain|NVIDIA/cutlass
+30305505+1096125073@users.noreply.github.com|1096125073|NVIDIA/cutlass
+30339742+PityQAQ@users.noreply.github.com|xuhaoran|NVIDIA/cutlass
+30670611+cliffburdick@users.noreply.github.com|Cliff Burdick|NVIDIA/cutlass
+3268307+ANIKET-SHIVAM@users.noreply.github.com|ANIKET SHIVAM|NVIDIA/cutlass
+32754868+drisspg@users.noreply.github.com|Driss Guessous|NVIDIA/cutlass
+33429707+mnehete32@users.noreply.github.com|mnehete32|NVIDIA/cutlass
+34805829+StevenYangCC@users.noreply.github.com|StevenYangCC|NVIDIA/cutlass
+35594984+SpringWave1@users.noreply.github.com|TonyZhao|NVIDIA/cutlass
+35748194+Aminsed@users.noreply.github.com|Amin Sedaghat|NVIDIA/cutlass
+359521840@qq.com|ZZK|NVIDIA/cutlass
+37390337+JJXiangJiaoJun@users.noreply.github.com|xiangjiaojun|NVIDIA/cutlass
+38084383+davidkny22@users.noreply.github.com|David Kogan|NVIDIA/cutlass
+3883941+YangWang92@users.noreply.github.com|Yang Wang|NVIDIA/cutlass
+39278362+bandokihiro@users.noreply.github.com|Kihiro Bando|NVIDIA/cutlass
+39639112+XiaoSong9905@users.noreply.github.com|Xiao Song|NVIDIA/cutlass
+39967756+JanuszL@users.noreply.github.com|Janusz Lisiecki|NVIDIA/cutlass
+40156487+djns99@users.noreply.github.com|djns99|NVIDIA/cutlass
+41060790+Adnios@users.noreply.github.com|Adnios|NVIDIA/cutlass
+43060508+Xseventh@users.noreply.github.com|seventh|NVIDIA/cutlass
+43108691+xue-fc@users.noreply.github.com|xue-fc|NVIDIA/cutlass
+43445237+danthe3rd@users.noreply.github.com|dan_the_3rd|NVIDIA/cutlass
+4406448+timmoon10@users.noreply.github.com|Tim Moon|NVIDIA/cutlass
+44501064+melonedo@users.noreply.github.com|melonedo|NVIDIA/cutlass
+44538064+kainzhong@users.noreply.github.com|Kaining Zhong|NVIDIA/cutlass
+44948473+soundOfDestiny@users.noreply.github.com|Liang|NVIDIA/cutlass
+45795032+HydraQYH@users.noreply.github.com|Qi Yuhang|NVIDIA/cutlass
+45875558+Observer007@users.noreply.github.com|Observer007|NVIDIA/cutlass
+46148474+kf-zhang@users.noreply.github.com|kf-zhang|NVIDIA/cutlass
+46190841+Ghost-LZW@users.noreply.github.com|lzw|NVIDIA/cutlass
+470323747@qq.com|JiayuSun|NVIDIA/cutlass
+47259830+bledden@users.noreply.github.com|Blake Ledden|NVIDIA/cutlass
+47290340+pengpeng-yu@users.noreply.github.com|郁鹏鹏|NVIDIA/cutlass
+48754356+Shreya-gaur@users.noreply.github.com|Shreya Gaur|NVIDIA/cutlass
+48835513+Bogumil-Sapinski-Mobica@users.noreply.github.com|Bogumil Sapinski Mobica|NVIDIA/cutlass
+49580813+TungtungQia@users.noreply.github.com|TungtungQia|NVIDIA/cutlass
+49820319+yazdanimehdi@users.noreply.github.com|Mehdi Yazdani|NVIDIA/cutlass
+50021634+mnicely@users.noreply.github.com|Matthew Nicely|NVIDIA/cutlass
+50404848+alexfreudenberg@users.noreply.github.com|Alexander Freudenberg|NVIDIA/cutlass
+50404848+alexfreudenberg@users.noreply.github.com|alexfreudenberg|NVIDIA/cutlass
+51477259+zkyue@users.noreply.github.com|zkyue|NVIDIA/cutlass
+51511617+Exusial@users.noreply.github.com|Exusial|NVIDIA/cutlass
+52513999+zinccat@users.noreply.github.com|ZincCat|NVIDIA/cutlass
+53308037+erees1@users.noreply.github.com|Edward Rees|NVIDIA/cutlass
+55991163+layahaasini@users.noreply.github.com|Haasini Paparaju|NVIDIA/cutlass
+56703597+Aya-ZIbra@users.noreply.github.com|Aya Z. Ibrahim|NVIDIA/cutlass
+57429717+wang-y-z@users.noreply.github.com|wang-y-z|NVIDIA/cutlass
+57529307+RuibaiXu@users.noreply.github.com|Wanshe|NVIDIA/cutlass
+57973641+hwu36@users.noreply.github.com|Haicheng Wu|NVIDIA/cutlass
+57973641+hwu36@users.noreply.github.com|hwu36|NVIDIA/cutlass
+58388001+SzymonOzog@users.noreply.github.com|Szymon Ożóg|NVIDIA/cutlass
+58580514+farazkh80@users.noreply.github.com|Faraz Khoubsirat|NVIDIA/cutlass
+59528230+CalebDu@users.noreply.github.com|Caleb_Du|NVIDIA/cutlass
+60050902+jacobhess118@users.noreply.github.com|Jacob He|NVIDIA/cutlass
+60073809+migarci2@users.noreply.github.com|Miguel|NVIDIA/cutlass
+60504847+Lulullama405@users.noreply.github.com|Haisheng Chen|NVIDIA/cutlass
+62799480+starwang1024@users.noreply.github.com|starwang1024|NVIDIA/cutlass
+64068400+vincentccc@users.noreply.github.com|Lufang Chen|NVIDIA/cutlass
+64411306+AdityaKane2001@users.noreply.github.com|Aditya Kane|NVIDIA/cutlass
+66299196+wbn03@users.noreply.github.com|wbn|NVIDIA/cutlass
+68103095+alihassanijr@users.noreply.github.com|Ali Hassani|NVIDIA/cutlass
+69697986+shangz-ai@users.noreply.github.com|Shang Zhang|NVIDIA/cutlass
+70781420+Zhang-kg@users.noreply.github.com|Zhang_kg|NVIDIA/cutlass
+70805503+emre570@users.noreply.github.com|Emre Albayrak|NVIDIA/cutlass
+77467499+wilyan09007@users.noreply.github.com|William Yang|NVIDIA/cutlass
+77565097+Asuka0630@users.noreply.github.com|Asuka|NVIDIA/cutlass
+79347016+shunfan-shao@users.noreply.github.com|shunfan-shao|NVIDIA/cutlass
+8257131+alexander-zinoviev@users.noreply.github.com|Alexander Zinoviev|NVIDIA/cutlass
+83792845+gsujankumar@users.noreply.github.com|Sujan Kumar Gonugondla|NVIDIA/cutlass
+842693999@qq.com|FZC|NVIDIA/cutlass
+845594810@qq.com|Yuan Xiaolan|NVIDIA/cutlass
+85460898+aychun@users.noreply.github.com|Andrew Yooeun Chun|NVIDIA/cutlass
+88460848+SamJSui@users.noreply.github.com|Sam Sui|NVIDIA/cutlass
+89279829+alexngUNC@users.noreply.github.com|Alex Georgiev|NVIDIA/cutlass
+93391238+MekkCyber@users.noreply.github.com|Mohamed Mekkouri|NVIDIA/cutlass
+94283495+shubaoyu2@users.noreply.github.com|bangyu shen|NVIDIA/cutlass
+96552378+neilkichler@users.noreply.github.com|Neil Kichler|NVIDIA/cutlass
+Ivan.Komarov@dfyz.info|Ivan Komarov|NVIDIA/cutlass
+LucasWilkinson@users.noreply.github.com|Lucas Wilkinson|NVIDIA/cutlass
+MaxAkaAltmer@yandex.ru|MaxAkaAltmer|NVIDIA/cutlass
+QYH820@Outlook.com|HydraQYH|NVIDIA/cutlass
+a9413miky@gmail.com|Alchan Kim|NVIDIA/cutlass
+abcdabcd987@users.noreply.github.com|Lequn Chen|NVIDIA/cutlass
+adityaatluri@users.noreply.github.com|Aditya Atluri|NVIDIA/cutlass
+adnan.akhundov@gmail.com|Adnan Akhundov|NVIDIA/cutlass
+aidando73@gmail.com|Aidan Do|NVIDIA/cutlass
+akerr@nvidia.com|Andrew Kerr|NVIDIA/cutlass
+akerr@nvidia.com|akerr|NVIDIA/cutlass
+allard@allardhendriksen.nl|Allard Hendriksen|NVIDIA/cutlass
+aman@tmm1.net|Aman Gupta Karmani|NVIDIA/cutlass
+andrei@erdani.com|Andrei Alexandrescu|NVIDIA/cutlass
+andylolu24@gmail.com|Andy Lo|NVIDIA/cutlass
+antinucleon@gmail.com|Bing Xu|NVIDIA/cutlass
+ao_jia@outlook.com|ao jia|NVIDIA/cutlass
+apivovarov@gmail.com|Alexander Pivovarov|NVIDIA/cutlass
+aportnoy@fastmail.com|Andrey Portnoy|NVIDIA/cutlass
+aragorng@nvidia.com|aragorn-guan|NVIDIA/cutlass
+arkerr@gmail.com|Andrew Kerr|NVIDIA/cutlass
+b8zhong@uwaterloo.ca|Brayden Zhong|NVIDIA/cutlass
+balcihkutsi@gmail.com|Hüseyin Kutsi Balcı|NVIDIA/cutlass
+barclay.harrisonr@gmail.com|Harrison Barclay|NVIDIA/cutlass
+belevichp@gmail.com|Pavel Belevich|NVIDIA/cutlass
+benjamin.w.leff@gmail.com|Benjamin Leff|NVIDIA/cutlass
+bernardo.covas@outlook.com|Bernardo Covas|NVIDIA/cutlass
+brandons@nvidia.com|brandonsun|NVIDIA/cutlass
+bryu@nvidia.com|Brian K. Ryu|NVIDIA/cutlass
+changhohwang@microsoft.com|Changho Hwang|NVIDIA/cutlass
+chenyang@cs.utah.edu|Yang Chen|NVIDIA/cutlass
+cherichy@outlook.com|Yuxi Chi|NVIDIA/cutlass
+cheshire@google.com|George Karpenkov|NVIDIA/cutlass
+chsigg@users.noreply.github.com|Christian Sigg|NVIDIA/cutlass
+co63oc@users.noreply.github.com|co63oc|NVIDIA/cutlass
+codechaser@163.com|bobliao|NVIDIA/cutlass
+colinpeppler@gmail.com|Colin Peppler|NVIDIA/cutlass
+colinpeppler@meta.com|Colin Peppler|NVIDIA/cutlass
+coordinate_1995@163.com|LiYu Lu|NVIDIA/cutlass
+cyyever@outlook.com|cyyever|NVIDIA/cutlass
+d-k-b@users.noreply.github.com|Dustyn Blasig|NVIDIA/cutlass
+depaulmillz@users.noreply.github.com|dePaul Miller|NVIDIA/cutlass
+dianzhangc@nvidia.com|zhang|NVIDIA/cutlass
+dongxiao92@qq.com|dongxiao|NVIDIA/cutlass
+duane.merrill@gmail.com|Duane Merrill|NVIDIA/cutlass
+dukeleimao@gmail.com|Lei Mao|NVIDIA/cutlass
+dumerrill@moochbot|dumerrill|NVIDIA/cutlass
+dumerrill@nvidia.com|Duane Merrill|NVIDIA/cutlass
+dumerrill@nvidia.com|dumerrill|NVIDIA/cutlass
+dwhs@hyperblazer.net|David W.H. Swenson|NVIDIA/cutlass
+edad811@gmail.com|Sin|NVIDIA/cutlass
+eddiey@nvidia.com|eqy|NVIDIA/cutlass
+ekaterinas@nvidia.com|Katja Sirazitdinova|NVIDIA/cutlass
+eqy@cs.washington.edu|eqy|NVIDIA/cutlass
+ezhulenev@google.com|Eugene Zhulenev|NVIDIA/cutlass
+fabian.schutze@eui.eu|Fabian Schuetze|NVIDIA/cutlass
+felker@anl.gov|Kyle Gerard Felker|NVIDIA/cutlass
+fengxie83@gmail.com|drazi|NVIDIA/cutlass
+foolusion@gmail.com|Andrew O'Neill|NVIDIA/cutlass
+ftse@nvidia.com|Fung Xie|NVIDIA/cutlass
+ftse@nvidia.com|drazi|NVIDIA/cutlass
+fujun.han@iluvatar.ai|Fujun Han|NVIDIA/cutlass
+fujun.han@iluvatar.ai|Peter Han|NVIDIA/cutlass
+geoliuwei@gmail.com|reed|NVIDIA/cutlass
+geoliuwei@gmail.com|reed-lau|NVIDIA/cutlass
+getianao@gmail.com|Tianao Ge|NVIDIA/cutlass
+github@wu-kan.cn|吴坎|NVIDIA/cutlass
+gmarkhor@gmail.com|Vadim Markovtsev|NVIDIA/cutlass
+gregjm@google.com|Gregory Meyer (gregjm)|NVIDIA/cutlass
+guillaumet@nvidia.com|gthomascollignon|NVIDIA/cutlass
+guray.ozen@gmail.com|Guray Ozen|NVIDIA/cutlass
+haichengw@nvidia.com|Haicheng Wu|NVIDIA/cutlass
+hanjz96@gmail.com|Jiazhen Han|NVIDIA/cutlass
+henrylhtsang@meta.com|Henry Tsang|NVIDIA/cutlass
+hjyahead@gmail.com|Jianyu Huang|NVIDIA/cutlass
+horacehe2007@yahoo.com|Horace He|NVIDIA/cutlass
+houqi1993@gmail.com|侯奇|NVIDIA/cutlass
+hqm03ster@gmail.com|HouQiming|NVIDIA/cutlass
+huangh1994@outlook.com|Hua Huang|NVIDIA/cutlass
+hzfan@apache.org|Haozheng Fan|NVIDIA/cutlass
+imjcqt@gmail.com|Chengquan Jiang|NVIDIA/cutlass
+ipiszy@users.noreply.github.com|Ying Zhang|NVIDIA/cutlass
+j.szuppe@gmail.com|Jakub Szuppe|NVIDIA/cutlass
+j514681085@icloud.com|Feng Shijie|NVIDIA/cutlass
+jackkosaian@gmail.com|Jack Kosaian|NVIDIA/cutlass
+jayhshah@gmail.com|jayhshah|NVIDIA/cutlass
+jbai@nvidia.com|Jiaxuan Bai|NVIDIA/cutlass
+jerome.ku@gmail.com|jeromeku|NVIDIA/cutlass
+jhemstad@nvidia.com|Jake Hemstad|NVIDIA/cutlass
+jiangchengquan@bytedance.com|Chengquan Jiang|NVIDIA/cutlass
+jief@nvidia.com|Jie Fang|NVIDIA/cutlass
+jinzexue@ufl.edu|Jinze (Richard) Xue|NVIDIA/cutlass
+jiweibo1028@outlook.com|Wilber|NVIDIA/cutlass
+jkosaian@andrew.cmu.edu|Jack Kosaian|NVIDIA/cutlass
+jkosaian@nvidia.com|Jack Kosaian|NVIDIA/cutlass
+jkosaian@nvidia.com|jkosaian|NVIDIA/cutlass
+joerowell4@gmail.com|Joe Rowell|NVIDIA/cutlass
+john.shumwayjr@gmail.com|John Shumway|NVIDIA/cutlass
+jongsoo.park@gmail.com|Jongsoo Park|NVIDIA/cutlass
+joshwfromm@gmail.com|Josh Fromm|NVIDIA/cutlass
+junkaiw@nvidia.com|Junkai-Wu|NVIDIA/cutlass
+jwfromm@meta.com|Josh Fromm|NVIDIA/cutlass
+kainingz@nvidia.com|Kaining Zhong|NVIDIA/cutlass
+kedeng@microsoft.com|KeDengMS|NVIDIA/cutlass
+kernyan@users.noreply.github.com|kernyan|NVIDIA/cutlass
+kevintong0821@gmail.com|Kevin Tong|NVIDIA/cutlass
+khj.application@aliyun.com|tpoisonooo|NVIDIA/cutlass
+klecki@nvidia.com|Krzysztof Lecki|NVIDIA/cutlass
+kroburg@users.noreply.github.com|Stepan Tezyunichev|NVIDIA/cutlass
+ktaebum@friendli.ai|Taebum Kim|NVIDIA/cutlass
+l.chelini@icloud.com|lorenzo chelini|NVIDIA/cutlass
+larwu@nvidia.com|Larry Wu|NVIDIA/cutlass
+lifu.hlf@gmail.com|Lifu Huang|NVIDIA/cutlass
+like4hub@gmail.com|liwenju0|NVIDIA/cutlass
+lilotom@gmail.com|Tom Tan|NVIDIA/cutlass
+linhaibin.eric@gmail.com|Haibin Lin|NVIDIA/cutlass
+linjinzhen@hotmail.com|Jinzhen Lin|NVIDIA/cutlass
+liujunshisysu@gmail.com|liujshi|NVIDIA/cutlass
+liuwei921014@yeah.net|LiuWei|NVIDIA/cutlass
+liuyuanqiang.yqliu@bytedance.com|Yuanqiang Liu|NVIDIA/cutlass
+lizhaofu@gmail.com|Johnson|NVIDIA/cutlass
+lizhaofu@gmail.com|Johnsonms|NVIDIA/cutlass
+longshengd@nvidia.com|Longsheng Du|NVIDIA/cutlass
+ltyxy@buaa.edu.cn|Xinyu Yang|NVIDIA/cutlass
+luca.wehrstedt@gmail.com|Luca Wehrstedt|NVIDIA/cutlass
+luliyucoordinate@outlook.com|LiYu Lu|NVIDIA/cutlass
+lwzbill@foxmail.com|Wenzhuo Liu|NVIDIA/cutlass
+lygztq@gmail.com|Tianqi Zhang (张天启)|NVIDIA/cutlass
+lyricz@yeah.net|Chenggang Zhao|NVIDIA/cutlass
+magicwyzh@users.noreply.github.com|Yizhi Wang|NVIDIA/cutlass
+mananth@nvidia.com|Manikandan Ananth|NVIDIA/cutlass
+manigupta@google.com|Manish Gupta|NVIDIA/cutlass
+manigupta@nvidia.com|Manish Gupta|NVIDIA/cutlass
+markus.hoehnerbach@gmail.com|Markus Hoehnerbach|NVIDIA/cutlass
+masahi129@gmail.com|Masahiro Masuda|NVIDIA/cutlass
+masahi129@gmail.com|masahi|NVIDIA/cutlass
+me@antoniofrighetto.com|Antonio Frighetto|NVIDIA/cutlass
+me@gregjm.dev|Gregory Meyer (gregjm)|NVIDIA/cutlass
+mengchi.hmc@alibaba-inc.com|mengchi.hmc|NVIDIA/cutlass
+mengyug@nvidia.com|myu-guo|NVIDIA/cutlass
+mgt@oi-wiki.org|Wenzhuo Liu|NVIDIA/cutlass
+mgupta.iitr@gmail.com|Manish Gupta|NVIDIA/cutlass
+mhoemmen@users.noreply.github.com|Mark Hoemmen|NVIDIA/cutlass
+mike.iovine7@gmail.com|Mike Iovine|NVIDIA/cutlass
+mikeiovine@fb.com|Mike Iovine|NVIDIA/cutlass
+minas@nvidia.com|minas-nv|NVIDIA/cutlass
+minmin.smm@alibaba-inc.com|Minmin Sun (孙敏敏)|NVIDIA/cutlass
+mlazos922@gmail.com|Michael Lazos|NVIDIA/cutlass
+n@ndor.email|Nandor Licker|NVIDIA/cutlass
+nathan.r.wang@gmail.com|Nathan Wang|NVIDIA/cutlass
+nickjeliopoulosdev@gmail.com|Nick John Eliopoulos|NVIDIA/cutlass
+nikita.shulga@gmail.com|Nikita Shulga|NVIDIA/cutlass
+osama94@gmail.com|Muhammad Osama|NVIDIA/cutlass
+pandaleefree@163.com|Jee Li|NVIDIA/cutlass
+peis@waymo.com|Pei Sun|NVIDIA/cutlass
+pivovaa@amazon.com|Alexander Pivovarov|NVIDIA/cutlass
+pivovar3al@gmail.com|Aleksandr Pivovar|NVIDIA/cutlass
+pommedeterresautee@users.noreply.github.com|Michaël Benesty|NVIDIA/cutlass
+ppwwyyxxc@gmail.com|Yuxin Wu|NVIDIA/cutlass
+pr.ionthruster@gmail.com|Pradeep Ramani|NVIDIA/cutlass
+pradeepramni@gmail.com|Pradeep Ramani|NVIDIA/cutlass
+pradeepramni@gmail.com|ionthruster|NVIDIA/cutlass
+ps@mu.org|psaab|NVIDIA/cutlass
+ptrblck@users.noreply.github.com|ptrblck|NVIDIA/cutlass
+qqbbnease1004@126.com|Gabriel Wu|NVIDIA/cutlass
+questaw@nvidia.com|questa-quan-wang|NVIDIA/cutlass
+raulppelaez@gmail.com|Raul|NVIDIA/cutlass
+richardmcai@gmail.com|Richard Cai|NVIDIA/cutlass
+robertjmaynard@gmail.com|Robert Maynard|NVIDIA/cutlass
+ronan@keryell.fr|Ronan Keryell|NVIDIA/cutlass
+ruyman@codeplay.com|Ruyman|NVIDIA/cutlass
+s.klevzoff@gmail.com|Sergey Klevtsov|NVIDIA/cutlass
+saagar@saagarjha.com|Saagar Jha|NVIDIA/cutlass
+sandaloff.constantin@yandex.ru|GTO|NVIDIA/cutlass
+seanxwzhang@gmail.com|Sean Xiaowen Zhang|NVIDIA/cutlass
+serifyesil@users.noreply.github.com|Serif Yesil|NVIDIA/cutlass
+shiruoxi61@gmail.com|Ruoxi|NVIDIA/cutlass
+shuaishao93@gmail.com|Shuai Shao|NVIDIA/cutlass
+sijia.lou@intel.com|sijialou|NVIDIA/cutlass
+sijiachen.sj@gmail.com|Sijia(Jackson) Chen|NVIDIA/cutlass
+siyuanf@nvidia.com|Lain|NVIDIA/cutlass
+skunk@iSKUNK.ORG|Daniel Richard G|NVIDIA/cutlass
+solrex@users.noreply.github.com|Wenbo Yang|NVIDIA/cutlass
+sophiawisdom1999@gmail.com|Sophia Wisdom|NVIDIA/cutlass
+srinathkailasa@gmail.com|Srinath Kailasa|NVIDIA/cutlass
+sshaurya914@gmail.com|Shaurya Singh|NVIDIA/cutlass
+stelz40494@gmail.com|Valeriy Fedyunin|NVIDIA/cutlass
+streetyao@live.com|q.yao|NVIDIA/cutlass
+syesil@nvidia.com|Serif Yesil|NVIDIA/cutlass
+tadej.c@gmail.com|Tadej Ciglarič|NVIDIA/cutlass
+tarun.paparaju@gmail.com|Tarun Paparaju|NVIDIA/cutlass
+tgmerritt@gmail.com|Tyler|NVIDIA/cutlass
+thakkarv@gatech.edu|Vijay Thakkar|NVIDIA/cutlass
+thakkarv@gatech.edu|thakkarv|NVIDIA/cutlass
+thegeorg@yandex-team.com|Yuriy Chernyshov|NVIDIA/cutlass
+thorneliu@gmail.com|LiuQiang|NVIDIA/cutlass
+tianjin@mit.edu|Tian Jin|NVIDIA/cutlass
+timmyliujian@gmail.com|Timmy|NVIDIA/cutlass
+tonywukun@qq.com|Kun Wu|NVIDIA/cutlass
+tqchen@users.noreply.github.com|Tianqi Chen|NVIDIA/cutlass
+tra@google.com|Artem Belevich|NVIDIA/cutlass
+tridao@users.noreply.github.com|Tri Dao|NVIDIA/cutlass
+tridpq@gmail.com|Tri Dao|NVIDIA/cutlass
+tsubin@qq.com|tsu-bin|NVIDIA/cutlass
+tysmith@redhat.com|Tyler Michael Smith|NVIDIA/cutlass
+uchihatmtkinu@gmail.com|Zeyu WANG|NVIDIA/cutlass
+vensenmu@gmail.com|Vensen|NVIDIA/cutlass
+vijaythakkar@me.com|Vijay Thakkar|NVIDIA/cutlass
+vrushteegaikwad@gmail.com|Vrushtee|NVIDIA/cutlass
+wang1570@e.ntu.edu.sg|botbw|NVIDIA/cutlass
+wangdongxuking61@gmail.com|Dongxu.Wang|NVIDIA/cutlass
+wenxuan.tan@wisc.edu|Wenxuan Tan|NVIDIA/cutlass
+wllqwzx@gmail.com|wll|NVIDIA/cutlass
+xiangg@nvidia.com|xiangg-nv|NVIDIA/cutlass
+xiaod@nvidia.com|dongxiao|NVIDIA/cutlass
+xiaos@nvidia.com|Xiao Song|NVIDIA/cutlass
+xiaweishang117@Gmail.com|xws117|NVIDIA/cutlass
+xiufanl@nvidia.com|xiufanl|NVIDIA/cutlass
+yadavinoday@gmail.com|Inoday Yadav|NVIDIA/cutlass
+yanghaojin@hotmail.com|Haojin Yang|NVIDIA/cutlass
+yinghai@meta.com|Yinghai Lu|NVIDIA/cutlass
+yingluosanqian@gmail.com|Yihan Chen|NVIDIA/cutlass
+yuanxiaolan@stepfun.com|yuanxiaolan|NVIDIA/cutlass
+yzhai015@ucr.edu|Yujia Zhai|NVIDIA/cutlass
+zekunf@nvidia.com|Zekun Fan|NVIDIA/cutlass
+zekunf@nvidia.com|zekunf-nv|NVIDIA/cutlass
+zhengsizemax@outlook.com|ZCHNO|NVIDIA/cutlass
+ziangli@umich.edu|Ziang Li|NVIDIA/cutlass
+zjjott@126.com|zhu jianjiang|NVIDIA/cutlass
+zlinfeng@nvidia.com|Linfeng Zheng|NVIDIA/cutlass
+zlinfeng@nvidia.com|Zheng Linfeng|NVIDIA/cutlass
+zz.fancyvin@foxmail.com|Zheng Zeng|NVIDIA/cutlass

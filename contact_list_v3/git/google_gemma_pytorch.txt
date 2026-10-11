@@ -1,0 +1,21 @@
+12580159+ya0guang@users.noreply.github.com|Hongbo|google/gemma_pytorch
+39922559+pengchongjin@users.noreply.github.com|Pengchong Jin|google/gemma_pytorch
+417764+Qubitium@users.noreply.github.com|Qubitium|google/gemma_pytorch
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|google/gemma_pytorch
+alex@glumol.com|k-nar|google/gemma_pytorch
+chaturvedim4@gmail.com|Mayank Chaturvedi|google/gemma_pytorch
+danielhanchen@gmail.com|Daniel Han|google/gemma_pytorch
+david@davidv.xyz|David Vaughan|google/gemma_pytorch
+eltociear@gmail.com|Ikko Eltociear Ashimine|google/gemma_pytorch
+hamddct@gmail.com|Dinghao Zhou|google/gemma_pytorch
+imayank@google.com|Mayank Chaturvedi|google/gemma_pytorch
+joselpart@users.noreply.github.com|Jose L. Part|google/gemma_pytorch
+m1105930979@gmail.com|Monius|google/gemma_pytorch
+me@erock.io|Eric Bower|google/gemma_pytorch
+michellecasbon@google.com|Michelle Casbon|google/gemma_pytorch
+mmoynihan@google.com|Michael Moynihan|google/gemma_pytorch
+mmoynihan@google.com|michaelmoynihan|google/gemma_pytorch
+mmoynihan@google.com|mmoynihan|google/gemma_pytorch
+osanseviero@gmail.com|Omar Sanseviero|google/gemma_pytorch
+pengchong@google.com|Pengchong Jin|google/gemma_pytorch
+robertogheda.rg@gmail.com|rgheda|google/gemma_pytorch

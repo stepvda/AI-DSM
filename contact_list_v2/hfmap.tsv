@@ -1,0 +1,175 @@
+meta-llama	Meta AI	United States	Llama 3/4	open
+facebook	Meta AI	United States	Llama, NLLB, SeamlessM4T	open
+mistralai	Mistral AI	France	Mistral, Magistral, Devstral	open
+google	Google DeepMind	United States	Gemma, Gemini	both
+microsoft	Microsoft AI	United States	Phi, MAI	both
+nvidia	NVIDIA	United States	Nemotron, NeMo	open
+nvidia-nemotron	NVIDIA	United States	Nemotron	open
+ibm-granite	IBM	United States	Granite	open
+allenai	Allen Institute for AI (AI2)	United States	OLMo, Molmo, Tulu	open
+Qwen	Alibaba Cloud / Qwen	China	Qwen3	open
+deepseek-ai	DeepSeek	China	DeepSeek-V3, R1	open
+zai-org	Zhipu AI / Z.ai	China	GLM-4.6	open
+THUDM	Zhipu AI / Z.ai	China	ChatGLM, GLM	open
+moonshotai	Moonshot AI	China	Kimi K2	open
+MiniMaxAI	MiniMax	China	MiniMax-M2	open
+stepfun-ai	StepFun	China	Step-3	open
+internlm	Shanghai AI Laboratory	China	InternLM, Intern-S1	open
+OpenGVLab	Shanghai AI Laboratory	China	InternVL	open
+Shanghai-AI-Laboratory	Shanghai AI Laboratory	China	InternLM	open
+BAAI	BAAI (Beijing Academy of AI)	China	BGE, Emu, Aquila	open
+IDEA-CCNL	IDEA Research	China	Fengshenbang, Ziya	open
+Skywork	Kunlun Tech / Skywork	China	Skywork	open
+TencentARC	Tencent	China	Hunyuan, PhotoMaker	open
+tencent	Tencent	China	Hunyuan	open
+baichuan-inc	Baichuan AI	China	Baichuan	open
+01-ai	01.AI	China	Yi	open
+iflytek	iFlytek	China	Spark	both
+Salesforce	Salesforce	United States	xLAM, CodeT5, BLIP	open
+databricks	Databricks	United States	DBRX, Dolly	open
+Snowflake	Snowflake	United States	Arctic	open
+apple	Apple	United States	OpenELM, DCLM, FastVLM	open
+amazon	Amazon (AGI Lab and AWS)	United States	Nova, Chronos	both
+AmazonScience	Amazon (AGI Lab and AWS)	United States	Amazon research models	open
+CohereForAI	Cohere	Canada	Aya, Command	open
+CohereLabs	Cohere	Canada	Aya, North	open
+upstage	Upstage	South Korea	Solar Pro	open
+LGAI-EXAONE	LG AI Research	South Korea	EXAONE	open
+naver-hyperclovax	Naver	South Korea	HyperCLOVA X SEED	open
+kakaocorp	Kakao	South Korea	Kanana	open
+NCSOFT	NCSOFT	South Korea	VARCO	open
+K-intelligence	KT Corporation	South Korea	Mi:dm 2.0	open
+skt	SK Telecom	South Korea	A.X 4.0	open
+trillionlabs	Trillion Labs	South Korea	Tri-7B, Tri-21B	open
+HuggingFaceTB	Hugging Face	France	SmolLM	open
+HuggingFaceM4	Hugging Face	France	Idefics, SmolVLM	open
+bigcode	Hugging Face	France	StarCoder	open
+bigscience	Hugging Face	France	BLOOM	open
+jinaai	Jina AI	Germany	jina-embeddings	open
+EleutherAI	EleutherAI	United States	Pythia, GPT-NeoX	open
+stabilityai	Stability AI	United Kingdom	Stable Diffusion, StableLM	open
+nomic-ai	Nomic AI	United States	nomic-embed, GPT4All	open
+NousResearch	Nous Research	United States	Hermes	open
+togethercomputer	Together AI	United States	RedPajama, Evo	open
+teknium	Nous Research	United States	Hermes	open
+lightonai	LightOn	France	Alfred, ModernBERT	open
+OpenAssistant	LAION	Germany	OpenAssistant	open
+Nexusflow	Nexusflow	United States	NexusRaven, Athene	open
+openbmb	OpenBMB / ModelBest	China	MiniCPM	open
+sail	Sea AI Lab	Singapore	Sailor, SEA models	open
+SeaLLMs	Alibaba Cloud / Qwen	Singapore	SeaLLM	open
+VietAI	VietAI	Vietnam	ViT5, Vietnamese LLMs	open
+5CD-AI	5CD AI	Vietnam	Vintern, Vietnamese VLMs	open
+Viet-Mistral	Viet-Mistral	Vietnam	Vistral	open
+ura-hcmut	HCMUT URA	Vietnam	GemSUra, Vietnamese LLMs	open
+tokyotech-llm	Institute of Science Tokyo	Japan	Swallow, Llama-Swallow	open
+weblab-GENIAC	Matsuo Lab (University of Tokyo)	Japan	Tanuki	open
+SakanaAI	Sakana AI	Japan	EvoLLM, TinySwallow	open
+cyberagent	CyberAgent	Japan	CyberAgentLM	open
+line-corporation	LY Corporation	Japan	japanese-large-lm	open
+nttdata	NTT	Japan	tsuzumi	closed
+fujitsu	Fujitsu	Japan	Takane	closed
+sonyresearch	Sony AI	Japan	Sony research models	open
+ai4bharat	AI4Bharat	India	IndicTrans2, Airavata	open
+sarvamai	Sarvam AI	India	Sarvam-M	open
+krutrim-ai-labs	Krutrim (Ola)	India	Krutrim-2	open
+BharatGenAI	BharatGen	India	Param-1, Patram	open
+Almawave	Almawave	Italy	Velvet	open
+iGeniusAI	iGenius	Italy	Modello Italia	open
+mii-llm	mii-LLM	Italy	Maestrale, Italian LLMs	open
+RiTA-nlp	RiTA (Italian NLP)	Italy	Italian LLM evaluations	open
+FreedomIntelligence	FreedomIntelligence (CUHK-SZ)	China	AceGPT, HuatuoGPT	open
+MBZUAI	MBZUAI	United Arab Emirates	Jais, LaMini, K2	open
+tiiuae	TII (Technology Innovation Institute)	United Arab Emirates	Falcon	open
+silma-ai	SILMA AI	Saudi Arabia	SILMA Arabic LLMs	open
+ALLaM-AI	SDAIA	Saudi Arabia	ALLaM	open
+Navid-AI	Navid AI	Saudi Arabia	Arabic reasoning models	open
+Omartificial-Intelligence-Space	Omartificial Intelligence Space	Saudi Arabia	Arabic embeddings	open
+BSC-LT	Barcelona Supercomputing Center	Spain	Salamandra, ALIA	open
+projecte-aina	Barcelona Supercomputing Center	Spain	Projecte AINA (Catalan)	open
+swiss-ai	Swiss AI Initiative	Switzerland	Apertus	open
+CYFRAGOVPL	NASK	Poland	PLLuM	open
+speakleash	SpeakLeash	Poland	Bielik	open
+aisingapore	AI Singapore	Singapore	SEA-LION	open
+MediaTek-Research	MediaTek	Taiwan	Breeze	open
+taide	TAIDE	Taiwan	TAIDE LX	open
+maritaca-ai	Maritaca AI	Brazil	Sabia	open
+lelapa	Lelapa AI	South Africa	InkubaLM	open
+masakhane	Masakhane	Africa	African NLP models	open
+InstaDeepAI	InstaDeep	Tunisia	Nucleotide Transformer	open
+t-tech	T-Bank AI Research	Russia	T-lite, T-pro	open
+MTSAIR	MTS AI	Russia	Cotype	open
+deepvk	VK	Russia	deepvk embeddings	open
+vinai	VinAI	Vietnam	PhoGPT	open
+scb10x	SCB 10X	Thailand	Typhoon	open
+GoToCompany	GoTo Group	Indonesia	Sahabat-AI	open
+XVERSE	XVERSE	China	XVERSE-65B	open
+360Zhinao	360 AI	China	360Zhinao	open
+Infinigence-AI	Infinigence AI	China	Megrez	open
+neuralmagic	Neural Magic	United States	Sparse Llama	open
+RedHatAI	Red Hat	United States	quantized OSS models	open
+unsloth	Unsloth AI	United States	Unsloth quantized models	open
+Writer	Writer	United States	Palmyra	open
+ServiceNow-AI	ServiceNow	United States	Apriel	open
+XiaomiMiMo	Xiaomi	China	MiMo	open
+inceptionai	Inception (G42)	United Arab Emirates	Jais	open
+core42	Core42	United Arab Emirates	Jais	open
+tilde-nlp	Tilde	Latvia	TildeLM	open
+arcee-ai	Arcee AI	United States	Arcee models	open
+Zyphra	Zyphra	United States	Zamba	open
+PrimeIntellect	Prime Intellect	United States	INTELLECT	open
+cartesia-ai	Cartesia	United States	Sonic, Rene	open
+deepcogito	Deep Cogito	United States	Cogito	open
+PleIAs	Pleias	France	Pleias 1.0	open
+black-forest-labs	Black Forest Labs	Germany	FLUX	open
+genmo	Genmo	United States	Mochi 1	open
+LumiOpen	TurkuNLP	Finland	Poro, Viking	open
+TurkuNLP	TurkuNLP	Finland	FinGPT, Poro	open
+AI-Sweden-Models	AI Sweden	Sweden	GPT-SW3	open
+NbAiLab	National Library of Norway	Norway	NB-Llama, NB-Whisper	open
+KBLab	National Library of Sweden (KBLab)	Sweden	KB-Whisper	open
+ltg	University of Oslo LTG	Norway	NorMistral, NorBERT	open
+sapienzanlp	Babelscape	Italy	Minerva	open
+occiglot	Hessian.AI	Germany	Occiglot	open
+DiscoResearch	DiscoResearch	Germany	DiscoLM	open
+VAGOsolutions	VAGO Solutions	Germany	SauerkrautLM	open
+utter-project	Unbabel	Portugal	EuroLLM	open
+karakuri-ai	KARAKURI	Japan	KARAKURI LM	open
+turing-motors	Turing Inc	Japan	Heron	open
+abeja	ABEJA	Japan	ABEJA models	open
+elyza	ELYZA	Japan	Llama-3-ELYZA-JP	open
+rinna	rinna	Japan	Japanese GPT	open
+sbintuitions	SB Intuitions	Japan	Sarashina	open
+pfnet	Preferred Networks	Japan	PLaMo	open
+stockmark	Stockmark	Japan	Stockmark-LLM	open
+llm-jp	LLM-jp	Japan	LLM-jp-3	open
+prometheus-eval	KAIST	South Korea	Prometheus eval models	open
+Gensyn	Gensyn	United Kingdom	decentralized training models	open
+2Noise	2noise (ChatTTS)	China	ChatTTS	open
+Alibaba-NLP	Alibaba Cloud / Qwen	China	GTE embeddings, Tongyi DeepResearch	open
+Alpha-VLLM	Shanghai AI Laboratory	China	Lumina, LLaMA2-Accessory	open
+BUT-FIT	Brno University of Technology	Czechia	CSMPT, Czech LLMs	open
+ByteDance	ByteDance (Seed)	China	Seed, Doubao, UI-TARS	open
+ByteDance-Seed	ByteDance (Seed)	China	Seed-OSS, Seedream	open
+bytedance-research	ByteDance (Seed)	China	ByteDance research models	open
+DeepMount00	DeepMount00 (Italian LLMs)	Italy	Italian fine-tuned LLMs	open
+Efficient-Large-Model	NVIDIA	United States	VILA, LongVILA	open
+FunAudioLLM	Alibaba Cloud / Qwen	China	CosyVoice, SenseVoice	open
+HIT-TMG	Harbin Institute of Technology	China	Chinese LLM research	open
+IDEA-Research	IDEA Research	China	Grounding DINO, DWPose	open
+IEITYuan	IEIT Systems (Inspur)	China	Yuan 2.0	open
+JetBrains	JetBrains	Czechia	Mellum code models	open
+LazarusNLP	LazarusNLP	Indonesia	Indonesian LLMs	open
+LeoLM	LeoLM (Hessian.AI)	Germany	LeoLM German models	open
+Nanbeige	Nanbeige LLM Lab	China	Nanbeige	open
+Tele-AI	TeleAI (China Telecom)	China	TeleChat	open
+Tencent-Hunyuan	Tencent	China	Hunyuan	open
+ai-forever	Sber / GigaChat	Russia	ruGPT, ruBERT, Kandinsky	open
+deepset	deepset	Germany	German BERT, Haystack	open
+meituan-longcat	Meituan	China	LongCat-Flash	open
+netease-youdao	NetEase	China	BCEmbedding, Youdao models	open
+proxectonos	Proxecto Nos	Spain	Galician LLMs	open
+riotu-lab	Prince Sultan University RIOTU Lab	Saudi Arabia	ArabianGPT	open
+sensenova	SenseTime	China	SenseNova, SenseChat	open
+somosnlp	SomosNLP	Spain	Spanish-language LLMs	open
+ufal	Charles University UFAL	Czechia	Czech LLMs, UDPipe	open

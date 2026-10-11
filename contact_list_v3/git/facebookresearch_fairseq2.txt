@@ -1,0 +1,111 @@
+1254753+antoine-tran@users.noreply.github.com|Tuan Tran|facebookresearch/fairseq2
+13106449+annasun28@users.noreply.github.com|Anna Sun|facebookresearch/fairseq2
+1321193+shagunsodhani@users.noreply.github.com|Shagun Sodhani|facebookresearch/fairseq2
+135393975+lydiadli@users.noreply.github.com|Danwei Lydia Li|facebookresearch/fairseq2
+144485669+nirsometa@users.noreply.github.com|nirsometa|facebookresearch/fairseq2
+32229669+luccabb@users.noreply.github.com|Lucca Bertoncini|facebookresearch/fairseq2
+33839160+light1726@users.noreply.github.com|light1726|facebookresearch/fairseq2
+37080003+Ahmedsaed@users.noreply.github.com|Ahmed Saed|facebookresearch/fairseq2
+44269389+rsyue@users.noreply.github.com|Richard Yue|facebookresearch/fairseq2
+59581465+am831@users.noreply.github.com|Alisha Maddy|facebookresearch/fairseq2
+61328285+mikekgfb@users.noreply.github.com|Michael Gschwind|facebookresearch/fairseq2
+628467+Mortimerp9@users.noreply.github.com|Pierre Andrews|facebookresearch/fairseq2
+66128494+jc-audet@users.noreply.github.com|Jean-Christophe Gagnon-Audet|facebookresearch/fairseq2
+66643403+enochcluk@users.noreply.github.com|Enoch Luk|facebookresearch/fairseq2
+69287011+gziz@users.noreply.github.com|Gerardo Moreno|facebookresearch/fairseq2
+69287011+gziz@users.noreply.github.com|Gerardo Moreno Z|facebookresearch/fairseq2
+73017975+heffernankevin@users.noreply.github.com|Kevin Heffernan|facebookresearch/fairseq2
+81714784+PeanutButterRat@users.noreply.github.com|Eric Brown|facebookresearch/fairseq2
+aerben@aerben-login-0.aerben-login.tenant-slurm.svc.cluster.local|aerben user|facebookresearch/fairseq2
+aerben@fb.com|Alexander Erben|facebookresearch/fairseq2
+aerben@meta.com|Alexander Erben|facebookresearch/fairseq2
+aerben@meta.com|cirquit|facebookresearch/fairseq2
+andrea.caciolai@gmail.com|Andrea Caciolai|facebookresearch/fairseq2
+artyomko@fb.com|Artyom Kozhevnikov|facebookresearch/fairseq2
+artyomko@meta.com|Artyom Kozhevnikov|facebookresearch/fairseq2
+balioglu@h100-199-146.fair-sc-3-compute-compute.tenant-slurm.svc.cluster.local|balioglu user|facebookresearch/fairseq2
+caciolai@meta.com|Andrea Caciolai|facebookresearch/fairseq2
+cbalioglu@users.noreply.github.com|Can Balioglu|facebookresearch/fairseq2
+chenxwh@submit-1.fair-aws-h100-1.hpcaas|chenxwh user|facebookresearch/fairseq2
+crutcher@gmail.com|Crutcher Dunnavant|facebookresearch/fairseq2
+dale.david@mail.ru|David Dale|facebookresearch/fairseq2
+danjsaund@gmail.com|Dan Saunders|facebookresearch/fairseq2
+daviddale@meta.com|David Dale|facebookresearch/fairseq2
+dnn@fb.com|Ning|facebookresearch/fairseq2
+dongwang@meta.com|Dong Wang|facebookresearch/fairseq2
+duquenne.pa@gmail.com|Paul-Ambroise Duquenne|facebookresearch/fairseq2
+eduardosanchezg37@gmail.com|Eduardo Sánchez|facebookresearch/fairseq2
+edunov@apache.org|Sergey Edunov|facebookresearch/fairseq2
+elbayadm@users.noreply.github.com|Maha|facebookresearch/fairseq2
+ellenxtan@gmail.com|ellenxtan|facebookresearch/fairseq2
+f07922069@csie.ntu.edu.tw|Chao-Wei Huang|facebookresearch/fairseq2
+gilkeren@meta.com|Gil Keren|facebookresearch/fairseq2
+gilkeren@meta.com|gilkeren|facebookresearch/fairseq2
+gilkeren@meta.com|gilkeren1|facebookresearch/fairseq2
+github-actions@github.com|github-actions|facebookresearch/fairseq2
+guitared@users.noreply.github.com|Guitared|facebookresearch/fairseq2
+gwenzek@users.noreply.github.com|Guillaume Wenzek|facebookresearch/fairseq2
+hamddct@gmail.com|Dinghao Zhou|facebookresearch/fairseq2
+huilu0127@meta.com|Hui Lu|facebookresearch/fairseq2
+iamyuanchung@gmail.com|iamyuanchung|facebookresearch/fairseq2
+iamyuanchung@users.noreply.github.com|iamyuanchung|facebookresearch/fairseq2
+jacklanchantin@gmail.com|Jack Lanchantin|facebookresearch/fairseq2
+jacklanchantin@gmail.com|jacklanchantin|facebookresearch/fairseq2
+jacklanchantin@meta.com|Jack Lanchantin|facebookresearch/fairseq2
+jacklanchantin@submit-2.fair-aws-h100-1.hpcaas|jacklanchantin user|facebookresearch/fairseq2
+kaushikram2811@gmail.com|Kaushik Ram Sadagopan|facebookresearch/fairseq2
+ke24box@gmail.com|Becky|facebookresearch/fairseq2
+kit1980@gmail.com|Sergii Dymchenko|facebookresearch/fairseq2
+kozhevnikov.artem@gmail.com|Artem Kozhevnikov|facebookresearch/fairseq2
+krs@fb.com|Kaushik Ram Sadagopan|facebookresearch/fairseq2
+kulikov@cs.nyu.edu|Ilia Kulikov|facebookresearch/fairseq2
+kulikov@cs.nyu.edu|uralik|facebookresearch/fairseq2
+kulikov@fb.com|Ilya Kulikov|facebookresearch/fairseq2
+kulikov@meta.com|Ilia Kulikov|facebookresearch/fairseq2
+lidli@meta.com|Danwei|facebookresearch/fairseq2
+lidli@meta.com|Danwei Li|facebookresearch/fairseq2
+lidli@meta.com|lidli|facebookresearch/fairseq2
+lifeiteng0422@gmail.com|Feiteng|facebookresearch/fairseq2
+mattsetz@gmail.com|Matt Setzler|facebookresearch/fairseq2
+mattsetzler@devvm29123.atn0.facebook.com|mattsetzler|facebookresearch/fairseq2
+mattsetzler@devvm3964.rva0.facebook.com|mattsetzler|facebookresearch/fairseq2
+mattsetzler@devvm6557.ash0.facebook.com|mattsetzler|facebookresearch/fairseq2
+mattsetzler@fb.com|mattsetzler|facebookresearch/fairseq2
+mattsetzler@submit-3.fair-aws-h100-2.hpcaas|mattsetzler user|facebookresearch/fairseq2
+mgleize@meta.com|Martin Gleize|facebookresearch/fairseq2
+mshvartsman@users.noreply.github.com|Michael Shvartsman|facebookresearch/fairseq2
+nagielhachem@gmail.com|Naji El Hachem|facebookresearch/fairseq2
+najielhachem@meta.com|Naji El Hachem|facebookresearch/fairseq2
+nakamoto@meta.com|Andrew Nakamoto|facebookresearch/fairseq2
+nguyentuanh208@gmail.com|Nguyen Tu Anh|facebookresearch/fairseq2
+niansong1996@users.noreply.github.com|Ansong Ni|facebookresearch/fairseq2
+oren.a4@gmail.com|Oren Amsalem|facebookresearch/fairseq2
+oren.amsalem1@mail.huji.ac.il|Oren Amsalem|facebookresearch/fairseq2
+perelluis1993@gmail.com|Pere Lluis|facebookresearch/fairseq2
+profai@local|ProfAI|facebookresearch/fairseq2
+richardyue@meta.com|Richard Yue|facebookresearch/fairseq2
+sainbar@meta.com|Sainbayar Sukhbaatar|facebookresearch/fairseq2
+steventan0110@meta.com|steventan0110|facebookresearch/fairseq2
+swarnadeep@fb.com|Swarnadeep Saha|facebookresearch/fairseq2
+swarnadeep@meta.com|swarna|facebookresearch/fairseq2
+swarnadeep@submit-2.fair-aws-h200-1.hpcaas|swarnadeep user|facebookresearch/fairseq2
+swarnadeep@swarnadeep-login-0.swarnadeep-login.tenant-slurm.svc.cluster.local|swarnadeep user|facebookresearch/fairseq2
+sylesh@meta.com|syleshfb|facebookresearch/fairseq2
+syleshkyle@yahoo.com|sysuresh|facebookresearch/fairseq2
+tesatory@gmail.com|Sainaa|facebookresearch/fairseq2
+tuantran@devfair0436.h2.fair|Tuan Tran|facebookresearch/fairseq2
+tuantran@submit-0.fair-aws-h100-2.hpcaas|tuantran user|facebookresearch/fairseq2
+ulysses.yao@gmail.com|Julien Yao|facebookresearch/fairseq2
+ulysses.yao@gmail.com|zyaoj|facebookresearch/fairseq2
+vanc.levstik@gmail.com|Vanč Levstik|facebookresearch/fairseq2
+y.benchekroun@gmail.com|Youssef|facebookresearch/fairseq2
+y.benchekroun@gmail.com|youssefbench|facebookresearch/fairseq2
+yejinlee@meta.com|YJYJLee|facebookresearch/fairseq2
+yenmeng@meta.com|yenmeng|facebookresearch/fairseq2
+yunch.young@gmail.com|Yunchao Yang|facebookresearch/fairseq2
+yunchaoyang1@meta.com|Yunchao Yang|facebookresearch/fairseq2
+yunchaoyang1@meta.com|yunchaoyang1|facebookresearch/fairseq2
+yunchaoyang1@yunchaoyang1-gpu-login-0.yunchaoyang1-gpu-login.tenant-slurm.svc.cluster.local|yunchaoyang1 user|facebookresearch/fairseq2
+yunchaoyang1@yunchaoyang1-login-0.yunchaoyang1-login.tenant-slurm.svc.cluster.local|yunchaoyang1 user|facebookresearch/fairseq2
+yunchaoyang@meta.com|Yunchao Yang|facebookresearch/fairseq2
+{ID}+{username}@users.noreply.github.com|Tuan Tran|facebookresearch/fairseq2

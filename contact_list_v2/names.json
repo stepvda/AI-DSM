@@ -1,0 +1,371 @@
+{
+ "agneta.jacobson@ai.se": {
+  "name": "Agneta Jacobson",
+  "title": "Director of Strategic Partnerships",
+  "page": "ai.se__contact_us.html"
+ },
+ "anders.hagstrom@ai.se": {
+  "name": "Anders Hagström",
+  "title": "Head of AI Adoption - Private Sector",
+  "page": "ai.se__contact_us.html"
+ },
+ "angelica.vang@ai.se": {
+  "name": "Angelica Vang Ecosystem and",
+  "title": "Partner Manager",
+  "page": "ai.se__contact_us.html"
+ },
+ "ann.charlotte.arrhenius@ai.se": {
+  "name": "Ann-Charlotte Arrhenius",
+  "title": "Head of Ecosystem - Public Sector",
+  "page": "ai.se__contact_us.html"
+ },
+ "anna.petersson@ai.se": {
+  "name": "Anna Petersson",
+  "title": "Partner Manager - Halland",
+  "page": "ai.se__contact_us.html"
+ },
+ "annika.elfstrom@ai.se": {
+  "name": "Annika Elfström",
+  "title": "Acting Managing Director",
+  "page": "ai.se__contact_us.html"
+ },
+ "beatrice.comoli@ai.se": {
+  "name": "Beatrice Comoli Admin",
+  "title": "lead",
+  "page": "ai.se__contact_us.html"
+ },
+ "conny.svensson@ai.se": {
+  "name": "Conny Svensson",
+  "title": "Director",
+  "page": "ai.se__contact_us.html"
+ },
+ "daniel.wahlstrom@ai.se": {
+  "name": "Daniel Wahlström",
+  "title": "PR Manager",
+  "page": "ai.se__contact_us.html"
+ },
+ "filip.kjellgren@ai.se": {
+  "name": "Filip Kjellgren",
+  "title": "Head of Adoption - Emerging Sectors",
+  "page": "ai.se__contact_us.html"
+ },
+ "helena.theander@ai.se": {
+  "name": "Helena Theander",
+  "title": "Head of Operations Research & Innovation",
+  "page": "ai.se__contact_us.html"
+ },
+ "karin.vajta@ai.se": {
+  "name": "Karin Vajta Engström",
+  "title": "Director of Communications",
+  "page": "ai.se__contact_us.html"
+ },
+ "mats.nordlund@ai.se": {
+  "name": "Mats Nordlund",
+  "title": "Director of Research & Innovation",
+  "page": "ai.se__contact_us.html"
+ },
+ "mikael.ljungblom@ai.se": {
+  "name": "Mikael Ljungblom",
+  "title": "Director of Public Policy & International Relations",
+  "page": "ai.se__contact_us.html"
+ },
+ "moa.tivell@ai.se": {
+  "name": "Moa Tivell",
+  "title": "Senior Public Policy Manager",
+  "page": "ai.se__contact_us.html"
+ },
+ "niclas.fock@ai.se": {
+  "name": "Niclas Fock",
+  "title": "Senior Advisor",
+  "page": "ai.se__contact_us.html"
+ },
+ "nina.okvist@ai.se": {
+  "name": "Nina Ökvist",
+  "title": "Head",
+  "page": "ai.se__contact_us.html"
+ },
+ "rebecka.lonnroth@ai.se": {
+  "name": "Rebecka Lönnroth",
+  "title": "Head of AI Adoption - Public Sector",
+  "page": "ai.se__contact_us.html"
+ },
+ "sofia.widegren@ai.se": {
+  "name": "Sofia Widegren EU",
+  "title": "Policy Manager",
+  "page": "ai.se__contact_us.html"
+ },
+ "sofie.koark@ai.se": {
+  "name": "Sofie Koark",
+  "title": "Executive Assistant",
+  "page": "ai.se__contact_us.html"
+ },
+ "susanne.fuglsang@ai.se": {
+  "name": "Susanne Fuglsang",
+  "title": "Head of Ecosystem - Private Sector",
+  "page": "ai.se__contact_us.html"
+ },
+ "tommy.schonberg@ai.se": {
+  "name": "Tommy Schönberg",
+  "title": "Head",
+  "page": "ai.se__contact_us.html"
+ },
+ "ran.xin@bytedance.com": {
+  "name": "Ran Xin",
+  "title": "",
+  "page": "ByteDance-Seed_BFS-Prover-V1-7B.md"
+ },
+ "shen.kai@bytedance.com": {
+  "name": "Shen",
+  "title": "",
+  "page": "ByteDance-Seed_BFS-Prover-V1-7B.md"
+ },
+ "weihao.yu@bytedance.com": {
+  "name": "Weihao Yu",
+  "title": "",
+  "page": "ByteDance-Seed_AHN-DN-for-Qwen-2.5-Instruct-14B.md"
+ },
+ "xiaochen.qiu@bytedance.com": {
+  "name": "Xiaochen Qiu",
+  "title": "",
+  "page": "bytedance-research_Valley-Eagle-7B.md"
+ },
+ "yunhao.fang@bytedance.com": {
+  "name": "Yunhao Fang",
+  "title": "",
+  "page": "ByteDance-Seed_AHN-DN-for-Qwen-2.5-Instruct-14B.md"
+ },
+ "sebastian.martinez@cenia.cl": {
+  "name": "Sebastián Martínez",
+  "title": "",
+  "page": "cenia.cl__contact.html"
+ },
+ "branden.chan@deepset.ai": {
+  "name": "Branden Chan",
+  "title": "",
+  "page": "deepset_gbert-large.md"
+ },
+ "bogdan.kostic@deepset.ai": {
+  "name": "Bogdan Kostić",
+  "title": "",
+  "page": "deepset_roberta-base-squad2-covid.md"
+ },
+ "julian.risch@deepset.ai": {
+  "name": "Julian Risch",
+  "title": "",
+  "page": "deepset_gelectra-base-germanquad.md"
+ },
+ "malte.pietsch@deepset.ai": {
+  "name": "Malte Pietsch",
+  "title": "",
+  "page": "deepset_gelectra-base-germanquad.md"
+ },
+ "michel.bartels@deepset.ai": {
+  "name": "Michel Bartels",
+  "title": "",
+  "page": "deepset_roberta-base-squad2-distilled.md"
+ },
+ "tanay.soni@deepset.ai": {
+  "name": "Tanay Soni",
+  "title": "",
+  "page": "deepset_minilm-uncased-squad2.md"
+ },
+ "vaishali.pal@deepset.ai": {
+  "name": "Vaishali Pal",
+  "title": "",
+  "page": "deepset_minilm-uncased-squad2.md"
+ },
+ "abhishek.srivastava@iiit.ac.in": {
+  "name": "Abhishek Srivastava",
+  "title": "",
+  "page": "iiit.ac.in__careers.html"
+ },
+ "kanana-llm@kakaocorp.com": {
+  "name": "Kanana LLM",
+  "title": "Team Technical",
+  "page": "kakaocorp_kanana-1.5-15.7b-a3b-base.md"
+ },
+ "kanana-mllm@kakaocorp.com": {
+  "name": "Kanana MLLM Core",
+  "title": "Team",
+  "page": "kakaocorp_kanana-1.5-v-3b-instruct.md"
+ },
+ "kartik.kuckreja@mbzuai.ac.ae": {
+  "name": "Kartik Kuckreja",
+  "title": "",
+  "page": "MBZUAI_geochat-7B.md"
+ },
+ "bente.granrud@nb.no": {
+  "name": "Bente Granrud",
+  "title": "",
+  "page": "nb.no__en_contact.html"
+ },
+ "peter.lo@partnershiponai.org": {
+  "name": "Peter Lo",
+  "title": "Senior Communications Manager",
+  "page": "partnershiponai.org__leadership.html"
+ },
+ "opt-out@sambanova.ai": {
+  "name": "Opt Out",
+  "title": "",
+  "page": "sambanova.ai__privacy_policy.html"
+ },
+ "tara.shapowal@snorkel.ai": {
+  "name": "Tara Shapowal Address",
+  "title": "",
+  "page": "snorkel.ai__terms.html"
+ },
+ "daniel.campos@snowflake.com": {
+  "name": "Daniel Campos",
+  "title": "",
+  "page": "Snowflake_snowflake-arctic-embed-l-v2.0.md"
+ },
+ "eileen.waegemaekers@surf.nl": {
+  "name": "Eileen Waegemaekers Neem",
+  "title": "",
+  "page": "surf.nl__faq.html"
+ },
+ "ruchie.khanna@techmahindra.com": {
+  "name": "Ruchie Khanna Company",
+  "title": "Secretary and Compliance Officer",
+  "page": "techmahindra.com__contact_us.html"
+ },
+ "sanaulla.khan@wipro.com": {
+  "name": "Sanaulla Khan Company",
+  "title": "Secretary",
+  "page": "wipro.com__investors.html"
+ },
+ "wendy.han@zilliz.com": {
+  "name": "Wendy Han Address",
+  "title": "",
+  "page": "zilliz.com__privacy_policy.html"
+ },
+ "jessica.loo@zohocorp.com": {
+  "name": "Jessica Loo",
+  "title": "",
+  "page": "zoho.com__contact.html"
+ },
+ "mengxue.li@zohocorp.com": {
+  "name": "MengXue Li",
+  "title": "",
+  "page": "zoho.com__contact.html"
+ },
+ "tetsuhiro.iwami@zohocorp.com": {
+  "name": "Tetsuhiro Iwami",
+  "title": "",
+  "page": "zoho.com__contact.html"
+ },
+ "jaime@epoch.ai": {
+  "name": "Jaime Sevilla",
+  "title": "CEO",
+  "page": "team",
+  "matched": true
+ },
+ "jesse@timaeus.co": {
+  "name": "Jesse Hoogland",
+  "title": "Executive Director",
+  "page": "team",
+  "matched": true
+ },
+ "lynda.vang@amii.ca": {
+  "name": "Lynda Vang",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "martin.fajcik@vut.cz": {
+  "name": "Martin Fajcik",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "timo.moeller@deepset.ai": {
+  "name": "Timo Moeller",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "jan.czarnocki@heygen.com": {
+  "name": "Jan Czarnocki",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "liang.zeng@kunlun-inc.com": {
+  "name": "Liang Zeng",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "yuhao.liuu@kunlun-inc.com": {
+  "name": "Yuhao Liuu",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "marco.lancini@lakera.ai": {
+  "name": "Marco Lancini",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "jacob.yanai@merantix-momentum.com": {
+  "name": "Jacob Yanai",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "nina.brain@nb.no": {
+  "name": "Nina Brain",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "ryan.eskalis@nist.gov": {
+  "name": "Ryan Eskalis",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "sarah.henderson@nist.gov": {
+  "name": "Sarah Henderson",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "pierre-carl@pleias.fr": {
+  "name": "Pierre Carl",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "aditya.tiwari@qure.ai": {
+  "name": "Aditya Tiwari",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "banu.ozyalcin@siemens.com": {
+  "name": "Banu Ozyalcin",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "katharina.steier@siemens.com": {
+  "name": "Katharina Steier",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "susanne.kuba@siemens.com": {
+  "name": "Susanne Kuba",
+  "title": "",
+  "page": "",
+  "inferred": true
+ },
+ "tanya.vangoch@surf.nl": {
+  "name": "Tanya Vangoch",
+  "title": "",
+  "page": "",
+  "inferred": true
+ }
+}

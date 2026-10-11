@@ -1,0 +1,113 @@
+Lightblue	lightblue-tech.com	Japan	Japanese open LLMs	open
+Kotoba Technologies	kotoba.tech	Japan	Kotoba-Whisper, Japanese LLMs	open
+AI inside	inside.ai	Japan	Heylix, document AI models	closed
+Ridge-i	ridge-i.com	Japan	industrial vision models	closed
+ExaWizards	exawizards.com	Japan	exaBase LLM services	closed
+Matsuo Institute	matsuo-institute.com	Japan	Japanese LLM research	open
+Spiral.AI	go-spiral.ai	Japan	Japanese conversational LLMs	closed
+Megagon Labs	megagon.ai	United States	Recruit AI research models	open
+Mathpresso	mathpresso.com	South Korea	QANDA math LLM	closed
+Twelve Labs	twelvelabs.io	South Korea	Marengo, Pegasus video models	closed
+Scatter Lab	scatterlab.co.kr	South Korea	Zeta companion LLM	closed
+DeepBrain AI	deepbrain.io	South Korea	AI Human video models	closed
+Klleon	klleon.io	South Korea	digital human models	closed
+Supertone	supertone.ai	South Korea	voice synthesis models	closed
+Neosapience	typecast.ai	South Korea	Typecast speech models	closed
+Gaudio Lab	gaudiolab.com	South Korea	audio AI models	closed
+Riiid	riiid.com	South Korea	education foundation models	closed
+Allganize	allganize.ai	South Korea	Alli LLM platform	closed
+Liner	getliner.com	South Korea	research agent models	closed
+Motif Technologies	motiftech.io	South Korea	Motif 3 open LLMs	open
+Moreh	moreh.io	South Korea	MoAI training platform	open
+Nota AI	nota.ai	South Korea	NetsPresso model compression	open
+SqueezeBits	squeezebits.com	South Korea	LLM quantization	open
+TAL Education	tal.com	China	MathGPT	closed
+Youdao	youdao.com	China	Ziyue education LLM	closed
+vivo	vivo.com	China	BlueLM, BlueLM-GUI	open
+OPPO	oppo.com	China	AndesGPT	closed
+Honor	hihonor.com	China	MagicLM	closed
+Lenovo	lenovo.com	China	Xiaotian AI models	closed
+ZTE	zte.com.cn	China	Nebula telecom LLM	closed
+China Unicom	chinaunicom.com	China	Yuanjing telecom LLM	open
+IEIT Systems	ieisystem.com	China	Yuan 2.0	open
+Zhejiang Lab	zhejianglab.com	China	scientific foundation models	open
+OpenMOSS	openmoss.org	China	MOSS, MOSS-VL open models	open
+Jio Haptik	haptik.ai	India	conversational LLMs	closed
+Yellow.ai	yellow.ai	India	YellowG orchestrator LLM	closed
+Uniphore	uniphore.com	United States	Business AI models	closed
+SigTuple	sigtuple.com	India	medical imaging models	closed
+Wadhwani AI	wadhwaniai.org	India	AI for development models	open
+ARTPARK	artpark.in	India	robotics and speech models	open
+Cropin	cropin.com	India	akra agriculture LLM	closed
+Mad Street Den	madstreetden.com	India	Vue.ai retail models	closed
+Widebot	widebot.net	Egypt	Arabic conversational models	closed
+Intella	intella.ai	Egypt	Arabic speech models	closed
+Mozn	mozn.sa	Saudi Arabia	Arabic NLP models	closed
+Lucidya	lucidya.com	Saudi Arabia	Arabic sentiment models	closed
+Tarjama	tarjama.com	United Arab Emirates	Pronoia Arabic LLM	open
+Presight AI	presight.ai	United Arab Emirates	big-data analytics models	closed
+AIQ	aiq.ae	United Arab Emirates	energy foundation models	closed
+Space42	space42.ai	United Arab Emirates	geospatial and AI models	closed
+M42	m42.ae	United Arab Emirates	Med42 clinical LLM	open
+Awarri	awarri.com	Nigeria	LangEasy, Nigerian LLM	open
+Data Science Nigeria	datasciencenigeria.org	Nigeria	African NLP capacity	open
+Zindi	zindi.africa	South Africa	African AI community and models	open
+Amini	amini.ai	Kenya	African environmental data models	open
+Jacaranda Health	jacarandahealth.org	Kenya	UlizaLlama Swahili LLM	open
+Widelabs	widelabs.com.br	Brazil	Amazonia IA Portuguese LLM	open
+NeuralMind	neuralmind.ai	Brazil	Portuguese legal LLMs	open
+Kunumi	kunumi.com	Brazil	health AI models	closed
+Botmaker	botmaker.com	Argentina	conversational models	closed
+Yalo	yalo.com	Mexico	commerce conversational models	closed
+Langdock	langdock.com	Germany	enterprise LLM platform	closed
+Brighter AI	brighter.ai	Germany	anonymization models	closed
+Kern AI	kern.ai	Germany	document LLM workflows	open
+Seedbox AI	seedbox.ai	Germany	European enterprise LLMs	closed
+NXAI	nx-ai.com	Austria	xLSTM foundation models	open
+Blackshark.ai	blackshark.ai	Austria	geospatial 3D models	closed
+Golem.ai	golem.ai	France	neurosymbolic language models	closed
+Zama	zama.ai	France	FHE for confidential AI	open
+Adaptive ML	adaptive-ml.com	France	Adaptive Engine RL tuning	closed
+Aqemia	aqemia.com	France	drug discovery generative models	closed
+Iktos	iktos.ai	France	molecular generative models	closed
+Whitelab Genomics	whitelabgx.com	France	genomic therapy models	closed
+Preligens	preligens.com	France	defence imagery models	closed
+PhysicsX	physicsx.ai	United Kingdom	LGM-Aero engineering FMs	closed
+Mindgard	mindgard.ai	United Kingdom	AI red teaming	closed
+Advai	advai.co.uk	United Kingdom	AI assurance and robustness	closed
+Iris.ai	iris.ai	Norway	science research models	closed
+Einride	einride.tech	Sweden	autonomous freight models	closed
+Aiforia	aiforia.com	Finland	pathology models	closed
+Clibrain	clibrain.com	Spain	Spanish LLMs	open
+Maisa AI	maisa.ai	Spain	KPU reasoning system	closed
+expert.ai	expert.ai	Italy	expert.ai natural language platform	closed
+indigo.ai	indigo.ai	Italy	Italian conversational models	closed
+Zeta Alpha	zeta-alpha.com	Netherlands	neural search models	open
+Thirona	thirona.eu	Netherlands	medical imaging models	closed
+LatticeFlow AI	latticeflow.ai	Switzerland	COMPL-AI model evaluation	open
+DeepJudge	deepjudge.ai	Switzerland	legal knowledge models	closed
+Unique	unique.ch	Switzerland	financial services LLMs	closed
+Visium	visium.ch	Switzerland	enterprise AI models	closed
+Infermedica	infermedica.com	Poland	medical triage models	closed
+deepsense.ai	deepsense.ai	Poland	applied model development	open
+VoiceLab	voicelab.ai	Poland	TRURL Polish LLM	open
+Rossum	rossum.ai	Czechia	document understanding models	closed
+Reface	reface.ai	Ukraine	face swap generative models	closed
+Let's Enhance	letsenhance.io	Ukraine	image enhancement models	closed
+Neurotechnology	neurotechnology.com	Lithuania	biometric and AI models	closed
+Nuritas	nuritas.com	Ireland	peptide discovery models	closed
+Sereact	sereact.ai	Germany	PickGPT robotic models	closed
+Cohere Health	coherehealth.com	United States	clinical decision models	closed
+Abacus Semantics	tabbyml.com	United States	Tabby open code models	open
+Continue	continue.dev	United States	open coding agent models	open
+Cline	cline.bot	United States	open coding agent	open
+Roo Code	roocode.com	United States	open coding agent	open
+Aider	aider.chat	United States	open coding agent	open
+OpenHands	all-hands.dev	United States	OpenHands LM	open
+Refact.ai	refact.ai	United Kingdom	open code models	open
+Tabby	tabby.tabbyml.com	United States	open code assistant	open
+Sweep AI	sweep.dev	United States	code agent models	closed
+Codium	qodo.ai	Israel	Qodo code models	open
+Supermaven	supermaven.com	United States	Babble code model	closed
+Poolside AI	poolside.ai	United States	malibu code models	closed
+Augment	augmentcode.com	United States	Augment context engine	closed

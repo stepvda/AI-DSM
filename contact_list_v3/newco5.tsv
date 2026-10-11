@@ -1,0 +1,138 @@
+Preferred Elements	pfn.jp	Japan	PLaMo foundation models	open
+NTT Data	nttdata.com	Japan	tsuzumi deployment	closed
+KDDI	kddi.com	Japan	telecom AI models	closed
+Recruit	recruit.co.jp	Japan	Megagon Labs models	open
+Panasonic Connect	panasonic.com	Japan	industrial AI models	closed
+Hitachi	hitachi.com	Japan	Lumada AI models	closed
+Toshiba	toshiba.co.jp	Japan	industrial AI models	closed
+Denso	denso.com	Japan	automotive AI models	closed
+Omron Sinic X	omron.com	Japan	robotics research models	open
+Toyota Motor AI	global.toyota	Japan	LBM robotics models	open
+Honda Research Institute	honda-ri.com	Japan	cooperative intelligence models	open
+Sony Research	sony.com	Japan	Sony AI foundation research	open
+Yahoo Japan	lycorp.co.jp	Japan	HyperCLOVA X Japanese	closed
+SoftBank Robotics	softbankrobotics.com	Japan	robot interaction models	closed
+Fixstars	fixstars.com	Japan	model optimization	closed
+Kioxia	kioxia.com	Japan	AI storage for training	closed
+Samsung SDS	samsungsds.com	South Korea	Brity Copilot models	closed
+LG CNS	lgcns.com	South Korea	enterprise LLM services	closed
+Hyundai Motor Group	hyundai.com	South Korea	automotive AI models	closed
+Kakao Enterprise	kakaoenterprise.com	South Korea	Kanana enterprise models	open
+Naver Cloud	navercloudcorp.com	South Korea	HyperCLOVA X cloud	closed
+Coupang	coupang.com	South Korea	commerce AI models	closed
+Krafton AI	krafton.ai	South Korea	game agent models	closed
+NCSOFT VARCO	varco.ai	South Korea	VARCO LLM	open
+Solidware	solidware.io	South Korea	credit models	closed
+Lablup	lablup.com	South Korea	Backend.AI training platform	open
+FriendliAI	friendli.ai	South Korea	inference for open models	open
+Rebellions AI	rebellions.ai	South Korea	ATOM, REBEL accelerators	closed
+Sionic AI	sionic.ai	South Korea	Korean enterprise LLMs	open
+Wrtn	wrtn.ai	South Korea	Wrtn assistant models	closed
+Sea AI Lab	sea.com	Singapore	Sailor, SEA open models	open
+Sapient Intelligence	sapient.inc	Singapore	HRM reasoning models	open
+Patsnap	patsnap.com	Singapore	Hiro patent LLM	closed
+Zilliz Singapore	zilliz.com	Singapore	Milvus vector models	open
+Mesolitica	mesolitica.com	Malaysia	Malaysian open LLMs	open
+YTL AI Labs	ytlailabs.com	Malaysia	Ilmu Malaysian LLM	closed
+Supahands	supahands.com	Malaysia	AI training data	closed
+VNG Corporation	vng.com.vn	Vietnam	Zalo AI models	open
+Zalo AI	zalo.ai	Vietnam	Zalo AI models	open
+FPT Software	fpt-software.com	Vietnam	FPT AI models	closed
+Viettel AI	viettelgroup.ai	Vietnam	ViGPT models	closed
+VinBigData	vinbigdata.com	Vietnam	Vietnamese LLMs	open
+SCB 10X Thailand	scb10x.com	Thailand	Typhoon open models	open
+AIS Thailand	ais.th	Thailand	Thai LLM services	closed
+Kasikorn Labs	kasikornbank.com	Thailand	Thai financial models	closed
+Indosat	indosatooredoo.com	Indonesia	Sahabat-AI deployment	open
+Telkom Indonesia	telkom.co.id	Indonesia	Indonesian AI models	closed
+Prosa.ai	prosa.ai	Indonesia	Indonesian speech and NLP	open
+Kata.ai	kata.ai	Indonesia	Indonesian conversational models	closed
+Senseta	senseta.com	Philippines	applied AI models	closed
+Cognizant AI Lab	cognizant.com	United States	Neuro AI models	closed
+Accenture AI	accenture.com	Ireland	enterprise AI models	closed
+Capgemini	capgemini.com	France	enterprise AI models	closed
+Atos	atos.net	France	enterprise AI models	closed
+Sopra Steria	soprasteria.com	France	enterprise AI models	closed
+Thales	thalesgroup.com	France	cortAIx defence AI	closed
+Dassault Systemes	3ds.com	France	industrial AI models	closed
+Orange	orange.com	France	telecom AI models	closed
+Publicis Sapient	publicissapient.com	France	marketing AI models	closed
+Criteo	criteo.com	France	commerce media models	open
+Ubisoft La Forge	ubisoft.com	France	game AI models	open
+Sanofi	sanofi.com	France	pharma AI models	closed
+Servier	servier.com	France	drug discovery models	closed
+InstaDeep France	instadeep.com	France	BioNeMo, protein models	open
+Hugging Face France	huggingface.co	France	SmolLM, open models	open
+Dust France	dust.tt	France	enterprise agent models	closed
+Mistral Labs	mistral.ai	France	Mistral open models	open
+Ekimetrics	ekimetrics.com	France	applied AI models	closed
+Artefact	artefact.com	France	data and AI services	closed
+Kyutai Labs	kyutai.org	France	Moshi, Helium open models	open
+Probabl	probabl.ai	France	scikit-learn stewardship	open
+Owkin France	owkin.com	France	biology foundation models	open
+Raidium	raidium.fr	France	medical imaging foundation models	closed
+Cardiologs	cardiologs.com	France	ECG models	closed
+Therapixel	therapixel.com	France	mammography models	closed
+Bioptimus France	bioptimus.com	France	H-optimus pathology models	open
+Poolside France	poolside.ai	France	malibu code models	closed
+Linagora	linagora.com	France	OpenLLM-France, Lucie models	open
+OpenLLM France	openllm-france.fr	France	Lucie open French LLM	open
+LNE	lne.fr	France	AI evaluation and certification	open
+Inria Paris	inria.fr	France	CamemBERT, open French models	open
+CEA List	cea.fr	France	trustworthy AI models	open
+IRT SystemX	irt-systemx.fr	France	industrial AI research	open
+Hi Paris	hi-paris.fr	France	AI research centre	open
+PRAIRIE Institute	prairie-institute.fr	France	AI research institute	open
+ELLIS	ellis.eu	Europe	European AI research network	open
+CLAIRE	claire-ai.org	Europe	European AI research network	open
+ADRA	adr-association.eu	Europe	AI, data and robotics association	open
+BDVA	bdva.eu	Europe	big data and AI association	open
+AI4EU	ai4europe.eu	Europe	European AI on-demand platform	open
+EuroHPC	eurohpc-ju.europa.eu	Europe	European AI supercomputing	open
+LUMI	lumi-supercomputer.eu	Finland	LUMI AI compute	open
+Leonardo CINECA	leonardo-supercomputer.cineca.eu	Italy	Leonardo AI compute	open
+MareNostrum BSC	bsc.es	Spain	MareNostrum AI compute	open
+JUPITER JSC	fz-juelich.de	Germany	JUPITER exascale AI	open
+IT4Innovations	it4i.cz	Czechia	Czech AI compute	open
+PSNC	psnc.pl	Poland	Polish AI compute	open
+Vega IZUM	izum.si	Slovenia	Slovenian AI compute	open
+Discoverer	sofiatech.bg	Bulgaria	Bulgarian AI compute	open
+Karolina	it4i.cz	Czechia	Karolina AI compute	open
+MeluXina	luxprovide.lu	Luxembourg	Luxembourg AI compute	open
+Deucalion	macc.fccn.pt	Portugal	Portuguese AI compute	open
+CSC Finland	csc.fi	Finland	Finnish AI compute, Poro	open
+Sigma2	sigma2.no	Norway	Norwegian AI compute	open
+DeiC	deic.dk	Denmark	Danish AI compute	open
+NAISS	naiss.se	Sweden	Swedish AI compute	open
+SURF Netherlands	surf.nl	Netherlands	Dutch AI compute, GPT-NL	open
+GWDG	gwdg.de	Germany	German AI services	open
+Helmholtz AI	helmholtz.ai	Germany	Helmholtz foundation models	open
+Max Planck Intelligent Systems	is.mpg.de	Germany	AI research models	open
+Bosch Center for AI	bosch-ai.com	Germany	industrial AI research	open
+Siemens Technology	siemens.com	Germany	Industrial Foundation Model	closed
+Merck KGaA	merckgroup.com	Germany	pharma AI models	closed
+Bayer	bayer.com	Germany	crop and pharma AI models	closed
+BASF	basf.com	Germany	chemistry AI models	closed
+Volkswagen Group	volkswagen-group.com	Germany	automotive AI models	closed
+BMW Group	bmwgroup.com	Germany	automotive AI models	closed
+Mercedes-Benz	mercedes-benz.com	Germany	MB.OS AI models	closed
+Continental	continental.com	Germany	automotive AI models	closed
+ZF Group	zf.com	Germany	automotive AI models	closed
+Zeiss	zeiss.com	Germany	optics AI models	closed
+Trumpf	trumpf.com	Germany	manufacturing AI models	closed
+Festo	festo.com	Germany	automation AI models	closed
+KUKA	kuka.com	Germany	robotics AI models	closed
+Schaeffler	schaeffler.com	Germany	industrial AI models	closed
+Infineon	infineon.com	Germany	edge AI silicon	closed
+NXP Semiconductors	nxp.com	Netherlands	edge AI silicon	closed
+STMicroelectronics	st.com	Switzerland	edge AI silicon	closed
+ASML	asml.com	Netherlands	semiconductor AI models	closed
+Philips	philips.com	Netherlands	medical AI models	closed
+Signify	signify.com	Netherlands	IoT AI models	closed
+Booking.com	booking.com	Netherlands	travel AI models	closed
+Adyen	adyen.com	Netherlands	payments AI models	closed
+Spotify	spotify.com	Sweden	recommendation and audio models	open
+Klarna	klarna.com	Sweden	customer service AI models	closed
+Ericsson Research	ericsson.com	Sweden	telecom foundation models	open
+Volvo Cars	volvocars.com	Sweden	automotive AI models	closed
+Zenseact	zenseact.com	Sweden	autonomous driving models	closed

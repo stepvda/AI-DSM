@@ -1,0 +1,69 @@
+104169244+GangGreenTemperTatum@users.noreply.github.com|Ads Dawson|cohere-ai/notebooks
+104169244+GangGreenTemperTatum@users.noreply.github.com|GangGreenTemperTatum|cohere-ai/notebooks
+108292383+stewart-co@users.noreply.github.com|stewart-co|cohere-ai/notebooks
+123657145+foundations-team-machine-user@users.noreply.github.com|Alyona Moulin|cohere-ai/notebooks
+124117020+jlinsdell-cohere@users.noreply.github.com|Jamie Linsdell|cohere-ai/notebooks
+127103098+harry-cohere@users.noreply.github.com|Harry M|cohere-ai/notebooks
+127103098+harry-cohere@users.noreply.github.com|harry-cohere|cohere-ai/notebooks
+141751319+co-barbet@users.noreply.github.com|Alexandre Barbet|cohere-ai/notebooks
+144115527+billytrend-cohere@users.noreply.github.com|billytrend-cohere|cohere-ai/notebooks
+144175054+boyu-cohere@users.noreply.github.com|Boyu Fan|cohere-ai/notebooks
+145393868+mike-meow@users.noreply.github.com|mike mao|cohere-ai/notebooks
+145396613+giannis2two@users.noreply.github.com|Giannis|cohere-ai/notebooks
+146744084+wdarling-cohere@users.noreply.github.com|William Darling|cohere-ai/notebooks
+146744637+co-antwan@users.noreply.github.com|Antoine Debugne|cohere-ai/notebooks
+148237787+gonzalocohere@users.noreply.github.com|gonzalocohere|cohere-ai/notebooks
+149398159+aalpat4@users.noreply.github.com|aalpat4|cohere-ai/notebooks
+149519333+co-jason@users.noreply.github.com|co-jason|cohere-ai/notebooks
+153531888+justin-lee-cohere@users.noreply.github.com|justin-lee-cohere|cohere-ai/notebooks
+155982628+shaandes@users.noreply.github.com|shaandes|cohere-ai/notebooks
+157384859+maximevoisincohere@users.noreply.github.com|maximevoisincohere|cohere-ai/notebooks
+157634465+alexisbcook-cohere@users.noreply.github.com|Alexis Cook|cohere-ai/notebooks
+162187188+anna-cohere@users.noreply.github.com|Anna-cohere|cohere-ai/notebooks
+162363718+kkt-cohere@users.noreply.github.com|Komal Kumar Teru|cohere-ai/notebooks
+163927948+kseniia-cohere@users.noreply.github.com|Kseniia Ryuma|cohere-ai/notebooks
+167824500+ryanchase-cohere@users.noreply.github.com|Ryan Chase|cohere-ai/notebooks
+22259619+helloMitchell@users.noreply.github.com|Mitchell Wong|cohere-ai/notebooks
+91093880+co-sylvie@users.noreply.github.com|Sylvie Shi|cohere-ai/notebooks
+92068895+mrmer1@users.noreply.github.com|Meor|cohere-ai/notebooks
+92068895+mrmer1@users.noreply.github.com|Meor Amer|cohere-ai/notebooks
+alammar@gmail.com|Jay Alammar|cohere-ai/notebooks
+aleks@canva.com|Aleks Tomovski|cohere-ai/notebooks
+alexandrebarbet@Alexandre-Barbet.local|Alexandre Barbet|cohere-ai/notebooks
+alexiscook@Alexis-Cook.local|Alexis Cook|cohere-ai/notebooks
+anirudh@cohere.com|Anirudh31415926535|cohere-ai/notebooks
+anna@cohere.com|anna-cohere|cohere-ai/notebooks
+antoine@cohere.com|co-antwan|cohere-ai/notebooks
+billy@cohere.com|Billy Trend|cohere-ai/notebooks
+boyu@cohere.com|boyu-cohere|cohere-ai/notebooks
+contact@robertoiriondo.com|Roberto Iriondo|cohere-ai/notebooks
+elliottchoi98@gmail.com|Elliott Choi|cohere-ai/notebooks
+elliottchoi98@gmail.com|mahjongmen|cohere-ai/notebooks
+hemanham@gmail.com|Hemant Jain|cohere-ai/notebooks
+hemant@cohere.com|CoderHam|cohere-ai/notebooks
+ishubham326@gmail.com|Shubham Shukla|cohere-ai/notebooks
+itamardprf@gmail.com|Itamar Rocha Filho|cohere-ai/notebooks
+jamie@cohere.com|jlinsdell|cohere-ai/notebooks
+jason@cohere.com|jason jung|cohere-ai/notebooks
+joan@cohere.com|joan_devassy|cohere-ai/notebooks
+justin@cohere.com|Justin|cohere-ai/notebooks
+komal@cohere.com|kkt-cohere|cohere-ai/notebooks
+kseniia@cohere.com|kseniia-cohere|cohere-ai/notebooks
+kyle@cohere.com|kyle-cohere|cohere-ai/notebooks
+luisgui.serrano@gmail.com|Luis Serrano|cohere-ai/notebooks
+marcodeltredici@gmail.com|Marco Del Tredici|cohere-ai/notebooks
+marcodeltredici@gmail.com|marcodel13|cohere-ai/notebooks
+meor.amer@gmail.com|Meor Amer|cohere-ai/notebooks
+meor.amer@gmail.com|mrmer1|cohere-ai/notebooks
+michael.kozakov@gmail.com|Michael|cohere-ai/notebooks
+mikemao@cohere.com|mike mao|cohere-ai/notebooks
+mitchell@cohere.ai|Mitchell Wong|cohere-ai/notebooks
+neel@cohere.com|neelcohere|cohere-ai/notebooks
+shaan@cohere.com|Shaan Desai|cohere-ai/notebooks
+shubhamshukla@Shubham-Shukla.cgocable.net|Shubham Shukla|cohere-ai/notebooks
+sylvie@cohere.ai|co-sylvie|cohere-ai/notebooks
+trentfowler@Trent-Fowler.local|Trent Fowler|cohere-ai/notebooks
+williamdarling@cohere.com|William Darling|cohere-ai/notebooks
+yann@cohere.com|Yann Stoneman|cohere-ai/notebooks
+youran@cohere.com|youran-qi|cohere-ai/notebooks
+|Rossdan Craig rossdan@lastmileai.dev|cohere-ai/notebooks

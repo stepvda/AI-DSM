@@ -1,0 +1,29 @@
+12621235+hauntsaninja@users.noreply.github.com|Shantanu|openai/tiktoken
+144623830+rjarun8235@users.noreply.github.com|Raj Arun|openai/tiktoken
+1841944+paplorinc@users.noreply.github.com|Lőrinc Pap|openai/tiktoken
+21180505+xhluca@users.noreply.github.com|Xing Han Lu|openai/tiktoken
+23kilpatrick23@gmail.com|Logan Kilpatrick|openai/tiktoken
+4392252+AvinZarlez@users.noreply.github.com|Avin Zarlez|openai/tiktoken
+65483435+reneleonhardt@users.noreply.github.com|Rene Leonhardt|openai/tiktoken
+87315832+MaxJPRey@users.noreply.github.com|Maxime Rey|openai/tiktoken
+95656834+ted-at-openai@users.noreply.github.com|Ted Sanders|openai/tiktoken
+Mariatta@users.noreply.github.com|Mariatta Wijaya|openai/tiktoken
+alvarobartt@gmail.com|Alvaro Bartolome|openai/tiktoken
+arvid.lunnemark@gmail.com|Arvid Lunnemark|openai/tiktoken
+fritz.obermeyer@gmail.com|Fritz Obermeyer|openai/tiktoken
+henriktorget@gmail.com|Henrik Torget|openai/tiktoken
+hintz@openai.com|Drew Hintz|openai/tiktoken
+jonathanagustin@gmail.com|jonathanagustin|openai/tiktoken
+k2.vu@student.vu.nl|Nguyen-Khanh Vu|openai/tiktoken
+lorinc.pap@gmail.com|Lőrinc|openai/tiktoken
+mdw@mdw.la|Matt Welsh|openai/tiktoken
+mukunda.vjcs6@gmail.com|Mukunda Rao Katta|openai/tiktoken
+nathan.goldbaum@gmail.com|Nathan Goldbaum|openai/tiktoken
+nickstathas@outlook.com|Nick Stathas|openai/tiktoken
+nigampraneet460@gmail.com|Praneet Nigam|openai/tiktoken
+pap.lorinc@gmail.com|l0rinc|openai/tiktoken
+salmanmkc@GitHub.com|Salman Chishti|openai/tiktoken
+shantanu@openai.com|Shantanu|openai/tiktoken
+shantanu@openai.com|Shantanu Jain|openai/tiktoken
+ted@openai.com|Ted Sanders|openai/tiktoken
+youkaichao@gmail.com|youkaichao|openai/tiktoken

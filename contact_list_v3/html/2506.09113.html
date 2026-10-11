@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="content-type"/>
+<title>Seedance 1.0: Exploring the Boundaries of Video Generation Models</title>
+<!--Generated on Sat Jun 28 11:53:37 2025 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/ar5iv.0.7.9.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/ar5iv-fonts.0.7.9.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/latexml_styles.css" rel="stylesheet" type="text/css"/>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.3.3/html2canvas.min.js"></script>
+<script src="/static/browse/0.3.4/js/addons_new.js"></script>
+<script src="/static/browse/0.3.4/js/feedbackOverlay.js"></script>
+<base href="/html/2506.09113v2/"/></head>
+<body>
+<nav class="ltx_page_navbar">
+<nav class="ltx_TOC">
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S1" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Model Design</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS1" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Variational Autoencoder</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS2" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Diffusion Transformer</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS3" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Diffusion Refiner</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS4" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.4 </span>Prompt Engineering (PE)</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Data</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS1" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>Data Pre-Processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS2" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Video Captioning</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS3" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Efficient Engineering Infrastructure</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Model Training</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS1" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>Pre-Training</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS2" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>Continue Training (CT)</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS3" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.3 </span>Supervised Fine-Tuning (SFT)</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Human Feedback Alignment (RLHF)</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS1" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.1 </span>Feedback Data Infrastructure</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS2" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.2 </span>Reward Model</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS3" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.3 </span>Base Model Feedback Learning</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS4" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.4 </span>Super-Resolution RLHF Framework</span></a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S5" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Inference Optimizations</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S5.SS1" title="In 5 Inference Optimizations ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.1 </span>Model Acceleration</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S5.SS2" title="In 5 Inference Optimizations ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.2 </span>Inference Infrastructure</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S6" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>Training Infrastructure</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S6.SS1" title="In 6 Training Infrastructure ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6.1 </span>Pre-Training Optimization</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S6.SS2" title="In 6 Training Infrastructure ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6.2 </span>Post-Training Optimization</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7 </span>Model Performance</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS1" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.1 </span>Artificial Analysis Arena</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2 </span>Comprehensive Evaluation</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2.SSS1" title="In 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2.1 </span>SeedVideoBench 1.0</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2.SSS2" title="In 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2.2 </span>Video Evaluation Metrics</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2.SSS3" title="In 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2.3 </span>Human Evaluation</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS3" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.3 </span>Multi-Shot Generation</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS4" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.4 </span>Multi-Style Alignment</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS5" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.5 </span>Visualization</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S8" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">8 </span>Conclusion</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S9" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">9 </span>Contributions and Acknowledgments</span></a></li>
+</ol></nav>
+</nav>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line">
+<h1 class="ltx_title ltx_title_document">Seedance 1.0: Exploring the Boundaries of 
+<br class="ltx_break"/>Video Generation Models</h1>
+<div class="ltx_authors">
+<span class="ltx_creator ltx_role_author">
+<span class="ltx_personname">ByteDance Seed
+</span></span>
+</div>
+<div class="ltx_abstract">
+<h6 class="ltx_title ltx_title_abstract">Abstract</h6>
+<p class="ltx_p" id="id1.1">Notable breakthroughs in diffusion modeling have propelled rapid improvements in video generation, yet current foundational model still face critical challenges in simultaneously balancing prompt following, motion plausibility, and visual quality.
+In this report, we introduce <span class="ltx_text ltx_font_bold" id="id1.1.2">Seedance 1.0</span>, a high-performance and inference-efficient video foundation generation model that integrates several core technical improvements:
+(i) multi-source data curation augmented with precision and meaningful video captioning, enabling comprehensive learning across diverse scenarios;
+(ii) an efficient architecture design with proposed training paradigm, which allows for natively supporting multi-shot generation and jointly learning of both text-to-video and image-to-video tasks.
+(iii) carefully-optimized post-training approaches leveraging fine-grained supervised fine-tuning, and video-specific RLHF with multi-dimensional reward mechanisms for comprehensive performance improvements;
+(iv) excellent model acceleration achieving  10× inference speedup through multi-stage distillation strategies and system-level optimizations. Seedance 1.0 can generate a 5-second video at 1080p resolution only with 41.4 seconds (NVIDIA-L20). Compared to state-of-the-art video generation models, Seedance 1.0 stands out with high-quality and fast video generation having superior spatiotemporal fluidity with structural stability, precise instruction adherence in complex multi-subject contexts, native multi-shot narrative coherence with consistent subject representation.
+Seedance 1.0 is now accessible on <a class="ltx_ref ltx_href" href="https://console.volcengine.com/ark/region:ark+cn-beijing/experience/vision?type=GenVideo" title="">Volcano Engine</a><sup class="ltx_sup" id="id1.1.1"><math alttext="\alpha" class="ltx_Math" display="inline" id="id1.1.1.m1.1"><semantics id="id1.1.1.m1.1a"><mi id="id1.1.1.m1.1.1" xref="id1.1.1.m1.1.1.cmml">α</mi><annotation-xml encoding="MathML-Content" id="id1.1.1.m1.1b"><ci id="id1.1.1.m1.1.1.cmml" xref="id1.1.1.m1.1.1">𝛼</ci></annotation-xml><annotation encoding="application/x-tex" id="id1.1.1.m1.1c">\alpha</annotation><annotation encoding="application/x-llamapun" id="id1.1.1.m1.1d">italic_α</annotation></semantics></math></sup>.</p>
+</div>
+<div class="ltx_para" id="p1">
+<span class="ltx_ERROR undefined" id="p1.2">\checkdata</span>
+<p class="ltx_p" id="p1.1">[Official Page]<a class="ltx_ref ltx_url ltx_font_typewriter" href="https://seed.bytedance.com/seedance" title="">https://seed.bytedance.com/seedance</a>
+<span class="ltx_ERROR undefined" id="p1.1.2">\checkdata</span>[<sup class="ltx_sup" id="p1.1.1"><math alttext="\alpha" class="ltx_Math" display="inline" id="p1.1.1.m1.1"><semantics id="p1.1.1.m1.1a"><mi id="p1.1.1.m1.1.1" xref="p1.1.1.m1.1.1.cmml">α</mi><annotation-xml encoding="MathML-Content" id="p1.1.1.m1.1b"><ci id="p1.1.1.m1.1.1.cmml" xref="p1.1.1.m1.1.1">𝛼</ci></annotation-xml><annotation encoding="application/x-tex" id="p1.1.1.m1.1c">\alpha</annotation><annotation encoding="application/x-llamapun" id="p1.1.1.m1.1d">italic_α</annotation></semantics></math></sup>Model ID]Doubao-Seedance-1.0-pro
+<span class="ltx_text" id="p1.1.3" lang="en">
+<span class="ltx_ERROR undefined" id="p1.1.3.1">{CJK*}</span>UTF8gbsn</span></p>
+</div>
+<figure class="ltx_figure" id="S0.F1" lang="en"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="370" id="S0.F1.1.g1" src="x1.png" width="831"/>
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S0.F1.3.1.1" style="font-size:90%;">Figure 1</span>: </span><span class="ltx_text" id="S0.F1.4.2" style="font-size:90%;">Overall evaluation. Left: Text-to-Video; Right: Image-to-Video. Seedance 1.0 ranks first on both the two video generation leaderboards of Artificial Analysis on Jun 10, 2025 (Due to unavailable public data, the Elo score for Kling 2.1 is taken from Kling 2.0). "Speed" denotes the inverse of the average generation time per second of video (from API).</span></figcaption>
+</figure>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<nav class="ltx_TOC ltx_list_toc ltx_toc_toc" lang="en"><h6 class="ltx_title ltx_title_contents">Contents</h6>
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S1" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Model Design</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS1" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Variational Autoencoder</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS2" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Diffusion Transformer</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS3" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Diffusion Refiner</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS4" title="In 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.4 </span>Prompt Engineering (PE)</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Data</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS1" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>Data Pre-Processing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS2" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Video Captioning</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS3" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Efficient Engineering Infrastructure</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Model Training</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS1" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>Pre-Training</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS2" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>Continue Training (CT)</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS3" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.3 </span>Supervised Fine-Tuning (SFT)</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4" title="In 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4 </span>Human Feedback Alignment (RLHF)</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS1" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.1 </span>Feedback Data Infrastructure</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS2" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.2 </span>Reward Model</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS3" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.3 </span>Base Model Feedback Learning</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.SS4.SSS4" title="In 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.4.4 </span>Super-Resolution RLHF Framework</span></a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S5" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Inference Optimizations</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S5.SS1" title="In 5 Inference Optimizations ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.1 </span>Model Acceleration</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S5.SS2" title="In 5 Inference Optimizations ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.2 </span>Inference Infrastructure</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S6" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>Training Infrastructure</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S6.SS1" title="In 6 Training Infrastructure ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6.1 </span>Pre-Training Optimization</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S6.SS2" title="In 6 Training Infrastructure ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6.2 </span>Post-Training Optimization</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7 </span>Model Performance</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS1" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.1 </span>Artificial Analysis Arena</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2 </span>Comprehensive Evaluation</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2.SSS1" title="In 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2.1 </span>SeedVideoBench 1.0</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2.SSS2" title="In 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2.2 </span>Video Evaluation Metrics</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS2.SSS3" title="In 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.2.3 </span>Human Evaluation</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS3" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.3 </span>Multi-Shot Generation</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS4" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.4 </span>Multi-Style Alignment</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.SS5" title="In 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">7.5 </span>Visualization</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S8" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">8 </span>Conclusion</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S9" title="In Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">9 </span>Contributions and Acknowledgments</span></a></li>
+</ol></nav>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<section class="ltx_section" id="S1" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">1 </span>Introduction</h2>
+<div class="ltx_para" id="S1.p1">
+<p class="ltx_p" id="S1.p1.1">With recent advances in diffusion models, the progress of video generation has been accelerated considerably. Leading open-source frameworks including Wan <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib26" title="">26</a>]</cite>, Huanyuan Video <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib15" title="">15</a>]</cite>, and CogVideoX <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib30" title="">30</a>]</cite>, complemented by commercial systems such as Veo and Keling, have catalyzed broad academic and industrial adoption. However, current video generation foundation models still have critical challenges in balancing multidimensional requirements, particularly in prompt following, motion plausibility, and visual fidelity.
+To address these limitations, we present <span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.p1.1.1">Seedance 1.0</span>, a foundational video generation model with native support bilingual (Chinese/English) video generation and multi-task versatility encompassing text-to-video synthesis and image-guided video generation. Seedance 1.0 integrates four key technical improvements:</p>
+</div>
+<div class="ltx_para" id="S1.p2">
+<ul class="ltx_itemize" id="S1.I1">
+<li class="ltx_item" id="S1.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i1.p1">
+<p class="ltx_p" id="S1.I1.i1.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i1.p1.1.1">Multi-Source Data with Comprehensive Video Captioning.</span> Through multi-stage, multi-perspective curation and dataset balancing, we construct a large-scale high-quality video dataset spanning diverse categories, styles, and sources. This enables a comprehensive learning of rich scenarios, topics, and action dynamics. Our precision video captioning system ensures accurate interpretation of user instructions while enabling fluent generation of complex video narratives.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i2.p1">
+<p class="ltx_p" id="S1.I1.i2.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i2.p1.1.1">Efficient Architecture Design.</span>
+In our design, we decouple spatial and temporal layers with an interleaved multimodal positional encoding. This allows our model to jointly learn both text-to-video and image-to-video in a single model, and natively support multi-shot video generation. In particular, the decoupled layers are integrated with carefully-designed window attentions which further improve model efficiency considerably in both training and inference.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i3.p1">
+<p class="ltx_p" id="S1.I1.i3.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i3.p1.1.1">Enhanced Post-Training Optimization.</span> We use a small set of carefully collected data for SFT, which is followed by a video-tailored RLHF algorithm (Reinforcement Learning from Human Feedback). We develop feedback-driven learning algorithms using multiple well-developed reward models, which allow us to considerably improve our performance on both T2V and I2V, in terms of motion naturalness, structural coherence, and visual fidelity.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i4.p1">
+<p class="ltx_p" id="S1.I1.i4.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i4.p1.1.1">Inference Acceleration.</span> We proposed a multi-stage distillation framework to reduce the number of function evaluations (NFE) required for generation, with inference infrastructure optimization techniques, achieving over 10× end-to-end speedup with no degradation in model performance.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para" id="S1.p3">
+<p class="ltx_p" id="S1.p3.1">Compared with contemporary models, Seedance 1.0 exhibits four distinguishing characteristics:</p>
+</div>
+<div class="ltx_para" id="S1.p4">
+<ul class="ltx_itemize" id="S1.I2">
+<li class="ltx_item" id="S1.I2.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i1.p1">
+<p class="ltx_p" id="S1.I2.i1.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i1.p1.1.1">Comprehensive Generation Capabilities.</span>
+Seedance 1.0 achieves superior spatiotemporal coherence and structural stability, demonstrating exceptional motion fluidity and physical plausibility. The model produces photorealistic visuals with nuanced textures and compositional richness, attaining state-of-the-art performance across both proprietary evaluation suites and authoritative third-party benchmarks.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i2.p1">
+<p class="ltx_p" id="S1.I2.i2.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i2.p1.1.1">Precision Instruction Following.</span>
+Through comprehensive learning of diverse scenarios, entities, and action semantics, Seedance 1.0 precisely interprets complex user specifications. It robustly handles multi-agent interactions, adaptive camera control, and stylistic variations while maintaining narrative continuity.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i3.p1">
+<p class="ltx_p" id="S1.I2.i3.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i3.p1.1.1">Multi-Shot Narrative Capability.</span> Seedance 1.0 natively supports coherent multi-shot storytelling with stable view transitions while maintaining consistent subject representation across temporal-spatial transformations.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i4.p1">
+<p class="ltx_p" id="S1.I2.i4.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i4.p1.1.1">Ultra-Fast Generation Experience.</span> With multiple model acceleration techniques, Seedance 1.0 significantly reduces inference costs: it can generate a 5-second video at 1080p resolution only with 41.4 seconds (NVIDIA-L20), which is substantially faster than other commercial counterparts.</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p" id="S1.p4.1">Seedance 1.0 will be integrated into multiple platforms in June 2025, including Doubao<span class="ltx_note ltx_role_footnote" id="footnotex1"><sup class="ltx_note_mark">1</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">1</sup><span class="ltx_tag ltx_tag_note">1</span>https://www.doubao.com/chat/create-video</span></span></span> and Jimeng<span class="ltx_note ltx_role_footnote" id="footnotex2"><sup class="ltx_note_mark">2</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">2</sup><span class="ltx_tag ltx_tag_note">2</span>https://jimeng.jianying.com/ai-tool/video/generate</span></span></span>. We envision it becoming an essential productivity tool for enhancing professional workflows and daily creative applications.</p>
+</div>
+</section>
+<section class="ltx_section" id="S2" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">2 </span>Model Design</h2>
+<section class="ltx_subsection" id="S2.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.1 </span>Variational Autoencoder</h3>
+<div class="ltx_para" id="S2.SS1.p1">
+<p class="ltx_p" id="S2.SS1.p1.1">Variational autoencoders (VAEs) <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib14" title="">14</a>]</cite> are widely adopted in modern large-scale image and video generation models <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib23" title="">23</a>]</cite> to reduce the computation of the subsequent diffusion model and facilitate efficient training and inference. Typically, a variational auto-encoder is usually composed of an encoder and a decoder; the encoder compresses the raw redundant pixel information into a compact latent representation, while the decoder reconstructs the original input from these latent features. The quality of VAE reconstruction directly establishes an upper bound for the realism and clarity achievable by the generative process, whereas the distribution of latent representations significantly impacts the convergence behavior of subsequent Diffusion Transformers (DiT).</p>
+</div>
+<div class="ltx_para" id="S2.SS1.p2">
+<p class="ltx_p" id="S2.SS1.p2.7"><span class="ltx_text ltx_font_bold" id="S2.SS1.p2.7.1">Temporally-Causal Compression.</span> Following MAGVIT <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib31" title="">31</a>]</cite>, we adopt a temporally causal convolutional architecture for both the encoder and decoder, allowing joint spatial-temporal compression of images and videos within latent space. To be more specific, the model transforms the input data from the RGB pixel space with shape <math alttext="(T^{\prime}+1,H^{\prime},W^{\prime},3)" class="ltx_Math" display="inline" id="S2.SS1.p2.1.m1.4"><semantics id="S2.SS1.p2.1.m1.4a"><mrow id="S2.SS1.p2.1.m1.4.4.3" xref="S2.SS1.p2.1.m1.4.4.4.cmml"><mo id="S2.SS1.p2.1.m1.4.4.3.4" stretchy="false" xref="S2.SS1.p2.1.m1.4.4.4.cmml">(</mo><mrow id="S2.SS1.p2.1.m1.2.2.1.1" xref="S2.SS1.p2.1.m1.2.2.1.1.cmml"><msup id="S2.SS1.p2.1.m1.2.2.1.1.2" xref="S2.SS1.p2.1.m1.2.2.1.1.2.cmml"><mi id="S2.SS1.p2.1.m1.2.2.1.1.2.2" xref="S2.SS1.p2.1.m1.2.2.1.1.2.2.cmml">T</mi><mo id="S2.SS1.p2.1.m1.2.2.1.1.2.3" xref="S2.SS1.p2.1.m1.2.2.1.1.2.3.cmml">′</mo></msup><mo id="S2.SS1.p2.1.m1.2.2.1.1.1" xref="S2.SS1.p2.1.m1.2.2.1.1.1.cmml">+</mo><mn id="S2.SS1.p2.1.m1.2.2.1.1.3" xref="S2.SS1.p2.1.m1.2.2.1.1.3.cmml">1</mn></mrow><mo id="S2.SS1.p2.1.m1.4.4.3.5" xref="S2.SS1.p2.1.m1.4.4.4.cmml">,</mo><msup id="S2.SS1.p2.1.m1.3.3.2.2" xref="S2.SS1.p2.1.m1.3.3.2.2.cmml"><mi id="S2.SS1.p2.1.m1.3.3.2.2.2" xref="S2.SS1.p2.1.m1.3.3.2.2.2.cmml">H</mi><mo id="S2.SS1.p2.1.m1.3.3.2.2.3" xref="S2.SS1.p2.1.m1.3.3.2.2.3.cmml">′</mo></msup><mo id="S2.SS1.p2.1.m1.4.4.3.6" xref="S2.SS1.p2.1.m1.4.4.4.cmml">,</mo><msup id="S2.SS1.p2.1.m1.4.4.3.3" xref="S2.SS1.p2.1.m1.4.4.3.3.cmml"><mi id="S2.SS1.p2.1.m1.4.4.3.3.2" xref="S2.SS1.p2.1.m1.4.4.3.3.2.cmml">W</mi><mo id="S2.SS1.p2.1.m1.4.4.3.3.3" xref="S2.SS1.p2.1.m1.4.4.3.3.3.cmml">′</mo></msup><mo id="S2.SS1.p2.1.m1.4.4.3.7" xref="S2.SS1.p2.1.m1.4.4.4.cmml">,</mo><mn id="S2.SS1.p2.1.m1.1.1" xref="S2.SS1.p2.1.m1.1.1.cmml">3</mn><mo id="S2.SS1.p2.1.m1.4.4.3.8" stretchy="false" xref="S2.SS1.p2.1.m1.4.4.4.cmml">)</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.1.m1.4b"><vector id="S2.SS1.p2.1.m1.4.4.4.cmml" xref="S2.SS1.p2.1.m1.4.4.3"><apply id="S2.SS1.p2.1.m1.2.2.1.1.cmml" xref="S2.SS1.p2.1.m1.2.2.1.1"><plus id="S2.SS1.p2.1.m1.2.2.1.1.1.cmml" xref="S2.SS1.p2.1.m1.2.2.1.1.1"></plus><apply id="S2.SS1.p2.1.m1.2.2.1.1.2.cmml" xref="S2.SS1.p2.1.m1.2.2.1.1.2"><csymbol cd="ambiguous" id="S2.SS1.p2.1.m1.2.2.1.1.2.1.cmml" xref="S2.SS1.p2.1.m1.2.2.1.1.2">superscript</csymbol><ci id="S2.SS1.p2.1.m1.2.2.1.1.2.2.cmml" xref="S2.SS1.p2.1.m1.2.2.1.1.2.2">𝑇</ci><ci id="S2.SS1.p2.1.m1.2.2.1.1.2.3.cmml" xref="S2.SS1.p2.1.m1.2.2.1.1.2.3">′</ci></apply><cn id="S2.SS1.p2.1.m1.2.2.1.1.3.cmml" type="integer" xref="S2.SS1.p2.1.m1.2.2.1.1.3">1</cn></apply><apply id="S2.SS1.p2.1.m1.3.3.2.2.cmml" xref="S2.SS1.p2.1.m1.3.3.2.2"><csymbol cd="ambiguous" id="S2.SS1.p2.1.m1.3.3.2.2.1.cmml" xref="S2.SS1.p2.1.m1.3.3.2.2">superscript</csymbol><ci id="S2.SS1.p2.1.m1.3.3.2.2.2.cmml" xref="S2.SS1.p2.1.m1.3.3.2.2.2">𝐻</ci><ci id="S2.SS1.p2.1.m1.3.3.2.2.3.cmml" xref="S2.SS1.p2.1.m1.3.3.2.2.3">′</ci></apply><apply id="S2.SS1.p2.1.m1.4.4.3.3.cmml" xref="S2.SS1.p2.1.m1.4.4.3.3"><csymbol cd="ambiguous" id="S2.SS1.p2.1.m1.4.4.3.3.1.cmml" xref="S2.SS1.p2.1.m1.4.4.3.3">superscript</csymbol><ci id="S2.SS1.p2.1.m1.4.4.3.3.2.cmml" xref="S2.SS1.p2.1.m1.4.4.3.3.2">𝑊</ci><ci id="S2.SS1.p2.1.m1.4.4.3.3.3.cmml" xref="S2.SS1.p2.1.m1.4.4.3.3.3">′</ci></apply><cn id="S2.SS1.p2.1.m1.1.1.cmml" type="integer" xref="S2.SS1.p2.1.m1.1.1">3</cn></vector></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.1.m1.4c">(T^{\prime}+1,H^{\prime},W^{\prime},3)</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.1.m1.4d">( italic_T start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT + 1 , italic_H start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT , italic_W start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT , 3 )</annotation></semantics></math> into a continuous latent representation with shape <math alttext="(T+1,H,W,C)" class="ltx_Math" display="inline" id="S2.SS1.p2.2.m2.4"><semantics id="S2.SS1.p2.2.m2.4a"><mrow id="S2.SS1.p2.2.m2.4.4.1" xref="S2.SS1.p2.2.m2.4.4.2.cmml"><mo id="S2.SS1.p2.2.m2.4.4.1.2" stretchy="false" xref="S2.SS1.p2.2.m2.4.4.2.cmml">(</mo><mrow id="S2.SS1.p2.2.m2.4.4.1.1" xref="S2.SS1.p2.2.m2.4.4.1.1.cmml"><mi id="S2.SS1.p2.2.m2.4.4.1.1.2" xref="S2.SS1.p2.2.m2.4.4.1.1.2.cmml">T</mi><mo id="S2.SS1.p2.2.m2.4.4.1.1.1" xref="S2.SS1.p2.2.m2.4.4.1.1.1.cmml">+</mo><mn id="S2.SS1.p2.2.m2.4.4.1.1.3" xref="S2.SS1.p2.2.m2.4.4.1.1.3.cmml">1</mn></mrow><mo id="S2.SS1.p2.2.m2.4.4.1.3" xref="S2.SS1.p2.2.m2.4.4.2.cmml">,</mo><mi id="S2.SS1.p2.2.m2.1.1" xref="S2.SS1.p2.2.m2.1.1.cmml">H</mi><mo id="S2.SS1.p2.2.m2.4.4.1.4" xref="S2.SS1.p2.2.m2.4.4.2.cmml">,</mo><mi id="S2.SS1.p2.2.m2.2.2" xref="S2.SS1.p2.2.m2.2.2.cmml">W</mi><mo id="S2.SS1.p2.2.m2.4.4.1.5" xref="S2.SS1.p2.2.m2.4.4.2.cmml">,</mo><mi id="S2.SS1.p2.2.m2.3.3" xref="S2.SS1.p2.2.m2.3.3.cmml">C</mi><mo id="S2.SS1.p2.2.m2.4.4.1.6" stretchy="false" xref="S2.SS1.p2.2.m2.4.4.2.cmml">)</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.2.m2.4b"><vector id="S2.SS1.p2.2.m2.4.4.2.cmml" xref="S2.SS1.p2.2.m2.4.4.1"><apply id="S2.SS1.p2.2.m2.4.4.1.1.cmml" xref="S2.SS1.p2.2.m2.4.4.1.1"><plus id="S2.SS1.p2.2.m2.4.4.1.1.1.cmml" xref="S2.SS1.p2.2.m2.4.4.1.1.1"></plus><ci id="S2.SS1.p2.2.m2.4.4.1.1.2.cmml" xref="S2.SS1.p2.2.m2.4.4.1.1.2">𝑇</ci><cn id="S2.SS1.p2.2.m2.4.4.1.1.3.cmml" type="integer" xref="S2.SS1.p2.2.m2.4.4.1.1.3">1</cn></apply><ci id="S2.SS1.p2.2.m2.1.1.cmml" xref="S2.SS1.p2.2.m2.1.1">𝐻</ci><ci id="S2.SS1.p2.2.m2.2.2.cmml" xref="S2.SS1.p2.2.m2.2.2">𝑊</ci><ci id="S2.SS1.p2.2.m2.3.3.cmml" xref="S2.SS1.p2.2.m2.3.3">𝐶</ci></vector></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.2.m2.4c">(T+1,H,W,C)</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.2.m2.4d">( italic_T + 1 , italic_H , italic_W , italic_C )</annotation></semantics></math>, where <math alttext="(t,h,w,c)" class="ltx_Math" display="inline" id="S2.SS1.p2.3.m3.4"><semantics id="S2.SS1.p2.3.m3.4a"><mrow id="S2.SS1.p2.3.m3.4.5.2" xref="S2.SS1.p2.3.m3.4.5.1.cmml"><mo id="S2.SS1.p2.3.m3.4.5.2.1" stretchy="false" xref="S2.SS1.p2.3.m3.4.5.1.cmml">(</mo><mi id="S2.SS1.p2.3.m3.1.1" xref="S2.SS1.p2.3.m3.1.1.cmml">t</mi><mo id="S2.SS1.p2.3.m3.4.5.2.2" xref="S2.SS1.p2.3.m3.4.5.1.cmml">,</mo><mi id="S2.SS1.p2.3.m3.2.2" xref="S2.SS1.p2.3.m3.2.2.cmml">h</mi><mo id="S2.SS1.p2.3.m3.4.5.2.3" xref="S2.SS1.p2.3.m3.4.5.1.cmml">,</mo><mi id="S2.SS1.p2.3.m3.3.3" xref="S2.SS1.p2.3.m3.3.3.cmml">w</mi><mo id="S2.SS1.p2.3.m3.4.5.2.4" xref="S2.SS1.p2.3.m3.4.5.1.cmml">,</mo><mi id="S2.SS1.p2.3.m3.4.4" xref="S2.SS1.p2.3.m3.4.4.cmml">c</mi><mo id="S2.SS1.p2.3.m3.4.5.2.5" stretchy="false" xref="S2.SS1.p2.3.m3.4.5.1.cmml">)</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.3.m3.4b"><vector id="S2.SS1.p2.3.m3.4.5.1.cmml" xref="S2.SS1.p2.3.m3.4.5.2"><ci id="S2.SS1.p2.3.m3.1.1.cmml" xref="S2.SS1.p2.3.m3.1.1">𝑡</ci><ci id="S2.SS1.p2.3.m3.2.2.cmml" xref="S2.SS1.p2.3.m3.2.2">ℎ</ci><ci id="S2.SS1.p2.3.m3.3.3.cmml" xref="S2.SS1.p2.3.m3.3.3">𝑤</ci><ci id="S2.SS1.p2.3.m3.4.4.cmml" xref="S2.SS1.p2.3.m3.4.4">𝑐</ci></vector></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.3.m3.4c">(t,h,w,c)</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.3.m3.4d">( italic_t , italic_h , italic_w , italic_c )</annotation></semantics></math> denotes time, height, width and channel dimensions with <math alttext="r_{t}=\frac{T^{\prime}}{T}" class="ltx_Math" display="inline" id="S2.SS1.p2.4.m4.1"><semantics id="S2.SS1.p2.4.m4.1a"><mrow id="S2.SS1.p2.4.m4.1.1" xref="S2.SS1.p2.4.m4.1.1.cmml"><msub id="S2.SS1.p2.4.m4.1.1.2" xref="S2.SS1.p2.4.m4.1.1.2.cmml"><mi id="S2.SS1.p2.4.m4.1.1.2.2" xref="S2.SS1.p2.4.m4.1.1.2.2.cmml">r</mi><mi id="S2.SS1.p2.4.m4.1.1.2.3" xref="S2.SS1.p2.4.m4.1.1.2.3.cmml">t</mi></msub><mo id="S2.SS1.p2.4.m4.1.1.1" xref="S2.SS1.p2.4.m4.1.1.1.cmml">=</mo><mfrac id="S2.SS1.p2.4.m4.1.1.3" xref="S2.SS1.p2.4.m4.1.1.3.cmml"><msup id="S2.SS1.p2.4.m4.1.1.3.2" xref="S2.SS1.p2.4.m4.1.1.3.2.cmml"><mi id="S2.SS1.p2.4.m4.1.1.3.2.2" xref="S2.SS1.p2.4.m4.1.1.3.2.2.cmml">T</mi><mo id="S2.SS1.p2.4.m4.1.1.3.2.3" xref="S2.SS1.p2.4.m4.1.1.3.2.3.cmml">′</mo></msup><mi id="S2.SS1.p2.4.m4.1.1.3.3" xref="S2.SS1.p2.4.m4.1.1.3.3.cmml">T</mi></mfrac></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.4.m4.1b"><apply id="S2.SS1.p2.4.m4.1.1.cmml" xref="S2.SS1.p2.4.m4.1.1"><eq id="S2.SS1.p2.4.m4.1.1.1.cmml" xref="S2.SS1.p2.4.m4.1.1.1"></eq><apply id="S2.SS1.p2.4.m4.1.1.2.cmml" xref="S2.SS1.p2.4.m4.1.1.2"><csymbol cd="ambiguous" id="S2.SS1.p2.4.m4.1.1.2.1.cmml" xref="S2.SS1.p2.4.m4.1.1.2">subscript</csymbol><ci id="S2.SS1.p2.4.m4.1.1.2.2.cmml" xref="S2.SS1.p2.4.m4.1.1.2.2">𝑟</ci><ci id="S2.SS1.p2.4.m4.1.1.2.3.cmml" xref="S2.SS1.p2.4.m4.1.1.2.3">𝑡</ci></apply><apply id="S2.SS1.p2.4.m4.1.1.3.cmml" xref="S2.SS1.p2.4.m4.1.1.3"><divide id="S2.SS1.p2.4.m4.1.1.3.1.cmml" xref="S2.SS1.p2.4.m4.1.1.3"></divide><apply id="S2.SS1.p2.4.m4.1.1.3.2.cmml" xref="S2.SS1.p2.4.m4.1.1.3.2"><csymbol cd="ambiguous" id="S2.SS1.p2.4.m4.1.1.3.2.1.cmml" xref="S2.SS1.p2.4.m4.1.1.3.2">superscript</csymbol><ci id="S2.SS1.p2.4.m4.1.1.3.2.2.cmml" xref="S2.SS1.p2.4.m4.1.1.3.2.2">𝑇</ci><ci id="S2.SS1.p2.4.m4.1.1.3.2.3.cmml" xref="S2.SS1.p2.4.m4.1.1.3.2.3">′</ci></apply><ci id="S2.SS1.p2.4.m4.1.1.3.3.cmml" xref="S2.SS1.p2.4.m4.1.1.3.3">𝑇</ci></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.4.m4.1c">r_{t}=\frac{T^{\prime}}{T}</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.4.m4.1d">italic_r start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT = divide start_ARG italic_T start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT end_ARG start_ARG italic_T end_ARG</annotation></semantics></math>, <math alttext="r_{h}=\frac{H^{\prime}}{H}" class="ltx_Math" display="inline" id="S2.SS1.p2.5.m5.1"><semantics id="S2.SS1.p2.5.m5.1a"><mrow id="S2.SS1.p2.5.m5.1.1" xref="S2.SS1.p2.5.m5.1.1.cmml"><msub id="S2.SS1.p2.5.m5.1.1.2" xref="S2.SS1.p2.5.m5.1.1.2.cmml"><mi id="S2.SS1.p2.5.m5.1.1.2.2" xref="S2.SS1.p2.5.m5.1.1.2.2.cmml">r</mi><mi id="S2.SS1.p2.5.m5.1.1.2.3" xref="S2.SS1.p2.5.m5.1.1.2.3.cmml">h</mi></msub><mo id="S2.SS1.p2.5.m5.1.1.1" xref="S2.SS1.p2.5.m5.1.1.1.cmml">=</mo><mfrac id="S2.SS1.p2.5.m5.1.1.3" xref="S2.SS1.p2.5.m5.1.1.3.cmml"><msup id="S2.SS1.p2.5.m5.1.1.3.2" xref="S2.SS1.p2.5.m5.1.1.3.2.cmml"><mi id="S2.SS1.p2.5.m5.1.1.3.2.2" xref="S2.SS1.p2.5.m5.1.1.3.2.2.cmml">H</mi><mo id="S2.SS1.p2.5.m5.1.1.3.2.3" xref="S2.SS1.p2.5.m5.1.1.3.2.3.cmml">′</mo></msup><mi id="S2.SS1.p2.5.m5.1.1.3.3" xref="S2.SS1.p2.5.m5.1.1.3.3.cmml">H</mi></mfrac></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.5.m5.1b"><apply id="S2.SS1.p2.5.m5.1.1.cmml" xref="S2.SS1.p2.5.m5.1.1"><eq id="S2.SS1.p2.5.m5.1.1.1.cmml" xref="S2.SS1.p2.5.m5.1.1.1"></eq><apply id="S2.SS1.p2.5.m5.1.1.2.cmml" xref="S2.SS1.p2.5.m5.1.1.2"><csymbol cd="ambiguous" id="S2.SS1.p2.5.m5.1.1.2.1.cmml" xref="S2.SS1.p2.5.m5.1.1.2">subscript</csymbol><ci id="S2.SS1.p2.5.m5.1.1.2.2.cmml" xref="S2.SS1.p2.5.m5.1.1.2.2">𝑟</ci><ci id="S2.SS1.p2.5.m5.1.1.2.3.cmml" xref="S2.SS1.p2.5.m5.1.1.2.3">ℎ</ci></apply><apply id="S2.SS1.p2.5.m5.1.1.3.cmml" xref="S2.SS1.p2.5.m5.1.1.3"><divide id="S2.SS1.p2.5.m5.1.1.3.1.cmml" xref="S2.SS1.p2.5.m5.1.1.3"></divide><apply id="S2.SS1.p2.5.m5.1.1.3.2.cmml" xref="S2.SS1.p2.5.m5.1.1.3.2"><csymbol cd="ambiguous" id="S2.SS1.p2.5.m5.1.1.3.2.1.cmml" xref="S2.SS1.p2.5.m5.1.1.3.2">superscript</csymbol><ci id="S2.SS1.p2.5.m5.1.1.3.2.2.cmml" xref="S2.SS1.p2.5.m5.1.1.3.2.2">𝐻</ci><ci id="S2.SS1.p2.5.m5.1.1.3.2.3.cmml" xref="S2.SS1.p2.5.m5.1.1.3.2.3">′</ci></apply><ci id="S2.SS1.p2.5.m5.1.1.3.3.cmml" xref="S2.SS1.p2.5.m5.1.1.3.3">𝐻</ci></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.5.m5.1c">r_{h}=\frac{H^{\prime}}{H}</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.5.m5.1d">italic_r start_POSTSUBSCRIPT italic_h end_POSTSUBSCRIPT = divide start_ARG italic_H start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT end_ARG start_ARG italic_H end_ARG</annotation></semantics></math>, and <math alttext="r_{w}=\frac{W^{\prime}}{W}" class="ltx_Math" display="inline" id="S2.SS1.p2.6.m6.1"><semantics id="S2.SS1.p2.6.m6.1a"><mrow id="S2.SS1.p2.6.m6.1.1" xref="S2.SS1.p2.6.m6.1.1.cmml"><msub id="S2.SS1.p2.6.m6.1.1.2" xref="S2.SS1.p2.6.m6.1.1.2.cmml"><mi id="S2.SS1.p2.6.m6.1.1.2.2" xref="S2.SS1.p2.6.m6.1.1.2.2.cmml">r</mi><mi id="S2.SS1.p2.6.m6.1.1.2.3" xref="S2.SS1.p2.6.m6.1.1.2.3.cmml">w</mi></msub><mo id="S2.SS1.p2.6.m6.1.1.1" xref="S2.SS1.p2.6.m6.1.1.1.cmml">=</mo><mfrac id="S2.SS1.p2.6.m6.1.1.3" xref="S2.SS1.p2.6.m6.1.1.3.cmml"><msup id="S2.SS1.p2.6.m6.1.1.3.2" xref="S2.SS1.p2.6.m6.1.1.3.2.cmml"><mi id="S2.SS1.p2.6.m6.1.1.3.2.2" xref="S2.SS1.p2.6.m6.1.1.3.2.2.cmml">W</mi><mo id="S2.SS1.p2.6.m6.1.1.3.2.3" xref="S2.SS1.p2.6.m6.1.1.3.2.3.cmml">′</mo></msup><mi id="S2.SS1.p2.6.m6.1.1.3.3" xref="S2.SS1.p2.6.m6.1.1.3.3.cmml">W</mi></mfrac></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.6.m6.1b"><apply id="S2.SS1.p2.6.m6.1.1.cmml" xref="S2.SS1.p2.6.m6.1.1"><eq id="S2.SS1.p2.6.m6.1.1.1.cmml" xref="S2.SS1.p2.6.m6.1.1.1"></eq><apply id="S2.SS1.p2.6.m6.1.1.2.cmml" xref="S2.SS1.p2.6.m6.1.1.2"><csymbol cd="ambiguous" id="S2.SS1.p2.6.m6.1.1.2.1.cmml" xref="S2.SS1.p2.6.m6.1.1.2">subscript</csymbol><ci id="S2.SS1.p2.6.m6.1.1.2.2.cmml" xref="S2.SS1.p2.6.m6.1.1.2.2">𝑟</ci><ci id="S2.SS1.p2.6.m6.1.1.2.3.cmml" xref="S2.SS1.p2.6.m6.1.1.2.3">𝑤</ci></apply><apply id="S2.SS1.p2.6.m6.1.1.3.cmml" xref="S2.SS1.p2.6.m6.1.1.3"><divide id="S2.SS1.p2.6.m6.1.1.3.1.cmml" xref="S2.SS1.p2.6.m6.1.1.3"></divide><apply id="S2.SS1.p2.6.m6.1.1.3.2.cmml" xref="S2.SS1.p2.6.m6.1.1.3.2"><csymbol cd="ambiguous" id="S2.SS1.p2.6.m6.1.1.3.2.1.cmml" xref="S2.SS1.p2.6.m6.1.1.3.2">superscript</csymbol><ci id="S2.SS1.p2.6.m6.1.1.3.2.2.cmml" xref="S2.SS1.p2.6.m6.1.1.3.2.2">𝑊</ci><ci id="S2.SS1.p2.6.m6.1.1.3.2.3.cmml" xref="S2.SS1.p2.6.m6.1.1.3.2.3">′</ci></apply><ci id="S2.SS1.p2.6.m6.1.1.3.3.cmml" xref="S2.SS1.p2.6.m6.1.1.3.3">𝑊</ci></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.6.m6.1c">r_{w}=\frac{W^{\prime}}{W}</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.6.m6.1d">italic_r start_POSTSUBSCRIPT italic_w end_POSTSUBSCRIPT = divide start_ARG italic_W start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT end_ARG start_ARG italic_W end_ARG</annotation></semantics></math> representing the downsample ratios along these three axes, respectively. Benefiting from the causal design, the VAE model can seamlessly process image input and output in the case of <math alttext="T=T^{\prime}=0" class="ltx_Math" display="inline" id="S2.SS1.p2.7.m7.1"><semantics id="S2.SS1.p2.7.m7.1a"><mrow id="S2.SS1.p2.7.m7.1.1" xref="S2.SS1.p2.7.m7.1.1.cmml"><mi id="S2.SS1.p2.7.m7.1.1.2" xref="S2.SS1.p2.7.m7.1.1.2.cmml">T</mi><mo id="S2.SS1.p2.7.m7.1.1.3" xref="S2.SS1.p2.7.m7.1.1.3.cmml">=</mo><msup id="S2.SS1.p2.7.m7.1.1.4" xref="S2.SS1.p2.7.m7.1.1.4.cmml"><mi id="S2.SS1.p2.7.m7.1.1.4.2" xref="S2.SS1.p2.7.m7.1.1.4.2.cmml">T</mi><mo id="S2.SS1.p2.7.m7.1.1.4.3" xref="S2.SS1.p2.7.m7.1.1.4.3.cmml">′</mo></msup><mo id="S2.SS1.p2.7.m7.1.1.5" xref="S2.SS1.p2.7.m7.1.1.5.cmml">=</mo><mn id="S2.SS1.p2.7.m7.1.1.6" xref="S2.SS1.p2.7.m7.1.1.6.cmml">0</mn></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.7.m7.1b"><apply id="S2.SS1.p2.7.m7.1.1.cmml" xref="S2.SS1.p2.7.m7.1.1"><and id="S2.SS1.p2.7.m7.1.1a.cmml" xref="S2.SS1.p2.7.m7.1.1"></and><apply id="S2.SS1.p2.7.m7.1.1b.cmml" xref="S2.SS1.p2.7.m7.1.1"><eq id="S2.SS1.p2.7.m7.1.1.3.cmml" xref="S2.SS1.p2.7.m7.1.1.3"></eq><ci id="S2.SS1.p2.7.m7.1.1.2.cmml" xref="S2.SS1.p2.7.m7.1.1.2">𝑇</ci><apply id="S2.SS1.p2.7.m7.1.1.4.cmml" xref="S2.SS1.p2.7.m7.1.1.4"><csymbol cd="ambiguous" id="S2.SS1.p2.7.m7.1.1.4.1.cmml" xref="S2.SS1.p2.7.m7.1.1.4">superscript</csymbol><ci id="S2.SS1.p2.7.m7.1.1.4.2.cmml" xref="S2.SS1.p2.7.m7.1.1.4.2">𝑇</ci><ci id="S2.SS1.p2.7.m7.1.1.4.3.cmml" xref="S2.SS1.p2.7.m7.1.1.4.3">′</ci></apply></apply><apply id="S2.SS1.p2.7.m7.1.1c.cmml" xref="S2.SS1.p2.7.m7.1.1"><eq id="S2.SS1.p2.7.m7.1.1.5.cmml" xref="S2.SS1.p2.7.m7.1.1.5"></eq><share href="https://arxiv.org/html/2506.09113v2#S2.SS1.p2.7.m7.1.1.4.cmml" id="S2.SS1.p2.7.m7.1.1d.cmml" xref="S2.SS1.p2.7.m7.1.1"></share><cn id="S2.SS1.p2.7.m7.1.1.6.cmml" type="integer" xref="S2.SS1.p2.7.m7.1.1.6">0</cn></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.7.m7.1c">T=T^{\prime}=0</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.7.m7.1d">italic_T = italic_T start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT = 0</annotation></semantics></math>. The overall compression ratio is given by</p>
+<table class="ltx_equation ltx_eqn_table" id="S2.E1">
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math alttext="r=\frac{C\times T\times H\times W}{3\times T^{\prime}\times H^{\prime}\times W%
+^{\prime}}=\frac{C}{3\times r_{t}\times r_{h}\times r_{w}}." class="ltx_Math" display="block" id="S2.E1.m1.1"><semantics id="S2.E1.m1.1a"><mrow id="S2.E1.m1.1.1.1" xref="S2.E1.m1.1.1.1.1.cmml"><mrow id="S2.E1.m1.1.1.1.1" xref="S2.E1.m1.1.1.1.1.cmml"><mi id="S2.E1.m1.1.1.1.1.2" xref="S2.E1.m1.1.1.1.1.2.cmml">r</mi><mo id="S2.E1.m1.1.1.1.1.3" xref="S2.E1.m1.1.1.1.1.3.cmml">=</mo><mfrac id="S2.E1.m1.1.1.1.1.4" xref="S2.E1.m1.1.1.1.1.4.cmml"><mrow id="S2.E1.m1.1.1.1.1.4.2" xref="S2.E1.m1.1.1.1.1.4.2.cmml"><mi id="S2.E1.m1.1.1.1.1.4.2.2" xref="S2.E1.m1.1.1.1.1.4.2.2.cmml">C</mi><mo id="S2.E1.m1.1.1.1.1.4.2.1" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.4.2.1.cmml">×</mo><mi id="S2.E1.m1.1.1.1.1.4.2.3" xref="S2.E1.m1.1.1.1.1.4.2.3.cmml">T</mi><mo id="S2.E1.m1.1.1.1.1.4.2.1a" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.4.2.1.cmml">×</mo><mi id="S2.E1.m1.1.1.1.1.4.2.4" xref="S2.E1.m1.1.1.1.1.4.2.4.cmml">H</mi><mo id="S2.E1.m1.1.1.1.1.4.2.1b" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.4.2.1.cmml">×</mo><mi id="S2.E1.m1.1.1.1.1.4.2.5" xref="S2.E1.m1.1.1.1.1.4.2.5.cmml">W</mi></mrow><mrow id="S2.E1.m1.1.1.1.1.4.3" xref="S2.E1.m1.1.1.1.1.4.3.cmml"><mn id="S2.E1.m1.1.1.1.1.4.3.2" xref="S2.E1.m1.1.1.1.1.4.3.2.cmml">3</mn><mo id="S2.E1.m1.1.1.1.1.4.3.1" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.4.3.1.cmml">×</mo><msup id="S2.E1.m1.1.1.1.1.4.3.3" xref="S2.E1.m1.1.1.1.1.4.3.3.cmml"><mi id="S2.E1.m1.1.1.1.1.4.3.3.2" xref="S2.E1.m1.1.1.1.1.4.3.3.2.cmml">T</mi><mo id="S2.E1.m1.1.1.1.1.4.3.3.3" xref="S2.E1.m1.1.1.1.1.4.3.3.3.cmml">′</mo></msup><mo id="S2.E1.m1.1.1.1.1.4.3.1a" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.4.3.1.cmml">×</mo><msup id="S2.E1.m1.1.1.1.1.4.3.4" xref="S2.E1.m1.1.1.1.1.4.3.4.cmml"><mi id="S2.E1.m1.1.1.1.1.4.3.4.2" xref="S2.E1.m1.1.1.1.1.4.3.4.2.cmml">H</mi><mo id="S2.E1.m1.1.1.1.1.4.3.4.3" xref="S2.E1.m1.1.1.1.1.4.3.4.3.cmml">′</mo></msup><mo id="S2.E1.m1.1.1.1.1.4.3.1b" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.4.3.1.cmml">×</mo><msup id="S2.E1.m1.1.1.1.1.4.3.5" xref="S2.E1.m1.1.1.1.1.4.3.5.cmml"><mi id="S2.E1.m1.1.1.1.1.4.3.5.2" xref="S2.E1.m1.1.1.1.1.4.3.5.2.cmml">W</mi><mo id="S2.E1.m1.1.1.1.1.4.3.5.3" xref="S2.E1.m1.1.1.1.1.4.3.5.3.cmml">′</mo></msup></mrow></mfrac><mo id="S2.E1.m1.1.1.1.1.5" xref="S2.E1.m1.1.1.1.1.5.cmml">=</mo><mfrac id="S2.E1.m1.1.1.1.1.6" xref="S2.E1.m1.1.1.1.1.6.cmml"><mi id="S2.E1.m1.1.1.1.1.6.2" xref="S2.E1.m1.1.1.1.1.6.2.cmml">C</mi><mrow id="S2.E1.m1.1.1.1.1.6.3" xref="S2.E1.m1.1.1.1.1.6.3.cmml"><mn id="S2.E1.m1.1.1.1.1.6.3.2" xref="S2.E1.m1.1.1.1.1.6.3.2.cmml">3</mn><mo id="S2.E1.m1.1.1.1.1.6.3.1" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.6.3.1.cmml">×</mo><msub id="S2.E1.m1.1.1.1.1.6.3.3" xref="S2.E1.m1.1.1.1.1.6.3.3.cmml"><mi id="S2.E1.m1.1.1.1.1.6.3.3.2" xref="S2.E1.m1.1.1.1.1.6.3.3.2.cmml">r</mi><mi id="S2.E1.m1.1.1.1.1.6.3.3.3" xref="S2.E1.m1.1.1.1.1.6.3.3.3.cmml">t</mi></msub><mo id="S2.E1.m1.1.1.1.1.6.3.1a" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.6.3.1.cmml">×</mo><msub id="S2.E1.m1.1.1.1.1.6.3.4" xref="S2.E1.m1.1.1.1.1.6.3.4.cmml"><mi id="S2.E1.m1.1.1.1.1.6.3.4.2" xref="S2.E1.m1.1.1.1.1.6.3.4.2.cmml">r</mi><mi id="S2.E1.m1.1.1.1.1.6.3.4.3" xref="S2.E1.m1.1.1.1.1.6.3.4.3.cmml">h</mi></msub><mo id="S2.E1.m1.1.1.1.1.6.3.1b" lspace="0.222em" rspace="0.222em" xref="S2.E1.m1.1.1.1.1.6.3.1.cmml">×</mo><msub id="S2.E1.m1.1.1.1.1.6.3.5" xref="S2.E1.m1.1.1.1.1.6.3.5.cmml"><mi id="S2.E1.m1.1.1.1.1.6.3.5.2" xref="S2.E1.m1.1.1.1.1.6.3.5.2.cmml">r</mi><mi id="S2.E1.m1.1.1.1.1.6.3.5.3" xref="S2.E1.m1.1.1.1.1.6.3.5.3.cmml">w</mi></msub></mrow></mfrac></mrow><mo id="S2.E1.m1.1.1.1.2" lspace="0em" xref="S2.E1.m1.1.1.1.1.cmml">.</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.E1.m1.1b"><apply id="S2.E1.m1.1.1.1.1.cmml" xref="S2.E1.m1.1.1.1"><and id="S2.E1.m1.1.1.1.1a.cmml" xref="S2.E1.m1.1.1.1"></and><apply id="S2.E1.m1.1.1.1.1b.cmml" xref="S2.E1.m1.1.1.1"><eq id="S2.E1.m1.1.1.1.1.3.cmml" xref="S2.E1.m1.1.1.1.1.3"></eq><ci id="S2.E1.m1.1.1.1.1.2.cmml" xref="S2.E1.m1.1.1.1.1.2">𝑟</ci><apply id="S2.E1.m1.1.1.1.1.4.cmml" xref="S2.E1.m1.1.1.1.1.4"><divide id="S2.E1.m1.1.1.1.1.4.1.cmml" xref="S2.E1.m1.1.1.1.1.4"></divide><apply id="S2.E1.m1.1.1.1.1.4.2.cmml" xref="S2.E1.m1.1.1.1.1.4.2"><times id="S2.E1.m1.1.1.1.1.4.2.1.cmml" xref="S2.E1.m1.1.1.1.1.4.2.1"></times><ci id="S2.E1.m1.1.1.1.1.4.2.2.cmml" xref="S2.E1.m1.1.1.1.1.4.2.2">𝐶</ci><ci id="S2.E1.m1.1.1.1.1.4.2.3.cmml" xref="S2.E1.m1.1.1.1.1.4.2.3">𝑇</ci><ci id="S2.E1.m1.1.1.1.1.4.2.4.cmml" xref="S2.E1.m1.1.1.1.1.4.2.4">𝐻</ci><ci id="S2.E1.m1.1.1.1.1.4.2.5.cmml" xref="S2.E1.m1.1.1.1.1.4.2.5">𝑊</ci></apply><apply id="S2.E1.m1.1.1.1.1.4.3.cmml" xref="S2.E1.m1.1.1.1.1.4.3"><times id="S2.E1.m1.1.1.1.1.4.3.1.cmml" xref="S2.E1.m1.1.1.1.1.4.3.1"></times><cn id="S2.E1.m1.1.1.1.1.4.3.2.cmml" type="integer" xref="S2.E1.m1.1.1.1.1.4.3.2">3</cn><apply id="S2.E1.m1.1.1.1.1.4.3.3.cmml" xref="S2.E1.m1.1.1.1.1.4.3.3"><csymbol cd="ambiguous" id="S2.E1.m1.1.1.1.1.4.3.3.1.cmml" xref="S2.E1.m1.1.1.1.1.4.3.3">superscript</csymbol><ci id="S2.E1.m1.1.1.1.1.4.3.3.2.cmml" xref="S2.E1.m1.1.1.1.1.4.3.3.2">𝑇</ci><ci id="S2.E1.m1.1.1.1.1.4.3.3.3.cmml" xref="S2.E1.m1.1.1.1.1.4.3.3.3">′</ci></apply><apply id="S2.E1.m1.1.1.1.1.4.3.4.cmml" xref="S2.E1.m1.1.1.1.1.4.3.4"><csymbol cd="ambiguous" id="S2.E1.m1.1.1.1.1.4.3.4.1.cmml" xref="S2.E1.m1.1.1.1.1.4.3.4">superscript</csymbol><ci id="S2.E1.m1.1.1.1.1.4.3.4.2.cmml" xref="S2.E1.m1.1.1.1.1.4.3.4.2">𝐻</ci><ci id="S2.E1.m1.1.1.1.1.4.3.4.3.cmml" xref="S2.E1.m1.1.1.1.1.4.3.4.3">′</ci></apply><apply id="S2.E1.m1.1.1.1.1.4.3.5.cmml" xref="S2.E1.m1.1.1.1.1.4.3.5"><csymbol cd="ambiguous" id="S2.E1.m1.1.1.1.1.4.3.5.1.cmml" xref="S2.E1.m1.1.1.1.1.4.3.5">superscript</csymbol><ci id="S2.E1.m1.1.1.1.1.4.3.5.2.cmml" xref="S2.E1.m1.1.1.1.1.4.3.5.2">𝑊</ci><ci id="S2.E1.m1.1.1.1.1.4.3.5.3.cmml" xref="S2.E1.m1.1.1.1.1.4.3.5.3">′</ci></apply></apply></apply></apply><apply id="S2.E1.m1.1.1.1.1c.cmml" xref="S2.E1.m1.1.1.1"><eq id="S2.E1.m1.1.1.1.1.5.cmml" xref="S2.E1.m1.1.1.1.1.5"></eq><share href="https://arxiv.org/html/2506.09113v2#S2.E1.m1.1.1.1.1.4.cmml" id="S2.E1.m1.1.1.1.1d.cmml" xref="S2.E1.m1.1.1.1"></share><apply id="S2.E1.m1.1.1.1.1.6.cmml" xref="S2.E1.m1.1.1.1.1.6"><divide id="S2.E1.m1.1.1.1.1.6.1.cmml" xref="S2.E1.m1.1.1.1.1.6"></divide><ci id="S2.E1.m1.1.1.1.1.6.2.cmml" xref="S2.E1.m1.1.1.1.1.6.2">𝐶</ci><apply id="S2.E1.m1.1.1.1.1.6.3.cmml" xref="S2.E1.m1.1.1.1.1.6.3"><times id="S2.E1.m1.1.1.1.1.6.3.1.cmml" xref="S2.E1.m1.1.1.1.1.6.3.1"></times><cn id="S2.E1.m1.1.1.1.1.6.3.2.cmml" type="integer" xref="S2.E1.m1.1.1.1.1.6.3.2">3</cn><apply id="S2.E1.m1.1.1.1.1.6.3.3.cmml" xref="S2.E1.m1.1.1.1.1.6.3.3"><csymbol cd="ambiguous" id="S2.E1.m1.1.1.1.1.6.3.3.1.cmml" xref="S2.E1.m1.1.1.1.1.6.3.3">subscript</csymbol><ci id="S2.E1.m1.1.1.1.1.6.3.3.2.cmml" xref="S2.E1.m1.1.1.1.1.6.3.3.2">𝑟</ci><ci id="S2.E1.m1.1.1.1.1.6.3.3.3.cmml" xref="S2.E1.m1.1.1.1.1.6.3.3.3">𝑡</ci></apply><apply id="S2.E1.m1.1.1.1.1.6.3.4.cmml" xref="S2.E1.m1.1.1.1.1.6.3.4"><csymbol cd="ambiguous" id="S2.E1.m1.1.1.1.1.6.3.4.1.cmml" xref="S2.E1.m1.1.1.1.1.6.3.4">subscript</csymbol><ci id="S2.E1.m1.1.1.1.1.6.3.4.2.cmml" xref="S2.E1.m1.1.1.1.1.6.3.4.2">𝑟</ci><ci id="S2.E1.m1.1.1.1.1.6.3.4.3.cmml" xref="S2.E1.m1.1.1.1.1.6.3.4.3">ℎ</ci></apply><apply id="S2.E1.m1.1.1.1.1.6.3.5.cmml" xref="S2.E1.m1.1.1.1.1.6.3.5"><csymbol cd="ambiguous" id="S2.E1.m1.1.1.1.1.6.3.5.1.cmml" xref="S2.E1.m1.1.1.1.1.6.3.5">subscript</csymbol><ci id="S2.E1.m1.1.1.1.1.6.3.5.2.cmml" xref="S2.E1.m1.1.1.1.1.6.3.5.2">𝑟</ci><ci id="S2.E1.m1.1.1.1.1.6.3.5.3.cmml" xref="S2.E1.m1.1.1.1.1.6.3.5.3">𝑤</ci></apply></apply></apply></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.E1.m1.1c">r=\frac{C\times T\times H\times W}{3\times T^{\prime}\times H^{\prime}\times W%
+^{\prime}}=\frac{C}{3\times r_{t}\times r_{h}\times r_{w}}.</annotation><annotation encoding="application/x-llamapun" id="S2.E1.m1.1d">italic_r = divide start_ARG italic_C × italic_T × italic_H × italic_W end_ARG start_ARG 3 × italic_T start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT × italic_H start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT × italic_W start_POSTSUPERSCRIPT ′ end_POSTSUPERSCRIPT end_ARG = divide start_ARG italic_C end_ARG start_ARG 3 × italic_r start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT × italic_r start_POSTSUBSCRIPT italic_h end_POSTSUBSCRIPT × italic_r start_POSTSUBSCRIPT italic_w end_POSTSUBSCRIPT end_ARG .</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right" rowspan="1"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p" id="S2.SS1.p2.9">In our practice, for the sake of training and inference efficiency and overall reconstruction and generation performance, we set <math alttext="(r_{t},r_{h},r_{w})=(4,16,16)" class="ltx_Math" display="inline" id="S2.SS1.p2.8.m1.6"><semantics id="S2.SS1.p2.8.m1.6a"><mrow id="S2.SS1.p2.8.m1.6.6" xref="S2.SS1.p2.8.m1.6.6.cmml"><mrow id="S2.SS1.p2.8.m1.6.6.3.3" xref="S2.SS1.p2.8.m1.6.6.3.4.cmml"><mo id="S2.SS1.p2.8.m1.6.6.3.3.4" stretchy="false" xref="S2.SS1.p2.8.m1.6.6.3.4.cmml">(</mo><msub id="S2.SS1.p2.8.m1.4.4.1.1.1" xref="S2.SS1.p2.8.m1.4.4.1.1.1.cmml"><mi id="S2.SS1.p2.8.m1.4.4.1.1.1.2" xref="S2.SS1.p2.8.m1.4.4.1.1.1.2.cmml">r</mi><mi id="S2.SS1.p2.8.m1.4.4.1.1.1.3" xref="S2.SS1.p2.8.m1.4.4.1.1.1.3.cmml">t</mi></msub><mo id="S2.SS1.p2.8.m1.6.6.3.3.5" xref="S2.SS1.p2.8.m1.6.6.3.4.cmml">,</mo><msub id="S2.SS1.p2.8.m1.5.5.2.2.2" xref="S2.SS1.p2.8.m1.5.5.2.2.2.cmml"><mi id="S2.SS1.p2.8.m1.5.5.2.2.2.2" xref="S2.SS1.p2.8.m1.5.5.2.2.2.2.cmml">r</mi><mi id="S2.SS1.p2.8.m1.5.5.2.2.2.3" xref="S2.SS1.p2.8.m1.5.5.2.2.2.3.cmml">h</mi></msub><mo id="S2.SS1.p2.8.m1.6.6.3.3.6" xref="S2.SS1.p2.8.m1.6.6.3.4.cmml">,</mo><msub id="S2.SS1.p2.8.m1.6.6.3.3.3" xref="S2.SS1.p2.8.m1.6.6.3.3.3.cmml"><mi id="S2.SS1.p2.8.m1.6.6.3.3.3.2" xref="S2.SS1.p2.8.m1.6.6.3.3.3.2.cmml">r</mi><mi id="S2.SS1.p2.8.m1.6.6.3.3.3.3" xref="S2.SS1.p2.8.m1.6.6.3.3.3.3.cmml">w</mi></msub><mo id="S2.SS1.p2.8.m1.6.6.3.3.7" stretchy="false" xref="S2.SS1.p2.8.m1.6.6.3.4.cmml">)</mo></mrow><mo id="S2.SS1.p2.8.m1.6.6.4" xref="S2.SS1.p2.8.m1.6.6.4.cmml">=</mo><mrow id="S2.SS1.p2.8.m1.6.6.5.2" xref="S2.SS1.p2.8.m1.6.6.5.1.cmml"><mo id="S2.SS1.p2.8.m1.6.6.5.2.1" stretchy="false" xref="S2.SS1.p2.8.m1.6.6.5.1.cmml">(</mo><mn id="S2.SS1.p2.8.m1.1.1" xref="S2.SS1.p2.8.m1.1.1.cmml">4</mn><mo id="S2.SS1.p2.8.m1.6.6.5.2.2" xref="S2.SS1.p2.8.m1.6.6.5.1.cmml">,</mo><mn id="S2.SS1.p2.8.m1.2.2" xref="S2.SS1.p2.8.m1.2.2.cmml">16</mn><mo id="S2.SS1.p2.8.m1.6.6.5.2.3" xref="S2.SS1.p2.8.m1.6.6.5.1.cmml">,</mo><mn id="S2.SS1.p2.8.m1.3.3" xref="S2.SS1.p2.8.m1.3.3.cmml">16</mn><mo id="S2.SS1.p2.8.m1.6.6.5.2.4" stretchy="false" xref="S2.SS1.p2.8.m1.6.6.5.1.cmml">)</mo></mrow></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.8.m1.6b"><apply id="S2.SS1.p2.8.m1.6.6.cmml" xref="S2.SS1.p2.8.m1.6.6"><eq id="S2.SS1.p2.8.m1.6.6.4.cmml" xref="S2.SS1.p2.8.m1.6.6.4"></eq><vector id="S2.SS1.p2.8.m1.6.6.3.4.cmml" xref="S2.SS1.p2.8.m1.6.6.3.3"><apply id="S2.SS1.p2.8.m1.4.4.1.1.1.cmml" xref="S2.SS1.p2.8.m1.4.4.1.1.1"><csymbol cd="ambiguous" id="S2.SS1.p2.8.m1.4.4.1.1.1.1.cmml" xref="S2.SS1.p2.8.m1.4.4.1.1.1">subscript</csymbol><ci id="S2.SS1.p2.8.m1.4.4.1.1.1.2.cmml" xref="S2.SS1.p2.8.m1.4.4.1.1.1.2">𝑟</ci><ci id="S2.SS1.p2.8.m1.4.4.1.1.1.3.cmml" xref="S2.SS1.p2.8.m1.4.4.1.1.1.3">𝑡</ci></apply><apply id="S2.SS1.p2.8.m1.5.5.2.2.2.cmml" xref="S2.SS1.p2.8.m1.5.5.2.2.2"><csymbol cd="ambiguous" id="S2.SS1.p2.8.m1.5.5.2.2.2.1.cmml" xref="S2.SS1.p2.8.m1.5.5.2.2.2">subscript</csymbol><ci id="S2.SS1.p2.8.m1.5.5.2.2.2.2.cmml" xref="S2.SS1.p2.8.m1.5.5.2.2.2.2">𝑟</ci><ci id="S2.SS1.p2.8.m1.5.5.2.2.2.3.cmml" xref="S2.SS1.p2.8.m1.5.5.2.2.2.3">ℎ</ci></apply><apply id="S2.SS1.p2.8.m1.6.6.3.3.3.cmml" xref="S2.SS1.p2.8.m1.6.6.3.3.3"><csymbol cd="ambiguous" id="S2.SS1.p2.8.m1.6.6.3.3.3.1.cmml" xref="S2.SS1.p2.8.m1.6.6.3.3.3">subscript</csymbol><ci id="S2.SS1.p2.8.m1.6.6.3.3.3.2.cmml" xref="S2.SS1.p2.8.m1.6.6.3.3.3.2">𝑟</ci><ci id="S2.SS1.p2.8.m1.6.6.3.3.3.3.cmml" xref="S2.SS1.p2.8.m1.6.6.3.3.3.3">𝑤</ci></apply></vector><vector id="S2.SS1.p2.8.m1.6.6.5.1.cmml" xref="S2.SS1.p2.8.m1.6.6.5.2"><cn id="S2.SS1.p2.8.m1.1.1.cmml" type="integer" xref="S2.SS1.p2.8.m1.1.1">4</cn><cn id="S2.SS1.p2.8.m1.2.2.cmml" type="integer" xref="S2.SS1.p2.8.m1.2.2">16</cn><cn id="S2.SS1.p2.8.m1.3.3.cmml" type="integer" xref="S2.SS1.p2.8.m1.3.3">16</cn></vector></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.8.m1.6c">(r_{t},r_{h},r_{w})=(4,16,16)</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.8.m1.6d">( italic_r start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT , italic_r start_POSTSUBSCRIPT italic_h end_POSTSUBSCRIPT , italic_r start_POSTSUBSCRIPT italic_w end_POSTSUBSCRIPT ) = ( 4 , 16 , 16 )</annotation></semantics></math> and <math alttext="C=48" class="ltx_Math" display="inline" id="S2.SS1.p2.9.m2.1"><semantics id="S2.SS1.p2.9.m2.1a"><mrow id="S2.SS1.p2.9.m2.1.1" xref="S2.SS1.p2.9.m2.1.1.cmml"><mi id="S2.SS1.p2.9.m2.1.1.2" xref="S2.SS1.p2.9.m2.1.1.2.cmml">C</mi><mo id="S2.SS1.p2.9.m2.1.1.1" xref="S2.SS1.p2.9.m2.1.1.1.cmml">=</mo><mn id="S2.SS1.p2.9.m2.1.1.3" xref="S2.SS1.p2.9.m2.1.1.3.cmml">48</mn></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p2.9.m2.1b"><apply id="S2.SS1.p2.9.m2.1.1.cmml" xref="S2.SS1.p2.9.m2.1.1"><eq id="S2.SS1.p2.9.m2.1.1.1.cmml" xref="S2.SS1.p2.9.m2.1.1.1"></eq><ci id="S2.SS1.p2.9.m2.1.1.2.cmml" xref="S2.SS1.p2.9.m2.1.1.2">𝐶</ci><cn id="S2.SS1.p2.9.m2.1.1.3.cmml" type="integer" xref="S2.SS1.p2.9.m2.1.1.3">48</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p2.9.m2.1c">C=48</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p2.9.m2.1d">italic_C = 48</annotation></semantics></math>. To accommodate the higher downsampling rate and pursue better generation performance, we remove the patchification operation on the DiT side, following the strategy adopted in DCAE <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib3" title="">3</a>]</cite>.</p>
+</div>
+<div class="ltx_para" id="S2.SS1.p3">
+<p class="ltx_p" id="S2.SS1.p3.1"><span class="ltx_text ltx_font_bold" id="S2.SS1.p3.1.1">VAE Training.</span> Our VAE is trained with <math alttext="L1" class="ltx_Math" display="inline" id="S2.SS1.p3.1.m1.1"><semantics id="S2.SS1.p3.1.m1.1a"><mrow id="S2.SS1.p3.1.m1.1.1" xref="S2.SS1.p3.1.m1.1.1.cmml"><mi id="S2.SS1.p3.1.m1.1.1.2" xref="S2.SS1.p3.1.m1.1.1.2.cmml">L</mi><mo id="S2.SS1.p3.1.m1.1.1.1" xref="S2.SS1.p3.1.m1.1.1.1.cmml">⁢</mo><mn id="S2.SS1.p3.1.m1.1.1.3" xref="S2.SS1.p3.1.m1.1.1.3.cmml">1</mn></mrow><annotation-xml encoding="MathML-Content" id="S2.SS1.p3.1.m1.1b"><apply id="S2.SS1.p3.1.m1.1.1.cmml" xref="S2.SS1.p3.1.m1.1.1"><times id="S2.SS1.p3.1.m1.1.1.1.cmml" xref="S2.SS1.p3.1.m1.1.1.1"></times><ci id="S2.SS1.p3.1.m1.1.1.2.cmml" xref="S2.SS1.p3.1.m1.1.1.2">𝐿</ci><cn id="S2.SS1.p3.1.m1.1.1.3.cmml" type="integer" xref="S2.SS1.p3.1.m1.1.1.3">1</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS1.p3.1.m1.1c">L1</annotation><annotation encoding="application/x-llamapun" id="S2.SS1.p3.1.m1.1d">italic_L 1</annotation></semantics></math> reconstruction loss, KL loss, LPIPS <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib34" title="">34</a>]</cite> perceptual loss and adversarial training loss. Adversarial training has shown to be effective in improving the quality of VAE reconstruction by enforcing finer supervision on local textures and detailed structures. Taking into account appearance and motion modeling simultaneously, we apply a hybrid discriminator with an architecture similar to that used in PatchGAN <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib11" title="">11</a>]</cite>.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S2.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.2 </span>Diffusion Transformer</h3>
+<div class="ltx_para" id="S2.SS2.p1">
+<p class="ltx_p" id="S2.SS2.p1.1">With the visual tokens encoded by VAE and text tokens generated by a text encoder, we employ the transformer as our diffusion backbone <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib20" title="">20</a>]</cite>, where a fine-tuned decoder-only LLM as the text encoder. The visual tokens are then concatenated with textual tokens and fed into the transformer blocks.</p>
+</div>
+<div class="ltx_para" id="S2.SS2.p2">
+<p class="ltx_p" id="S2.SS2.p2.1"><span class="ltx_text ltx_font_bold" id="S2.SS2.p2.1.1">Decoupled Spatial and Temporal Layers.</span> Considering both training and inference efficiency, we build the diffusion transformer with decoupled spatial and temporal layers, where the spatial layers perform attention aggregation within each frame, while the temporal layers focus attention computation across frames. We perform window partition within each frame in the temporal layers, allowing for a global receptive field across the temporal dimension. In addition, textual tokens only participate in cross-modality interaction in spatial layers.</p>
+</div>
+<figure class="ltx_figure" id="S2.F2"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="248" id="S2.F2.g1" src="extracted/6578858/figures/framework.png" width="598"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S2.F2.2.1.1" style="font-size:90%;">Figure 2</span>: </span><span class="ltx_text" id="S2.F2.3.2" style="font-size:90%;">Our diffusion transformer architecture.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S2.SS2.p3">
+<p class="ltx_p" id="S2.SS2.p3.1"><span class="ltx_text ltx_font_bold" id="S2.SS2.p3.1.1">MMDiT Architecture.</span> For the transformer blocks, we follow the MMDiT design in Stable Diffusion 3 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib5" title="">5</a>]</cite>, where a multi-modality self-attention layer is applied exclusively in spatial layers to integrate both the visual and textual tokens, whereas a self-attention layer only processes the visual tokens in temporal layers. Considering the semantic differences between visual and textual tokens, we use two separate sets of weights including adaptive layer norm, QKV projection, and MLP, for the two modalities in spatial layers. To prevent training instability, the Q and K embeddings are normalized prior to the attention matrix calculation.</p>
+</div>
+<div class="ltx_para" id="S2.SS2.p4">
+<p class="ltx_p" id="S2.SS2.p4.1"><span class="ltx_text ltx_font_bold" id="S2.SS2.p4.1.1">Multishot MM-RoPE.</span> In this paper, in addition to using 3D RoPE encoding for visual tokens, following Seaweed <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib24" title="">24</a>]</cite> and LCT <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib9" title="">9</a>]</cite>, we add 3D Multi-modal RoPE (MM-RoPE) in the concatenated sequences by adding extra 1D positional encoding for textual tokens. The MM-RoPE also supports interleaved sequences of visual tokens and textual tokens, and can be extended to training video with multiple shots, where shots are organized in the temporal order of actions and each shot has its own detailed caption.</p>
+</div>
+<div class="ltx_para" id="S2.SS2.p5">
+<p class="ltx_p" id="S2.SS2.p5.1"><span class="ltx_text ltx_font_bold" id="S2.SS2.p5.1.1">Unified Task Formulation.</span> To enable conditional video generation, we concatenate the noisy inputs with cleaned or zero-padded frames along the channel dimension, and use binary masks to indicate which frames are instructions to follow <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib7" title="">7</a>]</cite>. With this formulation, we can further unify different generation tasks such as text-to-image, text-to-video and image-to-video <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib4" title="">4</a>]</cite>. During the training process, we mix these tasks and adjust the proportion by controlling the conditional inputs.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S2.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.3 </span>Diffusion Refiner</h3>
+<div class="ltx_para" id="S2.SS3.p1">
+<p class="ltx_p" id="S2.SS3.p1.1">Take into account the training and inference efficiency, we employ a cascaded diffusion framework for high-resolution (HR) video generation. The base model generates 480p videos first, which are then upscaled to 720p or 1080p high-resolution videos through a learned diffusion refiner model to enhance visual details and textures.</p>
+</div>
+<div class="ltx_para" id="S2.SS3.p2">
+<p class="ltx_p" id="S2.SS3.p2.1"><span class="ltx_text ltx_font_bold" id="S2.SS3.p2.1.1">Refiner Model Training.</span> To facilitate training, the diffusion refiner model is initialized from the pre-trained base model. Different from the base model, the diffusion refiner model is trained with conditioning on the low-resolution
+(LR) videos. Specifically, the LR video is upsampled to a high resolution first, then concatenated with the diffusion noise along the channel dimension to form the input of the diffusion transformer.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S2.SS4">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.4 </span>Prompt Engineering (PE)</h3>
+<div class="ltx_para" id="S2.SS4.p1">
+<p class="ltx_p" id="S2.SS4.p1.1">As described in Sec <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.SS2" title="3.2 Video Captioning ‣ 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">3.2</span></a>, texts used in DiT are form of dense video captions. Therefore, we need to employ a large language model to convert the user prompts into corresponding caption format. To achieve this, we initialize based on Qwen2.5-14B <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib29" title="">29</a>]</cite> and employ two stages to implement high-quality Prompt Engineering (PE): Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL).</p>
+</div>
+<div class="ltx_para" id="S2.SS4.p2">
+<p class="ltx_p" id="S2.SS4.p2.1"><span class="ltx_text ltx_font_bold" id="S2.SS4.p2.1.1">Supervised Fine-Tuning.</span> In the SFT stage, we synthesize large amount of user prompts and their dense caption expression by manual annotation. We specially devide the image-to-video (i2v) and text-to-video (t2v) tasks, as they are different in user prompt styles. We then adpot a fully fine-tuning strategy to train the model on the annotated data to aquire basic rephrasing abilitity.</p>
+</div>
+<div class="ltx_para" id="S2.SS4.p3">
+<p class="ltx_p" id="S2.SS4.p3.1"><span class="ltx_text ltx_font_bold" id="S2.SS4.p3.1.1">Reinforcement Learning.</span> However, due to the presence of model hallucinations, the results of the first SFT stage cannot guarantee that the semantics of the rewritten results fully meet the requirements of the user prompts. Therefore, we carefully collect a dataset of pairs with correct and incorrect rephrased results to perform the Direct Preference Optimization (DPO) <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib21" title="">21</a>, <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib13" title="">13</a>]</cite> training. In this stage, we used the Low-Rank Adaptation (LoRA) <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib10" title="">10</a>]</cite> fine-tuning strategy on the SFT model.</p>
+</div>
+<div class="ltx_para" id="S2.SS4.p4">
+<p class="ltx_p" id="S2.SS4.p4.1">After the above stages, our prompt engineering model has strong ability to understand user prompts and gives precise and high-quality rephrased results in video caption format, consistent with DiT training.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S3" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">3 </span>Data</h2>
+<div class="ltx_para" id="S3.p1">
+<p class="ltx_p" id="S3.p1.1">The performance of video generation models is inextricably linked to the scale, diversity, and quality of the training data. While our broader training corpus incorporates both video and image datasets, with image data preparation following methodologies similar to Seedream <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib8" title="">8</a>]</cite>, this section specifically details our rigorous approach to curating video data. We develop a systematic data processing workflow, illustrated in <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.F3" title="In 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">figure</span> <span class="ltx_text ltx_ref_tag">3</span></a>, to transform vast, heterogeneous raw video collections into a refined, high-quality, diverse, and safe dataset for training robust video generation models. This workflow is deployed as a robust, automated system optimized for high-throughput processing of massive data volumes.</p>
+</div>
+<figure class="ltx_figure" id="S3.F3"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="228" id="S3.F3.g1" src="x2.png" width="831"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F3.2.1.1" style="font-size:90%;">Figure 3</span>: </span><span class="ltx_text" id="S3.F3.3.2" style="font-size:90%;">
+Our video data processing pipeline, transforming heterogeneous raw videos into a refined, feature-rich training dataset. The workflow comprises three main phases:
+(1) Diversity-oriented data sourcing for initial acquisition and compliance prescreening from diverse sources;
+(2) Multi-stage data curation refines raw data into video clips; and
+(3) Offline data packing where video captioning and VAE encoding are used to generate text and VAE embeddings for model training.</span></figcaption>
+</figure>
+<section class="ltx_subsection" id="S3.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.1 </span>Data Pre-Processing</h3>
+<div class="ltx_para" id="S3.SS1.p1">
+<p class="ltx_p" id="S3.SS1.p1.1">At the heart of our video data curation is a multi-stage pre-processing pipeline, designed to tackle the challenges of raw video collections. Each subsequent stage systematically elevates the dataset’s standard, preparing it for robust model training. The following paragraphs detail each component of this comprehensive pipeline, which ensures that only video clips meeting our stringent criteria contribute to the final dataset.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p2">
+<p class="ltx_p" id="S3.SS1.p2.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS1.p2.1.1">Diversity-Oriented Data Sourcing.</span>
+Our video data acquisition strategy prioritizes ethically and legally sourced content from diverse public and licensed repositories. We aim to maximize coverage across critical dimensions, including clip duration, resolution, subject matter (e.g., humans, animals, objects), scene types (e.g., natural landscapes, urban environments), subject actions, genres (e.g., documentary, animation), artistic styles, camera kinematics, and cinematographic techniques. Raw video collections exhibit significant heterogeneity and often contain undesirable elements, posing key challenges that our pipeline is designed to address.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p3">
+<p class="ltx_p" id="S3.SS1.p3.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS1.p3.1.1">Shot-Aware Temporal Segmentation.</span>
+Raw long-form videos are not suitable for direct model training. We employ automated shot boundary detection techniques by analyzing inter-frame visual dissimilarities or utilizing pre-trained detectors to identify natural scene transitions. Subsequently, videos are segmented into shorter clips, with a maximum duration of <math alttext="12" class="ltx_Math" display="inline" id="S3.SS1.p3.1.m1.1"><semantics id="S3.SS1.p3.1.m1.1a"><mn id="S3.SS1.p3.1.m1.1.1" xref="S3.SS1.p3.1.m1.1.1.cmml">12</mn><annotation-xml encoding="MathML-Content" id="S3.SS1.p3.1.m1.1b"><cn id="S3.SS1.p3.1.m1.1.1.cmml" type="integer" xref="S3.SS1.p3.1.m1.1.1">12</cn></annotation-xml><annotation encoding="application/x-tex" id="S3.SS1.p3.1.m1.1c">12</annotation><annotation encoding="application/x-llamapun" id="S3.SS1.p3.1.m1.1d">12</annotation></semantics></math> seconds. Each resulting clip may contain one or multiple temporally coherent shots, preserving local narrative flow while ensuring manageable input lengths for model ingestion.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p4">
+<p class="ltx_p" id="S3.SS1.p4.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS1.p4.1.1">Visual Overlay Rectification.</span>
+Many source videos contain extraneous visual overlays such as logos, watermarks, subtitles, or on-screen graphics that can introduce noise or bias. Our rectification stage identifies these occlusions using a hybrid approach of heuristic rule-based systems and specialized object detection models. Frames are then adaptively cropped to maximize the retention of the primary visual content, yielding cleaner and more focused video data.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p5">
+<p class="ltx_p" id="S3.SS1.p5.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS1.p5.1.1">Quality and Safety Filtering.</span>
+To ensure the model is trained on high-quality and ethically compliant data, we enforce rigorous filtering via visual assessment and safety screening. First, clips exhibiting visual defects such as blurriness, excessive jittering, low aesthetic quality, poor cinematographic composition, or predominantly static content are systematically identified and removed by our specialized visual quality model.
+Second, we rigorously exclude harmful or inappropriate material, deploying advanced classifiers to detect content pertaining to pornography, explicit violence, child exploitation, and explicit nudity, thereby ensuring ethical compliance and dataset safety.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p6">
+<p class="ltx_p" id="S3.SS1.p6.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS1.p6.1.1">Semantic Deduplication.</span>
+To promote dataset diversity and prevent model overfitting to redundant content, we perform semantic deduplication. Video clips are represented by robust feature embeddings extracted from an internally developed video representation model, and these embeddings enable clustering of visually and semantically similar clips. Within each identified cluster of near-duplicates, only the single instance with the highest overall quality score (from the preceding quality filtering stage) is retained.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p7">
+<p class="ltx_p" id="S3.SS1.p7.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS1.p7.1.1">Distribution Rebalancing.</span>
+Raw data often exhibits significant category imbalance across various attributes. We analyze the dataset’s distribution along these dimensions by quantifying frequencies across attributes tailored to different semantic and technical perspectives, such as subject categories, scene types, dominant actions, genres, visual styles, clip duration, resolution, and motion characteristics. For over-represented head categories, downsampling is applied. Conversely, for under-represented tail categories, we increase their sampling probability during training and initiate targeted data acquisition to augment their presence, aiming for a more equitable and comprehensive representation of the visual world.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S3.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.2 </span>Video Captioning</h3>
+<div class="ltx_para" id="S3.SS2.p1">
+<p class="ltx_p" id="S3.SS2.p1.1">Video captions largely affect the instruction-following capabilities of the video generation model. We mainly improve the quality and accuracy of captions to ensure that important content and actions can be seen and described proprerly.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.p2">
+<p class="ltx_p" id="S3.SS2.p2.1"><span class="ltx_text ltx_font_bold" id="S3.SS2.p2.1.1">Caption Style.</span> We adopt a dense caption style integrating dynamic and static features. For dynamic features, we meticulously describe actions and camera movements of a video clip, highlighting changing elements. For static features, we elaborate on the characteristics of core characters or scenes in the video.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.p3">
+<p class="ltx_p" id="S3.SS2.p3.1"><span class="ltx_text ltx_font_bold" id="S3.SS2.p3.1.1">Caption Elements.</span> We define specific categories dynamic and static features respectively. dynamic features cover categories of motions, subjects or scenes changing and camera movements, while static features include appearances, aesthetics, styles, etc. We collect diverse data on such categories and conduct high-quality manual annotations for training. The trained caption model can accurately describe the critical content of complex and abstract video materials.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.p4">
+<p class="ltx_p" id="S3.SS2.p4.1"><span class="ltx_text ltx_font_bold" id="S3.SS2.p4.1.1">Model Training.</span> We train the caption model on the annotated data with Tarsier2 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib32" title="">32</a>]</cite>, a model with strong video understanding capabilities. The visual encoder is frozen and the language model is fully fine-tuned. We train on both Chinese and English data to acquire bilingual capabilities.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.p5">
+<p class="ltx_p" id="S3.SS2.p5.1">During inference, we use our PE model described in Sec <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S2.SS4" title="2.4 Prompt Engineering (PE) ‣ 2 Model Design ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">2.4</span></a> to rephrase user prompts into detail video captions, in which the format is aligned with the training captions in content and structure.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S3.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.3 </span>Efficient Engineering Infrastructure</h3>
+<figure class="ltx_figure" id="S3.F4"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="288" id="S3.F4.g1" src="x3.png" width="748"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F4.2.1.1" style="font-size:90%;">Figure 4</span>: </span><span class="ltx_text" id="S3.F4.3.2" style="font-size:90%;">
+Overview of our engineering infrastructure for data processing.
+</span></figcaption>
+</figure>
+<div class="ltx_para" id="S3.SS3.p1">
+<p class="ltx_p" id="S3.SS3.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS3.p1.1.1">Engineering Infrastructure Overview.</span>
+Our engineering infrastructure for data processing is illustrated in <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S3.F4" title="In 3.3 Efficient Engineering Infrastructure ‣ 3 Data ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">figure</span> <span class="ltx_text ltx_ref_tag">4</span></a>, which consists of three layers:
+at the top is the unified platform layer, automating human-in-the-loop workflows, managing tasks, visualizing data, and monitoring pipelines, etc.;
+in the middle is the computation framework layer, which employs BMF <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib2" title="">2</a>]</cite> and Ray <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib19" title="">19</a>]</cite> for heterogeneous computing across CPU/GPU/NPU architectures and optimizes resource allocation for both stable and elastic computing;
+at the bottom is the underlying resources layer, which leverages cloud infrastructure from ByteCloud (internal) and Volcengine (external).</p>
+</div>
+<div class="ltx_para" id="S3.SS3.p2">
+<p class="ltx_p" id="S3.SS3.p2.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S3.SS3.p2.1.1">Efficient Heterogeneous Computing.</span>
+
+To maximize resource utilization, our frameworks dynamically allocate video operations to optimal hardware (e.g., CPU for decoding, GPU for deep model inference). Asynchronous communication between computation units is used to mitigate bottlenecks introduced by the performance gap between different types of computation hardware.
+To address the complexities arising from the instability of elastic computation resources, our frameworks incorporate two critical capabilities: adaptive auto-scaling to handle resource fluctuations and failure retry mechanisms for preempted tasks.
+Customized versions of BMF and Ray implement these optimizations, delivering near-linear scalability and extremely high throughput to efficiently process massive-scale video training data.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S4" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">4 </span>Model Training</h2>
+<div class="ltx_para" id="S4.p1">
+<p class="ltx_p" id="S4.p1.1">As shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.F5" title="Figure 5 ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">5</span></a>, we present our training and inference stages of Seedance 1.0. Our training process is divided into several substages, including pre-training, continue training (CT), supervised fine-tuning (SFT) and human feedback alignment (RLHF). Our refiner also includes pre-training, SFT and RLHF. The visualization results during different training stages are presented in Figure <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.F6" title="Figure 6 ‣ 4.1 Pre-Training ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">6</span></a>, where each stage can progressively improve the results.</p>
+</div>
+<figure class="ltx_figure" id="S4.F5"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="276" id="S4.F5.g1" src="extracted/6578858/figures/stage.png" width="598"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S4.F5.2.1.1" style="font-size:90%;">Figure 5</span>: </span><span class="ltx_text" id="S4.F5.3.2" style="font-size:90%;">Overview of training and inference pipeline.</span></figcaption>
+</figure>
+<section class="ltx_subsection" id="S4.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.1 </span>Pre-Training</h3>
+<div class="ltx_para" id="S4.SS1.p1">
+<p class="ltx_p" id="S4.SS1.p1.1"><span class="ltx_text ltx_font_bold" id="S4.SS1.p1.1.1">Diffusion Scheduling.</span> During training, we employ the flow matching framework with velocity prediction, and a training timestep is sampled from a logit-normal distribution. Considering that videos with higher resolution and longer duration require more noise to disrupt their signal, we then transform the training timestep with a resolution-aware shift, which increases the noise perturbation for videos with higher resolution and longer duration.</p>
+</div>
+<div class="ltx_para" id="S4.SS1.p2">
+<p class="ltx_p" id="S4.SS1.p2.5"><span class="ltx_text ltx_font_bold" id="S4.SS1.p2.5.1">Progressive Training.</span> To enable higher data throughput and training efficiency, we initialize the model with sufficient low-resolution text-to-image (<math alttext="256px" class="ltx_Math" display="inline" id="S4.SS1.p2.1.m1.1"><semantics id="S4.SS1.p2.1.m1.1a"><mrow id="S4.SS1.p2.1.m1.1.1" xref="S4.SS1.p2.1.m1.1.1.cmml"><mn id="S4.SS1.p2.1.m1.1.1.2" xref="S4.SS1.p2.1.m1.1.1.2.cmml">256</mn><mo id="S4.SS1.p2.1.m1.1.1.1" xref="S4.SS1.p2.1.m1.1.1.1.cmml">⁢</mo><mi id="S4.SS1.p2.1.m1.1.1.3" xref="S4.SS1.p2.1.m1.1.1.3.cmml">p</mi><mo id="S4.SS1.p2.1.m1.1.1.1a" xref="S4.SS1.p2.1.m1.1.1.1.cmml">⁢</mo><mi id="S4.SS1.p2.1.m1.1.1.4" xref="S4.SS1.p2.1.m1.1.1.4.cmml">x</mi></mrow><annotation-xml encoding="MathML-Content" id="S4.SS1.p2.1.m1.1b"><apply id="S4.SS1.p2.1.m1.1.1.cmml" xref="S4.SS1.p2.1.m1.1.1"><times id="S4.SS1.p2.1.m1.1.1.1.cmml" xref="S4.SS1.p2.1.m1.1.1.1"></times><cn id="S4.SS1.p2.1.m1.1.1.2.cmml" type="integer" xref="S4.SS1.p2.1.m1.1.1.2">256</cn><ci id="S4.SS1.p2.1.m1.1.1.3.cmml" xref="S4.SS1.p2.1.m1.1.1.3">𝑝</ci><ci id="S4.SS1.p2.1.m1.1.1.4.cmml" xref="S4.SS1.p2.1.m1.1.1.4">𝑥</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S4.SS1.p2.1.m1.1c">256px</annotation><annotation encoding="application/x-llamapun" id="S4.SS1.p2.1.m1.1d">256 italic_p italic_x</annotation></semantics></math>) training and then progressively introduce video modalities with higher resolution and higher fps in following stages: (1) We conduct image-video joint training using <math alttext="256px" class="ltx_Math" display="inline" id="S4.SS1.p2.2.m2.1"><semantics id="S4.SS1.p2.2.m2.1a"><mrow id="S4.SS1.p2.2.m2.1.1" xref="S4.SS1.p2.2.m2.1.1.cmml"><mn id="S4.SS1.p2.2.m2.1.1.2" xref="S4.SS1.p2.2.m2.1.1.2.cmml">256</mn><mo id="S4.SS1.p2.2.m2.1.1.1" xref="S4.SS1.p2.2.m2.1.1.1.cmml">⁢</mo><mi id="S4.SS1.p2.2.m2.1.1.3" xref="S4.SS1.p2.2.m2.1.1.3.cmml">p</mi><mo id="S4.SS1.p2.2.m2.1.1.1a" xref="S4.SS1.p2.2.m2.1.1.1.cmml">⁢</mo><mi id="S4.SS1.p2.2.m2.1.1.4" xref="S4.SS1.p2.2.m2.1.1.4.cmml">x</mi></mrow><annotation-xml encoding="MathML-Content" id="S4.SS1.p2.2.m2.1b"><apply id="S4.SS1.p2.2.m2.1.1.cmml" xref="S4.SS1.p2.2.m2.1.1"><times id="S4.SS1.p2.2.m2.1.1.1.cmml" xref="S4.SS1.p2.2.m2.1.1.1"></times><cn id="S4.SS1.p2.2.m2.1.1.2.cmml" type="integer" xref="S4.SS1.p2.2.m2.1.1.2">256</cn><ci id="S4.SS1.p2.2.m2.1.1.3.cmml" xref="S4.SS1.p2.2.m2.1.1.3">𝑝</ci><ci id="S4.SS1.p2.2.m2.1.1.4.cmml" xref="S4.SS1.p2.2.m2.1.1.4">𝑥</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S4.SS1.p2.2.m2.1c">256px</annotation><annotation encoding="application/x-llamapun" id="S4.SS1.p2.2.m2.1d">256 italic_p italic_x</annotation></semantics></math> images and video clips from 3 to 12 seconds (<math alttext="12" class="ltx_Math" display="inline" id="S4.SS1.p2.3.m3.1"><semantics id="S4.SS1.p2.3.m3.1a"><mn id="S4.SS1.p2.3.m3.1.1" xref="S4.SS1.p2.3.m3.1.1.cmml">12</mn><annotation-xml encoding="MathML-Content" id="S4.SS1.p2.3.m3.1b"><cn id="S4.SS1.p2.3.m3.1.1.cmml" type="integer" xref="S4.SS1.p2.3.m3.1.1">12</cn></annotation-xml><annotation encoding="application/x-tex" id="S4.SS1.p2.3.m3.1c">12</annotation><annotation encoding="application/x-llamapun" id="S4.SS1.p2.3.m3.1d">12</annotation></semantics></math> fps). (2) In the second stage, we increase the training resolution to <math alttext="640px" class="ltx_Math" display="inline" id="S4.SS1.p2.4.m4.1"><semantics id="S4.SS1.p2.4.m4.1a"><mrow id="S4.SS1.p2.4.m4.1.1" xref="S4.SS1.p2.4.m4.1.1.cmml"><mn id="S4.SS1.p2.4.m4.1.1.2" xref="S4.SS1.p2.4.m4.1.1.2.cmml">640</mn><mo id="S4.SS1.p2.4.m4.1.1.1" xref="S4.SS1.p2.4.m4.1.1.1.cmml">⁢</mo><mi id="S4.SS1.p2.4.m4.1.1.3" xref="S4.SS1.p2.4.m4.1.1.3.cmml">p</mi><mo id="S4.SS1.p2.4.m4.1.1.1a" xref="S4.SS1.p2.4.m4.1.1.1.cmml">⁢</mo><mi id="S4.SS1.p2.4.m4.1.1.4" xref="S4.SS1.p2.4.m4.1.1.4.cmml">x</mi></mrow><annotation-xml encoding="MathML-Content" id="S4.SS1.p2.4.m4.1b"><apply id="S4.SS1.p2.4.m4.1.1.cmml" xref="S4.SS1.p2.4.m4.1.1"><times id="S4.SS1.p2.4.m4.1.1.1.cmml" xref="S4.SS1.p2.4.m4.1.1.1"></times><cn id="S4.SS1.p2.4.m4.1.1.2.cmml" type="integer" xref="S4.SS1.p2.4.m4.1.1.2">640</cn><ci id="S4.SS1.p2.4.m4.1.1.3.cmml" xref="S4.SS1.p2.4.m4.1.1.3">𝑝</ci><ci id="S4.SS1.p2.4.m4.1.1.4.cmml" xref="S4.SS1.p2.4.m4.1.1.4">𝑥</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S4.SS1.p2.4.m4.1c">640px</annotation><annotation encoding="application/x-llamapun" id="S4.SS1.p2.4.m4.1d">640 italic_p italic_x</annotation></semantics></math> while maintaining the same duration. (3) In the final stage, we train the models with <math alttext="24" class="ltx_Math" display="inline" id="S4.SS1.p2.5.m5.1"><semantics id="S4.SS1.p2.5.m5.1a"><mn id="S4.SS1.p2.5.m5.1.1" xref="S4.SS1.p2.5.m5.1.1.cmml">24</mn><annotation-xml encoding="MathML-Content" id="S4.SS1.p2.5.m5.1b"><cn id="S4.SS1.p2.5.m5.1.1.cmml" type="integer" xref="S4.SS1.p2.5.m5.1.1">24</cn></annotation-xml><annotation encoding="application/x-tex" id="S4.SS1.p2.5.m5.1c">24</annotation><annotation encoding="application/x-llamapun" id="S4.SS1.p2.5.m5.1d">24</annotation></semantics></math> fps video to further improve the video smoothness. During video pre-training, we also retain a small portion of text-to-image task to maintain semantic alignment and set the proportion of the image-to-video task to 20% to activate the ability to follow visual prompts.</p>
+</div>
+<figure class="ltx_figure" id="S4.F6"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_square" height="709" id="S4.F6.g1" src="extracted/6578858/figures/stage_compare.png" width="598"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S4.F6.2.1.1" style="font-size:90%;">Figure 6</span>: </span><span class="ltx_text" id="S4.F6.3.2" style="font-size:90%;">Visualization during different post-training stages.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsection" id="S4.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.2 </span>Continue Training (CT)</h3>
+<div class="ltx_para" id="S4.SS2.p1">
+<p class="ltx_p" id="S4.SS2.p1.2">As the image-to-video task constitutes only a small fraction of pre-training, the model’s potential in this area remains underexplored. To address this, we introduce the Continue Training (CT) phase focused on strengthening image-to-video generation after pre-training. In this phase, we increase the image-to-video ratio from <math alttext="20\%" class="ltx_Math" display="inline" id="S4.SS2.p1.1.m1.1"><semantics id="S4.SS2.p1.1.m1.1a"><mrow id="S4.SS2.p1.1.m1.1.1" xref="S4.SS2.p1.1.m1.1.1.cmml"><mn id="S4.SS2.p1.1.m1.1.1.2" xref="S4.SS2.p1.1.m1.1.1.2.cmml">20</mn><mo id="S4.SS2.p1.1.m1.1.1.1" xref="S4.SS2.p1.1.m1.1.1.1.cmml">%</mo></mrow><annotation-xml encoding="MathML-Content" id="S4.SS2.p1.1.m1.1b"><apply id="S4.SS2.p1.1.m1.1.1.cmml" xref="S4.SS2.p1.1.m1.1.1"><csymbol cd="latexml" id="S4.SS2.p1.1.m1.1.1.1.cmml" xref="S4.SS2.p1.1.m1.1.1.1">percent</csymbol><cn id="S4.SS2.p1.1.m1.1.1.2.cmml" type="integer" xref="S4.SS2.p1.1.m1.1.1.2">20</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S4.SS2.p1.1.m1.1c">20\%</annotation><annotation encoding="application/x-llamapun" id="S4.SS2.p1.1.m1.1d">20 %</annotation></semantics></math> to <math alttext="40\%" class="ltx_Math" display="inline" id="S4.SS2.p1.2.m2.1"><semantics id="S4.SS2.p1.2.m2.1a"><mrow id="S4.SS2.p1.2.m2.1.1" xref="S4.SS2.p1.2.m2.1.1.cmml"><mn id="S4.SS2.p1.2.m2.1.1.2" xref="S4.SS2.p1.2.m2.1.1.2.cmml">40</mn><mo id="S4.SS2.p1.2.m2.1.1.1" xref="S4.SS2.p1.2.m2.1.1.1.cmml">%</mo></mrow><annotation-xml encoding="MathML-Content" id="S4.SS2.p1.2.m2.1b"><apply id="S4.SS2.p1.2.m2.1.1.cmml" xref="S4.SS2.p1.2.m2.1.1"><csymbol cd="latexml" id="S4.SS2.p1.2.m2.1.1.1.cmml" xref="S4.SS2.p1.2.m2.1.1.1">percent</csymbol><cn id="S4.SS2.p1.2.m2.1.1.2.cmml" type="integer" xref="S4.SS2.p1.2.m2.1.1.2">40</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S4.SS2.p1.2.m2.1c">40\%</annotation><annotation encoding="application/x-llamapun" id="S4.SS2.p1.2.m2.1d">40 %</annotation></semantics></math> and further refine the training dataset to improve overall multitask performance.</p>
+</div>
+<div class="ltx_para" id="S4.SS2.p2">
+<p class="ltx_p" id="S4.SS2.p2.1"><span class="ltx_text ltx_font_bold" id="S4.SS2.p2.1.1">High-Quality Data Selection.</span> We select a subset of the pre-training data with higher aesthetic quality and richer motion dynamics by using a series of specialized evaluation models, including aesthetic scorer and motion evaluators based on optical flow. Since the first frame is always provided in the image-to-video task, we design two types of caption for training: (1) original long captions with detailed descriptions of both dynamic and static content, and (2) short captions that focus solely on motion dynamics by removing the static description corresponding to the first frame. This encourages stronger semantic alignment with the training objective.</p>
+</div>
+<div class="ltx_para" id="S4.SS2.p3">
+<p class="ltx_p" id="S4.SS2.p3.1"><span class="ltx_text ltx_font_bold" id="S4.SS2.p3.1.1">Training Strategy.</span> During continued training, we use slightly fewer GPUs than in the pre-training stage, while maintaining an annealed learning rate schedule. The richer motion dynamics and diverse captions enable the model to generate more natural and smoother videos. Furthermore, the higher aesthetic quality of the training data leads to significant improvements in the visual fidelity of text-to-video generation. As a result, the final model supports both text-to-video and image-to-video tasks with enhanced overall performance.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S4.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.3 </span>Supervised Fine-Tuning (SFT)</h3>
+<div class="ltx_para" id="S4.SS3.p1">
+<p class="ltx_p" id="S4.SS3.p1.1">Following CT, we perform supervised fine-tuning (SFT) to further align the model’s output with human preferences regarding visual quality and motion coherence. During this phase, the model trains on a carefully curated set of high-quality video-text pairs with manually verified captions, allowing it to generate videos with improved aesthetics and more consistent motion dynamics.</p>
+</div>
+<div class="ltx_para" id="S4.SS3.p2">
+<p class="ltx_p" id="S4.SS3.p2.1"><span class="ltx_text ltx_font_bold" id="S4.SS3.p2.1.1">Human-Curated Dataset.</span> Ensuring data quality and distributional balance is essential. To achieve this, we define several hundred categories based on visual style, motion type, and other key attributes. We then collect data in a targeted manner within each category, resulting in a curated dataset of high-quality video samples with accurate and meaningful captions.</p>
+</div>
+<div class="ltx_para" id="S4.SS3.p3">
+<p class="ltx_p" id="S4.SS3.p3.1"><span class="ltx_text ltx_font_bold" id="S4.SS3.p3.1.1">Model Merging.</span> To fully leverage high-quality data, we train separate models on curated subsets designed to capture a wide range of styles, motions, and scenarios. The resulting models are subsequently merged into a single model that integrates their respective strengths. Each model is trained with a smaller learning rate than in pre-training and utilizes a limited number of GPUs. Moreover, we apply early stopping at an effective point to prevent overfitting and maintain text controllability. The final merging step significantly improves both visual fidelity and motion quality.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S4.SS4">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.4 </span>Human Feedback Alignment (RLHF)</h3>
+<section class="ltx_subsubsection" id="S4.SS4.SSS1">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.4.1 </span>Feedback Data Infrastructure</h4>
+<div class="ltx_para" id="S4.SS4.SSS1.p1">
+<p class="ltx_p" id="S4.SS4.SSS1.p1.1">We collect prompts from training datasets and online users, and perform data balancing and information filtering on prompts to discard duplicate and ambiguous ones. We collect high-quality video data pairs for human preference labeling, including synthetic videos generated by different stages of our model. Experimental results demonstrate that the incorporation of multiple source visual materials can further enhance the domain capacity of the RM model, expand the preference upper bound of RM, and strengthen generalization capabilities. We adopt a multi-dimensional annotation approach in the labeling process, i.e., selecting the best and worst videos under a specific labeling dimension while ensuring that the best videos are not inferior to the worst ones in other dimensions.</p>
+</div>
+<figure class="ltx_figure" id="S4.F7"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="399" id="S4.F7.g1" src="extracted/6578858/figures/reward.png" width="598"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S4.F7.2.1.1" style="font-size:90%;">Figure 7</span>: </span><span class="ltx_text" id="S4.F7.3.2" style="font-size:90%;">The reward curves show that the values across diverse reward models all exhibit a stable and consistent upward trend during the base model and Refiner RLHF process.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsubsection" id="S4.SS4.SSS2">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.4.2 </span>Reward Model</h4>
+<div class="ltx_para" id="S4.SS4.SSS2.p1">
+<p class="ltx_p" id="S4.SS4.SSS2.p1.1">To comprehensively enhance model performance, we design a sophisticated reward system comprising three specialized reward models: Foundational Reward Model, Motion Reward Model, and Aesthetic Reward Model. These dimension-specific reward models, coupled with video-tailored RLHF optimization strategies, enable comprehensive improvements in multiple aspects of the model capabilities, as illustrated in Figure <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.F7" title="Figure 7 ‣ 4.4.1 Feedback Data Infrastructure ‣ 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">7</span></a>. Foundational reward model focuses on enhancing fundamental model capabilities, such as image-text alignment and structural stability. We employ a Vision-Language Model as the architecture of this reward model. Motion reward model helps to mitigate video artifacts while enhancing motion amplitude and vividness.
+Given that video aesthetics primarily derive from keyframes, we design the aesthetic reward model from image-space input inspired by Seedream <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib6" title="">6</a>, <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib8" title="">8</a>]</cite>, with the data source modified to use keyframes from videos.</p>
+</div>
+</section>
+<section class="ltx_subsubsection" id="S4.SS4.SSS3">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.4.3 </span>Base Model Feedback Learning</h4>
+<div class="ltx_para" id="S4.SS4.SSS3.p1">
+<p class="ltx_p" id="S4.SS4.SSS3.p1.1">Reward feedback learning <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib28" title="">28</a>, <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib33" title="">33</a>, <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib17" title="">17</a>, <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib18" title="">18</a>]</cite> have been widely used in currnet diffusion models. In Seedance 1.0, we simulate the video inference pipeline during training, directly predict <math alttext="x_{0}" class="ltx_Math" display="inline" id="S4.SS4.SSS3.p1.1.m1.1"><semantics id="S4.SS4.SSS3.p1.1.m1.1a"><msub id="S4.SS4.SSS3.p1.1.m1.1.1" xref="S4.SS4.SSS3.p1.1.m1.1.1.cmml"><mi id="S4.SS4.SSS3.p1.1.m1.1.1.2" xref="S4.SS4.SSS3.p1.1.m1.1.1.2.cmml">x</mi><mn id="S4.SS4.SSS3.p1.1.m1.1.1.3" xref="S4.SS4.SSS3.p1.1.m1.1.1.3.cmml">0</mn></msub><annotation-xml encoding="MathML-Content" id="S4.SS4.SSS3.p1.1.m1.1b"><apply id="S4.SS4.SSS3.p1.1.m1.1.1.cmml" xref="S4.SS4.SSS3.p1.1.m1.1.1"><csymbol cd="ambiguous" id="S4.SS4.SSS3.p1.1.m1.1.1.1.cmml" xref="S4.SS4.SSS3.p1.1.m1.1.1">subscript</csymbol><ci id="S4.SS4.SSS3.p1.1.m1.1.1.2.cmml" xref="S4.SS4.SSS3.p1.1.m1.1.1.2">𝑥</ci><cn id="S4.SS4.SSS3.p1.1.m1.1.1.3.cmml" type="integer" xref="S4.SS4.SSS3.p1.1.m1.1.1.3">0</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S4.SS4.SSS3.p1.1.m1.1c">x_{0}</annotation><annotation encoding="application/x-llamapun" id="S4.SS4.SSS3.p1.1.m1.1d">italic_x start_POSTSUBSCRIPT 0 end_POSTSUBSCRIPT</annotation></semantics></math> (generated clean video) when the Reward Model (RM) adequately assesses video quality. The optimization strategy directly maximizes the composite rewards from multiple RMs. Comparative experiments against DPO/PPO/GRPO demonstrate that our reward maximization approach is the most efficient and effective approach, comprehensively improving text-video alignment, motion quality, and aesthetics. Furthermore, we preform multi-round iterative learning between the diffusion model and RMs. This approach raises the performance bound of the RLHF process and is more stable and controllable than dynamic update of the RM.</p>
+</div>
+</section>
+<section class="ltx_subsubsection" id="S4.SS4.SSS4">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">4.4.4 </span>Super-Resolution RLHF Framework</h4>
+<div class="ltx_para" id="S4.SS4.SSS4.p1">
+<p class="ltx_p" id="S4.SS4.SSS4.p1.1">As shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S4.F8" title="Figure 8 ‣ 4.4.4 Super-Resolution RLHF Framework ‣ 4.4 Human Feedback Alignment (RLHF) ‣ 4 Model Training ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">8</span></a>, we also apply RLHF on our diffusion refiner, which can be regarded as a diffusion-based conditional generative model. During training, low-resolution VAE latent space representations serve as conditional inputs to the super-resolution model, while the generated high-resolution videos are evaluated by multiple Reward Models. We directly maximize a linear combination of these reward signals. Notably, our approach applies RLHF directly to the accelerated refiner model, effectively enhancing motion quality and visual fidelity in low-NFE scenarios while maintaining computational efficiency.</p>
+</div>
+<figure class="ltx_figure" id="S4.F8"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_square" height="550" id="S4.F8.g1" src="extracted/6578858/figures/sr_compare.png" width="568"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S4.F8.2.1.1" style="font-size:90%;">Figure 8</span>: </span><span class="ltx_text" id="S4.F8.3.2" style="font-size:90%;">Visualization during different resolutions and RLHF process.</span></figcaption>
+</figure>
+</section>
+</section>
+</section>
+<section class="ltx_section" id="S5" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">5 </span>Inference Optimizations</h2>
+<section class="ltx_subsection" id="S5.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">5.1 </span>Model Acceleration</h3>
+<div class="ltx_para" id="S5.SS1.p1">
+<p class="ltx_p" id="S5.SS1.p1.1"><span class="ltx_text ltx_font_bold" id="S5.SS1.p1.1.1">DiT Optimizations.</span> To accelerate DiT inference, we adopt diffusion distillation techniques to reduce the number of function evaluations (NFE) required for generation. We incorporate the Trajectory Segmented Consistency Distillation (TSCD) technique, originally introduced in HyperSD<cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib22" title="">22</a>]</cite>, which partitions the denoising trajectory into multiple segments and enforces consistency between predicted and target states across these segments. This allows the student model to learn an accurate approximation of the diffusion process with fewer steps. Using TSCD, our DiT model performs competitively with 4x acceleration, offering a strong balance between speed and fidelity. To push acceleration further, we incorporate Score Distillation from RayFlow<cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib25" title="">25</a>]</cite>, which aligns the student model’s predicted noise (i.e., score function) with that of the teacher using expected noise consistency. This approach supports trajectory-level optimization for each sample, enabling more stable and adaptive sampling even at low NFEs. It effectively improves generalization and reduces artifacts during fast generation. To improve visual quality, we extend the adversarial training strategy from APT<cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib16" title="">16</a>]</cite> to a multi-step distillation setting, incorporating human preference data for supervision. A learned discriminator guides the student model toward outputs favored by human judgments, effectively mitigating artifacts from aggressive acceleration and enhancing perceptual realism.</p>
+</div>
+<div class="ltx_para" id="S5.SS1.p2">
+<p class="ltx_p" id="S5.SS1.p2.1">Through the proposed distillation pipeline, our final distilled model achieves comparable results to the original model across four expert-evaluated dimensions: prompt alignment, motion quality, visual fidelity, and consistency with the source image.</p>
+</div>
+<div class="ltx_para" id="S5.SS1.p3">
+<p class="ltx_p" id="S5.SS1.p3.1"><span class="ltx_text ltx_font_bold" id="S5.SS1.p3.1.1">VAE Optimizations.</span> In video generation tasks, the decoding process from latent space to pixel space incurs significant computational cost. We profiled the VAE decoder and found that stages closer to the pixel space dominate the latency. By narrowing the channel widths in these stages, we design a thin VAE decoder. Retraining it with a fixed pre-trained encoder, we achieve a 2× speedup with no loss in visual quality of the end-to-end video generation.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S5.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">5.2 </span>Inference Infrastructure</h3>
+<div class="ltx_para" id="S5.SS2.p1">
+<p class="ltx_p" id="S5.SS2.p1.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p1.1.1">High-Performance Kernel.</span> Extensive kernel fusion efforts have been conducted on the model’s core modules, resulting in a cumulative 15% improvement in the model’s inference throughput.</p>
+</div>
+<div class="ltx_para" id="S5.SS2.p2">
+<p class="ltx_p" id="S5.SS2.p2.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p2.1.1">Quantization and Sparse.</span> Building on the Seedream <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib8" title="">8</a>]</cite> technical solution, we have implemented fine-grained mixed-precision quantization tailored for Attention and Gemm operations. Moreover, our exploration revealed that the sparse attributes of DiTs exhibit hierarchical and blockified structures across and within various modalities. Expanding on the methodology established by AdaSpa <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib27" title="">27</a>]</cite>, we have introduced a streamlined tuning solution focused on minimizing search stage overhead. Additionally, we have successfully integrated our optimized fine-grained Attention Quantization approach into this scheme. Numerous efforts have been dedicated to mitigating the impact of full quantization and sparsity on the quality of pixel-level generation. We have achieved an optimal balance between performance and efficiency.</p>
+</div>
+<div class="ltx_para" id="S5.SS2.p3">
+<p class="ltx_p" id="S5.SS2.p3.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p3.1.1">Parallelism Strategy.</span> In order to decrease the allocated massive memory due to the long sequence in video generation schema. A customized adaptive hybrid parallel strategy has been proposed to effectively split the sequences. This approach integrates the concept of context parallelism to optimize communication processes, resulting in a reduction of communication overhead to a quarter of the level observed in Ulysses <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib12" title="">12</a>]</cite>. Simultaneously, we have further reduced end-to-end communication overhead by introducing FP8 communication.</p>
+</div>
+<div class="ltx_para" id="S5.SS2.p4">
+<p class="ltx_p" id="S5.SS2.p4.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p4.1.1">Async Offloading Strategy.</span> Due to the extensive computational demands of attention coupled with the large model size. We developed an automated and adaptive AsyncOffloading strategy. We successfully solved the large model deployment problem on memory-limited devices with a performance drop of less than 2%.</p>
+</div>
+<div class="ltx_para" id="S5.SS2.p5">
+<p class="ltx_p" id="S5.SS2.p5.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p5.1.1">Hybrid Parallelism for Distributed VAE.</span> Moreover, to address the issue of high GPU memory consumption due to the VAE-Decoder, we implemented an adaptive hybrid parallel strategy. This method partitions the input data along the spatial and temporal dimensions simultaneously and employs efficient collective communication for Conv3D computation. Thus, we further improved parallel scaling performance.</p>
+</div>
+<div class="ltx_para" id="S5.SS2.p6">
+<p class="ltx_p" id="S5.SS2.p6.1"><span class="ltx_text ltx_font_bold" id="S5.SS2.p6.1.1">Pipeline Optimizations.</span> We adopted kernel fusion, quantization, parallelization, continuous batching, prefix caching, and other common techniques to improve the overall throughput of the prompt engineering effectively. Furthermore, to tackle the issue of low encoding efficiency in long videos, we have implemented video encoding acceleration solutions.</p>
+</div>
+<div class="ltx_para" id="S5.SS2.p7">
+<p class="ltx_p" id="S5.SS2.p7.1">These innovations have effectively boosted the E2E efficiency of the whole inference pipeline.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S6" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">6 </span>Training Infrastructure</h2>
+<section class="ltx_subsection" id="S6.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">6.1 </span>Pre-Training Optimization</h3>
+<div class="ltx_para" id="S6.SS1.p1">
+<p class="ltx_p" id="S6.SS1.p1.1">To support efficient large-scale pre-training of long-context video models on thousands of GPUs, we have designed a highly optimized training infrastructure.
+Our system focuses on maximizing hardware efficiency, scalability, and robustness. It integrates high-performance kernel fusion, a hybrid parallelism strategy, multi-level activation checkpointing (MLAC), runtime-aware workload balancing, and multi-level fault tolerance. These components work together to ensure stable, high-throughput training under diverse workloads and hardware scales.</p>
+</div>
+<div class="ltx_para" id="S6.SS1.p2">
+<p class="ltx_p" id="S6.SS1.p2.1"><span class="ltx_text ltx_font_bold" id="S6.SS1.p2.1.1">High-Performance Kernel.</span>
+To fully utilize GPU hardware resources, we combined <span class="ltx_text ltx_font_typewriter" id="S6.SS1.p2.1.2">torch.compile</span> with handcrafted CUDA kernels for performance-critical operators. We identified memory-bound operations and fuse them into single CUDA kernels to minimize redundant memory access, such as rotary position encoding (RoPE) and normalization. These fused kernels store intermediate results in registers or shared memory, significantly improving arithmetic intensity and reducing global memory traffic by over 90%.</p>
+</div>
+<div class="ltx_para" id="S6.SS1.p3">
+<p class="ltx_p" id="S6.SS1.p3.1"><span class="ltx_text ltx_font_bold" id="S6.SS1.p3.1.1">Parallelism Strategy.</span>
+We adopted a hybrid parallelism strategy combining data parallelism and sequence parallelism to efficiently train long-context models on thousands of GPUs. Specifically, we employed Hybrid Sharded Data Parallelism (HSDP) <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib35" title="">35</a>]</cite> for memory-efficient weight sharding and mitigating performance degradation observed when scaling to over thousands of GPUs.
+For sequence parallelism, we followed the Ulysses <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib12" title="">12</a>]</cite> approach, sharding tokens across GPUs along the sequence and head dimensions to enable parallel processing of long video samples.</p>
+</div>
+<div class="ltx_para" id="S6.SS1.p4">
+<p class="ltx_p" id="S6.SS1.p4.1"><span class="ltx_text ltx_font_bold" id="S6.SS1.p4.1.1">Multi-Levels Activation Checkpointing.</span>
+Multi-Level Activation Checkpointing (MLAC) <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib24" title="">24</a>]</cite> policy is employed to reduce GPU memory pressure under negligible recomputation overhead during backpropagation. MLAC implements optimized asynchronous caching and prefetching mechanisms to maximize the overlap between memory transfers and forward/backward computation. We leveraged MLAC to prioritize offloading output tensors of the operators (ops) with the highest recomputation cost during model training, e.g., attention and FC2 layer in MLP module. Furthermore, MLAC was applied to offload input tensors of the activation checkpointing module to attain zero activation occupancy in GPU memory, which allows us to lower the degree of sequence parallelism and thereby reduce communication overhead.</p>
+</div>
+<div class="ltx_para" id="S6.SS1.p5">
+<p class="ltx_p" id="S6.SS1.p5.1"><span class="ltx_text ltx_font_bold" id="S6.SS1.p5.1.1">Workload Balance.</span>
+Large-scale video pre-training often involves heterogeneous data types (e.g., long vs. short videos, varying resolution), which introduces significant computational imbalance across GPUs. To address this, we applied a runtime-aware workload balancing strategy <cite class="ltx_cite ltx_citemacro_citep">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib24" title="">24</a>]</cite>, leveraging an additional all-to-all communication step to distribute workload evenly across GPUs.
+This balancing strategy is performed within each batch to maintain data consistency, and is asynchronously precomputed in the background to avoid stalling the main training loop.
+Our approach significantly reduced inter-GPU idle time and improves overall training throughput.</p>
+</div>
+<div class="ltx_para" id="S6.SS1.p6">
+<p class="ltx_p" id="S6.SS1.p6.1"><span class="ltx_text ltx_font_bold" id="S6.SS1.p6.1.1">Fault Tolerance.</span>
+In large-scale training jobs running on thousands of GPUs over extended periods, transient failures are inevitable. To ensure robustness, we integrated fault tolerance at multiple levels.
+First, we implemented periodic checkpointing of both model and optimizer states, with full support for FSDP-sharded weights. The states of the dataloader were also saved to ensure bitwise-exact resumption.
+Second, we conducted thorough machine health checks before launching each job to eliminate potential stragglers and faulty nodes.
+Third, we reduced model initialization overhead to maximize effective training time. For example, we utilized PyTorch’s meta tensor initialization to directly load model parameters, eliminating the time typically spent on standard initialization.
+Combined, these strategies enhanced training reliability and minimize the impact of hardware or software failures during prolonged distributed runs.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S6.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">6.2 </span>Post-Training Optimization</h3>
+<div class="ltx_para" id="S6.SS2.p1">
+<p class="ltx_p" id="S6.SS2.p1.1">Post-training primarily consists of three phases: supervised fine-tuning, reinforcement learning, and distillation. During this stage, it is essential not only to optimize training efficiency but also to minimize GPU memory consumption (e.g., reducing peak memory usage and fragmentation) and enhance overall memory utilization. The suboptimal GPU memory utilization observed in the post-training stage primarily stems from three factors:</p>
+</div>
+<div class="ltx_para" id="S6.SS2.p2">
+<ul class="ltx_itemize" id="S6.I1">
+<li class="ltx_item" id="S6.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i1.p1">
+<p class="ltx_p" id="S6.I1.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i1.p1.1.1">Memory Contention</span>. During the reinforcement learning and distillation phases, GPU memory is sequentially and dynamically shared among various components, including the Text Encoder, DiT, VAE, reward models, and their corresponding activation tensors.</p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i2.p1">
+<p class="ltx_p" id="S6.I1.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i2.p1.1.1">Complex Training Modes</span>. The coexistence of trainable and frozen model components complicates memory management and introduces additional optimization challenges.</p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i3.p1">
+<p class="ltx_p" id="S6.I1.i3.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i3.p1.1.1">Diverse Workloads</span>. The concurrent presence of both long and short video sequences creates variable memory demands, making traditional static memory optimization methods ineffective.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para" id="S6.SS2.p3">
+<p class="ltx_p" id="S6.SS2.p3.1">To effectively address these challenges, we have developed a dynamic memory management framework that incorporates CPU offloading and recomputation techniques. Additionally, we adopted the parallelization strategies previously used during pre-training, leveraging FSDP and sequence parallelism to enable efficient multi-node scaling.</p>
+</div>
+<div class="ltx_para" id="S6.SS2.p4">
+<ul class="ltx_itemize" id="S6.I2">
+<li class="ltx_item" id="S6.I2.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I2.i1.p1">
+<p class="ltx_p" id="S6.I2.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I2.i1.p1.1.1">Memory Optimization</span>. To ensure simplicity and ease of use, we utilized PyTorch hooks to implement CPU offloading, thereby minimizing intrusive modifications to user code. Through detailed profiling and modeling, we identified optimal CPU offloading and recomputation strategies. In addition, we applied localized static memory planning to mitigate memory fragmentation caused by frequent allocation and free of tensors with varying sizes.
+</p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I2.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I2.i2.p1">
+<p class="ltx_p" id="S6.I2.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I2.i2.p1.1.1">Parallelism Strategy</span>. To maximize hardware utilization, we configured different degrees of sequence parallelism across different models based on their computational characteristics. Additionally, we set <span class="ltx_text ltx_font_typewriter" id="S6.I2.i2.p1.1.2">TORCH_NCCL_AVOID_RECORD_STREAMS=1</span> to eliminate delayed memory release issues. Additionally, we manually managed the <span class="ltx_text ltx_font_typewriter" id="S6.I2.i2.p1.1.3">free_event_queue</span> to address the problem of delayed parameter release in FSDP when parameters are frozen. Furthermore, we utilized <span class="ltx_text ltx_font_typewriter" id="S6.I2.i2.p1.1.4">register_post_backward_reshard_only_hook</span> to adjust the order of memory allocation and release during backward computation under the frozen mode.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para" id="S6.SS2.p5">
+<p class="ltx_p" id="S6.SS2.p5.1">These optimizations ensure stable and efficient post-training performance, even in complex scenarios involving multiple model components and diverse video workloads.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S7" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">7 </span>Model Performance</h2>
+<div class="ltx_para" id="S7.p1">
+<p class="ltx_p" id="S7.p1.1">This section provides a comprehensive evaluation of Seedance 1.0, structured as follows. In Section 7.1, we first present results from an external public evaluation platform, where Seedance 1.0 tops the leaderboards in both text-to-video and image-to-video. Section 7.2 details the internal evaluation, covering benchmark design, absolute scoring, and comparative analysis using the Good-Same-Bad (GSB) metric. The subsequent subsections highlight Seedance 1.0’s strengths in multi-shot transitions and multi-style generation. The overall results are presented in Figure 1.</p>
+</div>
+<section class="ltx_subsection" id="S7.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">7.1 </span>Artificial Analysis Arena</h3>
+<div class="ltx_para" id="S7.SS1.p1">
+<p class="ltx_p" id="S7.SS1.p1.1">Artificial Analysis <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#bib.bib1" title="">1</a>]</cite> has emerged as a widely recognized and trusted benchmarking platform, particularly in the domains of image and video generation. It offers an open arena in which various generative models are evaluated and scored by the public. Leveraging a large corpus of comparison results, the platform calculates Elo scores to reflect user preferences across different models.
+The Artificial Analysis Video Arena Leaderboard comprises two distinct tracks: text-to-video and image-to-video. Seedance 1.0 has participated in both categories. Some notable external competitors include Veo 3, Kling 2.0, Runway Gen4, OpenAI Sora, and Wan 2.1.</p>
+</div>
+<figure class="ltx_figure" id="S7.F9"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="387" id="S7.F9.g1" src="x4.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F9.2.1.1" style="font-size:90%;">Figure 9</span>: </span><span class="ltx_text" id="S7.F9.3.2" style="font-size:90%;">Results from Artificial Analysis Arena. Seedance 1.0 achieves the top position on both the text-to-video and image-to-video leaderboards.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S7.SS1.p2">
+<p class="ltx_p" id="S7.SS1.p2.1">Seedance 1.0 tops both the text-to-video and image-to-video leaderboards, demonstrating a substantial performance advantage over competing models. In particular, it outperforms the second- and third-best models, Veo 3 and Kling 2.0, by over 100 points in the image-to-video task. Notably, Seedance 1.0 attains state-of-the-art results across both tasks using a single unified model, whereas prior models typically excelled in one domain while underperforming in the other. The subsequent sections provide a detailed analysis of Seedance 1.0’s advantages in each scenario.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S7.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">7.2 </span>Comprehensive Evaluation</h3>
+<div class="ltx_para" id="S7.SS2.p1">
+<p class="ltx_p" id="S7.SS2.p1.1">Besides overall user preferences, a comprehensive benchmark is equally important for the evaluation of visual generation models, as it enables a more holistic assessment of model capabilities. We developed SeedVideoBench-1.0, a comprehensive benchmark for video generation, comprising 300 prompts each for T2V and I2V. We then collaborated with film director experts to co-develop evaluation criteria and conducted a detailed manual expert evaluation.</p>
+</div>
+<figure class="ltx_figure" id="S7.F10"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="277" id="S7.F10.g1" src="x5.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F10.2.1.1" style="font-size:90%;">Figure 10</span>: </span><span class="ltx_text" id="S7.F10.3.2" style="font-size:90%;">Absolute Evaluation for Text-to-Video task.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S7.F11"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="534" id="S7.F11.g1" src="x6.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F11.2.1.1" style="font-size:90%;">Figure 11</span>: </span><span class="ltx_text" id="S7.F11.3.2" style="font-size:90%;">GSB Evaluation for Text-to-Video Task.</span></figcaption>
+</figure>
+<section class="ltx_subsubsection" id="S7.SS2.SSS1">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">7.2.1 </span>SeedVideoBench 1.0</h4>
+<div class="ltx_para" id="S7.SS2.SSS1.p1">
+<p class="ltx_p" id="S7.SS2.SSS1.p1.1">To comprehensively evaluate video generation models across diverse scenarios, we proposed SeedVideoBench-1.0, a benchmark designed through systematic analysis of real-world user prompts. This benchmark encompasses a wide range of application scenarios, including special effects, e-commerce, and professional-generated content (PGC). Additionally, a detailed taxonomy has been developed to assess model capabilities. The following section demonstrates the classification of main label categories, using text-to-video as an example.</p>
+</div>
+<div class="ltx_para" id="S7.SS2.SSS1.p2">
+<ul class="ltx_itemize" id="S7.I1">
+<li class="ltx_item" id="S7.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I1.i1.p1">
+<p class="ltx_p" id="S7.I1.i1.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I1.i1.p1.1.1">Subject</span> It is essential to first evaluate the model’s ability to accurately generate primary entities, including humans, animals, natural scenes, consumer goods, and some virtual subjects.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I1.i2.p1">
+<p class="ltx_p" id="S7.I1.i2.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I1.i2.p1.1.1">Subject Description</span> The focus is on models’ ability to produce accurate representations of primary subjects. It includes subject quantity, entity attributes (e.g. appearance characteristics of human subjects, object properties of physical items), and spatial positioning.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I1.i3.p1">
+<p class="ltx_p" id="S7.I1.i3.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I1.i3.p1.1.1">Action</span> Action simulation and generation represent fundamental capabilities of video generation models, indicative of their proficiency in capturing real-world dynamics and underlying physical laws. This category assesses motion-related actions across multiple categories, including human activities, multi-entity interactions, animal locomotion, sports movements, natural phenomena (e.g., weather events, biological processes), physical principles (e.g., gravity, fluid dynamics), and creative or imaginative motion patterns.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I1.i4.p1">
+<p class="ltx_p" id="S7.I1.i4.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I1.i4.p1.1.1">Action Description</span> This category provides a finer-grained analysis of action generation, focusing on action number, movement direction, temporal sequencing, motion intensity, and expression of emotional states.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I1.i5" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I1.i5.p1">
+<p class="ltx_p" id="S7.I1.i5.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I1.i5.p1.1.1">Camera</span> The camera language component reflects a distinctive dimension of artistic expression in video generation, encompassing camera movements, shooting angles, shot size definition and variation, as well as transitions between multiple shots. SeedVideoBench-1.0 integrates a range of professional camera movements, including circular tracking shots, dolly-in shots, Hitchcock zooms, lateral pans, and follow shots.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I1.i6" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I1.i6.p1">
+<p class="ltx_p" id="S7.I1.i6.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I1.i6.p1.1.1">Aesthetic description</span> Aesthetics evaluation is an essential component in assessing visual generation models. This part encompasses style consistency, compositional atmosphere, lighting and shadow dynamics, and other factors governing the overall aesthetic quality of the generated videos.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para" id="S7.SS2.SSS1.p3">
+<p class="ltx_p" id="S7.SS2.SSS1.p3.1">The taxonomy for image-to-video is similar, with the addition of a labeling system for the first frame. For both text-to-video and image-to-video tasks, we construct 300 prompts each, uniformly distributed across the aforementioned categories. The quantity of prompts per category is designed to ensure sufficient discriminative and statistical confidence in the evaluation.</p>
+</div>
+</section>
+<section class="ltx_subsubsection" id="S7.SS2.SSS2">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">7.2.2 </span>Video Evaluation Metrics</h4>
+<div class="ltx_para" id="S7.SS2.SSS2.p1">
+<p class="ltx_p" id="S7.SS2.SSS2.p1.1">In collaboration with film directors, we developed a set of specialized evaluation metrics for generated videos, enabling assessment from a professional perspective. Unlike public preference evaluations, which often emphasize aesthetic appeal while neglecting fine-grained distinctions in model capabilities, this framework is structured around four core dimensions.</p>
+</div>
+<div class="ltx_para" id="S7.SS2.SSS2.p2">
+<ul class="ltx_itemize" id="S7.I2">
+<li class="ltx_item" id="S7.I2.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I2.i1.p1">
+<p class="ltx_p" id="S7.I2.i1.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I2.i1.p1.1.1">Motion Quality</span> Motion Quality is the first intuitive impression that generated videos bring to users. It includes multiple aspects such as structural accuracy, motion plausibility, motion stability, and motion vividness. Structural accuracy focuses on detecting structural anomalies in generated content, such as extra limbs, truncation, unnatural bending, or inhuman postures. Motion plausibility involves physical plausibility in trajectory and speed, adherence to physical laws and common sense, and the identification of unnaturally static subjects or those with insufficient movement amplitude. Separately, motion stability is evaluated to detect artifacts caused by subject or background dynamics, while motion vividness addresses the coherence and realism of action sequences, including macro-structural integrity and the aesthetic quality of camera motion.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I2.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I2.i2.p1">
+<p class="ltx_p" id="S7.I2.i2.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I2.i2.p1.1.1">Prompt Following</span> Prompt Following represents a foundational capability of generative models, reflecting their ability to produce content aligned with human intent. This evaluation focuses on multiple dimensions, including action responsiveness, subject description fidelity, stylistic conformity, incorporation of auxiliary entities, temporal alignment of motion, camera behavior, and environmental depiction accuracy.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I2.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I2.i3.p1">
+<p class="ltx_p" id="S7.I2.i3.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I2.i3.p1.1.1">Aesthetic Quality</span> Evaluation of aesthetic appeal and visual quality in generated video emphasizes visual texture, perceptibility of AI sense, material detail fidelity, and the artistic expression of aesthetic intent.</p>
+</div>
+</li>
+<li class="ltx_item" id="S7.I2.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S7.I2.i4.p1">
+<p class="ltx_p" id="S7.I2.i4.p1.1"><span class="ltx_text ltx_font_italic ltx_framed ltx_framed_underline" id="S7.I2.i4.p1.1.1">Preservation</span> Original image preservation, specific to image-to-video tasks, is assessed across multiple dimensions, including subject consistency, stylistic coherence, material fidelity, visual content alignment, and consistency in color and lighting.</p>
+</div>
+</li>
+</ul>
+</div>
+<figure class="ltx_figure" id="S7.F12"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="277" id="S7.F12.g1" src="x7.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F12.2.1.1" style="font-size:90%;">Figure 12</span>: </span><span class="ltx_text" id="S7.F12.3.2" style="font-size:90%;">Absolute Evaluation for Image-to-Video task.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S7.F13"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="534" id="S7.F13.g1" src="x8.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F13.2.1.1" style="font-size:90%;">Figure 13</span>: </span><span class="ltx_text" id="S7.F13.3.2" style="font-size:90%;">GSB Evaluation for Image-to-Video task.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsubsection" id="S7.SS2.SSS3">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">7.2.3 </span>Human Evaluation</h4>
+<div class="ltx_para" id="S7.SS2.SSS3.p1">
+<p class="ltx_p" id="S7.SS2.SSS3.p1.1">Leveraging SeedVideoBench 1.0, we conducted a comprehensive comparative evaluation of Seedance 1.0 against several leading video generation models across two tasks: text-to-video and image-to-video generation. For the text-to-video task, comparative models include Kling 2.1(Master), Veo 3, Wan 2.1, and Sora; for the image-to-video task, Sora is replaced by Runway Gen4. Two evaluation protocols are adopted: Absolute Score and the Good-Same-Bad (GSB) comparison metric. The Absolute Score employs a five-point Likert scale (where 1 indicates extreme dissatisfaction and 5 signifies utmost satisfaction), facilitating unified performance comparison across models. The GSB metric conducts pairwise comparisons to assess relative video quality, enabling fine-grained differentiation between model outputs.</p>
+</div>
+<figure class="ltx_figure" id="S7.F14"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="329" id="S7.F14.g1" src="x9.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F14.2.1.1" style="font-size:90%;">Figure 14</span>: </span><span class="ltx_text" id="S7.F14.3.2" style="font-size:90%;">Comparison of Multi-Shot Generation. Top: Seedance 1.0; Middle: Kling 2.1; Bottom: Veo 3.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S7.F15"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="408" id="S7.F15.g1" src="x10.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F15.2.1.1" style="font-size:90%;">Figure 15</span>: </span><span class="ltx_text" id="S7.F15.3.2" style="font-size:90%;">Multi-Shot Generation for Seedance 1.0.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S7.SS2.SSS3.p2">
+<p class="ltx_p" id="S7.SS2.SSS3.p2.1">Figures <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F10" title="Figure 10 ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">10</span></a> and <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F11" title="Figure 11 ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">11</span></a> show the absolute scores and GSB results for video generation models in the text-to-video task. Seedance 1.0, Kling 2.1, and Veo 3 substantially outperform other models. While Kling 2.1 demonstrates strong motion quality and visual fidelity, its limited prompt-following capability negatively impacts its overall effectiveness. In text-to-video generation, precise instruction adherence is critical to the adoption of generated content. Seedance 1.0 and Veo 3 exhibit superior prompt-following capability, driving their higher rankings on the Artificial Analysis leaderboard. Veo 3 excels at generating realistic videos, but its comparatively weaker motion quality constrains its capacity for complex video synthesis.</p>
+</div>
+<div class="ltx_para" id="S7.SS2.SSS3.p3">
+<p class="ltx_p" id="S7.SS2.SSS3.p3.1">Figures <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F12" title="Figure 12 ‣ 7.2.2 Video Evaluation Metrics ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">12</span></a> and <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F13" title="Figure 13 ‣ 7.2.2 Video Evaluation Metrics ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">13</span></a> present the absolute scores and GSB results for the image-to-video task. Seedance 1.0 and Kling 2.1 exhibit strong overall performance in this scenario. Adding image input as a condition introduces challenges in preserving character and background. Veo 3 performs relatively weak in this regard, occasionally altering lighting conditions, object textures, and other visual elements of the reference image. Additionally, it suffers from some quality degradation issues such as oily appearance or blurred details, which substantially affect its overall effectiveness. Kling 2.1 excels in motion quality, producing natural and coherent dynamics suitable for complex scenarios, though it occasionally experiences detail breakdown. Seedance 1.0 matches Kling 2.1’s motion quality while offering superior prompt-following capability in scenarios involving complex shot transitions or detailed instruction prompts, resulting in more favorable overall performance.</p>
+</div>
+</section>
+</section>
+<section class="ltx_subsection" id="S7.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">7.3 </span>Multi-Shot Generation</h3>
+<div class="ltx_para" id="S7.SS3.p1">
+<p class="ltx_p" id="S7.SS3.p1.1">Seedance 1.0 demonstrates the capability to generate multiple consecutive shots from a single prompt, while ensuring subject continuity and stylistic coherence across frames. This enables the model to handle complex narrative techniques commonly used in cinematic storytelling. Specifically, Seedance 1.0 facilitates the construction of shot-reverse shot sequences for dialogic interaction, as well as the use of cut-in and cut-away shots to enrich narrative pacing and contextual layering. Furthermore, it supports match cuts and action cuts, enabling seamless transitions and preserving visual continuity. These competencies highlight Seedance’s proficiency in cinematic shot composition and temporal coherence, offering enhanced creative control and narrative expressiveness for video content generation. Figure <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F14" title="Figure 14 ‣ 7.2.3 Human Evaluation ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">14</span></a> presents an example of continuous shot transitions generated by Seedance 1.0, which exhibits more coherent and fluid cinematic storytelling compared to other models.</p>
+</div>
+<figure class="ltx_figure" id="S7.F16"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="587" id="S7.F16.g1" src="x11.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S7.F16.2.1.1" style="font-size:90%;">Figure 16</span>: </span><span class="ltx_text" id="S7.F16.3.2" style="font-size:90%;">Multi-Style Generation for Seedance 1.0.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsection" id="S7.SS4">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">7.4 </span>Multi-Style Alignment</h3>
+<div class="ltx_para" id="S7.SS4.p1">
+<p class="ltx_p" id="S7.SS4.p1.1">Seedance 1.0 exhibits strong generalization across a broad spectrum of visual styles. In text-to-video (T2V) tasks, Seedance 1.0 enables direct generation of fine-grained stylistic videos, while in image-to-video (I2V) tasks, it reliably preserves visual characteristics of the reference image. The model supports a wide range of real-world cinematic styles, including black-and-white silent films, classic Hong Kong cinema, and retro Hollywood aesthetics, as well as animated and fantasy-oriented styles such as Japanese anime, cyberpunk futurism, and ink-wash animation. This multi-style adaptability facilitates seamless transitions between realism and fantasy without the need for extensive task-specific tuning. As a result, Seedance 1.0 offers exceptional versatility and controllability, making it well-suited for professional filmmaking and AIGC creation.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S7.SS5">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">7.5 </span>Visualization</h3>
+<div class="ltx_para" id="S7.SS5.p1">
+<p class="ltx_p" id="S7.SS5.p1.1">We present several visual outcomes by Seedance 1.0 in Figure <a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F14" title="Figure 14 ‣ 7.2.3 Human Evaluation ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">14</span></a>,<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F15" title="Figure 15 ‣ 7.2.3 Human Evaluation ‣ 7.2 Comprehensive Evaluation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">15</span></a>,<a class="ltx_ref" href="https://arxiv.org/html/2506.09113v2#S7.F16" title="Figure 16 ‣ 7.3 Multi-Shot Generation ‣ 7 Model Performance ‣ Seedance 1.0: Exploring the Boundaries of Video Generation Models"><span class="ltx_text ltx_ref_tag">16</span></a>.
+For additional examples, please refer to the official website for an enhanced viewing experience.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S8" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">8 </span>Conclusion</h2>
+<div class="ltx_para" id="S8.p1">
+<p class="ltx_p" id="S8.p1.1">We have introduced Seedance 1.0, a native bilingual video generation foundation model that unifies multiple generation paradigms (such as text-to-video and image-to-video) and excels in instruction following, motion stability, and visual quality. We presented our technical improvements in dataset construction, efficient architecture design with training paradigm, post-training optimization, and inference acceleration, which are integrated effectively to achieve a high-performance model with fast inference. It demonstrates excellent capabilities in handling complex scenarios, multi-shot generation, and long-range temporal coherence, all while delivering fast and photorealistic generation experiences.</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</section>
+<section class="ltx_bibliography" id="bib" lang="en">
+<h2 class="ltx_title ltx_title_bibliography">References</h2>
+<ul class="ltx_biblist">
+<li class="ltx_bibitem" id="bib.bib1">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">artificialanalysis.ai [2025]</span>
+<span class="ltx_bibblock">
+artificialanalysis.ai.
+
+</span>
+<span class="ltx_bibblock">artificialanalysis.
+
+</span>
+<span class="ltx_bibblock">https://artificialanalysis.ai/text-to-video/arena?tab=leaderboard, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib2">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">ByteDance [2024]</span>
+<span class="ltx_bibblock">
+ByteDance.
+
+</span>
+<span class="ltx_bibblock">bmf.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://babitmf.github.io/" title="">https://babitmf.github.io/</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib3">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Chen et al. [2024]</span>
+<span class="ltx_bibblock">
+Junyu Chen, Han Cai, Junsong Chen, Enze Xie, Shang Yang, Haotian Tang, Muyang Li, Yao Lu, and Song Han.
+
+</span>
+<span class="ltx_bibblock">Deep compression autoencoder for efficient high-resolution diffusion models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib3.1.1">arXiv preprint arXiv:2410.10733</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib4">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Chen et al. [2023]</span>
+<span class="ltx_bibblock">
+Weifeng Chen, Yatai Ji, Jie Wu, Hefeng Wu, Pan Xie, Jiashi Li, Xin Xia, Xuefeng Xiao, and Liang Lin.
+
+</span>
+<span class="ltx_bibblock">Control-a-video: Controllable text-to-video generation with diffusion models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib4.1.1">arXiv e-prints</em>, pages arXiv–2305, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib5">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Esser et al. [2024]</span>
+<span class="ltx_bibblock">
+Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al.
+
+</span>
+<span class="ltx_bibblock">Scaling rectified flow transformers for high-resolution image synthesis.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib5.1.1">Forty-first international conference on machine learning</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib6">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Gao et al. [2025]</span>
+<span class="ltx_bibblock">
+Yu Gao, Lixue Gong, Qiushan Guo, Xiaoxia Hou, Zhichao Lai, Fanshi Li, Liang Li, Xiaochen Lian, Chao Liao, Liyang Liu, et al.
+
+</span>
+<span class="ltx_bibblock">Seedream 3.0 technical report.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib6.1.1">arXiv preprint arXiv:2504.11346</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib7">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Girdhar et al. [2024]</span>
+<span class="ltx_bibblock">
+Rohit Girdhar, Mannat Singh, Andrew Brown, Quentin Duval, Samaneh Azadi, Sai Saketh Rambhatla, Akbar Shah, Xi Yin, Devi Parikh, and Ishan Misra.
+
+</span>
+<span class="ltx_bibblock">Factorizing text-to-video generation by explicit image conditioning.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib7.1.1">European Conference on Computer Vision</em>, pages 205–224. Springer, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib8">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Gong et al. [2025]</span>
+<span class="ltx_bibblock">
+Lixue Gong, Xiaoxia Hou, Fanshi Li, Liang Li, Xiaochen Lian, Fei Liu, Liyang Liu, Wei Liu, Wei Lu, Yichun Shi, et al.
+
+</span>
+<span class="ltx_bibblock">Seedream 2.0: A native chinese-english bilingual image generation foundation model.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib8.1.1">arXiv preprint arXiv:2503.07703</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib9">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Guo et al. [2025]</span>
+<span class="ltx_bibblock">
+Yuwei Guo, Ceyuan Yang, Ziyan Yang, Zhibei Ma, Zhijie Lin, Zhenheng Yang, Dahua Lin, and Lu Jiang.
+
+</span>
+<span class="ltx_bibblock">Long context tuning for video generation.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib9.1.1">arXiv preprint arXiv:2503.10589</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib10">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Hu et al. [2022]</span>
+<span class="ltx_bibblock">
+Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen, et al.
+
+</span>
+<span class="ltx_bibblock">Lora: Low-rank adaptation of large language models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib10.1.1">ICLR</em>, 1(2):3, 2022.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib11">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Isola et al. [2018]</span>
+<span class="ltx_bibblock">
+Phillip Isola, Jun-Yan Zhu, Tinghui Zhou, and Alexei A. Efros.
+
+</span>
+<span class="ltx_bibblock">Image-to-image translation with conditional adversarial networks, 2018.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib12">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Jacobs et al. [2023]</span>
+<span class="ltx_bibblock">
+Sam Ade Jacobs, Masahiro Tanaka, Chengming Zhang, Minjia Zhang, Shuaiwen Leon Song, Samyam Rajbhandari, and Yuxiong He.
+
+</span>
+<span class="ltx_bibblock">Deepspeed ulysses: System optimizations for enabling training of extreme long sequence transformer models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib12.1.1">arXiv preprint arXiv:2309.14509</em>, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib13">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Ji et al. [2024]</span>
+<span class="ltx_bibblock">
+Yatai Ji, Jiacheng Zhang, Jie Wu, Shilong Zhang, Shoufa Chen, Chongjian GE, Peize Sun, Weifeng Chen, Wenqi Shao, Xuefeng Xiao, et al.
+
+</span>
+<span class="ltx_bibblock">Prompt-a-video: Prompt your video diffusion model via preference-aligned llm.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib13.1.1">arXiv preprint arXiv:2412.15156</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib14">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Kingma and Welling [2013]</span>
+<span class="ltx_bibblock">
+Diederik P. Kingma and Max Welling.
+
+</span>
+<span class="ltx_bibblock">Auto-encoding variational bayes.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib14.1.1">CoRR</em>, abs/1312.6114, 2013.
+
+</span>
+<span class="ltx_bibblock">URL <a class="ltx_ref ltx_url ltx_font_typewriter" href="https://api.semanticscholar.org/CorpusID:216078090" title="">https://api.semanticscholar.org/CorpusID:216078090</a>.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib15">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Kong et al. [2024]</span>
+<span class="ltx_bibblock">
+Weijie Kong, Qi Tian, Zijian Zhang, Rox Min, Zuozhuo Dai, Jin Zhou, Jiangfeng Xiong, Xin Li, Bo Wu, Jianwei Zhang, et al.
+
+</span>
+<span class="ltx_bibblock">Hunyuanvideo: A systematic framework for large video generative models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib15.1.1">arXiv preprint arXiv:2412.03603</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib16">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Lin et al. [2025]</span>
+<span class="ltx_bibblock">
+Shanchuan Lin, Xin Xia, Yuxi Ren, Ceyuan Yang, Xuefeng Xiao, and Lu Jiang.
+
+</span>
+<span class="ltx_bibblock">Diffusion adversarial post-training for one-step video generation.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib16.1.1">arXiv preprint arXiv:2501.08316</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib17">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Liu et al. [2025a]</span>
+<span class="ltx_bibblock">
+Jie Liu, Gongye Liu, Jiajun Liang, Yangguang Li, Jiaheng Liu, Xintao Wang, Pengfei Wan, Di Zhang, and Wanli Ouyang.
+
+</span>
+<span class="ltx_bibblock">Flow-grpo: Training flow matching models via online rl.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib17.1.1">arXiv preprint arXiv:2505.05470</em>, 2025a.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib18">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Liu et al. [2025b]</span>
+<span class="ltx_bibblock">
+Jie Liu, Gongye Liu, Jiajun Liang, Ziyang Yuan, Xiaokun Liu, Mingwu Zheng, Xiele Wu, Qiulin Wang, Wenyu Qin, Menghan Xia, et al.
+
+</span>
+<span class="ltx_bibblock">Improving video generation with human feedback.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib18.1.1">arXiv preprint arXiv:2501.13918</em>, 2025b.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib19">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Moritz et al. [2018]</span>
+<span class="ltx_bibblock">
+Philipp Moritz, Robert Nishihara, Stephanie Wang, Alexey Tumanov, Richard Liaw, Eric Liang, Melih Elibol, Zongheng Yang, William Paul, Michael I Jordan, et al.
+
+</span>
+<span class="ltx_bibblock">Ray: A distributed framework for emerging <math alttext="\{" class="ltx_Math" display="inline" id="bib.bib19.1.m1.1"><semantics id="bib.bib19.1.m1.1a"><mo id="bib.bib19.1.m1.1.1" stretchy="false" xref="bib.bib19.1.m1.1.1.cmml">{</mo><annotation-xml encoding="MathML-Content" id="bib.bib19.1.m1.1b"><ci id="bib.bib19.1.m1.1.1.cmml" xref="bib.bib19.1.m1.1.1">{</ci></annotation-xml><annotation encoding="application/x-tex" id="bib.bib19.1.m1.1c">\{</annotation><annotation encoding="application/x-llamapun" id="bib.bib19.1.m1.1d">{</annotation></semantics></math>AI<math alttext="\}" class="ltx_Math" display="inline" id="bib.bib19.2.m2.1"><semantics id="bib.bib19.2.m2.1a"><mo id="bib.bib19.2.m2.1.1" stretchy="false" xref="bib.bib19.2.m2.1.1.cmml">}</mo><annotation-xml encoding="MathML-Content" id="bib.bib19.2.m2.1b"><ci id="bib.bib19.2.m2.1.1.cmml" xref="bib.bib19.2.m2.1.1">}</ci></annotation-xml><annotation encoding="application/x-tex" id="bib.bib19.2.m2.1c">\}</annotation><annotation encoding="application/x-llamapun" id="bib.bib19.2.m2.1d">}</annotation></semantics></math> applications.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib19.3.1">13th USENIX symposium on operating systems design and implementation (OSDI 18)</em>, pages 561–577, 2018.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib20">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Peebles and Xie [2023]</span>
+<span class="ltx_bibblock">
+William Peebles and Saining Xie.
+
+</span>
+<span class="ltx_bibblock">Scalable diffusion models with transformers.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib20.1.1">Proceedings of the IEEE/CVF international conference on computer vision</em>, pages 4195–4205, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib21">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Rafailov et al. [2023]</span>
+<span class="ltx_bibblock">
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Christopher D Manning, Stefano Ermon, and Chelsea Finn.
+
+</span>
+<span class="ltx_bibblock">Direct preference optimization: Your language model is secretly a reward model.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib21.1.1">Advances in Neural Information Processing Systems</em>, 36:53728–53741, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib22">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Ren et al. [2025]</span>
+<span class="ltx_bibblock">
+Yuxi Ren, Xin Xia, Yanzuo Lu, Jiacheng Zhang, Jie Wu, Pan Xie, Xing Wang, and Xuefeng Xiao.
+
+</span>
+<span class="ltx_bibblock">Hyper-sd: Trajectory segmented consistency model for efficient image synthesis.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib22.1.1">Advances in Neural Information Processing Systems</em>, 37:117340–117362, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib23">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Rombach et al. [2022]</span>
+<span class="ltx_bibblock">
+Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer.
+
+</span>
+<span class="ltx_bibblock">High-resolution image synthesis with latent diffusion models.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib23.1.1">CVPR</em>, pages 10684–10695, 2022.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib24">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Seawead et al. [2025]</span>
+<span class="ltx_bibblock">
+Team Seawead, Ceyuan Yang, Zhijie Lin, Yang Zhao, Shanchuan Lin, Zhibei Ma, Haoyuan Guo, Hao Chen, Lu Qi, Sen Wang, et al.
+
+</span>
+<span class="ltx_bibblock">Seaweed-7b: Cost-effective training of video generation foundation model.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib24.1.1">arXiv preprint arXiv:2504.08685</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib25">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Shao et al. [2025]</span>
+<span class="ltx_bibblock">
+Huiyang Shao, Xin Xia, Yuhong Yang, Yuxi Ren, Xing Wang, and Xuefeng Xiao.
+
+</span>
+<span class="ltx_bibblock">Rayflow: Instance-aware diffusion acceleration via adaptive flow trajectories.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib25.1.1">arXiv preprint arXiv:2503.07699</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib26">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Wan et al. [2025]</span>
+<span class="ltx_bibblock">
+Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al.
+
+</span>
+<span class="ltx_bibblock">Wan: Open and advanced large-scale video generative models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib26.1.1">arXiv preprint arXiv:2503.20314</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib27">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Xia et al. [2025]</span>
+<span class="ltx_bibblock">
+Yifei Xia, Suhan Ling, Fangcheng Fu, Yujie Wang, Huixia Li, Xuefeng Xiao, and Bin Cui.
+
+</span>
+<span class="ltx_bibblock">Training-free and adaptive sparse attention for efficient long video generation.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib27.1.1">arXiv preprint arXiv:2502.21079</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib28">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Xue et al. [2025]</span>
+<span class="ltx_bibblock">
+Zeyue Xue, Jie Wu, Yu Gao, Fangyuan Kong, Lingting Zhu, Mengzhao Chen, Zhiheng Liu, Wei Liu, Qiushan Guo, Weilin Huang, et al.
+
+</span>
+<span class="ltx_bibblock">Dancegrpo: Unleashing grpo on visual generation.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib28.1.1">arXiv preprint arXiv:2505.07818</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib29">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Yang et al. [2024a]</span>
+<span class="ltx_bibblock">
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al.
+
+</span>
+<span class="ltx_bibblock">Qwen2.5 technical report.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib29.1.1">arXiv preprint arXiv:2412.15115</em>, 2024a.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib30">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Yang et al. [2024b]</span>
+<span class="ltx_bibblock">
+Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu Huang, Jiazheng Xu, Yuanming Yang, Wenyi Hong, Xiaohan Zhang, Guanyu Feng, et al.
+
+</span>
+<span class="ltx_bibblock">Cogvideox: Text-to-video diffusion models with an expert transformer.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib30.1.1">arXiv preprint arXiv:2408.06072</em>, 2024b.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib31">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Yu et al. [2023]</span>
+<span class="ltx_bibblock">
+Lijun Yu, José Lezama, Nitesh B Gundavarapu, Luca Versari, Kihyuk Sohn, David Minnen, Yong Cheng, Vighnesh Birodkar, Agrim Gupta, Xiuye Gu, et al.
+
+</span>
+<span class="ltx_bibblock">Language model beats diffusion–tokenizer is key to visual generation.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib31.1.1">arXiv preprint arXiv:2310.05737</em>, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib32">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Yuan et al. [2025]</span>
+<span class="ltx_bibblock">
+Liping Yuan, Jiawei Wang, Haomiao Sun, Yuchen Zhang, and Yuan Lin.
+
+</span>
+<span class="ltx_bibblock">Tarsier2: Advancing large vision-language models from detailed video description to comprehensive video understanding.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib32.1.1">arXiv preprint arXiv:2501.07888</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib33">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Zhang et al. [2024]</span>
+<span class="ltx_bibblock">
+Jiacheng Zhang, Jie Wu, Weifeng Chen, Yatai Ji, Xuefeng Xiao, Weilin Huang, and Kai Han.
+
+</span>
+<span class="ltx_bibblock">Onlinevpo: Align video diffusion model with online video-centric preference optimization.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib33.1.1">arXiv preprint arXiv:2412.15159</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib34">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Zhang et al. [2018]</span>
+<span class="ltx_bibblock">
+Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang.
+
+</span>
+<span class="ltx_bibblock">The unreasonable effectiveness of deep features as a perceptual metric.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib34.1.1">Proceedings of the IEEE conference on computer vision and pattern recognition</em>, pages 586–595, 2018.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib35">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Zhao et al. [2023]</span>
+<span class="ltx_bibblock">
+Yanli Zhao, Andrew Gu, Rohan Varma, Liang Luo, Chien-Chin Huang, Min Xu, Less Wright, Hamid Shojanazeri, Myle Ott, Sam Shleifer, et al.
+
+</span>
+<span class="ltx_bibblock">Pytorch fsdp: experiences on scaling fully sharded data parallel.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib35.1.1">arXiv preprint arXiv:2304.11277</em>, 2023.
+
+</span>
+</li>
+</ul>
+</section>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_para" id="p2">
+<span class="ltx_ERROR undefined" id="p2.1" lang="en">\beginappendix</span>
+</div>
+<section class="ltx_section" id="S9" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">9 </span>Contributions and Acknowledgments</h2>
+<div class="ltx_para" id="S9.p1">
+<p class="ltx_p" id="S9.p1.1">All contributors of Seedance are listed in alphabetical order by their last names.</p>
+</div>
+<div class="ltx_pagination ltx_role_start_2_columns"></div>
+<div class="ltx_para" id="S9.p2">
+<p class="ltx_p" id="S9.p2.1"><span class="ltx_text ltx_font_sansserif" id="S9.p2.1.1" style="font-size:120%;">Core Contributors<span class="ltx_text" id="S9.p2.1.1.1" style="font-size:83%;">
+<br class="ltx_break"/>
+<br class="ltx_break"/>Yu Gao
+<br class="ltx_break"/>Haoyuan Guo
+<br class="ltx_break"/>Tuyen Hoang
+<br class="ltx_break"/>Weilin Huang
+<br class="ltx_break"/>Lu Jiang
+<br class="ltx_break"/>Fangyuan Kong
+<br class="ltx_break"/>Huixia Li
+<br class="ltx_break"/>Jiashi Li
+<br class="ltx_break"/>Liang Li
+<br class="ltx_break"/>Xiaojie Li
+<br class="ltx_break"/>Xunsong Li
+<br class="ltx_break"/>Yifu Li
+<br class="ltx_break"/>Shanchuan Lin
+<br class="ltx_break"/>Zhijie Lin
+<br class="ltx_break"/>Jiawei Liu
+<br class="ltx_break"/>Shu Liu
+<br class="ltx_break"/>Xiaonan Nie
+<br class="ltx_break"/>Zhiwu Qing
+<br class="ltx_break"/>Yuxi Ren
+<br class="ltx_break"/>Li Sun
+<br class="ltx_break"/>Zhi Tian
+<br class="ltx_break"/>Rui Wang
+<br class="ltx_break"/>Sen Wang
+<br class="ltx_break"/>Guoqiang Wei
+<br class="ltx_break"/>Guohong Wu
+<br class="ltx_break"/>Jie Wu
+<br class="ltx_break"/>Ruiqi Xia
+<br class="ltx_break"/>Fei Xiao
+<br class="ltx_break"/>Xuefeng Xiao
+<br class="ltx_break"/>Jiangqiao Yan
+<br class="ltx_break"/>Ceyuan Yang
+<br class="ltx_break"/>Jianchao Yang
+<br class="ltx_break"/>Runkai Yang
+<br class="ltx_break"/>Tao Yang
+<br class="ltx_break"/>Yihang Yang
+<br class="ltx_break"/>Zilyu Ye
+<br class="ltx_break"/>Xuejiao Zeng
+<br class="ltx_break"/>Yan Zeng
+<br class="ltx_break"/>Heng Zhang
+<br class="ltx_break"/>Yang Zhao
+<br class="ltx_break"/>Xiaozheng Zheng
+<br class="ltx_break"/>Peihao Zhu
+<br class="ltx_break"/>Jiaxin Zou
+<br class="ltx_break"/>Feilong Zuo 
+<br class="ltx_break"/>
+<br class="ltx_break"/></span></span></p>
+</div>
+<div class="ltx_para ltx_noindent" id="S9.p3">
+<p class="ltx_p" id="S9.p3.1"><span class="ltx_text ltx_font_sansserif" id="S9.p3.1.1" style="font-size:120%;">Contributors</span><span class="ltx_text ltx_font_sansserif" id="S9.p3.1.2"> </span>
+<br class="ltx_break"/>
+<br class="ltx_break"/><span class="ltx_text ltx_font_sansserif" id="S9.p3.1.3" style="color:#000000;">Sheng Bi
+<br class="ltx_break"/>Hao Chen
+<br class="ltx_break"/>Haoshen Chen
+<br class="ltx_break"/>Haoxin Chen
+<br class="ltx_break"/>Xiaoya Chen
+<br class="ltx_break"/>Feng Cheng
+<br class="ltx_break"/>Xuyan Chi
+<br class="ltx_break"/>Xiaojing Dong
+<br class="ltx_break"/>Junliang Fan
+<br class="ltx_break"/>Jing Fang
+<br class="ltx_break"/>Liangke Gui
+<br class="ltx_break"/>Qiushan Guo
+<br class="ltx_break"/>Bibo He
+<br class="ltx_break"/>Ruoqing Hu
+<br class="ltx_break"/>Siqi Jiang
+<br class="ltx_break"/>Ashley Kim
+<br class="ltx_break"/>Gen Li
+<br class="ltx_break"/>Yiying Li
+<br class="ltx_break"/>Haibin Lin
+<br class="ltx_break"/>Feng Ling
+<br class="ltx_break"/>Gaohong Liu
+<br class="ltx_break"/>Zuxi Liu
+<br class="ltx_break"/>Zhibei Ma
+<br class="ltx_break"/>Yanghua Peng
+<br class="ltx_break"/>Lei Shi
+<br class="ltx_break"/>Zuquan Song
+<br class="ltx_break"/>Renfei Sun
+<br class="ltx_break"/>Qinlong Wang
+<br class="ltx_break"/>Xuanda Wang
+<br class="ltx_break"/>Xun Wang
+<br class="ltx_break"/>Ye Wang
+<br class="ltx_break"/>Meng Wei
+<br class="ltx_break"/>Yawei Wen
+<br class="ltx_break"/>Ruolan Wu
+<br class="ltx_break"/>Xiaohu Wu
+<br class="ltx_break"/>Yonghui Wu
+<br class="ltx_break"/>Xin Xia
+<br class="ltx_break"/>Tingshuai Yan
+<br class="ltx_break"/>Zhouqike Yang
+<br class="ltx_break"/>Ziyan Yang
+<br class="ltx_break"/>Linxiao Yuan
+<br class="ltx_break"/>Zhonghua Zhai
+<br class="ltx_break"/>Manlin Zhang
+<br class="ltx_break"/>Xinyan Zhang
+<br class="ltx_break"/>Xinyu Zhang
+<br class="ltx_break"/>Zixiang Zhang
+<br class="ltx_break"/>Qi Zhao
+<br class="ltx_break"/>Rui Zhu
+<br class="ltx_break"/>Wenjia Zhu</span></p>
+<div class="ltx_pagination ltx_role_end_2_columns"></div>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</section>
+</article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Sat Jun 28 11:53:37 2025 by <a class="ltx_LaTeXML_logo" href="http://dlmf.nist.gov/LaTeXML/"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img alt="Mascot Sammy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg=="/></a>
+</div></footer>
+</div>
+</body>
+</html>

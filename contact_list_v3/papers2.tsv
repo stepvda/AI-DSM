@@ -1,0 +1,128 @@
+2601.03267	OpenAI	GPT-5 System Card
+2412.16720	OpenAI	OpenAI o1 System Card
+2410.21276	OpenAI	GPT-4o System Card
+2303.08774	OpenAI	GPT-4 Technical Report
+2508.10925	OpenAI	gpt-oss model card
+2107.03374	OpenAI	Codex
+2005.14165	OpenAI	GPT-3
+2212.08073	Anthropic	Constitutional AI
+2204.05862	Anthropic	Helpful and Harmless Assistant (RLHF)
+2209.07858	Anthropic	Red Teaming Language Models
+2601.04603	Anthropic	Constitutional Classifiers++
+2511.18397	Anthropic	Natural Emergent Misalignment from Reward Hacking
+2501.18837	Anthropic	Constitutional Classifiers
+2412.14093	Anthropic	Alignment faking in large language models
+2412.13678	Anthropic	Clio
+2312.11805	Google DeepMind	Gemini
+2403.05530	Google DeepMind	Gemini 1.5
+2607.02770	Google DeepMind	Gemma 4
+2503.19786	Google DeepMind	Gemma 3
+2408.00118	Google DeepMind	Gemma 2
+2305.10403	Google DeepMind	PaLM 2
+2605.27295	Google DeepMind	Gemini Embedding 2
+2608.00146	Google DeepMind	DiffusionGemma
+2407.21783	Meta AI	Llama 3
+2307.09288	Meta AI	Llama 2
+2410.13720	Meta AI	Movie Gen
+2408.00714	Meta AI	SAM 2
+2404.14219	Microsoft AI	Phi-3
+2503.01743	Microsoft AI	Phi-4-Mini
+2412.08905	Microsoft AI	Phi-4
+2504.21318	Microsoft AI	Phi-4-reasoning
+2601.18184	Microsoft AI	VibeVoice-ASR
+2303.12712	Microsoft AI	Sparks of AGI
+2606.15007	NVIDIA	Nemotron 3 Ultra
+2604.12374	NVIDIA	Nemotron 3 Super
+2512.20856	NVIDIA	NVIDIA Nemotron 3
+2512.20848	NVIDIA	Nemotron 3 Nano
+2604.24954	NVIDIA	Nemotron 3 Nano Omni
+2505.00949	NVIDIA	Llama-Nemotron
+2511.03929	NVIDIA	Nemotron Nano V2 VL
+2406.11704	NVIDIA	Nemotron-4 340B
+2506.10910	Mistral AI	Magistral
+2509.25193	Mistral AI	Devstral
+2410.07073	Mistral AI	Pixtral 12B
+2401.04088	Mistral AI	Mixtral of Experts
+2310.06825	Mistral AI	Mistral 7B
+2606.19348	DeepSeek	DeepSeek-V4
+2512.02556	DeepSeek	DeepSeek-V3.2
+2412.19437	DeepSeek	DeepSeek-V3
+2501.12948	DeepSeek	DeepSeek-R1
+2405.04434	DeepSeek	DeepSeek-V2
+2505.09388	Alibaba Cloud / Qwen	Qwen3
+2511.21631	Alibaba Cloud / Qwen	Qwen3-VL
+2412.15115	Alibaba Cloud / Qwen	Qwen2.5
+2509.17765	Alibaba Cloud / Qwen	Qwen3-Omni
+2502.13923	Alibaba Cloud / Qwen	Qwen2.5-VL
+2609.07549	Alibaba Cloud / Qwen	Qwen-Audio-3.0-ASR
+2507.22879	Alibaba Cloud / Qwen	RecGPT
+2607.15591	Alibaba Cloud / Qwen	RecGPT-V3
+2607.24653	Moonshot AI	Kimi K3
+2507.20534	Moonshot AI	Kimi K2
+2501.12599	Moonshot AI	Kimi k1.5
+2510.26692	Moonshot AI	Kimi Linear
+2602.15763	Zhipu AI / Z.ai	GLM-5
+2508.06471	Zhipu AI / Z.ai	GLM-4.5
+2406.12793	Zhipu AI / Z.ai	ChatGLM
+2605.26494	MiniMax	MiniMax-M2
+2506.13585	MiniMax	MiniMax-M1
+2501.08313	MiniMax	MiniMax-01
+2604.14148	ByteDance (Seed)	Seedance 2.0
+2512.13507	ByteDance (Seed)	Seedance 1.5 pro
+2509.20427	ByteDance (Seed)	Seedream 4.0
+2506.09113	ByteDance (Seed)	Seedance 1.0
+2504.11346	ByteDance (Seed)	Seedream 3.0
+2503.07703	ByteDance (Seed)	Seedream 2.0
+2501.12326	ByteDance (Seed)	UI-TARS
+2505.15431	Tencent	Hunyuan-TurboS
+2411.02265	Tencent	Hunyuan-Large
+2505.14135	Tencent	Hunyuan-Game
+2405.08748	Tencent	Hunyuan-DiT
+2506.12103	Amazon (AGI Lab and AWS)	Amazon Nova
+2507.13575	Apple	Apple Foundation Models 2025
+2407.21075	Apple	Apple Foundation Models
+2502.09927	IBM	Granite Vision
+2405.04324	IBM	Granite Code
+2407.00121	IBM	Granite Function Calling
+2504.00698	Cohere	Command A
+2412.04261	Cohere	Aya Expanse
+2402.07827	Cohere	Aya
+2602.04705	Baidu	ERNIE 5.0
+2605.25347	Baidu	ERNIE-Image
+2601.16725	Meituan	LongCat-Flash-Thinking-2601
+2509.01322	Meituan	LongCat-Flash
+2511.00279	Meituan	LongCat-Flash-Omni
+2509.18883	Meituan	LongCat-Flash-Thinking
+2603.27538	Meituan	LongCat-Next
+2606.15079	Ant Group	Ling and Ring 2.6
+2503.05139	Ant Group	Ling 300B MoE
+2404.01954	Naver	HyperCLOVA X
+2502.18934	Kakao	Kanana
+2608.04505	LG AI Research	K-EXAONE 2.0
+2507.11407	LG AI Research	EXAONE 4.0
+2608.30181	SK Telecom	A.X K2
+2607.20062	Upstage	Solar Open 2
+2312.15166	Upstage	SOLAR 10.7B
+2609.14005	StepFun	StepAudio 3 Realtime
+2609.12945	StepFun	StepAudio 3 Gen
+2507.19427	StepFun	Step-3
+2609.18310	AI Singapore	SEA-LION v4.8
+2509.14233	Swiss AI Initiative	Apertus
+2602.05879	Unbabel	EuroLLM-22B
+2502.08489	Barcelona Supercomputing Center	Salamandra
+2410.03730	Fraunhofer IAIS	Teuken-7B
+2403.17297	Shanghai AI Laboratory	InternLM2
+2403.04652	01.AI	Yi
+2309.10305	Baichuan AI	Baichuan 2
+2310.19341	Kunlun Tech / Skywork	Skywork
+2311.16867	TII (Technology Innovation Institute)	Falcon
+2308.16149	Inception (G42)	Jais
+2501.00656	Allen Institute for AI (AI2)	OLMo 2
+2411.15124	Allen Institute for AI (AI2)	Tulu 3
+2409.17146	Allen Institute for AI (AI2)	Molmo
+2402.17834	Stability AI	Stable LM 2
+2511.23404	Liquid AI	LFM2
+2609.12394	vivo	BlueLM-GUI
+2608.15045	OpenMOSS (Fudan University)	MOSS-VL
+2609.17895	Prior Labs	TabPFN-3.5
+2405.00732	Predibase	LoRA Land

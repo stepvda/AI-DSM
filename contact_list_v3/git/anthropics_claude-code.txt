@@ -1,0 +1,85 @@
+209825114+claude[bot]@users.noreply.github.com|claude[bot]|anthropics/claude-code
+263973075+jportner-ant@users.noreply.github.com|Joe Portner|anthropics/claude-code
+32604217+williamhu99@users.noreply.github.com|William Hu|anthropics/claude-code
+3402261+nelsonauner@users.noreply.github.com|Nelson Auner|anthropics/claude-code
+3688770+gmli-eu@users.noreply.github.com|Miguel|anthropics/claude-code
+59806465+fvolcic@users.noreply.github.com|Franklin Volcic|anthropics/claude-code
+6599399+dltn@users.noreply.github.com|Dalton Flanagan|anthropics/claude-code
+718+chrislloyd@users.noreply.github.com|Chris Lloyd|anthropics/claude-code
+8000722+mhegazy@users.noreply.github.com|Mohamed Hegazy|anthropics/claude-code
+8148776+eastlondoner@users.noreply.github.com|Andrew Jefferson|anthropics/claude-code
+86086730+toshitanaa@users.noreply.github.com|Toshiyuki Tanaka|anthropics/claude-code
+8enmann@gmail.com|Ben Mann|anthropics/claude-code
+actions@github.com|GitHub Actions|anthropics/claude-code
+amorriscode@anthropic.com|Anthony Morris|anthropics/claude-code
+antonio@unseen.id|Antonio Iaccarino|anthropics/claude-code
+april.macchiato@gmail.com|Masa1984a|anthropics/claude-code
+april.macchiato@gmail.com|Massan|anthropics/claude-code
+arsen@d2code.com|Arsen Hovhanissian|anthropics/claude-code
+ashwin@anthropic.com|Ashwin Bhat|anthropics/claude-code
+awolff@gmail.com|Adam Wolff|anthropics/claude-code
+backpaper0@gmail.com|Uragami Taichi|anthropics/claude-code
+ben@anthropic.com|8enmann|anthropics/claude-code
+ben@anthropic.com|Ben Mann|anthropics/claude-code
+bogini@users.noreply.github.com|bogini|anthropics/claude-code
+bogini@users.noreply.github.com|inigo|anthropics/claude-code
+boris@anthropic.com|Boris Cherny|anthropics/claude-code
+catwu@anthropic.com|Cat Wu|anthropics/claude-code
+catwu@anthropic.com|Catherine Wu|anthropics/claude-code
+chris@chrislloyd.net|Chris Lloyd|anthropics/claude-code
+chrislloyd@anthropic.com|Chris Lloyd|anthropics/claude-code
+christopher@cg505.com|Christopher Cooper|anthropics/claude-code
+ciro@anthropic.com|Ciro Spaciari MacBook|anthropics/claude-code
+contact@nozokare.com|nozokare|anthropics/claude-code
+daisy@anthropic.com|Daisy Hollman|anthropics/claude-code
+daisy@anthropic.com|Daisy S. Hollman|anthropics/claude-code
+dickson@anthropic.com|Dickson Tsai|anthropics/claude-code
+dworken@anthropic.com|David Dworken|anthropics/claude-code
+e@mgiovani.dev|Giovani Moutinho|anthropics/claude-code
+emcd@users.noreply.github.com|Eric McDonald|anthropics/claude-code
+emil.tomson.lindfors@gmail.com|Emil Lindfors|anthropics/claude-code
+fmikovcak@gmail.com|Filip Mikovcak|anthropics/claude-code
+franklin@anthropic.com|Franklin Volcic|anthropics/claude-code
+gearcog@users.noreply.github.com|Steve M|anthropics/claude-code
+guillaume.raille@gmail.com|Guillaume Raille|anthropics/claude-code
+hackyon@anthropic.com|JB|anthropics/claude-code
+inigo@anthropic.com|Iñigo Beitia Arévalo|anthropics/claude-code
+j.trew10@gmail.com|James Trew|anthropics/claude-code
+josephblau@gmail.com|Joe Blau|anthropics/claude-code
+jportner@anthropic.com|jportner|anthropics/claude-code
+kashyap@anthropic.com|Kashyap Murali|anthropics/claude-code
+kashyap@anthropic.com|kashyap murali|anthropics/claude-code
+keitosuwahara0816@gmail.com|keitosuwahara|anthropics/claude-code
+kofman@gmail.com|igorkofman|anthropics/claude-code
+kowsikperumalla@gmail.com|Kowsik Perumalla|anthropics/claude-code
+kurt@anthropic.com|Kurt Carpenter|anthropics/claude-code
+kurt@anthropic.com|ant-kurt|anthropics/claude-code
+lina@anthropic.com|Lina Tawfik|anthropics/claude-code
+linatawfik9@gmail.com|Lina Tawfik|anthropics/claude-code
+mads@v42.dk|Mads R. Havmand|anthropics/claude-code
+mediratta01.pally@gmail.com|orbisai0security|anthropics/claude-code
+mhegazy@anthropic.com|Mohamed Hegazy|anthropics/claude-code
+motomotomato@gmail.com|toms74209200|anthropics/claude-code
+noreply@anthropic.com|Claude|anthropics/claude-code
+nrxg129@gmail.com|shota-0129|anthropics/claude-code
+oct@anthropic.com|Octavian Guzu|anthropics/claude-code
+poteat@users.noreply.github.com|Alice T'Poteat|anthropics/claude-code
+poteat@users.noreply.github.com|poteat|anthropics/claude-code
+ravshansbox@gmail.com|Ravshan Samandarov|anthropics/claude-code
+rboyce@anthropic.com|Robert Boyce|anthropics/claude-code
+royarsan@anthropic.com|Roy Arsan|anthropics/claude-code
+rquintino@users.noreply.github.com|Rui Quintino|anthropics/claude-code
+saadiq@users.noreply.github.com|Saadiq Rodgers-King|anthropics/claude-code
+sarahdeaton@anthropic.com|Sarah Deaton|anthropics/claude-code
+sarahdeaton@anthropic.com|sarahdeaton|anthropics/claude-code
+sbidasaria@anthropic.com|Sid Bidasaria|anthropics/claude-code
+ste.grider@gmail.com|Stephen Grider|anthropics/claude-code
+stephen@redhat.com|Stephen Benjamin|anthropics/claude-code
+thariq@anthropic.com|Thariq Shihipar|anthropics/claude-code
+thewholedaisy@gmail.com|Daisy S. Hollman|anthropics/claude-code
+trq212@gmail.com|Thariq Shihipar|anthropics/claude-code
+whu@anthropic.com|William Hu|anthropics/claude-code
+whyuan@anthropic.com|Wanghong Yuan|anthropics/claude-code
+whyuan@anthropic.com|Wanghong Yuan MacBook|anthropics/claude-code
+williamqian12@gmail.com|william qian|anthropics/claude-code
+wolffiex@anthropic.com|Adam Wolff|anthropics/claude-code

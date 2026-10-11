@@ -1,0 +1,454 @@
+100870671+microsoftShannon@users.noreply.github.com|microsoftShannon|microsoft/semantic-kernel
+102662300+Gwenn-B@users.noreply.github.com|Gwenn-B|microsoft/semantic-kernel
+102809327+Josh-XT@users.noreply.github.com|Josh XT|microsoft/semantic-kernel
+103568894+yuichiromukaiyama@users.noreply.github.com|Mukaiyama(**094**)|microsoft/semantic-kernel
+106336504+joe-braley@users.noreply.github.com|Joe Braley|microsoft/semantic-kernel
+107901166+johnliu55-msft@users.noreply.github.com|John Liu|microsoft/semantic-kernel
+108990460+icyca@users.noreply.github.com|icyca|microsoft/semantic-kernel
+109231713+saicharan-MS@users.noreply.github.com|saicharan-MS|microsoft/semantic-kernel
+10944960+davidatorres@users.noreply.github.com|David A. Torres|microsoft/semantic-kernel
+1104980796@qq.com|Steven Sun|microsoft/semantic-kernel
+113086917+atiq-bs23@users.noreply.github.com|Atiqur Rahman Foyshal|microsoft/semantic-kernel
+113094107+dantelmomsft@users.noreply.github.com|dantelmomsft|microsoft/semantic-kernel
+113477176+gtang31-te@users.noreply.github.com|Gary Tang|microsoft/semantic-kernel
+115967275+SebasX5@users.noreply.github.com|Sebastian Santoyo|microsoft/semantic-kernel
+11810100+AleRoe@users.noreply.github.com|Alexander Röthinger|microsoft/semantic-kernel
+1191465097@qq.com|calm|microsoft/semantic-kernel
+120377092+AndreeaDan27@users.noreply.github.com|AndreeaDan27|microsoft/semantic-kernel
+121889456+j8-redis@users.noreply.github.com|j8-redis|microsoft/semantic-kernel
+123839573+Cozmopolit@users.noreply.github.com|Cozmopolit|microsoft/semantic-kernel
+124330161+Ryan-Britton@users.noreply.github.com|Wet Ink Corporation|microsoft/semantic-kernel
+124743654+bochris@users.noreply.github.com|Chris Bo|microsoft/semantic-kernel
+125500434+teresaqhoang@users.noreply.github.com|Teresa Hoang|microsoft/semantic-kernel
+126403501+lightningRalf@users.noreply.github.com|lightningRalf|microsoft/semantic-kernel
+127216156+markwallace-microsoft@users.noreply.github.com|Mark Wallace|microsoft/semantic-kernel
+127216156+markwallace-microsoft@users.noreply.github.com|markwallace-microsoft|microsoft/semantic-kernel
+129542431+MarceloAGG@users.noreply.github.com|Marcelo Garcia|microsoft/semantic-kernel
+131632377+poweihuang0817@users.noreply.github.com|poweihuang0817|microsoft/semantic-kernel
+131934885+carlos-the-ai@users.noreply.github.com|Carlos Torres|microsoft/semantic-kernel
+132294330+AdarshAcharya5@users.noreply.github.com|Adarsh Acharya|microsoft/semantic-kernel
+133104434+sinyubonnie-ho@users.noreply.github.com|sinyubonnie-ho|microsoft/semantic-kernel
+133140814+plabadaris@users.noreply.github.com|plabadaris|microsoft/semantic-kernel
+133370045+brijesh-9665@users.noreply.github.com|Revella Brijesh|microsoft/semantic-kernel
+13853051+dmytrostruk@users.noreply.github.com|Dmytro Struk|microsoft/semantic-kernel
+142542915+david-polo@users.noreply.github.com|david-polo|microsoft/semantic-kernel
+145080887+Tyler-R-Kendrick@users.noreply.github.com|Tyler Kendrick|microsoft/semantic-kernel
+146438+craigomatic@users.noreply.github.com|Craig Presti|microsoft/semantic-kernel
+147449498+rewrlution@users.noreply.github.com|Huijing Huang|microsoft/semantic-kernel
+14795675+jofri-msft@users.noreply.github.com|jofri-msft|microsoft/semantic-kernel
+151573964+danfiedler-msft@users.noreply.github.com|Dan Fiedler|microsoft/semantic-kernel
+153696755+sugii-norichika-intern-fixer@users.noreply.github.com|sugii-norichika-intern-fixer|microsoft/semantic-kernel
+1615532+johnoliver@users.noreply.github.com|John Oliver|microsoft/semantic-kernel
+163188263+sophialagerkranspandey@users.noreply.github.com|Sophia Lagerkrans-Pandey|microsoft/semantic-kernel
+16369295+akade@users.noreply.github.com|Alex|microsoft/semantic-kernel
+164392973+westey-m@users.noreply.github.com|westey|microsoft/semantic-kernel
+16498953+slimktari@users.noreply.github.com|Slim Ktari|microsoft/semantic-kernel
+1681703+miladh@users.noreply.github.com|Milad Mobarhan|microsoft/semantic-kernel
+168514198+raspawar@users.noreply.github.com|Rashmi Pawar|microsoft/semantic-kernel
+17161397+KanchiShimono@users.noreply.github.com|kanchi|microsoft/semantic-kernel
+18755449+hadze@users.noreply.github.com|arminhadzalic|microsoft/semantic-kernel
+1955514+danigian@users.noreply.github.com|Daniele Antonio Maggio|microsoft/semantic-kernel
+19890735+RogerBarreto@users.noreply.github.com|Roger Barreto|microsoft/semantic-kernel
+19890735+rogerbarreto@users.noreply.github.com|Roger Barreto|microsoft/semantic-kernel
+198982749+Copilot@users.noreply.github.com|Copilot|microsoft/semantic-kernel
+198982749+Copilot@users.noreply.github.com|copilot-swe-agent[bot]|microsoft/semantic-kernel
+20220724+01011011@users.noreply.github.com|Nikola Ivetic|microsoft/semantic-kernel
+205405648+erhebend-tai@users.noreply.github.com|Barton Milnor Mallory|microsoft/semantic-kernel
+24882762+gewarren@users.noreply.github.com|Genevieve Warren|microsoft/semantic-kernel
+29677552+tomoam@users.noreply.github.com|tomoam|microsoft/semantic-kernel
+30575409+yuezhishun@users.noreply.github.com|James|microsoft/semantic-kernel
+30575487+akshaykokane@users.noreply.github.com|Akshay Kokane|microsoft/semantic-kernel
+30771358+slreznit@users.noreply.github.com|Slava Reznitsky|microsoft/semantic-kernel
+33275002+andrewldesousa@users.noreply.github.com|Andrew Desousa|microsoft/semantic-kernel
+33804074+qowlsdn8007@users.noreply.github.com|qowlsdn8007|microsoft/semantic-kernel
+34198717+Millmer@users.noreply.github.com|Millmer|microsoft/semantic-kernel
+35585003+moonbox3@users.noreply.github.com|Evan Mattson|microsoft/semantic-kernel
+36091529+shawncal@users.noreply.github.com|Shawn Callegari|microsoft/semantic-kernel
+37638588+roldengarm@users.noreply.github.com|roldengarm|microsoft/semantic-kernel
+38162246+kevin-m-kent@users.noreply.github.com|kevin-m-kent|microsoft/semantic-kernel
+38786893+N-E-W-T-O-N@users.noreply.github.com|NEWTON MALLICK|microsoft/semantic-kernel
+39630244+hathind-ms@users.noreply.github.com|Harleen Thind|microsoft/semantic-kernel
+39725073+RamType0@users.noreply.github.com|Ram.Type-0|microsoft/semantic-kernel
+39806655+snakex64@users.noreply.github.com|snakex64|microsoft/semantic-kernel
+3duardo.goncalves@gmail.com|Itamar Eduardo Gonçalves de Oliveira|microsoft/semantic-kernel
+40803091+MixeroTN@users.noreply.github.com|MixeroTN|microsoft/semantic-kernel
+40815708+hyoshioka0128@users.noreply.github.com|Hiroshi Yoshioka|microsoft/semantic-kernel
+41800911+nacharya1@users.noreply.github.com|nacharya1|microsoft/semantic-kernel
+425130+lextm@users.noreply.github.com|Lex Li|microsoft/semantic-kernel
+42579419+charotAmine@users.noreply.github.com|charotAmine|microsoft/semantic-kernel
+44079602+AleksandrKent@users.noreply.github.com|Alex|microsoft/semantic-kernel
+44279886+ebCrypto@users.noreply.github.com|ebCrypto|microsoft/semantic-kernel
+44666034+jevgenigeurtsen@users.noreply.github.com|Jevgeni Geurtsen|microsoft/semantic-kernel
+45405824+DavidKoleczek@users.noreply.github.com|David Koleczek|microsoft/semantic-kernel
+455274752@qq.com|淳冉|microsoft/semantic-kernel
+45916288+grafanaKibana@users.noreply.github.com|Nikita Reshetnik|microsoft/semantic-kernel
+46825734+paulbkoch@users.noreply.github.com|Paul Koch|microsoft/semantic-kernel
+47295014+ymuichiro@users.noreply.github.com|ふぁー|microsoft/semantic-kernel
+47904667+shpathak-msft@users.noreply.github.com|shpathak|microsoft/semantic-kernel
+48899038+salmon131@users.noreply.github.com|hyunyoungjin|microsoft/semantic-kernel
+48907314+saurabhvartak1982@users.noreply.github.com|Saurabh Vartak|microsoft/semantic-kernel
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|microsoft/semantic-kernel
+50762130+TechProofreader@users.noreply.github.com|Ryan Reyes|microsoft/semantic-kernel
+5111035+alexchaomander@users.noreply.github.com|Alex Chao|microsoft/semantic-kernel
+51341242+gitri-ms@users.noreply.github.com|Gina Triolo|microsoft/semantic-kernel
+51973971+amsacha@users.noreply.github.com|Aman Sachan|microsoft/semantic-kernel
+52754608+yanzhang100@users.noreply.github.com|yanzhang100|microsoft/semantic-kernel
+53838891+mojanas@users.noreply.github.com|Monika Janas|microsoft/semantic-kernel
+5405949+DeepAQ@users.noreply.github.com|DeepAQ|microsoft/semantic-kernel
+54370830+nschuessler@users.noreply.github.com|Niko Schuessler|microsoft/semantic-kernel
+54595299+rom212@users.noreply.github.com|rom212|microsoft/semantic-kernel
+54643756+awharrison-28@users.noreply.github.com|Abby Harrison|microsoft/semantic-kernel
+54735373+ytoml@users.noreply.github.com|Yuna Tomida|microsoft/semantic-kernel
+55897319+sneha-afk@users.noreply.github.com|Sneha|microsoft/semantic-kernel
+56417140+adrianwyatt@users.noreply.github.com|Adrian Bonar|microsoft/semantic-kernel
+5716688+BobbyTable@users.noreply.github.com|BobbyTable|microsoft/semantic-kernel
+5720537+gramhagen@users.noreply.github.com|Scott Graham|microsoft/semantic-kernel
+57742497+vivekgarudi@users.noreply.github.com|vivekgarudi|microsoft/semantic-kernel
+59115712+rracanicci@users.noreply.github.com|Rodrigo Martins Racanicci|microsoft/semantic-kernel
+59581465+am831@users.noreply.github.com|Alisha Maddy|microsoft/semantic-kernel
+60192871+cdMSFT@users.noreply.github.com|cdMSFT|microsoft/semantic-kernel
+60486987+Krzysztof318@users.noreply.github.com|Krzysztof|microsoft/semantic-kernel
+60486987+Krzysztof318@users.noreply.github.com|Krzysztof Kasprowicz|microsoft/semantic-kernel
+61819790+239573049@users.noreply.github.com|token|microsoft/semantic-kernel
+6239475+renrut@users.noreply.github.com|Turner Strayhorn|microsoft/semantic-kernel
+66376200+crickman@users.noreply.github.com|Chris|microsoft/semantic-kernel
+66534075+PrathamAditya@users.noreply.github.com|Pratham Aditya Salhotra|microsoft/semantic-kernel
+68472667+MarsWangyang@users.noreply.github.com|Mars Wang|microsoft/semantic-kernel
+68852919+SergeyMenshykh@users.noreply.github.com|SergeyMenshykh|microsoft/semantic-kernel
+70289781+maniratnam123@users.noreply.github.com|maniratnam123|microsoft/semantic-kernel
+7114832+vicperdana@users.noreply.github.com|Vic Perdana|microsoft/semantic-kernel
+72498579+mohammedtabish0@users.noreply.github.com|mohammedtabish0|microsoft/semantic-kernel
+7254163+mindlessroman@users.noreply.github.com|Hannah K|microsoft/semantic-kernel
+7448203+daydaychen@users.noreply.github.com|chentt|microsoft/semantic-kernel
+747955+calebkiage@users.noreply.github.com|Caleb Kiage|microsoft/semantic-kernel
+76872284+ArfiArfath21@users.noreply.github.com|Arfath Ahmed Syed|microsoft/semantic-kernel
+77101781+HenriSchulte-MS@users.noreply.github.com|Henri Schulte|microsoft/semantic-kernel
+79032838+giles17@users.noreply.github.com|Giles Odigwe|microsoft/semantic-kernel
+81822489+filip-halt@users.noreply.github.com|Filip Haltmayer|microsoft/semantic-kernel
+82549288+vivekpandit-msft@users.noreply.github.com|vivekpandit-msft|microsoft/semantic-kernel
+84806584+jordanbean-msft@users.noreply.github.com|Jordan Bean|microsoft/semantic-kernel
+8483207+esttenorio@users.noreply.github.com|Estefanía Tenorio|microsoft/semantic-kernel
+85708998+gaudyb@users.noreply.github.com|gaudyb|microsoft/semantic-kernel
+86010875+Dong-Ruipeng@users.noreply.github.com|Ruipeng|microsoft/semantic-kernel
+87431837+Nava-7@users.noreply.github.com|Nava-7|microsoft/semantic-kernel
+875100501@qq.com|Dr. Artificial曾小健|microsoft/semantic-kernel
+88771845+Mclawrenceco@users.noreply.github.com|Babatunde L. Afolabi|microsoft/semantic-kernel
+89403118+StuartMorrisHitachi@users.noreply.github.com|Stuart Morris|microsoft/semantic-kernel
+91779189+MMoshtaghi@users.noreply.github.com|Mehdi Moshtaghi|microsoft/semantic-kernel
+92543063+fabianwilliams@users.noreply.github.com|Fabian Williams|microsoft/semantic-kernel
+93169410+kinfey@users.noreply.github.com|Kinfey|microsoft/semantic-kernel
+93171064+0xMihir@users.noreply.github.com|Mihir Patil|microsoft/semantic-kernel
+94913521+arielcostas@users.noreply.github.com|Ariel Costas Guerrero|microsoft/semantic-kernel
+95053834+SOE-YoungS@users.noreply.github.com|SOE-YoungS|microsoft/semantic-kernel
+9513635+kbeaugrand@users.noreply.github.com|Kevin BEAUGRAND|microsoft/semantic-kernel
+96835715+sshandilya1991@users.noreply.github.com|sshandilya1991|microsoft/semantic-kernel
+9746197+akordowski@users.noreply.github.com|Artur Kordowski|microsoft/semantic-kernel
+97563419+sscowden@users.noreply.github.com|Scott Scowden|microsoft/semantic-kernel
+99170630+AyobKafrashian@users.noreply.github.com|Ayob Kafrashian|microsoft/semantic-kernel
+Abestevao@gmail.com|Antonio Curado|microsoft/semantic-kernel
+Abigail.Hahn@microsoft.com|Abigail Hartman|microsoft/semantic-kernel
+ArieSLV@ya.ru|Skuditsky Lev|microsoft/semantic-kernel
+BlaidddDrwg@users.noreply.github.com|Vikram Seshadri|microsoft/semantic-kernel
+BorisDog@users.noreply.github.com|BorisDog|microsoft/semantic-kernel
+DavidJFowler@users.noreply.github.com|DavidJFowler|microsoft/semantic-kernel
+DustinFrenton@gmail.com|Dustin Frenton|microsoft/semantic-kernel
+GiedriusBanaitis@gmail.com|dziedrius|microsoft/semantic-kernel
+Giorgi@users.noreply.github.com|Giorgi Dalakishvili|microsoft/semantic-kernel
+IanNorris@users.noreply.github.com|Ian Norris|microsoft/semantic-kernel
+Jibzade@gmail.com|Jib|microsoft/semantic-kernel
+KyleMcMaster@users.noreply.github.com|Kyle McMaster|microsoft/semantic-kernel
+Matt.Kotsenas@gmail.com|Matt Kotsenas|microsoft/semantic-kernel
+MonsterCoder@gmail.com|George Chen|microsoft/semantic-kernel
+RonSijm@users.noreply.github.com|RonSijm|microsoft/semantic-kernel
+RoyHerrod@Outlook.com|Roybott|microsoft/semantic-kernel
+SergeMenshikh@outlook.com|semenshi-m|microsoft/semantic-kernel
+SharmaAjay19@users.noreply.github.com|Ajay Sharma|microsoft/semantic-kernel
+Steven.Cramer@TimeWarp.Enterprises|Steven T. Cramer|microsoft/semantic-kernel
+TaoChenOSU@users.noreply.github.com|Tao Chen|microsoft/semantic-kernel
+TsengSR@users.noreply.github.com|TsengSR|microsoft/semantic-kernel
+Woland2k@users.noreply.github.com|Alexander Siniouguine|microsoft/semantic-kernel
+aayushkataria3011@gmail.com|Aayush Kataria|microsoft/semantic-kernel
+abatishchev@gmail.com|Alexander Batishchev|microsoft/semantic-kernel
+adam.sitnik@gmail.com|Adam Sitnik|microsoft/semantic-kernel
+aditya.gudimella@gmail.com|Aditya Gudimella|microsoft/semantic-kernel
+adityagesh@gmail.com|Aditya Nagesh|microsoft/semantic-kernel
+adribona@microsoft.com|Adrian Bonar (HE/HIM)|microsoft/semantic-kernel
+ajeet214.90@gmail.com|Ajeet Verma|microsoft/semantic-kernel
+alavil@outlook.com|Alessandro Avila|microsoft/semantic-kernel
+alexchao56@gmail.com|Alex Chao|microsoft/semantic-kernel
+allaouabenchikh@gmail.com|Allaoua|microsoft/semantic-kernel
+alwin.ridd@gmail.com|Alwin Arrasyid|microsoft/semantic-kernel
+amsacha@microsoft.com|amsacha|microsoft/semantic-kernel
+amsoedal@gmail.com|Michelle|microsoft/semantic-kernel
+andhesky@users.noreply.github.com|Andrew Hesky|microsoft/semantic-kernel
+andrea@goideally.com|Andrea Sciutto|microsoft/semantic-kernel
+andrew+github@rationarium.org|K. Andrew Parker|microsoft/semantic-kernel
+andrewsdoing@gmail.com|Andrew Doing|microsoft/semantic-kernel
+andron.galkin@gmail.com|Andrei Galkin|microsoft/semantic-kernel
+anthony.p.shaw@gmail.com|Anthony Shaw|microsoft/semantic-kernel
+anthonyosx@gmail.com|Anthony Puppo|microsoft/semantic-kernel
+antoine.bernard@ensilog.com|Antoine BERNARD|microsoft/semantic-kernel
+antonio.goncalves@gmail.com|Antonio Goncalves|microsoft/semantic-kernel
+arafattehsin@hotmail.com|Arafat Tehsin|microsoft/semantic-kernel
+arashzjahangiri@gmail.com|AZJ|microsoft/semantic-kernel
+arnaud_boussaer@msn.com|ArnaudB88|microsoft/semantic-kernel
+asyrovprog@gmail.com|asyrovprog|microsoft/semantic-kernel
+avasanthc@gmail.com|adityachallapally|microsoft/semantic-kernel
+avolkmann@icloud.com|Andreas Volkmann|microsoft/semantic-kernel
+b.xi.huang@gmail.com|B.xi.Huang|microsoft/semantic-kernel
+bburns@microsoft.com|Brendan Burns|microsoft/semantic-kernel
+ben.thomas@microsoft.com|Ben Thomas|microsoft/semantic-kernel
+ben.thomas@microsoft.com|alliscode|microsoft/semantic-kernel
+bentho@microsoft.com|Ben Thomas|microsoft/semantic-kernel
+bentho@microsoft.com|Ben Thomas (from Dev Box)|microsoft/semantic-kernel
+bigmiao.zhang@gmail.com|Xiaoyun Zhang|microsoft/semantic-kernel
+brborges@microsoft.com|Bruno Borges|microsoft/semantic-kernel
+c.schmitt@envisia.de|Schmitt Christian|microsoft/semantic-kernel
+carterwilliamson@users.noreply.github.com|Carter Williamson|microsoft/semantic-kernel
+chen08013@gmail.com|Chi Chen|microsoft/semantic-kernel
+chetan@advocat.ai|Chetan Desh|microsoft/semantic-kernel
+chris@leitwolf.io|Christian Glessner|microsoft/semantic-kernel
+christopher.highman@microsoft.com|Christopher Highman|microsoft/semantic-kernel
+chrisvaisnor@gmail.com|Chris Vaisnor|microsoft/semantic-kernel
+chuanzhubin@163.com|chuan|microsoft/semantic-kernel
+chuanzhubin@163.com|chuanzhubin|microsoft/semantic-kernel
+clemm@microsoft.com|Carsten Lemm|microsoft/semantic-kernel
+code@raboof.com|Atif Aziz|microsoft/semantic-kernel
+codingpunk@gmail.com|Weiguang Li|microsoft/semantic-kernel
+colombod@me.com|Diego Colombo|microsoft/semantic-kernel
+contact@thomasgobin.com|thomasgobin|microsoft/semantic-kernel
+crickman@microsoft.com|Chris Rickman|microsoft/semantic-kernel
+csetiawan@users.noreply.github.com|Chandra Setiawan|microsoft/semantic-kernel
+cumhuryozcan@users.noreply.github.com|Cumhur Yiğit ÖZCAN|microsoft/semantic-kernel
+d.c.pene@gmail.com|davidpene|microsoft/semantic-kernel
+d3r3kk@users.noreply.github.com|Derek Keeler|microsoft/semantic-kernel
+dabarkol@microsoft.com|David Barkol|microsoft/semantic-kernel
+dadecook@gmail.com|Dade Cook|microsoft/semantic-kernel
+dagrieve@microsoft.com|David Grieve|microsoft/semantic-kernel
+daleen@gmail.com|David Leen|microsoft/semantic-kernel
+damauri@microsoft.com|Davide Mauri|microsoft/semantic-kernel
+damieng@gmail.com|Damien Guard|microsoft/semantic-kernel
+danieldror@microsoft.com|Daniel Dror (Dubovski)|microsoft/semantic-kernel
+danigon@microsoft.com|Daniel Gonzalez|microsoft/semantic-kernel
+danmar@microsoft.com|Dan Marshall|microsoft/semantic-kernel
+dathq.vn@gmail.com|QuocDatHoang|microsoft/semantic-kernel
+davearlin@users.noreply.github.com|Dave Arlin|microsoft/semantic-kernel
+daverant@users.noreply.github.com|David Rant|microsoft/semantic-kernel
+david.grieve@microsoft.com|David Grieve|microsoft/semantic-kernel
+dbudi.darma@gmail.com|danqzt|microsoft/semantic-kernel
+ddobric@daenet.de|Damir Dobric|microsoft/semantic-kernel
+dehoward@microsoft.com|Desmond Howard|microsoft/semantic-kernel
+dev@ionite.io|Ionite|microsoft/semantic-kernel
+devis@microsoft.com|Devis Lucato|microsoft/semantic-kernel
+dicolomb@microsoft.com|Diego Colombo|microsoft/semantic-kernel
+dluc@users.noreply.github.com|Devis Lucato|microsoft/semantic-kernel
+dmytro.struk1@gmail.com|Dmytro Struk|microsoft/semantic-kernel
+dsgrieve@yahoo.com|David Grieve|microsoft/semantic-kernel
+dustinrasener@gmail.com|redblacktree|microsoft/semantic-kernel
+dywu@microsoft.com|Dylan Wu|microsoft/semantic-kernel
+eavanvalkenburg@users.noreply.github.com|Eduard van Valkenburg|microsoft/semantic-kernel
+eirik.tsarpalis@gmail.com|Eirik Tsarpalis|microsoft/semantic-kernel
+elhalper@microsoft.com|Elizabeth Halper|microsoft/semantic-kernel
+eltociear@gmail.com|Ikko Eltociear Ashimine|microsoft/semantic-kernel
+emailbenthomas@gmail.com|alliscode|microsoft/semantic-kernel
+email|name|microsoft/semantic-kernel
+emmanuelferdman@gmail.com|Emmanuel Ferdman|microsoft/semantic-kernel
+eric.erhardt@microsoft.com|Eric Erhardt|microsoft/semantic-kernel
+fabiofumarola@gmail.com|fabio fumarola|microsoft/semantic-kernel
+fanggong@amazon.com|0x-fang|microsoft/semantic-kernel
+fauna179@hotmail.com|Freist Li|microsoft/semantic-kernel
+fcuk112@gmail.com|Frank Cheung|microsoft/semantic-kernel
+feiskyer@users.noreply.github.com|Pengfei Ni|microsoft/semantic-kernel
+feiyun0112@gmail.com|feiyun0112|microsoft/semantic-kernel
+franklin.lindemberg@gmail.com|Franklin Guimaraes|microsoft/semantic-kernel
+franziska.hinkelmann@gmail.com|F. Hinkelmann|microsoft/semantic-kernel
+garethdebruyn@users.noreply.github.com|garethdebruyn|microsoft/semantic-kernel
+gaurav.n.mittal@gmail.com|Gaurav Mittal|microsoft/semantic-kernel
+gillahaye@microsoft.com|Gil LaHaye|microsoft/semantic-kernel
+giulio97.leone@gmail.com|Giulio Leone|microsoft/semantic-kernel
+gok@microsoft.com|Govind Kamtamneni|microsoft/semantic-kernel
+gromag@users.noreply.github.com|Giuseppe Romagnuolo|microsoft/semantic-kernel
+guybo@microsoft.com|Guy Bowerman|microsoft/semantic-kernel
+harjaapsinghgill@gmail.com|Harjaap Singh Gill|microsoft/semantic-kernel
+hemidactylus@users.noreply.github.com|Stefano Lottini|microsoft/semantic-kernel
+hsm207@users.noreply.github.com|Shukri|microsoft/semantic-kernel
+hurtadolazaro12@gmail.com|Lazaro Hurtado|microsoft/semantic-kernel
+i@vga.me|VGA|microsoft/semantic-kernel
+ianchen0524@outlook.com|Ian Chen|microsoft/semantic-kernel
+ianchi74@outlook.com|Adrián Panella|microsoft/semantic-kernel
+ikshitijsharma@gmail.com|kshitijcode|microsoft/semantic-kernel
+imfuli@outlook.com|Li|microsoft/semantic-kernel
+imirkalkanci@gmail.com|Imir|microsoft/semantic-kernel
+imran-github@outlook.de|Imran Sh|microsoft/semantic-kernel
+info@dersia.org|Sia Ghassemi|microsoft/semantic-kernel
+iyai@naver.com|Kim|microsoft/semantic-kernel
+jadyn.wong@live.com|Jadyn|microsoft/semantic-kernel
+james.abbott@kroll.com|James Abbott|microsoft/semantic-kernel
+jamesbabbott@gmail.com|James Abbott|microsoft/semantic-kernel
+janainaludwig@gmail.com|Janaina Ludwig|microsoft/semantic-kernel
+javicm@gmail.com|Javier Cruz-Mota|microsoft/semantic-kernel
+jeff.s.bailey@gmail.com|Jeff Bailey|microsoft/semantic-kernel
+jeffchuber@gmail.com|Jeff Huber|microsoft/semantic-kernel
+jeffkramr@gmail.com|Jeff Kramer|microsoft/semantic-kernel
+jeffrey@paarhu.is|jpaarhuis|microsoft/semantic-kernel
+jen.fox@microsoft.com|jenfoxbot|microsoft/semantic-kernel
+jennifermarsman@users.noreply.github.com|Jennifer Marsman|microsoft/semantic-kernel
+jenp@microsoft.com|Jennifer Perret|microsoft/semantic-kernel
+jerome.t.tremblay@gmail.com|Jerome Tremblay|microsoft/semantic-kernel
+jerome.tremblay@nuance.com|Jerome Tremblay|microsoft/semantic-kernel
+jetjodh@gmail.com|Jodh Singh|microsoft/semantic-kernel
+jhoanseb1992@gmail.com|Johan Suarez Largo|microsoft/semantic-kernel
+jib.adegunloye@mongodb.com|Jib|microsoft/semantic-kernel
+jichu.lu@hotmail.com|jichulu|microsoft/semantic-kernel
+jiri@cincura.net|Jiri Cincura ↹|microsoft/semantic-kernel
+jkone27@users.noreply.github.com|gparmigiani|microsoft/semantic-kernel
+john.burke@redis.com|John Burke|microsoft/semantic-kernel
+john@johndowns.co.nz|John Downs|microsoft/semantic-kernel
+johnaziz269@gmail.com|John Aziz|microsoft/semantic-kernel
+joowon.kim@dm.snu.ac.kr|Joowon|microsoft/semantic-kernel
+jordanhenkel@microsoft.com|Jordan Henkel|microsoft/semantic-kernel
+joslat@gmail.com|Jose Luis Latorre Millas|microsoft/semantic-kernel
+jsboige@gmail.com|Jean-Sylvain Boige|microsoft/semantic-kernel
+juharris@users.noreply.github.com|Justin D. Harris|microsoft/semantic-kernel
+julien.chomarat@gmail.com|Julien Chomarat|microsoft/semantic-kernel
+juliom@hey.com|Julio Carlos Menendez|microsoft/semantic-kernel
+juliome@microsoft.com|Julio Carlos Menendez|microsoft/semantic-kernel
+jun216tee@gmail.com|Jun|microsoft/semantic-kernel
+justin.singh.dhillon@gmail.com|Justin Dhillon|microsoft/semantic-kernel
+kanchi.shimono@gmail.com|kanchi|microsoft/semantic-kernel
+karol.zak@hotmail.com|Karol Żak|microsoft/semantic-kernel
+karthik.murali60@gmail.com|Karthik Muraliprasad|microsoft/semantic-kernel
+kazazic@gmail.com|Almir Kazazic|microsoft/semantic-kernel
+kevinpi@microsoft.com|Kevin Pilch|microsoft/semantic-kernel
+khushmeetchandi@gmail.com|Khushmeet Chandi|microsoft/semantic-kernel
+kindjeff.com@gmail.com|Kind Jeff|microsoft/semantic-kernel
+kit.nhl@gmail.com|Kit|microsoft/semantic-kernel
+kjw0323@gmail.com|jungwoo|microsoft/semantic-kernel
+kparker@citytech.cuny.edu|K. Andrew Parker|microsoft/semantic-kernel
+laurianti@gmail.com|Federico Laurianti|microsoft/semantic-kernel
+lemiller@microsoft.com|Lee Miller|microsoft/semantic-kernel
+lev.skuditsky@ravendb.net|Skuditsky Lev|microsoft/semantic-kernel
+lifeng225@gmail.com|Leo Hu|microsoft/semantic-kernel
+linda.navarette@gmail.com|Linda Navarette|microsoft/semantic-kernel
+lisaharrylock@gmail.com|Lisa Harrylock|microsoft/semantic-kernel
+liyuan851277048@icloud.com|Octopus|microsoft/semantic-kernel
+loic.bert.marcel@gmail.com|Loïc BERTRAND|microsoft/semantic-kernel
+lucas@meyerperin.com|Lucas A. Meyer|microsoft/semantic-kernel
+macd@google.com|Mark McDonald|microsoft/semantic-kernel
+malandis@gmail.com|Michael Landis|microsoft/semantic-kernel
+marcus.dev@live.com|Marcus Kohnert|microsoft/semantic-kernel
+mark.e.wallace@outlook.com|markwallace-microsoft|microsoft/semantic-kernel
+martijnverburg@gmail.com|Martijn Verburg|microsoft/semantic-kernel
+martinmshale@gmail.com|Musale Martin|microsoft/semantic-kernel
+masterminh219@gmail.com|Mason Do (Minh Do)|microsoft/semantic-kernel
+masumi.developer@gmail.com|Masumi Morishige|microsoft/semantic-kernel
+matthewbolanos@gmail.com|Matthew Bolaños|microsoft/semantic-kernel
+matthewcanderson@gmail.com|Matthew C. Anderson|microsoft/semantic-kernel
+mattm@microsoft.com|Matt Mazzola|microsoft/semantic-kernel
+max.szczurek@gmail.com|blurred83|microsoft/semantic-kernel
+mcxin.y@gmail.com|King Star|microsoft/semantic-kernel
+me@pilchie.com|Kevin Pilch|microsoft/semantic-kernel
+medeguns@gmail.com|demaen|microsoft/semantic-kernel
+mehrandvd@users.noreply.github.com|Mehran Davoudi|microsoft/semantic-kernel
+mgudgin@microsoft.com|Gudge|microsoft/semantic-kernel
+mictlan@gmail.com|mahomedalid|microsoft/semantic-kernel
+milderhc@gmail.com|Milder Hernandez|microsoft/semantic-kernel
+milderhc@microsoft.com|Milder Hernandez|microsoft/semantic-kernel
+mkarle@users.noreply.github.com|Mark Karle|microsoft/semantic-kernel
+mollie.munoz@microsoft.com|Mollie Munoz|microsoft/semantic-kernel
+monita.monita@oracle.com|Monita|microsoft/semantic-kernel
+msquaredwebsvc@gmail.com|Mark McFadden|microsoft/semantic-kernel
+mukund.sharma92@gmail.com|Mukund Raghav Sharma (Moko)|microsoft/semantic-kernel
+muzengin@microsoft.com|Mustafa Zengin|microsoft/semantic-kernel
+mzengin88@gmail.com|Mustafa Zengin|microsoft/semantic-kernel
+nathanaelb@gmail.com|Nate Barbettini|microsoft/semantic-kernel
+nickwalk@microsoft.com|Nick Walker|microsoft/semantic-kernel
+nicolasj@microsoft.com|Nico J|microsoft/semantic-kernel
+nild2141@gmail.com|Niladri Dutta|microsoft/semantic-kernel
+nimullen@microsoft.com|N. Taylor Mullen|microsoft/semantic-kernel
+nirsch@microsoft.com|Nir Schleyen|microsoft/semantic-kernel
+nkeenan38@gmail.com|Nick Keenan|microsoft/semantic-kernel
+nkelly75@gmail.com|Niall Kelly|microsoft/semantic-kernel
+nkm-moeller@mail.de|Nico Möller|microsoft/semantic-kernel
+nkm.moeller@gmail.com|Nico Möller|microsoft/semantic-kernel
+nnasakick@gmail.com|Masaki Yamamoto|microsoft/semantic-kernel
+noah@noahstapp.com|Noah Stapp|microsoft/semantic-kernel
+noreply@github.com|GitHub|microsoft/semantic-kernel
+nowosad@inbox.ru|Andrew|microsoft/semantic-kernel
+octo-patch@github.com|octo-patch|microsoft/semantic-kernel
+pandeyshreyas13@gmail.com|shreyas-pandey|microsoft/semantic-kernel
+pauyu@microsoft.com|Paul Yu|microsoft/semantic-kernel
+peombwa@microsoft.com|Peter Ombwa|microsoft/semantic-kernel
+pjirsa@gmail.com|Phil Jirsa|microsoft/semantic-kernel
+pjpotash@gmail.com|ppotash|microsoft/semantic-kernel
+puchaczov.czwa@gmail.com|Jakub Puchała|microsoft/semantic-kernel
+qlycool@users.noreply.github.com|qlycool|microsoft/semantic-kernel
+r.chiodaroli@live.com|unsafecode|microsoft/semantic-kernel
+ra.escoto@gmail.com|Rafael|microsoft/semantic-kernel
+rbosch@lpci.ai|Roli Bosch|microsoft/semantic-kernel
+rcleveng@users.noreply.github.com|Rob Clevenger|microsoft/semantic-kernel
+rdemanuele@gmail.com|Rob Emanuele|microsoft/semantic-kernel
+riedgar@microsoft.com|Richard Edgar|microsoft/semantic-kernel
+robin-manuel@thiel1.de|Robin-Manuel Thiel|microsoft/semantic-kernel
+rodriciru@gmail.com|rodriciru|microsoft/semantic-kernel
+roger@rkti.com|Roger Barreto|microsoft/semantic-kernel
+roji@roji.org|Shay Rojansky|microsoft/semantic-kernel
+ross-p-smith@users.noreply.github.com|Ross Smith|microsoft/semantic-kernel
+rwrife@gmail.com|Ryan Rife|microsoft/semantic-kernel
+ryabokonsm@mail.ru|Stanislav R|microsoft/semantic-kernel
+saileshr2209@gmail.com|Sailesh R|microsoft/semantic-kernel
+sajagtap@microsoft.com|Sanjeev Jagtap|microsoft/semantic-kernel
+sakriema@microsoft.com|SandraAhlgrimm|microsoft/semantic-kernel
+sang93@qq.com|桑榆肖物|microsoft/semantic-kernel
+sarah.j.widder@gmail.com|Sarah Widder|microsoft/semantic-kernel
+sawidder@microsoft.com|Sarah Widder|microsoft/semantic-kernel
+schadewitzcasey@gmail.com|cschadewitz|microsoft/semantic-kernel
+sciutand@gmail.com|Andrea Sciutto|microsoft/semantic-kernel
+segoings@microsoft.com|Seth Goings|microsoft/semantic-kernel
+serge@macaw.nl|Serge van den Oever|microsoft/semantic-kernel
+sergemenshikh@gmail.com|SergeyMenshykh|microsoft/semantic-kernel
+sergio.gonzalez.jimenez@gmail.com|SeryioGonzalez|microsoft/semantic-kernel
+shahen@microsoft.com|Shawn Henry|microsoft/semantic-kernel
+shawncal@microsoft.com|Shawn Callegari|microsoft/semantic-kernel
+shethaadit@gmail.com|Adit Sheth|microsoft/semantic-kernel
+shreyasjejurkar123@live.com|Shreyas Jejurkar|microsoft/semantic-kernel
+shuaihua.du@outlook.com|ShuaiHua Du|microsoft/semantic-kernel
+simon.cropp@gmail.com|Simon Cropp|microsoft/semantic-kernel
+sinwoobang@gmail.com|Sin-Woo Bang|microsoft/semantic-kernel
+slc@fastmail.fm|Stuart Cam|microsoft/semantic-kernel
+soumilinandi99@gmail.com|Soumili Nandi|microsoft/semantic-kernel
+sphenry@gmail.com|Shawn Henry|microsoft/semantic-kernel
+stefan521@users.noreply.github.com|Stefan|microsoft/semantic-kernel
+stefan521@users.noreply.github.com|Stefan Muscalu|microsoft/semantic-kernel
+stoub@microsoft.com|Stephen Toub|microsoft/semantic-kernel
+stratosblue@outlook.com|Stratos|microsoft/semantic-kernel
+sulyman.alani@gmail.com|Sulyman Alani|microsoft/semantic-kernel
+sunner@gmail.com|Sun Zhigang|microsoft/semantic-kernel
+tanaka-takayoshi@users.noreply.github.com|tanaka_733|microsoft/semantic-kernel
+taochen@microsoft.com|Tao Chen|microsoft/semantic-kernel
+tarockey@users.noreply.github.com|Taylor Rockey|microsoft/semantic-kernel
+tawalke@users.noreply.github.com|Tara W|microsoft/semantic-kernel
+tduquennoy@chapsvision.com|ThDuquennoy|microsoft/semantic-kernel
+thulaniinnocent47@gmail.com|Thwani sithole|microsoft/semantic-kernel
+timgill@microsoft.com|tim-gill|microsoft/semantic-kernel
+timschaeps@hotmail.com|Tim Schaeps|microsoft/semantic-kernel
+tommy@lastcoolnameleft.com|Tommy Falgout|microsoft/semantic-kernel
+tonymuwork@gmail.com|Tony Mu|microsoft/semantic-kernel
+tstocchi@microsoft.com|Tommaso Stocchi|microsoft/semantic-kernel
+tyoshio2002@yahoo.co.jp|Yoshio Terada|microsoft/semantic-kernel
+vibiret@microsoft.com|Vincent Biret|microsoft/semantic-kernel
+vincentbiret@hotmail.com|Vincent Biret|microsoft/semantic-kernel
+vivihung@microsoft.com|Vivien Hung|microsoft/semantic-kernel
+weihanli@outlook.com|Weihan Li|microsoft/semantic-kernel
+xbotter@users.noreply.github.com|xbotter|microsoft/semantic-kernel
+xiangbin731@msn.com|BeanHsiang|microsoft/semantic-kernel
+xiaohei520321@163.com|xiaohei520321|microsoft/semantic-kernel
+yan_xiaodi@hotmail.com|Xiaodi Yan|microsoft/semantic-kernel
+yanli@microsoft.com|Yan Li|microsoft/semantic-kernel
+yashwant_b@me.com|Yashwant Bezawada|microsoft/semantic-kernel
+yayodelta@gmail.com|Luigi Montoya|microsoft/semantic-kernel
+yygggg@foxmail.com|Noahlias|microsoft/semantic-kernel
+yyuuqqii@outlook.com|demongodYY|microsoft/semantic-kernel
+zain_has@hotmail.com|Zain Hasan|microsoft/semantic-kernel
+zeeshan.mustafa91@gmail.com|Zeeshan Mustafa|microsoft/semantic-kernel
+zhaozhiming@users.noreply.github.com|zhaozhiming|microsoft/semantic-kernel

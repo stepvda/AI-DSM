@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="content-type"/>
+<title>Seedream 3.0 Technical Report</title>
+<!--Generated on Sat Jun 28 11:40:01 2025 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/ar5iv.0.7.9.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/ar5iv-fonts.0.7.9.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/latexml_styles.css" rel="stylesheet" type="text/css"/>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.3.3/html2canvas.min.js"></script>
+<script src="/static/browse/0.3.4/js/addons_new.js"></script>
+<script src="/static/browse/0.3.4/js/feedbackOverlay.js"></script>
+<base href="/html/2504.11346v3/"/></head>
+<body>
+<nav class="ltx_page_navbar">
+<nav class="ltx_TOC">
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S1" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Technical Details</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS1" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS2" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Model Pre-training</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS2.SSS1" title="In 2.2 Model Pre-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2.1 </span>Model Architectures</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS2.SSS2" title="In 2.2 Model Pre-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2.2 </span>Model Training Details</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Model Post-training</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3.SSS1" title="In 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3.1 </span>Aesthetic Caption</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3.SSS2" title="In 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3.2 </span>Model Training Details</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3.SSS3" title="In 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3.3 </span>Reward Model Scaling</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS4" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.4 </span>Model Acceleration</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Model Performance</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS1" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>Artificial Analysis Arena</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS2" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Comprehensive Evaluation</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS2.SSS1" title="In 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2.1 </span>Human Evaluation</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS2.SSS2" title="In 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2.2 </span>Automatic Evaluation</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS3" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Text Rendering</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS4" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.4 </span>Photorealistic Portrait</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5 </span>Comparison with GPT-4o</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5.SSS1" title="In 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5.1 </span>Dense Text Rendering</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5.SSS2" title="In 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5.2 </span>Image Editing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5.SSS3" title="In 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5.3 </span>Generation Quality</span></a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S4" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Conclusion</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S5" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Contributions and Acknowledgments</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S5.SS1" title="In 5 Contributions and Acknowledgments ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.1 </span>Core Contributors</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S5.SS2" title="In 5 Contributions and Acknowledgments ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.2 </span>Contributors</span></a></li>
+</ol>
+</li>
+</ol></nav>
+</nav>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line">
+<h1 class="ltx_title ltx_title_document">Seedream 3.0 Technical Report</h1>
+<div class="ltx_authors">
+<span class="ltx_creator ltx_role_author">
+<span class="ltx_personname">ByteDance Seed
+</span></span>
+</div>
+<div class="ltx_abstract">
+<h6 class="ltx_title ltx_title_abstract">Abstract</h6>
+<p class="ltx_p" id="id1.1">We present Seedream 3.0, a high-performance Chinese-English bilingual image generation foundation model. We develop several technical improvements to address existing challenges in Seedream 2.0, including alignment with complicated prompts, fine-grained typography generation, suboptimal visual aesthetics and fidelity, and limited image resolutions. Specifically, the advancements of Seedream 3.0 stem from improvements across the entire pipeline, from data construction to model deployment. At the data stratum, we double the dataset using a defect-aware training paradigm and a dual-axis collaborative data-sampling framework. Furthermore, we adopt several effective techniques such as mixed-resolution training, cross-modality RoPE, representation alignment loss, and resolution-aware timestep sampling in the pre-training phase. During the post-training stage, we utilize diversified aesthetic captions in SFT, and a VLM-based reward model with scaling, thereby achieving outputs that well align with human preferences. Furthermore, Seedream 3.0 pioneers a novel acceleration paradigm. By employing consistent noise expectation and importance-aware timestep sampling, we achieve a 4 to 8 times speedup while maintaining image quality. Seedream 3.0 demonstrates significant improvements over Seedream 2.0: it enhances overall capabilities, in particular for text-rendering in complicated Chinese characters which is important to professional typography generation. In addition, it provides native high-resolution output (up to 2K), allowing it to generate images with high visual quality. Seedream 3.0 is now accessible on <a class="ltx_ref ltx_href" href="https://console.volcengine.com/ark/region:ark+cn-beijing/experience/vision?type=GenImage" title="">Volcano Engine</a><sup class="ltx_sup" id="id1.1.1"><math alttext="\alpha" class="ltx_Math" display="inline" id="id1.1.1.m1.1"><semantics id="id1.1.1.m1.1a"><mi id="id1.1.1.m1.1.1" xref="id1.1.1.m1.1.1.cmml">α</mi><annotation-xml encoding="MathML-Content" id="id1.1.1.m1.1b"><ci id="id1.1.1.m1.1.1.cmml" xref="id1.1.1.m1.1.1">𝛼</ci></annotation-xml><annotation encoding="application/x-tex" id="id1.1.1.m1.1c">\alpha</annotation><annotation encoding="application/x-llamapun" id="id1.1.1.m1.1d">italic_α</annotation></semantics></math></sup>.</p>
+</div>
+<div class="ltx_para" id="p1">
+<span class="ltx_ERROR undefined" id="p1.2">\checkdata</span>
+<p class="ltx_p" id="p1.1">[Official Page]<a class="ltx_ref ltx_url ltx_font_typewriter" href="https://team.doubao.com/tech/seedream3_0" title="">https://team.doubao.com/tech/seedream3_0</a>
+<span class="ltx_ERROR undefined" id="p1.1.2">\checkdata</span>[<sup class="ltx_sup" id="p1.1.1"><math alttext="\alpha" class="ltx_Math" display="inline" id="p1.1.1.m1.1"><semantics id="p1.1.1.m1.1a"><mi id="p1.1.1.m1.1.1" xref="p1.1.1.m1.1.1.cmml">α</mi><annotation-xml encoding="MathML-Content" id="p1.1.1.m1.1b"><ci id="p1.1.1.m1.1.1.cmml" xref="p1.1.1.m1.1.1">𝛼</ci></annotation-xml><annotation encoding="application/x-tex" id="p1.1.1.m1.1c">\alpha</annotation><annotation encoding="application/x-llamapun" id="p1.1.1.m1.1d">italic_α</annotation></semantics></math></sup>Model ID]Doubao-Seedream-3.0-t2i
+<span class="ltx_text" id="p1.1.3" lang="en">
+<span class="ltx_ERROR undefined" id="p1.1.3.1">{CJK*}</span>UTF8gbsn</span></p>
+</div>
+<figure class="ltx_figure" id="S0.F1" lang="en"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="305" id="S0.F1.1.g1" src="x1.png" width="457"/>
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S0.F1.3.1.1" style="font-size:90%;">Figure 1</span>: </span><span class="ltx_text" id="S0.F1.4.2" style="font-size:90%;">Seedream 3.0 demonstrates outstanding performance across all evaluation aspects. Due to missing data, the Portrait result of Imagen 3 and overall result of Seedream 2.0 are represented by the average values of other models. In addition, Seedream 3.0 ranks first at Artificial Analysis Text to Image Model Leaderboard with an Arena ELO score of 1158 at 17.0K
+Appearances at the time of publication<span class="ltx_note ltx_role_footnote" id="footnotex2"><sup class="ltx_note_mark">1</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">1</sup><span class="ltx_tag ltx_tag_note"><span class="ltx_text" id="footnotex2.1.1.1" style="font-size:111%;">1</span></span>
+<a class="ltx_ref ltx_url ltx_font_typewriter" href="https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard" style="font-size:111%;" title="">https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard</a></span></span></span>.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S0.F2" lang="en"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_portrait" height="818" id="S0.F2.1.g1" src="extracted/6578853/figures/seedream3_overall.png" width="527"/>
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S0.F2.3.1.1" style="font-size:90%;">Figure 2</span>: </span><span class="ltx_text" id="S0.F2.4.2" style="font-size:90%;">Seedream 3.0 visualization.</span></figcaption>
+</figure>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<nav class="ltx_TOC ltx_list_toc ltx_toc_toc" lang="en"><h6 class="ltx_title ltx_title_contents">Contents</h6>
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S1" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>Technical Details</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS1" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Data</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS2" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Model Pre-training</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS2.SSS1" title="In 2.2 Model Pre-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2.1 </span>Model Architectures</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS2.SSS2" title="In 2.2 Model Pre-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2.2 </span>Model Training Details</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Model Post-training</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3.SSS1" title="In 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3.1 </span>Aesthetic Caption</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3.SSS2" title="In 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3.2 </span>Model Training Details</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS3.SSS3" title="In 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3.3 </span>Reward Model Scaling</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.SS4" title="In 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.4 </span>Model Acceleration</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Model Performance</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS1" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>Artificial Analysis Arena</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS2" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Comprehensive Evaluation</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS2.SSS1" title="In 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2.1 </span>Human Evaluation</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS2.SSS2" title="In 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2.2 </span>Automatic Evaluation</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS3" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Text Rendering</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS4" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.4 </span>Photorealistic Portrait</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5" title="In 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5 </span>Comparison with GPT-4o</span></a>
+<ol class="ltx_toclist ltx_toclist_subsection">
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5.SSS1" title="In 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5.1 </span>Dense Text Rendering</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5.SSS2" title="In 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5.2 </span>Image Editing</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsubsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.SS5.SSS3" title="In 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.5.3 </span>Generation Quality</span></a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S4" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Conclusion</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S5" title="In Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Contributions and Acknowledgments</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S5.SS1" title="In 5 Contributions and Acknowledgments ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.1 </span>Core Contributors</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S5.SS2" title="In 5 Contributions and Acknowledgments ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5.2 </span>Contributors</span></a></li>
+</ol>
+</li>
+</ol></nav>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<section class="ltx_section" id="S1" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">1 </span>Introduction</h2>
+<div class="ltx_para" id="S1.p1">
+<p class="ltx_p" id="S1.p1.1">Recent advances in diffusion models <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib8" title="">8</a>, <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib21" title="">21</a>, <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib18" title="">18</a>, <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib10" title="">10</a>, <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib3" title="">3</a>]</cite> have reshaped the landscape of image generation, propelling generative capabilities to unprecedented heights. Recently, the introduction of Seedream 2.0 has marked a significant milestone in bilingual text-to-image generation, demonstrating superior performance in capturing Chinese linguistic nuances and cultural semantics. However, our comprehensive evaluation identifies several critical challenges that may impede its wide commercial application.</p>
+<ul class="ltx_itemize" id="S1.I1">
+<li class="ltx_item" id="S1.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i1.p1">
+<p class="ltx_p" id="S1.I1.i1.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i1.p1.1.1">Alignment with complicated prompts</span>:
+Prompt following can be further enhanced, especially in numerical precision and multi-object spatial relationships.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i2.p1">
+<p class="ltx_p" id="S1.I1.i2.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i2.p1.1.1">Fine-grained typographic generation</span>:
+Seedream 2.0 is still limited in generating high-fidelity small-size text characters, multi-line contextual compositions, and intricate typographic details.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i3.p1">
+<p class="ltx_p" id="S1.I1.i3.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i3.p1.1.1">Suboptimal visual aesthetics and fidelity</span>:
+Capturing nuanced aesthetic qualities, such as the beauty of cinematic scenes and the texture of portraits, remains challenging.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i4.p1">
+<p class="ltx_p" id="S1.I1.i4.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I1.i4.p1.1.1">Limited image resolutions</span>:
+Fundamental models restrict native output to small resolution (e.g.,512 <math alttext="\times" class="ltx_Math" display="inline" id="S1.I1.i4.p1.1.m1.1"><semantics id="S1.I1.i4.p1.1.m1.1a"><mo id="S1.I1.i4.p1.1.m1.1.1" xref="S1.I1.i4.p1.1.m1.1.1.cmml">×</mo><annotation-xml encoding="MathML-Content" id="S1.I1.i4.p1.1.m1.1b"><times id="S1.I1.i4.p1.1.m1.1.1.cmml" xref="S1.I1.i4.p1.1.m1.1.1"></times></annotation-xml><annotation encoding="application/x-tex" id="S1.I1.i4.p1.1.m1.1c">\times</annotation><annotation encoding="application/x-llamapun" id="S1.I1.i4.p1.1.m1.1d">×</annotation></semantics></math> 512px), necessitating reliance on post-processing super-resolution pipelines.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para" id="S1.p2">
+<p class="ltx_p" id="S1.p2.1">Our methodology introduces four key technical improvements. First, at the data stratum, we approximately doubled the dataset size with improved quality by using a new dynamic sampling mechanism, which is built on two orthogonal axes: image cluster distribution and textual semantic coherence.
+Second, we incorporate a number of efficient training approaches in the pre-training stage, including i) mixed-resolution training, ii) a cross-modality RoPE, iii) a representation alignment loss, iv) resolution-aware timestep sampling. This allows for better scalability and generalizability, resulting in better visual-language alignment.
+Third, in post-training, we utilize diverse aesthetic captions in SFT, and a VLM-based reward model to further enhance the model’s overall performance. Finally, in model acceleration, we encourage stable sampling via consistent noise expectation, effectively reducing the number of function evaluations (NFE) during inference.</p>
+</div>
+<div class="ltx_para" id="S1.p3">
+<p class="ltx_p" id="S1.p3.1">Compared to Seedream 2.0, Seedream 3.0 shows significant advances in multiple dimensions:</p>
+</div>
+<div class="ltx_para" id="S1.p4">
+<ul class="ltx_itemize" id="S1.I2">
+<li class="ltx_item" id="S1.I2.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i1.p1">
+<p class="ltx_p" id="S1.I2.i1.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i1.p1.1.1">Comprehensive capability enhancement</span>：Demonstrates strong user preference and significant advancements in key capabilities, including text-image alignment, compositional structure, aesthetic quality and text rendering.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i2.p1">
+<p class="ltx_p" id="S1.I2.i2.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i2.p1.1.1">Enhanced text rendering performance</span>: Achieves significantly enhanced text rendering performance, particularly excelling in generating small-size text characters in both Chinese and English, and high-aesthetic long-text layouts. Seedream 3.0 represents a pioneering solution for the challenges of small-text generation and aesthetically pleasing long-text composition, outperforming human-designed templates from platforms like Canva in graphic design output.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i3.p1">
+<p class="ltx_p" id="S1.I2.i3.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i3.p1.1.1">Aesthetic improvement</span>:
+Substantial improvement in image aesthetic quality, delivering exceptional performance in cinematic scenarios and enhanced realism in portrait generation.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i4.p1">
+<p class="ltx_p" id="S1.I2.i4.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i4.p1.1.1">Native high-resolution output</span>: Offers native support for 2K resolution output, eliminating the need for post-processing. Also, compatible with higher resolutions and adaptable to diverse aspect ratios.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i5" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i5.p1">
+<p class="ltx_p" id="S1.I2.i5.p1.1"><span class="ltx_text ltx_font_bold ltx_font_italic" id="S1.I2.i5.p1.1.1">Efficient inference cost</span>: With several model acceleration techniques, Seedream 3.0 can reduce its inference cost considerably and generates an image of 1K resolution using only  3.0 seconds (without PE), which is much faster than other commercial models.</p>
+</div>
+</li>
+</ul>
+<p class="ltx_p" id="S1.p4.1">Seedream 3.0 was integrated into multiple platforms in early April 2025, including Doubao<span class="ltx_note ltx_role_footnote" id="footnotex4"><sup class="ltx_note_mark">1</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">1</sup><span class="ltx_tag ltx_tag_note">1</span>https://www.doubao.com/chat/create-image</span></span></span> and Jimeng<span class="ltx_note ltx_role_footnote" id="footnotex5"><sup class="ltx_note_mark">2</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">2</sup><span class="ltx_tag ltx_tag_note">2</span>https://jimeng.jianying.com/ai-tool/image/generate</span></span></span>. We fervently hope that Seedream 3.0 can become a practical tool to improve productivity in all aspects of work and daily life.</p>
+</div>
+</section>
+<section class="ltx_section" id="S2" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">2 </span>Technical Details</h2>
+<section class="ltx_subsection" id="S2.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.1 </span>Data</h3>
+<div class="ltx_para" id="S2.SS1.p1">
+<p class="ltx_p" id="S2.SS1.p1.1">In Seedream 2.0, we employ a stringent data filtering strategy that systematically excluded image data exhibiting minor artifacts, including watermarks, overlaid text, subtitles, and mosaic patterns. This strict filtering protocol significantly limited the amount of data used in the training, especially considering that such affected samples constituted a substantial portion of the original dataset (approximately 35% of the total collection). To address this limitation, Seedream 3.0 introduces an innovative defect-aware training paradigm. This paradigm includes a specialized defect detector trained on 15,000 manually annotated samples selected by an active learning engine. The detector precisely locates defect areas through bounding box predictions. When the total area of the detected defects is less than 20% of the image space (a configurable threshold), we retain these previously excluded samples while implementing mask latent space optimization. Specifically, during the diffusion loss calculation in the latent representation space, we employ a spatial attention mask mechanism to exclude feature gradients from the identified defect areas. This innovative approach expands the effective training dataset by 21.7% while maintaining model stability.</p>
+</div>
+<div class="ltx_para" id="S2.SS1.p2">
+<p class="ltx_p" id="S2.SS1.p2.1">To optimize data distribution, we propose a dual-axis collaborative data sampling framework, jointly optimizing from the dimensions of visual morphology and semantic distribution. In the visual modality, we continue to use hierarchical clustering methods to ensure a balanced representation of different visual patterns. On the textual semantic level, we achieve semantic balance through term frequency and inverse document frequency (TF-IDF <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib19" title="">19</a>]</cite>), effectively addressing the long-tail distribution problem of descriptive texts. To further enhance the coordination of the data ecosystem, we have developed a cross-modal retrieval system that establishes a joint embedding space for image-text pairs. This system achieves state-of-the-art performance across all benchmark tests. The retrieval-enhanced framework dynamically optimizes the dataset through the following methods: (1) injecting expert knowledge via targeted concept retrieval; (2) performing distribution calibration through similarity-weighted sampling; (3) utilizing retrieved neighboring pairs for cross-modal enhancement.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S2.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.2 </span>Model Pre-training</h3>
+<section class="ltx_subsubsection" id="S2.SS2.SSS1">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">2.2.1 </span>Model Architectures</h4>
+<div class="ltx_para" id="S2.SS2.SSS1.p1">
+<p class="ltx_p" id="S2.SS2.SSS1.p1.1">Our core architecture design inherits from Seedream 2.0 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib4" title="">4</a>]</cite>, which adopts an MMDiT <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib3" title="">3</a>]</cite> to process the image and text tokens and capture the relationship between the two modalities. We have increased the total parameters in our base model, and introduced several improvements in Seedream 3.0, leading to enhanced scalability, generalizability, and visual-language alignment.</p>
+</div>
+<div class="ltx_para" id="S2.SS2.SSS1.p2">
+<p class="ltx_p" id="S2.SS2.SSS1.p2.3"><span class="ltx_text ltx_font_bold" id="S2.SS2.SSS1.p2.3.1">Mixed-resolution Training.</span> Transformers <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib23" title="">23</a>]</cite> natively supports variable lengths of tokens as input, which also proved to be effective in ViT-based visual recognition tasks <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib2" title="">2</a>]</cite>. In Seedream 3.0, we adopt mixed-resolution training by packing images of different aspect ratios and resolutions together at each training stage. Specifically, we first pre-train our model at an average resolution of <math alttext="256^{2}" class="ltx_Math" display="inline" id="S2.SS2.SSS1.p2.1.m1.1"><semantics id="S2.SS2.SSS1.p2.1.m1.1a"><msup id="S2.SS2.SSS1.p2.1.m1.1.1" xref="S2.SS2.SSS1.p2.1.m1.1.1.cmml"><mn id="S2.SS2.SSS1.p2.1.m1.1.1.2" xref="S2.SS2.SSS1.p2.1.m1.1.1.2.cmml">256</mn><mn id="S2.SS2.SSS1.p2.1.m1.1.1.3" xref="S2.SS2.SSS1.p2.1.m1.1.1.3.cmml">2</mn></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS1.p2.1.m1.1b"><apply id="S2.SS2.SSS1.p2.1.m1.1.1.cmml" xref="S2.SS2.SSS1.p2.1.m1.1.1"><csymbol cd="ambiguous" id="S2.SS2.SSS1.p2.1.m1.1.1.1.cmml" xref="S2.SS2.SSS1.p2.1.m1.1.1">superscript</csymbol><cn id="S2.SS2.SSS1.p2.1.m1.1.1.2.cmml" type="integer" xref="S2.SS2.SSS1.p2.1.m1.1.1.2">256</cn><cn id="S2.SS2.SSS1.p2.1.m1.1.1.3.cmml" type="integer" xref="S2.SS2.SSS1.p2.1.m1.1.1.3">2</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS1.p2.1.m1.1c">256^{2}</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS1.p2.1.m1.1d">256 start_POSTSUPERSCRIPT 2 end_POSTSUPERSCRIPT</annotation></semantics></math> (with various aspect ratios) and then finetune it on higher resolution images (from <math alttext="512^{2}" class="ltx_Math" display="inline" id="S2.SS2.SSS1.p2.2.m2.1"><semantics id="S2.SS2.SSS1.p2.2.m2.1a"><msup id="S2.SS2.SSS1.p2.2.m2.1.1" xref="S2.SS2.SSS1.p2.2.m2.1.1.cmml"><mn id="S2.SS2.SSS1.p2.2.m2.1.1.2" xref="S2.SS2.SSS1.p2.2.m2.1.1.2.cmml">512</mn><mn id="S2.SS2.SSS1.p2.2.m2.1.1.3" xref="S2.SS2.SSS1.p2.2.m2.1.1.3.cmml">2</mn></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS1.p2.2.m2.1b"><apply id="S2.SS2.SSS1.p2.2.m2.1.1.cmml" xref="S2.SS2.SSS1.p2.2.m2.1.1"><csymbol cd="ambiguous" id="S2.SS2.SSS1.p2.2.m2.1.1.1.cmml" xref="S2.SS2.SSS1.p2.2.m2.1.1">superscript</csymbol><cn id="S2.SS2.SSS1.p2.2.m2.1.1.2.cmml" type="integer" xref="S2.SS2.SSS1.p2.2.m2.1.1.2">512</cn><cn id="S2.SS2.SSS1.p2.2.m2.1.1.3.cmml" type="integer" xref="S2.SS2.SSS1.p2.2.m2.1.1.3">2</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS1.p2.2.m2.1c">512^{2}</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS1.p2.2.m2.1d">512 start_POSTSUPERSCRIPT 2 end_POSTSUPERSCRIPT</annotation></semantics></math> to <math alttext="2048^{2}" class="ltx_Math" display="inline" id="S2.SS2.SSS1.p2.3.m3.1"><semantics id="S2.SS2.SSS1.p2.3.m3.1a"><msup id="S2.SS2.SSS1.p2.3.m3.1.1" xref="S2.SS2.SSS1.p2.3.m3.1.1.cmml"><mn id="S2.SS2.SSS1.p2.3.m3.1.1.2" xref="S2.SS2.SSS1.p2.3.m3.1.1.2.cmml">2048</mn><mn id="S2.SS2.SSS1.p2.3.m3.1.1.3" xref="S2.SS2.SSS1.p2.3.m3.1.1.3.cmml">2</mn></msup><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS1.p2.3.m3.1b"><apply id="S2.SS2.SSS1.p2.3.m3.1.1.cmml" xref="S2.SS2.SSS1.p2.3.m3.1.1"><csymbol cd="ambiguous" id="S2.SS2.SSS1.p2.3.m3.1.1.1.cmml" xref="S2.SS2.SSS1.p2.3.m3.1.1">superscript</csymbol><cn id="S2.SS2.SSS1.p2.3.m3.1.1.2.cmml" type="integer" xref="S2.SS2.SSS1.p2.3.m3.1.1.2">2048</cn><cn id="S2.SS2.SSS1.p2.3.m3.1.1.3.cmml" type="integer" xref="S2.SS2.SSS1.p2.3.m3.1.1.3">2</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS1.p2.3.m3.1c">2048^{2}</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS1.p2.3.m3.1d">2048 start_POSTSUPERSCRIPT 2 end_POSTSUPERSCRIPT</annotation></semantics></math>). We also adopt size embedding as an additional condition to make the model aware of the target resolution. Mixed-resolution training significantly increases data diversity, and improves the generalizability of our model on unseen resolutions.</p>
+</div>
+<div class="ltx_para" id="S2.SS2.SSS1.p3">
+<p class="ltx_p" id="S2.SS2.SSS1.p3.1"><span class="ltx_text ltx_font_bold" id="S2.SS2.SSS1.p3.1.1">Cross-modality RoPE.</span> In Seedream 2.0, we introduced Scaling RoPE to enable our model to better generalize to untrained aspect ratios and resolutions. In Seedream 3.0, we extend this technique to a Cross-modality RoPE, which further enhances the alignment of visual-text tokens. We treat the text tokens as 2D tokens with the shape of <math alttext="[1,L]" class="ltx_Math" display="inline" id="S2.SS2.SSS1.p3.1.m1.2"><semantics id="S2.SS2.SSS1.p3.1.m1.2a"><mrow id="S2.SS2.SSS1.p3.1.m1.2.3.2" xref="S2.SS2.SSS1.p3.1.m1.2.3.1.cmml"><mo id="S2.SS2.SSS1.p3.1.m1.2.3.2.1" stretchy="false" xref="S2.SS2.SSS1.p3.1.m1.2.3.1.cmml">[</mo><mn id="S2.SS2.SSS1.p3.1.m1.1.1" xref="S2.SS2.SSS1.p3.1.m1.1.1.cmml">1</mn><mo id="S2.SS2.SSS1.p3.1.m1.2.3.2.2" xref="S2.SS2.SSS1.p3.1.m1.2.3.1.cmml">,</mo><mi id="S2.SS2.SSS1.p3.1.m1.2.2" xref="S2.SS2.SSS1.p3.1.m1.2.2.cmml">L</mi><mo id="S2.SS2.SSS1.p3.1.m1.2.3.2.3" stretchy="false" xref="S2.SS2.SSS1.p3.1.m1.2.3.1.cmml">]</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS1.p3.1.m1.2b"><interval closure="closed" id="S2.SS2.SSS1.p3.1.m1.2.3.1.cmml" xref="S2.SS2.SSS1.p3.1.m1.2.3.2"><cn id="S2.SS2.SSS1.p3.1.m1.1.1.cmml" type="integer" xref="S2.SS2.SSS1.p3.1.m1.1.1">1</cn><ci id="S2.SS2.SSS1.p3.1.m1.2.2.cmml" xref="S2.SS2.SSS1.p3.1.m1.2.2">𝐿</ci></interval></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS1.p3.1.m1.2c">[1,L]</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS1.p3.1.m1.2d">[ 1 , italic_L ]</annotation></semantics></math> and apply a 2D RoPE <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib22" title="">22</a>]</cite> to the text tokens. The column-wise position IDs of text tokens are assigned consecutively after the corresponding image tokens. The Cross-modality RoPE effectively models the intra-modality and cross-modality relationship, which are crucial for improving visual-text alignment and text rendering accuracy.</p>
+</div>
+</section>
+<section class="ltx_subsubsection" id="S2.SS2.SSS2">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">2.2.2 </span>Model Training Details</h4>
+<div class="ltx_para" id="S2.SS2.SSS2.p1">
+<p class="ltx_p" id="S2.SS2.SSS2.p1.3"><span class="ltx_text ltx_font_bold" id="S2.SS2.SSS2.p1.3.1">Training Objectives.</span> In Seedream 3.0, we adopt flow matching <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib12" title="">12</a>, <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib13" title="">13</a>]</cite> training objective, as well as a representation alignment loss (REPA <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib25" title="">25</a>]</cite>):</p>
+<table class="ltx_equation ltx_eqn_table" id="S2.E1">
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math alttext="\mathcal{L}=\mathbb{E}_{(\mathbf{x}_{0},\mathcal{C})\sim\mathcal{D},t\sim p(t;%
+\mathcal{D}),\mathbf{x}_{t}\sim p_{t}(\mathbf{x}_{t}|\mathbf{x}_{0})}\left\|%
+\mathbf{v}_{\theta}(\mathbf{x}_{t},t;\mathcal{C})-\frac{\mathrm{d}\mathbf{x}_{%
+t}}{\mathrm{d}t}\right\|_{2}^{2}+\lambda\mathcal{L}_{\rm REPA}," class="ltx_Math" display="block" id="S2.E1.m1.8"><semantics id="S2.E1.m1.8a"><mrow id="S2.E1.m1.8.8.1" xref="S2.E1.m1.8.8.1.1.cmml"><mrow id="S2.E1.m1.8.8.1.1" xref="S2.E1.m1.8.8.1.1.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.E1.m1.8.8.1.1.3" xref="S2.E1.m1.8.8.1.1.3.cmml">ℒ</mi><mo id="S2.E1.m1.8.8.1.1.2" xref="S2.E1.m1.8.8.1.1.2.cmml">=</mo><mrow id="S2.E1.m1.8.8.1.1.1" xref="S2.E1.m1.8.8.1.1.1.cmml"><mrow id="S2.E1.m1.8.8.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.cmml"><msub id="S2.E1.m1.8.8.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.3.cmml"><mi id="S2.E1.m1.8.8.1.1.1.1.3.2" xref="S2.E1.m1.8.8.1.1.1.1.3.2.cmml">𝔼</mi><mrow id="S2.E1.m1.5.5.5.5" xref="S2.E1.m1.5.5.5.6.cmml"><mrow id="S2.E1.m1.4.4.4.4.1" xref="S2.E1.m1.4.4.4.4.1.cmml"><mrow id="S2.E1.m1.4.4.4.4.1.1.1" xref="S2.E1.m1.4.4.4.4.1.1.2.cmml"><mo id="S2.E1.m1.4.4.4.4.1.1.1.2" stretchy="false" xref="S2.E1.m1.4.4.4.4.1.1.2.cmml">(</mo><msub id="S2.E1.m1.4.4.4.4.1.1.1.1" xref="S2.E1.m1.4.4.4.4.1.1.1.1.cmml"><mi id="S2.E1.m1.4.4.4.4.1.1.1.1.2" xref="S2.E1.m1.4.4.4.4.1.1.1.1.2.cmml">𝐱</mi><mn id="S2.E1.m1.4.4.4.4.1.1.1.1.3" xref="S2.E1.m1.4.4.4.4.1.1.1.1.3.cmml">0</mn></msub><mo id="S2.E1.m1.4.4.4.4.1.1.1.3" xref="S2.E1.m1.4.4.4.4.1.1.2.cmml">,</mo><mi class="ltx_font_mathcaligraphic" id="S2.E1.m1.1.1.1.1" xref="S2.E1.m1.1.1.1.1.cmml">𝒞</mi><mo id="S2.E1.m1.4.4.4.4.1.1.1.4" stretchy="false" xref="S2.E1.m1.4.4.4.4.1.1.2.cmml">)</mo></mrow><mo id="S2.E1.m1.4.4.4.4.1.2" xref="S2.E1.m1.4.4.4.4.1.2.cmml">∼</mo><mi class="ltx_font_mathcaligraphic" id="S2.E1.m1.4.4.4.4.1.3" xref="S2.E1.m1.4.4.4.4.1.3.cmml">𝒟</mi></mrow><mo id="S2.E1.m1.5.5.5.5.3" xref="S2.E1.m1.5.5.5.6a.cmml">,</mo><mrow id="S2.E1.m1.5.5.5.5.2.2" xref="S2.E1.m1.5.5.5.5.2.3.cmml"><mrow id="S2.E1.m1.5.5.5.5.2.1.1" xref="S2.E1.m1.5.5.5.5.2.1.1.cmml"><mi id="S2.E1.m1.5.5.5.5.2.1.1.2" xref="S2.E1.m1.5.5.5.5.2.1.1.2.cmml">t</mi><mo id="S2.E1.m1.5.5.5.5.2.1.1.1" xref="S2.E1.m1.5.5.5.5.2.1.1.1.cmml">∼</mo><mrow id="S2.E1.m1.5.5.5.5.2.1.1.3" xref="S2.E1.m1.5.5.5.5.2.1.1.3.cmml"><mi id="S2.E1.m1.5.5.5.5.2.1.1.3.2" xref="S2.E1.m1.5.5.5.5.2.1.1.3.2.cmml">p</mi><mo id="S2.E1.m1.5.5.5.5.2.1.1.3.1" xref="S2.E1.m1.5.5.5.5.2.1.1.3.1.cmml">⁢</mo><mrow id="S2.E1.m1.5.5.5.5.2.1.1.3.3.2" xref="S2.E1.m1.5.5.5.5.2.1.1.3.3.1.cmml"><mo id="S2.E1.m1.5.5.5.5.2.1.1.3.3.2.1" stretchy="false" xref="S2.E1.m1.5.5.5.5.2.1.1.3.3.1.cmml">(</mo><mi id="S2.E1.m1.2.2.2.2" xref="S2.E1.m1.2.2.2.2.cmml">t</mi><mo id="S2.E1.m1.5.5.5.5.2.1.1.3.3.2.2" xref="S2.E1.m1.5.5.5.5.2.1.1.3.3.1.cmml">;</mo><mi class="ltx_font_mathcaligraphic" id="S2.E1.m1.3.3.3.3" xref="S2.E1.m1.3.3.3.3.cmml">𝒟</mi><mo id="S2.E1.m1.5.5.5.5.2.1.1.3.3.2.3" stretchy="false" xref="S2.E1.m1.5.5.5.5.2.1.1.3.3.1.cmml">)</mo></mrow></mrow></mrow><mo id="S2.E1.m1.5.5.5.5.2.2.3" xref="S2.E1.m1.5.5.5.5.2.3a.cmml">,</mo><mrow id="S2.E1.m1.5.5.5.5.2.2.2" xref="S2.E1.m1.5.5.5.5.2.2.2.cmml"><msub id="S2.E1.m1.5.5.5.5.2.2.2.3" xref="S2.E1.m1.5.5.5.5.2.2.2.3.cmml"><mi id="S2.E1.m1.5.5.5.5.2.2.2.3.2" xref="S2.E1.m1.5.5.5.5.2.2.2.3.2.cmml">𝐱</mi><mi id="S2.E1.m1.5.5.5.5.2.2.2.3.3" xref="S2.E1.m1.5.5.5.5.2.2.2.3.3.cmml">t</mi></msub><mo id="S2.E1.m1.5.5.5.5.2.2.2.2" xref="S2.E1.m1.5.5.5.5.2.2.2.2.cmml">∼</mo><mrow id="S2.E1.m1.5.5.5.5.2.2.2.1" xref="S2.E1.m1.5.5.5.5.2.2.2.1.cmml"><msub id="S2.E1.m1.5.5.5.5.2.2.2.1.3" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3.cmml"><mi id="S2.E1.m1.5.5.5.5.2.2.2.1.3.2" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3.2.cmml">p</mi><mi id="S2.E1.m1.5.5.5.5.2.2.2.1.3.3" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3.3.cmml">t</mi></msub><mo id="S2.E1.m1.5.5.5.5.2.2.2.1.2" xref="S2.E1.m1.5.5.5.5.2.2.2.1.2.cmml">⁢</mo><mrow id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.cmml"><mo id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.2" stretchy="false" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.cmml">(</mo><mrow id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.cmml"><msub id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.cmml"><mi id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.2" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.2.cmml">𝐱</mi><mi id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.3" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.3.cmml">t</mi></msub><mo fence="false" id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.1" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.1.cmml">|</mo><msub id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.cmml"><mi id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.2" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.2.cmml">𝐱</mi><mn id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.3" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.3.cmml">0</mn></msub></mrow><mo id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.3" stretchy="false" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.cmml">)</mo></mrow></mrow></mrow></mrow></mrow></msub><mo id="S2.E1.m1.8.8.1.1.1.1.2" xref="S2.E1.m1.8.8.1.1.1.1.2.cmml">⁢</mo><msubsup id="S2.E1.m1.8.8.1.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.1.cmml"><mrow id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.2.cmml"><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.2.1.cmml">‖</mo><mrow id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.cmml"><mrow id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.cmml"><msub id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.cmml"><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.2.cmml">𝐯</mi><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.3.cmml">θ</mi></msub><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.2.cmml">⁢</mo><mrow id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.2.cmml"><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.2" stretchy="false" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.2.cmml">(</mo><msub id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.cmml"><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.2.cmml">𝐱</mi><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.3.cmml">t</mi></msub><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.2.cmml">,</mo><mi id="S2.E1.m1.6.6" xref="S2.E1.m1.6.6.cmml">t</mi><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.4" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.2.cmml">;</mo><mi class="ltx_font_mathcaligraphic" id="S2.E1.m1.7.7" xref="S2.E1.m1.7.7.cmml">𝒞</mi><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.5" stretchy="false" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.2.cmml">)</mo></mrow></mrow><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.2.cmml">−</mo><mfrac id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.cmml"><mrow id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.cmml"><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.2" mathvariant="normal" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.2.cmml">d</mi><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.1.cmml">⁢</mo><msub id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.cmml"><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.2" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.2.cmml">𝐱</mi><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.3.cmml">t</mi></msub></mrow><mrow id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.cmml"><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.2" mathvariant="normal" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.2.cmml">d</mi><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.1" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.1.cmml">⁢</mo><mi id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.3.cmml">t</mi></mrow></mfrac></mrow><mo id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.2.1.cmml">‖</mo></mrow><mn id="S2.E1.m1.8.8.1.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.1.3.cmml">2</mn><mn id="S2.E1.m1.8.8.1.1.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.1.1.3.cmml">2</mn></msubsup></mrow><mo id="S2.E1.m1.8.8.1.1.1.2" xref="S2.E1.m1.8.8.1.1.1.2.cmml">+</mo><mrow id="S2.E1.m1.8.8.1.1.1.3" xref="S2.E1.m1.8.8.1.1.1.3.cmml"><mi id="S2.E1.m1.8.8.1.1.1.3.2" xref="S2.E1.m1.8.8.1.1.1.3.2.cmml">λ</mi><mo id="S2.E1.m1.8.8.1.1.1.3.1" xref="S2.E1.m1.8.8.1.1.1.3.1.cmml">⁢</mo><msub id="S2.E1.m1.8.8.1.1.1.3.3" xref="S2.E1.m1.8.8.1.1.1.3.3.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.E1.m1.8.8.1.1.1.3.3.2" xref="S2.E1.m1.8.8.1.1.1.3.3.2.cmml">ℒ</mi><mi id="S2.E1.m1.8.8.1.1.1.3.3.3" xref="S2.E1.m1.8.8.1.1.1.3.3.3.cmml">REPA</mi></msub></mrow></mrow></mrow><mo id="S2.E1.m1.8.8.1.2" xref="S2.E1.m1.8.8.1.1.cmml">,</mo></mrow><annotation-xml encoding="MathML-Content" id="S2.E1.m1.8b"><apply id="S2.E1.m1.8.8.1.1.cmml" xref="S2.E1.m1.8.8.1"><eq id="S2.E1.m1.8.8.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.2"></eq><ci id="S2.E1.m1.8.8.1.1.3.cmml" xref="S2.E1.m1.8.8.1.1.3">ℒ</ci><apply id="S2.E1.m1.8.8.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1"><plus id="S2.E1.m1.8.8.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.2"></plus><apply id="S2.E1.m1.8.8.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1"><times id="S2.E1.m1.8.8.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.2"></times><apply id="S2.E1.m1.8.8.1.1.1.1.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.3"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.1.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.3">subscript</csymbol><ci id="S2.E1.m1.8.8.1.1.1.1.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.3.2">𝔼</ci><apply id="S2.E1.m1.5.5.5.6.cmml" xref="S2.E1.m1.5.5.5.5"><csymbol cd="ambiguous" id="S2.E1.m1.5.5.5.6a.cmml" xref="S2.E1.m1.5.5.5.5.3">formulae-sequence</csymbol><apply id="S2.E1.m1.4.4.4.4.1.cmml" xref="S2.E1.m1.4.4.4.4.1"><csymbol cd="latexml" id="S2.E1.m1.4.4.4.4.1.2.cmml" xref="S2.E1.m1.4.4.4.4.1.2">similar-to</csymbol><interval closure="open" id="S2.E1.m1.4.4.4.4.1.1.2.cmml" xref="S2.E1.m1.4.4.4.4.1.1.1"><apply id="S2.E1.m1.4.4.4.4.1.1.1.1.cmml" xref="S2.E1.m1.4.4.4.4.1.1.1.1"><csymbol cd="ambiguous" id="S2.E1.m1.4.4.4.4.1.1.1.1.1.cmml" xref="S2.E1.m1.4.4.4.4.1.1.1.1">subscript</csymbol><ci id="S2.E1.m1.4.4.4.4.1.1.1.1.2.cmml" xref="S2.E1.m1.4.4.4.4.1.1.1.1.2">𝐱</ci><cn id="S2.E1.m1.4.4.4.4.1.1.1.1.3.cmml" type="integer" xref="S2.E1.m1.4.4.4.4.1.1.1.1.3">0</cn></apply><ci id="S2.E1.m1.1.1.1.1.cmml" xref="S2.E1.m1.1.1.1.1">𝒞</ci></interval><ci id="S2.E1.m1.4.4.4.4.1.3.cmml" xref="S2.E1.m1.4.4.4.4.1.3">𝒟</ci></apply><apply id="S2.E1.m1.5.5.5.5.2.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2"><csymbol cd="ambiguous" id="S2.E1.m1.5.5.5.5.2.3a.cmml" xref="S2.E1.m1.5.5.5.5.2.2.3">formulae-sequence</csymbol><apply id="S2.E1.m1.5.5.5.5.2.1.1.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1"><csymbol cd="latexml" id="S2.E1.m1.5.5.5.5.2.1.1.1.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1.1">similar-to</csymbol><ci id="S2.E1.m1.5.5.5.5.2.1.1.2.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1.2">𝑡</ci><apply id="S2.E1.m1.5.5.5.5.2.1.1.3.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1.3"><times id="S2.E1.m1.5.5.5.5.2.1.1.3.1.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1.3.1"></times><ci id="S2.E1.m1.5.5.5.5.2.1.1.3.2.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1.3.2">𝑝</ci><list id="S2.E1.m1.5.5.5.5.2.1.1.3.3.1.cmml" xref="S2.E1.m1.5.5.5.5.2.1.1.3.3.2"><ci id="S2.E1.m1.2.2.2.2.cmml" xref="S2.E1.m1.2.2.2.2">𝑡</ci><ci id="S2.E1.m1.3.3.3.3.cmml" xref="S2.E1.m1.3.3.3.3">𝒟</ci></list></apply></apply><apply id="S2.E1.m1.5.5.5.5.2.2.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2"><csymbol cd="latexml" id="S2.E1.m1.5.5.5.5.2.2.2.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.2">similar-to</csymbol><apply id="S2.E1.m1.5.5.5.5.2.2.2.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.3"><csymbol cd="ambiguous" id="S2.E1.m1.5.5.5.5.2.2.2.3.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.3">subscript</csymbol><ci id="S2.E1.m1.5.5.5.5.2.2.2.3.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.3.2">𝐱</ci><ci id="S2.E1.m1.5.5.5.5.2.2.2.3.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.3.3">𝑡</ci></apply><apply id="S2.E1.m1.5.5.5.5.2.2.2.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1"><times id="S2.E1.m1.5.5.5.5.2.2.2.1.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.2"></times><apply id="S2.E1.m1.5.5.5.5.2.2.2.1.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3"><csymbol cd="ambiguous" id="S2.E1.m1.5.5.5.5.2.2.2.1.3.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3">subscript</csymbol><ci id="S2.E1.m1.5.5.5.5.2.2.2.1.3.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3.2">𝑝</ci><ci id="S2.E1.m1.5.5.5.5.2.2.2.1.3.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.3.3">𝑡</ci></apply><apply id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1"><csymbol cd="latexml" id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.1">conditional</csymbol><apply id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2"><csymbol cd="ambiguous" id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2">subscript</csymbol><ci id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.2">𝐱</ci><ci id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.2.3">𝑡</ci></apply><apply id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3"><csymbol cd="ambiguous" id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.1.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3">subscript</csymbol><ci id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.2.cmml" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.2">𝐱</ci><cn id="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.3.cmml" type="integer" xref="S2.E1.m1.5.5.5.5.2.2.2.1.1.1.1.3.3">0</cn></apply></apply></apply></apply></apply></apply></apply><apply id="S2.E1.m1.8.8.1.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1">superscript</csymbol><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1">subscript</csymbol><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1"><csymbol cd="latexml" id="S2.E1.m1.8.8.1.1.1.1.1.1.1.2.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.2">norm</csymbol><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1"><minus id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.2"></minus><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1"><times id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.2"></times><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3">subscript</csymbol><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.2">𝐯</ci><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.3.3">𝜃</ci></apply><vector id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1"><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1">subscript</csymbol><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.2">𝐱</ci><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.1.1.1.1.3">𝑡</ci></apply><ci id="S2.E1.m1.6.6.cmml" xref="S2.E1.m1.6.6">𝑡</ci><ci id="S2.E1.m1.7.7.cmml" xref="S2.E1.m1.7.7">𝒞</ci></vector></apply><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3"><divide id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3"></divide><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2"><times id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.1"></times><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.2">d</ci><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3">subscript</csymbol><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.2">𝐱</ci><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.2.3.3">𝑡</ci></apply></apply><apply id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3"><times id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.1"></times><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.2">d</ci><ci id="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.3.cmml" xref="S2.E1.m1.8.8.1.1.1.1.1.1.1.1.1.3.3.3">𝑡</ci></apply></apply></apply></apply><cn id="S2.E1.m1.8.8.1.1.1.1.1.1.3.cmml" type="integer" xref="S2.E1.m1.8.8.1.1.1.1.1.1.3">2</cn></apply><cn id="S2.E1.m1.8.8.1.1.1.1.1.3.cmml" type="integer" xref="S2.E1.m1.8.8.1.1.1.1.1.3">2</cn></apply></apply><apply id="S2.E1.m1.8.8.1.1.1.3.cmml" xref="S2.E1.m1.8.8.1.1.1.3"><times id="S2.E1.m1.8.8.1.1.1.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.3.1"></times><ci id="S2.E1.m1.8.8.1.1.1.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.3.2">𝜆</ci><apply id="S2.E1.m1.8.8.1.1.1.3.3.cmml" xref="S2.E1.m1.8.8.1.1.1.3.3"><csymbol cd="ambiguous" id="S2.E1.m1.8.8.1.1.1.3.3.1.cmml" xref="S2.E1.m1.8.8.1.1.1.3.3">subscript</csymbol><ci id="S2.E1.m1.8.8.1.1.1.3.3.2.cmml" xref="S2.E1.m1.8.8.1.1.1.3.3.2">ℒ</ci><ci id="S2.E1.m1.8.8.1.1.1.3.3.3.cmml" xref="S2.E1.m1.8.8.1.1.1.3.3.3">REPA</ci></apply></apply></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.E1.m1.8c">\mathcal{L}=\mathbb{E}_{(\mathbf{x}_{0},\mathcal{C})\sim\mathcal{D},t\sim p(t;%
+\mathcal{D}),\mathbf{x}_{t}\sim p_{t}(\mathbf{x}_{t}|\mathbf{x}_{0})}\left\|%
+\mathbf{v}_{\theta}(\mathbf{x}_{t},t;\mathcal{C})-\frac{\mathrm{d}\mathbf{x}_{%
+t}}{\mathrm{d}t}\right\|_{2}^{2}+\lambda\mathcal{L}_{\rm REPA},</annotation><annotation encoding="application/x-llamapun" id="S2.E1.m1.8d">caligraphic_L = blackboard_E start_POSTSUBSCRIPT ( bold_x start_POSTSUBSCRIPT 0 end_POSTSUBSCRIPT , caligraphic_C ) ∼ caligraphic_D , italic_t ∼ italic_p ( italic_t ; caligraphic_D ) , bold_x start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT ∼ italic_p start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT ( bold_x start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT | bold_x start_POSTSUBSCRIPT 0 end_POSTSUBSCRIPT ) end_POSTSUBSCRIPT ∥ bold_v start_POSTSUBSCRIPT italic_θ end_POSTSUBSCRIPT ( bold_x start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT , italic_t ; caligraphic_C ) - divide start_ARG roman_d bold_x start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT end_ARG start_ARG roman_d italic_t end_ARG ∥ start_POSTSUBSCRIPT 2 end_POSTSUBSCRIPT start_POSTSUPERSCRIPT 2 end_POSTSUPERSCRIPT + italic_λ caligraphic_L start_POSTSUBSCRIPT roman_REPA end_POSTSUBSCRIPT ,</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right" rowspan="1"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p" id="S2.SS2.SSS2.p1.2">where we use linear interpolant <math alttext="\mathbf{x}_{t}=(1-t)\mathbf{x}_{0}+t\bm{\epsilon},\bm{\epsilon}\sim\mathcal{N}%
+(\bm{0},\bm{I})" class="ltx_Math" display="inline" id="S2.SS2.SSS2.p1.1.m1.4"><semantics id="S2.SS2.SSS2.p1.1.m1.4a"><mrow id="S2.SS2.SSS2.p1.1.m1.4.4.2" xref="S2.SS2.SSS2.p1.1.m1.4.4.3.cmml"><mrow id="S2.SS2.SSS2.p1.1.m1.3.3.1.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.cmml"><msub id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.cmml"><mi id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.2.cmml">𝐱</mi><mi id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.3" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.3.cmml">t</mi></msub><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.2.cmml">=</mo><mrow id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.cmml"><mrow id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.cmml"><mrow id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.cmml"><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.2" stretchy="false" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.cmml">(</mo><mrow id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.cmml"><mn id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.2.cmml">1</mn><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.1.cmml">−</mo><mi id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.3" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.3.cmml">t</mi></mrow><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.3" stretchy="false" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.cmml">)</mo></mrow><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.2.cmml">⁢</mo><msub id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.cmml"><mi id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.2.cmml">𝐱</mi><mn id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.3" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.3.cmml">0</mn></msub></mrow><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.2.cmml">+</mo><mrow id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.cmml"><mi id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.2" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.2.cmml">t</mi><mo id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.1" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.1.cmml">⁢</mo><mi class="ltx_mathvariant_bold-italic" id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.3" mathvariant="bold-italic" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.3.cmml">ϵ</mi></mrow></mrow></mrow><mo id="S2.SS2.SSS2.p1.1.m1.4.4.2.3" xref="S2.SS2.SSS2.p1.1.m1.4.4.3a.cmml">,</mo><mrow id="S2.SS2.SSS2.p1.1.m1.4.4.2.2" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.cmml"><mi class="ltx_mathvariant_bold-italic" id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.2" mathvariant="bold-italic" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.2.cmml">ϵ</mi><mo id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.1" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.1.cmml">∼</mo><mrow id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.cmml"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.2" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.2.cmml">𝒩</mi><mo id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.1" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.1.cmml">⁢</mo><mrow id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.2" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.1.cmml"><mo id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.2.1" stretchy="false" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.1.cmml">(</mo><mn id="S2.SS2.SSS2.p1.1.m1.1.1" xref="S2.SS2.SSS2.p1.1.m1.1.1.cmml">𝟎</mn><mo id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.2.2" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.1.cmml">,</mo><mi id="S2.SS2.SSS2.p1.1.m1.2.2" xref="S2.SS2.SSS2.p1.1.m1.2.2.cmml">𝑰</mi><mo id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.2.3" stretchy="false" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.1.cmml">)</mo></mrow></mrow></mrow></mrow><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS2.p1.1.m1.4b"><apply id="S2.SS2.SSS2.p1.1.m1.4.4.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2"><csymbol cd="ambiguous" id="S2.SS2.SSS2.p1.1.m1.4.4.3a.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.3">formulae-sequence</csymbol><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1"><eq id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.2"></eq><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3"><csymbol cd="ambiguous" id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3">subscript</csymbol><ci id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.2">𝐱</ci><ci id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.3.3">𝑡</ci></apply><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1"><plus id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.2"></plus><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1"><times id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.2"></times><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1"><minus id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.1"></minus><cn id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.2.cmml" type="integer" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.2">1</cn><ci id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.1.1.1.3">𝑡</ci></apply><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3"><csymbol cd="ambiguous" id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3">subscript</csymbol><ci id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.2">𝐱</ci><cn id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.3.cmml" type="integer" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.1.3.3">0</cn></apply></apply><apply id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3"><times id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.1"></times><ci id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.2">𝑡</ci><ci id="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.3.3.1.1.1.3.3">bold-italic-ϵ</ci></apply></apply></apply><apply id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2"><csymbol cd="latexml" id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.1">similar-to</csymbol><ci id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.2">bold-italic-ϵ</ci><apply id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3"><times id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.1"></times><ci id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.2">𝒩</ci><interval closure="open" id="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.1.cmml" xref="S2.SS2.SSS2.p1.1.m1.4.4.2.2.3.3.2"><cn id="S2.SS2.SSS2.p1.1.m1.1.1.cmml" type="integer" xref="S2.SS2.SSS2.p1.1.m1.1.1">0</cn><ci id="S2.SS2.SSS2.p1.1.m1.2.2.cmml" xref="S2.SS2.SSS2.p1.1.m1.2.2">𝑰</ci></interval></apply></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS2.p1.1.m1.4c">\mathbf{x}_{t}=(1-t)\mathbf{x}_{0}+t\bm{\epsilon},\bm{\epsilon}\sim\mathcal{N}%
+(\bm{0},\bm{I})</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS2.p1.1.m1.4d">bold_x start_POSTSUBSCRIPT italic_t end_POSTSUBSCRIPT = ( 1 - italic_t ) bold_x start_POSTSUBSCRIPT 0 end_POSTSUBSCRIPT + italic_t bold_italic_ϵ , bold_italic_ϵ ∼ caligraphic_N ( bold_0 , bold_italic_I )</annotation></semantics></math> following common practice <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib3" title="">3</a>, <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib13" title="">13</a>]</cite>. The representation alignment loss is computed as the cosine distance between the intermediate feature of our MMDiT and the feature of a pre-trained vision encoder DINOv2-L <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib16" title="">16</a>]</cite>, with the loss weight <math alttext="\lambda=0.5" class="ltx_Math" display="inline" id="S2.SS2.SSS2.p1.2.m2.1"><semantics id="S2.SS2.SSS2.p1.2.m2.1a"><mrow id="S2.SS2.SSS2.p1.2.m2.1.1" xref="S2.SS2.SSS2.p1.2.m2.1.1.cmml"><mi id="S2.SS2.SSS2.p1.2.m2.1.1.2" xref="S2.SS2.SSS2.p1.2.m2.1.1.2.cmml">λ</mi><mo id="S2.SS2.SSS2.p1.2.m2.1.1.1" xref="S2.SS2.SSS2.p1.2.m2.1.1.1.cmml">=</mo><mn id="S2.SS2.SSS2.p1.2.m2.1.1.3" xref="S2.SS2.SSS2.p1.2.m2.1.1.3.cmml">0.5</mn></mrow><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS2.p1.2.m2.1b"><apply id="S2.SS2.SSS2.p1.2.m2.1.1.cmml" xref="S2.SS2.SSS2.p1.2.m2.1.1"><eq id="S2.SS2.SSS2.p1.2.m2.1.1.1.cmml" xref="S2.SS2.SSS2.p1.2.m2.1.1.1"></eq><ci id="S2.SS2.SSS2.p1.2.m2.1.1.2.cmml" xref="S2.SS2.SSS2.p1.2.m2.1.1.2">𝜆</ci><cn id="S2.SS2.SSS2.p1.2.m2.1.1.3.cmml" type="float" xref="S2.SS2.SSS2.p1.2.m2.1.1.3">0.5</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS2.p1.2.m2.1c">\lambda=0.5</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS2.p1.2.m2.1d">italic_λ = 0.5</annotation></semantics></math>. We find that introducing the representation alignment objective can accelerate the convergence of large-scale text-to-image generation.</p>
+</div>
+<figure class="ltx_figure" id="S2.F3"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="583" id="S2.F3.g1" src="x2.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S2.F3.2.1.1" style="font-size:90%;">Figure 3</span>: </span><span class="ltx_text" id="S2.F3.3.2" style="font-size:90%;">The comparison of the effects at different stages.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S2.SS2.SSS2.p2">
+<p class="ltx_p" id="S2.SS2.SSS2.p2.3"><span class="ltx_text ltx_font_bold" id="S2.SS2.SSS2.p2.3.1">Resolution-aware Timestep Sampling.</span> As shown in Equation (<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.E1" title="Equation 1 ‣ 2.2.2 Model Training Details ‣ 2.2 Model Pre-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">1</span></a>), the timesteps are sampled from a distribution <math alttext="p(t;\mathcal{D})" class="ltx_Math" display="inline" id="S2.SS2.SSS2.p2.1.m1.2"><semantics id="S2.SS2.SSS2.p2.1.m1.2a"><mrow id="S2.SS2.SSS2.p2.1.m1.2.3" xref="S2.SS2.SSS2.p2.1.m1.2.3.cmml"><mi id="S2.SS2.SSS2.p2.1.m1.2.3.2" xref="S2.SS2.SSS2.p2.1.m1.2.3.2.cmml">p</mi><mo id="S2.SS2.SSS2.p2.1.m1.2.3.1" xref="S2.SS2.SSS2.p2.1.m1.2.3.1.cmml">⁢</mo><mrow id="S2.SS2.SSS2.p2.1.m1.2.3.3.2" xref="S2.SS2.SSS2.p2.1.m1.2.3.3.1.cmml"><mo id="S2.SS2.SSS2.p2.1.m1.2.3.3.2.1" stretchy="false" xref="S2.SS2.SSS2.p2.1.m1.2.3.3.1.cmml">(</mo><mi id="S2.SS2.SSS2.p2.1.m1.1.1" xref="S2.SS2.SSS2.p2.1.m1.1.1.cmml">t</mi><mo id="S2.SS2.SSS2.p2.1.m1.2.3.3.2.2" xref="S2.SS2.SSS2.p2.1.m1.2.3.3.1.cmml">;</mo><mi class="ltx_font_mathcaligraphic" id="S2.SS2.SSS2.p2.1.m1.2.2" xref="S2.SS2.SSS2.p2.1.m1.2.2.cmml">𝒟</mi><mo id="S2.SS2.SSS2.p2.1.m1.2.3.3.2.3" stretchy="false" xref="S2.SS2.SSS2.p2.1.m1.2.3.3.1.cmml">)</mo></mrow></mrow><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS2.p2.1.m1.2b"><apply id="S2.SS2.SSS2.p2.1.m1.2.3.cmml" xref="S2.SS2.SSS2.p2.1.m1.2.3"><times id="S2.SS2.SSS2.p2.1.m1.2.3.1.cmml" xref="S2.SS2.SSS2.p2.1.m1.2.3.1"></times><ci id="S2.SS2.SSS2.p2.1.m1.2.3.2.cmml" xref="S2.SS2.SSS2.p2.1.m1.2.3.2">𝑝</ci><list id="S2.SS2.SSS2.p2.1.m1.2.3.3.1.cmml" xref="S2.SS2.SSS2.p2.1.m1.2.3.3.2"><ci id="S2.SS2.SSS2.p2.1.m1.1.1.cmml" xref="S2.SS2.SSS2.p2.1.m1.1.1">𝑡</ci><ci id="S2.SS2.SSS2.p2.1.m1.2.2.cmml" xref="S2.SS2.SSS2.p2.1.m1.2.2">𝒟</ci></list></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS2.p2.1.m1.2c">p(t;\mathcal{D})</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS2.p2.1.m1.2d">italic_p ( italic_t ; caligraphic_D )</annotation></semantics></math> that is adaptive to dataset <math alttext="\mathcal{D}" class="ltx_Math" display="inline" id="S2.SS2.SSS2.p2.2.m2.1"><semantics id="S2.SS2.SSS2.p2.2.m2.1a"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.SSS2.p2.2.m2.1.1" xref="S2.SS2.SSS2.p2.2.m2.1.1.cmml">𝒟</mi><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS2.p2.2.m2.1b"><ci id="S2.SS2.SSS2.p2.2.m2.1.1.cmml" xref="S2.SS2.SSS2.p2.2.m2.1.1">𝒟</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS2.p2.2.m2.1c">\mathcal{D}</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS2.p2.2.m2.1d">caligraphic_D</annotation></semantics></math>. Similar to <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib3" title="">3</a>]</cite>, we design the distribution of timesteps by first sampling from the logit-normal distribution, and then performing timestep shifting based on the training resolution. Generally speaking, when training on higher resolutions, we shift the distribution to increase sampling probability at lower SNRs. During training, we compute the average resolution of dataset <math alttext="\mathcal{D}" class="ltx_Math" display="inline" id="S2.SS2.SSS2.p2.3.m3.1"><semantics id="S2.SS2.SSS2.p2.3.m3.1a"><mi class="ltx_font_mathcaligraphic" id="S2.SS2.SSS2.p2.3.m3.1.1" xref="S2.SS2.SSS2.p2.3.m3.1.1.cmml">𝒟</mi><annotation-xml encoding="MathML-Content" id="S2.SS2.SSS2.p2.3.m3.1b"><ci id="S2.SS2.SSS2.p2.3.m3.1.1.cmml" xref="S2.SS2.SSS2.p2.3.m3.1.1">𝒟</ci></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.SSS2.p2.3.m3.1c">\mathcal{D}</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.SSS2.p2.3.m3.1d">caligraphic_D</annotation></semantics></math> to determine the shifted timestep distribution. During inference, we compute the shift factor based on the desired resolution and aspect ratio.</p>
+</div>
+</section>
+</section>
+<section class="ltx_subsection" id="S2.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.3 </span>Model Post-training</h3>
+<div class="ltx_para" id="S2.SS3.p1">
+<p class="ltx_p" id="S2.SS3.p1.2">Similar to Seedream 2.0 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib4" title="">4</a>]</cite>, our post-training process consists of the following stages: Continuing Training (CT) , Supervised Fine-Tuning (SFT) , Human Feedback Alignment (RLHF) and Prompt Engineering (PE). We omitted the Refiner stage, because our model is capable of directly generating images at any resolution within the range from <math alttext="512^{2}" class="ltx_Math" display="inline" id="S2.SS3.p1.1.m1.1"><semantics id="S2.SS3.p1.1.m1.1a"><msup id="S2.SS3.p1.1.m1.1.1" xref="S2.SS3.p1.1.m1.1.1.cmml"><mn id="S2.SS3.p1.1.m1.1.1.2" xref="S2.SS3.p1.1.m1.1.1.2.cmml">512</mn><mn id="S2.SS3.p1.1.m1.1.1.3" xref="S2.SS3.p1.1.m1.1.1.3.cmml">2</mn></msup><annotation-xml encoding="MathML-Content" id="S2.SS3.p1.1.m1.1b"><apply id="S2.SS3.p1.1.m1.1.1.cmml" xref="S2.SS3.p1.1.m1.1.1"><csymbol cd="ambiguous" id="S2.SS3.p1.1.m1.1.1.1.cmml" xref="S2.SS3.p1.1.m1.1.1">superscript</csymbol><cn id="S2.SS3.p1.1.m1.1.1.2.cmml" type="integer" xref="S2.SS3.p1.1.m1.1.1.2">512</cn><cn id="S2.SS3.p1.1.m1.1.1.3.cmml" type="integer" xref="S2.SS3.p1.1.m1.1.1.3">2</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS3.p1.1.m1.1c">512^{2}</annotation><annotation encoding="application/x-llamapun" id="S2.SS3.p1.1.m1.1d">512 start_POSTSUPERSCRIPT 2 end_POSTSUPERSCRIPT</annotation></semantics></math> to <math alttext="2048^{2}" class="ltx_Math" display="inline" id="S2.SS3.p1.2.m2.1"><semantics id="S2.SS3.p1.2.m2.1a"><msup id="S2.SS3.p1.2.m2.1.1" xref="S2.SS3.p1.2.m2.1.1.cmml"><mn id="S2.SS3.p1.2.m2.1.1.2" xref="S2.SS3.p1.2.m2.1.1.2.cmml">2048</mn><mn id="S2.SS3.p1.2.m2.1.1.3" xref="S2.SS3.p1.2.m2.1.1.3.cmml">2</mn></msup><annotation-xml encoding="MathML-Content" id="S2.SS3.p1.2.m2.1b"><apply id="S2.SS3.p1.2.m2.1.1.cmml" xref="S2.SS3.p1.2.m2.1.1"><csymbol cd="ambiguous" id="S2.SS3.p1.2.m2.1.1.1.cmml" xref="S2.SS3.p1.2.m2.1.1">superscript</csymbol><cn id="S2.SS3.p1.2.m2.1.1.2.cmml" type="integer" xref="S2.SS3.p1.2.m2.1.1.2">2048</cn><cn id="S2.SS3.p1.2.m2.1.1.3.cmml" type="integer" xref="S2.SS3.p1.2.m2.1.1.3">2</cn></apply></annotation-xml><annotation encoding="application/x-tex" id="S2.SS3.p1.2.m2.1c">2048^{2}</annotation><annotation encoding="application/x-llamapun" id="S2.SS3.p1.2.m2.1d">2048 start_POSTSUPERSCRIPT 2 end_POSTSUPERSCRIPT</annotation></semantics></math>. The comparison of the effects at different stages is shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.F3" title="Figure 3 ‣ 2.2.2 Model Training Details ‣ 2.2 Model Pre-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">3</span></a>.</p>
+</div>
+<section class="ltx_subsubsection" id="S2.SS3.SSS1">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">2.3.1 </span>Aesthetic Caption</h4>
+<div class="ltx_para" id="S2.SS3.SSS1.p1">
+<p class="ltx_p" id="S2.SS3.SSS1.p1.1">We have specifically trained multiple versions of the caption models for the data in the CT and SFT stages. As shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S2.F4" title="Figure 4 ‣ 2.3.1 Aesthetic Caption ‣ 2.3 Model Post-training ‣ 2 Technical Details ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">4</span></a>, these caption models provide accurate descriptions in professional domains such as aesthetics, style, and layout. This ensures that the model can respond more effectively to relevant prompts, thereby improving the model’s controllability and its performance after prompt engineering.</p>
+</div>
+<figure class="ltx_figure" id="S2.F4"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="329" id="S2.F4.g1" src="x3.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S2.F4.2.1.1" style="font-size:90%;">Figure 4</span>: </span><span class="ltx_text" id="S2.F4.3.2" style="font-size:90%;">Some examples of detailed captions that incorporate aesthetic terms.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsubsection" id="S2.SS3.SSS2">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">2.3.2 </span>Model Training Details</h4>
+<div class="ltx_para" id="S2.SS3.SSS2.p1">
+<p class="ltx_p" id="S2.SS3.SSS2.p1.1">To ensure that the model could achieve favorable performance across different resolutions, we apply a resolution balancing strategy to the data during the training process. This approach guaranteed an adequate sampling of training data at different resolutions, thereby enhancing the model’s ability to follow prompts in various scenarios.</p>
+</div>
+</section>
+<section class="ltx_subsubsection" id="S2.SS3.SSS3">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">2.3.3 </span>Reward Model Scaling</h4>
+<div class="ltx_para" id="S2.SS3.SSS3.p1">
+<p class="ltx_p" id="S2.SS3.SSS3.p1.1">Different from our previous Seedream 2.0, which employed CLIP as the reward model, we now utilize Vision-Language Models (VLMs) as the reward modeling framework. This change leverages VLMs’ superior foundational capabilities and reward scaling potential. Inspired by generative reward modeling (RM) techniques in large language models (LLMs), we explicitly formulate instructions as queries and derive rewards from the normalized probability of the “Yes” response token. This approach effectively harnesses the knowledge embedded in preetrained LLMs while naturally benefiting from LLM scaling effects to enhance reward quality. We systematically scale the reward model from 1B to &gt;20B parameters. Empirical results reveal the emergence of reward model scaling, indicating that increased reward model capacity correlates with improved reward modeling performance.</p>
+</div>
+</section>
+</section>
+<section class="ltx_subsection" id="S2.SS4">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.4 </span>Model Acceleration</h3>
+<div class="ltx_para" id="S2.SS4.p1">
+<p class="ltx_p" id="S2.SS4.p1.1">Our acceleration framework builds upon Hyper-SD <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib17" title="">17</a>]</cite> and RayFlow <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib20" title="">20</a>]</cite>.
+We rethink the diffusion process by enabling each sample to follow its own adaptive generative trajectory, rather than forcing all samples through a shared path that converges to a standard Gaussian prior. In conventional diffusion models, all samples are progressively transformed into isotropic Gaussian noise, resulting in overlapping trajectories in probability space. This overlap increases randomness, reduces controllability, and introduces instability during the reverse process. Instead, we guide each data point toward an instance-specific target distribution, enabling trajectory customization per sample. This significantly reduces path collisions and improves both generation stability and sample diversity.</p>
+</div>
+<div class="ltx_para" id="S2.SS4.p2">
+<p class="ltx_p" id="S2.SS4.p2.1"><span class="ltx_text ltx_font_bold" id="S2.SS4.p2.1.1">Consistent Noise Expectation for Stable Sampling.</span>
+To ensure smooth and consistent transitions during sampling, we introduce a unified noise expectation vector, estimated from a pretrained model. This expectation serves as a global reference for all timesteps, aligning the denoising process across time. By maintaining consistent expectations, we make it possible to compress the number of sampling steps without degrading image quality. Theoretical analysis further shows that our design maximizes the probability of the forward-backward path from data to noise and back, which leads to improved sampling stability and more reliable reconstructions.</p>
+</div>
+<div class="ltx_para" id="S2.SS4.p3">
+<p class="ltx_p" id="S2.SS4.p3.1"><span class="ltx_text ltx_font_bold" id="S2.SS4.p3.1.1">Learning to Sample Important Timesteps.</span>
+In addition to redesigning the generative path, we focus on improving training efficiency. Standard training procedures for diffusion models sample timesteps uniformly, which introduces high variance in the loss and wastes computation on uninformative steps. To address this, we introduce an importance sampling mechanism that learns to focus on the most critical timesteps during training. We achieve this by combining Stochastic Stein Discrepancy <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib6" title="">6</a>]</cite> (SSD) with a neural network that learns a data-dependent distribution over timesteps. This network predicts which time indices contribute most to reducing the training loss, allowing us to prioritize them during optimization. The result is faster convergence and more efficient use of training resources.</p>
+</div>
+<div class="ltx_para" id="S2.SS4.p4">
+<p class="ltx_p" id="S2.SS4.p4.1">Our framework supports efficient few-step sampling without compromising generation quality. It follows an iterative denoising schedule with far fewer steps than unaccelerated baselines. Despite this reduction, our method achieves results that match or surpass baselines requiring 50 function evaluations—known as the Number of Function Evaluations (NFE)—across key aspects including aesthetic quality, text-image alignment, and structural fidelity. These results demonstrate the effectiveness of our trajectory design and noise consistency mechanisms in enabling high-quality synthesis with minimal computational cost.
+For other acceleration methods, such as Quantization, we directly follow the solution of Seedream 2.0.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S3" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">3 </span>Model Performance</h2>
+<div class="ltx_para" id="S3.p1">
+<p class="ltx_p" id="S3.p1.1">In a publicly conducted evaluation, Seedream 3.0 ranks first among top-tier text-to-image models globally, such as GPT-4o <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib15" title="">15</a>]</cite>, Imagen 3 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib5" title="">5</a>]</cite>, Midjourney v6.1 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib14" title="">14</a>]</cite>, FLUX1.1 Pro <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib11" title="">11</a>]</cite>, Ideogram 3.0 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib9" title="">9</a>]</cite>, and others.
+We further conduct a rigorous expert evaluations to assess Seedream 3.0, both manually and through automated means. The results demonstrate marked improvements in Seedream 3.0 across all key performance indicators compared to the previous version, alongside superior performance against industry-leading counterparts. Notably, Seedream 3.0 exhibits achieves exceptional capabilities in two aspects: dense text rendering and photorealistic human portrait generation. See Sections 3.3 and 3.4 for detailed explanations of these two aspects, respectively. In addition, we provide a systematic comparative analysis with GPT-4o <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib15" title="">15</a>]</cite> in Section 3.5, exploring the capability boundaries of the two models in different fields.
+The overall results are presented in Figure 1.</p>
+</div>
+<section class="ltx_subsection" id="S3.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.1 </span>Artificial Analysis Arena</h3>
+<div class="ltx_para" id="S3.SS1.p1">
+<p class="ltx_p" id="S3.SS1.p1.1">Artificial Analysis <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib1" title="">1</a>]</cite> is a leading benchmarking platform for AI models, specifically focused on image and video generation. It offers dynamic leaderboards that evaluate models based on key metrics such as output quality, generation speed, and cost, providing an objective comparison of state-of-the-art AI systems. The Text-to-Image leaderboard allows users to anonymously compare the generated images from different models. This ensures fairness, as users vote on images generated using identical prompts without knowing what the models are. Models are ranked using an ELO scoring system, which reflects user preferences to some extent.</p>
+</div>
+<div class="ltx_para" id="S3.SS1.p2">
+<p class="ltx_p" id="S3.SS1.p2.1">Seedream 3.0 participated in the Artificial Analysis ranking and secured the top position overall, outperforming GPT-4o and establishing a substantial lead over other models, including Recraft V3, HiDream, Reve Image, Imagen 3 (v002), FLUX1.1 Pro, and Midjourney v6.1. Additionally, it demonstrates the best performance across most sub-dimensions, including <span class="ltx_text ltx_font_italic" id="S3.SS1.p2.1.1">Style</span> categories such as General &amp; Photorealistic, Anime, Cartoon &amp; Illustration, and Traditional Art, as well as <span class="ltx_text ltx_font_italic" id="S3.SS1.p2.1.2">Subject</span> categories such as People: Portraits, People: Groups &amp; Activities, Fantasy, Futuristic, and Physical Spaces.</p>
+</div>
+<figure class="ltx_figure" id="S3.F5"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="395" id="S3.F5.g1" src="extracted/6578853/figures/aa_leaderboard_17k.png" width="598"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F5.2.1.1" style="font-size:90%;">Figure 5</span>: </span><span class="ltx_text" id="S3.F5.3.2" style="font-size:90%;">Results from Artificial Analysis Arena.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F6"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="290" id="S3.F6.g1" src="x4.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F6.2.1.1" style="font-size:90%;">Figure 6</span>: </span><span class="ltx_text" id="S3.F6.3.2" style="font-size:90%;">Human evaluation results.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F7"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="461" id="S3.F7.g1" src="x5.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F7.2.1.1" style="font-size:90%;">Figure 7</span>: </span><span class="ltx_text" id="S3.F7.3.2" style="font-size:90%;">Alignment Comparison. Prompt: Two boys are in the haunted house. The boy in the front looks frightened, while the boy behind appears calm.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F8"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="443" id="S3.F8.g1" src="x6.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F8.3.1.1" style="font-size:90%;">Figure 8</span>: </span><span class="ltx_text" id="S3.F8.4.2" style="font-size:90%;">Structure Comparison. Prompt: Two 14-year-old boys, dressed in Y2K style, perform a one-handed ground move on stage as part of a breakdancing routine. <span class="ltx_text ltx_font_bold" id="S3.F8.4.2.1">Warning: These images may cause discomfort.</span></span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsection" id="S3.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.2 </span>Comprehensive Evaluation</h3>
+<section class="ltx_subsubsection" id="S3.SS2.SSS1">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">3.2.1 </span>Human Evaluation</h4>
+<div class="ltx_para" id="S3.SS2.SSS1.p1">
+<p class="ltx_p" id="S3.SS2.SSS1.p1.1">A larger evaluation benchmark is established to conduct a more comprehensive evaluation of Seedream 3.0 in different scenarios. This benchmark, named Bench-377, is made up of 377 prompts.
+In addition to examining basic dimensions such as text-to-image alignment, structure plausibility, and aesthetic sense, the design of prompts also takes into account the usage scenarios. We consider five main scenarios: cinematic, arts, entertainment, aesthetic design, and practical design. We propose the practical design category as Seedream 3.0 is proved to be helpful in assisting routine work and studying. For example, it can provide support in tasks such as icon arrangements in slides and illustration design in handwriting newspapers.</p>
+</div>
+<figure class="ltx_figure" id="S3.F9"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="485" id="S3.F9.g1" src="x7.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F9.2.1.1" style="font-size:90%;">Figure 9</span>: </span><span class="ltx_text" id="S3.F9.3.2" style="font-size:90%;">Aesthetic Comparison. Prompt: A girl, one eye is purple, and the hair on that side is blue. The other eye is blue, and the hair on that side is purple. realistic.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F10"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="359" id="S3.F10.g1" src="x8.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F10.4.1.1" style="font-size:90%;">Figure 10</span>: </span><span class="ltx_text" id="S3.F10.5.2" style="font-size:90%;">Design Comparison. <span class="ltx_text ltx_font_bold" id="S3.F10.5.2.1">Top Prompt</span>: Sticker Series Design: Sticker 1: A monkey is grinning with the text “Happy” below. Sticker 2: The monkey wears sunglasses with the text “Cool” below. Sticker 3: The monkey is holding a flower with a shy expression, with the text “Shy” below. Sticker 4: The monkey looks surprised, with the text “Surprise” below. <span class="ltx_text ltx_font_bold" id="S3.F10.5.2.2">Bottom Prompt</span>: Chibi character, girl, full body, street dance, three-view drawing.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S3.SS2.SSS1.p2">
+<p class="ltx_p" id="S3.SS2.SSS1.p2.1">A systematic evaluation by human experts of text-to-image models was performed based on Bench-377. The evaluation is carried out using three basic criteria: text-image alignment, structural correction, and aesthetic quality. The specific results for the five usage scenarios are presented in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F6" title="Figure 6 ‣ 3.1 Artificial Analysis Arena ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">6</span></a>.
+Seedream 3.0 significantly outperforms Seedream 2.0 and competing models across text-image alignment and structural fidelity. Notably, it achieves an overall score higher than that of Midjourney in terms of aesthetic performance. Moreover, it is notably superior to it in the design category, though it lags slightly behind in categories such as art. While Imagen 3 also demonstrates competent performance in text-image alignment and structure, it underperforms in aesthetic evaluation. Midjourney exhibits superior aesthetic capabilities but shows limited proficiency in functional alignment and structural fidelity.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.SSS1.p3">
+<p class="ltx_p" id="S3.SS2.SSS1.p3.1">Figures <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F7" title="Figure 7 ‣ 3.1 Artificial Analysis Arena ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">7</span></a>,<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F8" title="Figure 8 ‣ 3.1 Artificial Analysis Arena ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">8</span></a>,<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F9" title="Figure 9 ‣ 3.2.1 Human Evaluation ‣ 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">9</span></a>, and <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F10" title="Figure 10 ‣ 3.2.1 Human Evaluation ‣ 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">10</span></a> illustrate how enhanced fundamental capabilities facilitate the generation of diverse scenarios.
+Improved text-to-image alignment enables more precise representation of user intentions.
+For example, the lively depiction of micro-expressions improves the portrayal of a movie’s atmosphere.
+Precise understanding and expression of complex descriptions and specialized terms, such as "three-view", effectively fulfill users’ design requirements. These capabilities are fundamentally supported by enhanced structural stability and aesthetic quality. For example, the integrity of the limbs in dynamic motions, the detailed presentation of small objects, as well as improved capabilities in color, lighting, texture, and composition are all instrumental to the high availability of Seedream 3.0.</p>
+</div>
+<figure class="ltx_table" id="S3.T1">
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_table"><span class="ltx_text" id="S3.T1.2.1.1" style="font-size:90%;">Table 1</span>: </span><span class="ltx_text" id="S3.T1.3.2" style="font-size:90%;">Preference evaluation with different metrics.</span></figcaption>
+<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S3.T1.4">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr" id="S3.T1.4.1.1">
+<th class="ltx_td ltx_align_justify ltx_align_top ltx_th ltx_th_row ltx_border_r ltx_border_tt" id="S3.T1.4.1.1.1">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.1.1">
+<span class="ltx_p" id="S3.T1.4.1.1.1.1.1" style="width:65.4pt;">Metirc</span>
+</span>
+</th>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_tt" id="S3.T1.4.1.1.2">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.2.1">
+<span class="ltx_p" id="S3.T1.4.1.1.2.1.1" style="width:45.5pt;">FLUX1.1</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_tt" id="S3.T1.4.1.1.3">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.3.1">
+<span class="ltx_p" id="S3.T1.4.1.1.3.1.1" style="width:56.9pt;">Ideogram 2.0</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_tt" id="S3.T1.4.1.1.4">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.4.1">
+<span class="ltx_p" id="S3.T1.4.1.1.4.1.1" style="width:45.5pt;">MJ v6.1</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_tt" id="S3.T1.4.1.1.5">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.5.1">
+<span class="ltx_p" id="S3.T1.4.1.1.5.1.1" style="width:45.5pt;">Imagen 3</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_tt" id="S3.T1.4.1.1.6">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.6.1">
+<span class="ltx_p" id="S3.T1.4.1.1.6.1.1" style="width:62.6pt;">Seedream 2.0</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_tt" id="S3.T1.4.1.1.7">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.1.1.7.1">
+<span class="ltx_p" id="S3.T1.4.1.1.7.1.1" style="width:62.6pt;">Seedream 3.0</span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" id="S3.T1.4.2.2">
+<th class="ltx_td ltx_align_justify ltx_align_top ltx_th ltx_th_row ltx_border_r ltx_border_t" id="S3.T1.4.2.2.1">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.1.1">
+<span class="ltx_p" id="S3.T1.4.2.2.1.1.1" style="width:65.4pt;">EvalMuse</span>
+</span>
+</th>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.2.2.2">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.2.1">
+<span class="ltx_p" id="S3.T1.4.2.2.2.1.1" style="width:45.5pt;">  0.617</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.2.2.3">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.3.1">
+<span class="ltx_p" id="S3.T1.4.2.2.3.1.1" style="width:56.9pt;">  0.632</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.2.2.4">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.4.1">
+<span class="ltx_p" id="S3.T1.4.2.2.4.1.1" style="width:45.5pt;">  0.583</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.2.2.5">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.5.1">
+<span class="ltx_p" id="S3.T1.4.2.2.5.1.1" style="width:45.5pt;">  0.680</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.2.2.6">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.6.1">
+<span class="ltx_p" id="S3.T1.4.2.2.6.1.1" style="width:62.6pt;">   0.684</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.2.2.7">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.2.2.7.1">
+<span class="ltx_p" id="S3.T1.4.2.2.7.1.1" style="width:62.6pt;">   <span class="ltx_text ltx_font_bold" id="S3.T1.4.2.2.7.1.1.1">0.694</span></span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" id="S3.T1.4.3.3">
+<th class="ltx_td ltx_align_justify ltx_align_top ltx_th ltx_th_row ltx_border_r" id="S3.T1.4.3.3.1">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.1.1">
+<span class="ltx_p" id="S3.T1.4.3.3.1.1.1" style="width:65.4pt;">HPSv2</span>
+</span>
+</th>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.3.3.2">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.2.1">
+<span class="ltx_p" id="S3.T1.4.3.3.2.1.1" style="width:45.5pt;"> 0.2946</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.3.3.3">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.3.1">
+<span class="ltx_p" id="S3.T1.4.3.3.3.1.1" style="width:56.9pt;"> 0.2932</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.3.3.4">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.4.1">
+<span class="ltx_p" id="S3.T1.4.3.3.4.1.1" style="width:45.5pt;"> 0.2850</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.3.3.5">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.5.1">
+<span class="ltx_p" id="S3.T1.4.3.3.5.1.1" style="width:45.5pt;"> 0.2951</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.3.3.6">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.6.1">
+<span class="ltx_p" id="S3.T1.4.3.3.6.1.1" style="width:62.6pt;">  0.2994</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.3.3.7">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.3.3.7.1">
+<span class="ltx_p" id="S3.T1.4.3.3.7.1.1" style="width:62.6pt;">   <span class="ltx_text ltx_font_bold" id="S3.T1.4.3.3.7.1.1.1">0.3011</span></span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" id="S3.T1.4.4.4">
+<th class="ltx_td ltx_align_justify ltx_align_top ltx_th ltx_th_row ltx_border_r" id="S3.T1.4.4.4.1">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.1.1">
+<span class="ltx_p" id="S3.T1.4.4.4.1.1.1" style="width:65.4pt;">MPS</span>
+</span>
+</th>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.4.4.2">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.2.1">
+<span class="ltx_p" id="S3.T1.4.4.4.2.1.1" style="width:45.5pt;">  13.11</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.4.4.3">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.3.1">
+<span class="ltx_p" id="S3.T1.4.4.4.3.1.1" style="width:56.9pt;">  13.01</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.4.4.4">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.4.1">
+<span class="ltx_p" id="S3.T1.4.4.4.4.1.1" style="width:45.5pt;">  13.67</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.4.4.5">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.5.1">
+<span class="ltx_p" id="S3.T1.4.4.4.5.1.1" style="width:45.5pt;">  13.33</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.4.4.6">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.6.1">
+<span class="ltx_p" id="S3.T1.4.4.4.6.1.1" style="width:62.6pt;">   13.61</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top" id="S3.T1.4.4.4.7">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.4.4.7.1">
+<span class="ltx_p" id="S3.T1.4.4.4.7.1.1" style="width:62.6pt;">   <span class="ltx_text ltx_font_bold" id="S3.T1.4.4.4.7.1.1.1">13.93</span></span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" id="S3.T1.4.5.5">
+<th class="ltx_td ltx_align_justify ltx_align_top ltx_th ltx_th_row ltx_border_r ltx_border_t" id="S3.T1.4.5.5.1">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.1.1">
+<span class="ltx_p" id="S3.T1.4.5.5.1.1.1" style="width:65.4pt;">Internal-Align</span>
+</span>
+</th>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.5.5.2">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.2.1">
+<span class="ltx_p" id="S3.T1.4.5.5.2.1.1" style="width:45.5pt;">  27.75</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.5.5.3">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.3.1">
+<span class="ltx_p" id="S3.T1.4.5.5.3.1.1" style="width:56.9pt;">  27.92</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.5.5.4">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.4.1">
+<span class="ltx_p" id="S3.T1.4.5.5.4.1.1" style="width:45.5pt;">  28.93</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.5.5.5">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.5.1">
+<span class="ltx_p" id="S3.T1.4.5.5.5.1.1" style="width:45.5pt;">  28.75</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.5.5.6">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.6.1">
+<span class="ltx_p" id="S3.T1.4.5.5.6.1.1" style="width:62.6pt;">   29.05</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_t" id="S3.T1.4.5.5.7">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.5.5.7.1">
+<span class="ltx_p" id="S3.T1.4.5.5.7.1.1" style="width:62.6pt;">   <span class="ltx_text ltx_font_bold" id="S3.T1.4.5.5.7.1.1.1">30.16</span></span>
+</span>
+</td>
+</tr>
+<tr class="ltx_tr" id="S3.T1.4.6.6">
+<th class="ltx_td ltx_align_justify ltx_align_top ltx_th ltx_th_row ltx_border_bb ltx_border_r" id="S3.T1.4.6.6.1">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.1.1">
+<span class="ltx_p" id="S3.T1.4.6.6.1.1.1" style="width:65.4pt;">Internal-Aes</span>
+</span>
+</th>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_bb" id="S3.T1.4.6.6.2">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.2.1">
+<span class="ltx_p" id="S3.T1.4.6.6.2.1.1" style="width:45.5pt;">  25.15</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_bb" id="S3.T1.4.6.6.3">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.3.1">
+<span class="ltx_p" id="S3.T1.4.6.6.3.1.1" style="width:56.9pt;">  26.40</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_bb" id="S3.T1.4.6.6.4">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.4.1">
+<span class="ltx_p" id="S3.T1.4.6.6.4.1.1" style="width:45.5pt;">  27.07</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_bb" id="S3.T1.4.6.6.5">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.5.1">
+<span class="ltx_p" id="S3.T1.4.6.6.5.1.1" style="width:45.5pt;">  26.72</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_bb" id="S3.T1.4.6.6.6">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.6.1">
+<span class="ltx_p" id="S3.T1.4.6.6.6.1.1" style="width:62.6pt;">   26.97</span>
+</span>
+</td>
+<td class="ltx_td ltx_align_justify ltx_align_top ltx_border_bb" id="S3.T1.4.6.6.7">
+<span class="ltx_inline-block ltx_align_top" id="S3.T1.4.6.6.7.1">
+<span class="ltx_p" id="S3.T1.4.6.6.7.1.1" style="width:62.6pt;">   <span class="ltx_text ltx_font_bold" id="S3.T1.4.6.6.7.1.1.1">27.68</span></span>
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</figure>
+</section>
+<section class="ltx_subsubsection" id="S3.SS2.SSS2">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">3.2.2 </span>Automatic Evaluation</h4>
+<div class="ltx_para" id="S3.SS2.SSS2.p1">
+<p class="ltx_p" id="S3.SS2.SSS2.p1.1">In accordance with the automatic evaluation of the previous version, we assess the text-to-image generation model based on two criteria: text-image alignment and image quality. Seedream 3.0 consistently ranks first across all benchmarks.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.SSS2.p2">
+<p class="ltx_p" id="S3.SS2.SSS2.p2.1">For automatic evaluation for text-to-image alignment, we mainly focus on EvalMuse <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib7" title="">7</a>]</cite>, which exhibits relatively good consistency with human evaluations across multiple benchmarks.
+Seedream 3.0 outperforms other models as shown in Table <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.T1" title="Table 1 ‣ 3.2.1 Human Evaluation ‣ 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">1</span></a>.
+Further analysis in the fine-grand dimension shows that, compared to Seedream 2.0, Seedream 3.0 has improvements in most dimensions, especially in terms of objects, activities, locations, food, and space.
+To align with the previous reported results, Ideogram 2.0 is included in the assessment here and subsequent chapters.</p>
+</div>
+<div class="ltx_para" id="S3.SS2.SSS2.p3">
+<p class="ltx_p" id="S3.SS2.SSS2.p3.1">For image quality evaluation, we reuse two external metrics, HPSv2 <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib24" title="">24</a>]</cite> and MPS <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib26" title="">26</a>]</cite>, and two internal evaluation models, Internal-Align and Internal-Aes. Seedream 3.0 ranks first in all metrics as shown in Table <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.T1" title="Table 1 ‣ 3.2.1 Human Evaluation ‣ 3.2 Comprehensive Evaluation ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">1</span></a>.
+In the aesthetic evaluation, which includes MPS and our in-house aesthetic evaluation models, Seedream 3.0 outperforms Midjourney, while Seedream 2.0 didn’t in previous assessments. At the same time, in terms of the HPSv2 index, Seedream3.0 exceeds 0.3 for the first time, indicating that our model has excellent consistency with human preferences.</p>
+</div>
+</section>
+</section>
+<section class="ltx_subsection" id="S3.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.3 </span>Text Rendering</h3>
+<div class="ltx_para" id="S3.SS3.p1">
+<p class="ltx_p" id="S3.SS3.p1.1">Seedream 2.0’s text rendering, particularly for Chinese characters, has garnered widespread acclaim from users. In Seedream 3.0, we have further optimized this capability and conducted thorough evaluations. Our text evaluation benchmark comprises 180 Chinese prompts and 180 English prompts, covering a diverse range of categories, including logo designs, posters, electronic displays, printed text, and handwritten text.</p>
+</div>
+<div class="ltx_para" id="S3.SS3.p2">
+<p class="ltx_p" id="S3.SS3.p2.1">One perception-based metric, <span class="ltx_text ltx_font_bold" id="S3.SS3.p2.1.1">availability rate</span>, and two statistics-based metrics, text <span class="ltx_text ltx_font_bold" id="S3.SS3.p2.1.2">accuracy rate</span> and <span class="ltx_text ltx_font_bold" id="S3.SS3.p2.1.3">hit rate</span>, are employed to evaluate text rendering capability.
+The availability rate refers to the proportion of images deemed acceptable when text rendering is generally correct, taking into account the integration of text with other content and the overall aesthetic quality. The objective metrics are defined as follows:</p>
+</div>
+<figure class="ltx_figure" id="S3.F11"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="332" id="S3.F11.g1" src="x9.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F11.2.1.1" style="font-size:90%;">Figure 11</span>: </span><span class="ltx_text" id="S3.F11.3.2" style="font-size:90%;">Text Rendering Evaluation.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F12"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="357" id="S3.F12.g1" src="x10.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F12.2.1.1" style="font-size:90%;">Figure 12</span>: </span><span class="ltx_text" id="S3.F12.3.2" style="font-size:90%;">Text Rendering comparisons. Prompt: A captivating and vibrant image, 3D render, featuring seven colorful, ornate felt mugs, each adorned with a heart and displaying bold text representing the days of the week: “lunes”, “martes”, “mircoles”, “jueves”, “viernes”, “sbado”, “domingo”. These lively mugs are filled with whimsical felt smoke, and they elegantly float in a dreamy, enchanting atmosphere. The diverse array of floating flowers adds depth and dimension to the scene, while the soft baby blue background harmoniously complements the design. fashion, illustration, typography, 3d render, painting.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S3.SS3.p3">
+<ul class="ltx_itemize" id="S3.I1">
+<li class="ltx_item" id="S3.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S3.I1.i1.p1">
+<p class="ltx_p" id="S3.I1.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I1.i1.p1.1.1">Text accuracy rate</span> is defined as:</p>
+<table class="ltx_equation ltx_eqn_table" id="S3.Ex1">
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math alttext="R_{a}=\left(1-\frac{N_{e}}{N}\right)\times 100\%" class="ltx_Math" display="block" id="S3.Ex1.m1.1"><semantics id="S3.Ex1.m1.1a"><mrow id="S3.Ex1.m1.1.1" xref="S3.Ex1.m1.1.1.cmml"><msub id="S3.Ex1.m1.1.1.3" xref="S3.Ex1.m1.1.1.3.cmml"><mi id="S3.Ex1.m1.1.1.3.2" xref="S3.Ex1.m1.1.1.3.2.cmml">R</mi><mi id="S3.Ex1.m1.1.1.3.3" xref="S3.Ex1.m1.1.1.3.3.cmml">a</mi></msub><mo id="S3.Ex1.m1.1.1.2" xref="S3.Ex1.m1.1.1.2.cmml">=</mo><mrow id="S3.Ex1.m1.1.1.1" xref="S3.Ex1.m1.1.1.1.cmml"><mrow id="S3.Ex1.m1.1.1.1.1.1" xref="S3.Ex1.m1.1.1.1.1.1.1.cmml"><mo id="S3.Ex1.m1.1.1.1.1.1.2" xref="S3.Ex1.m1.1.1.1.1.1.1.cmml">(</mo><mrow id="S3.Ex1.m1.1.1.1.1.1.1" xref="S3.Ex1.m1.1.1.1.1.1.1.cmml"><mn id="S3.Ex1.m1.1.1.1.1.1.1.2" xref="S3.Ex1.m1.1.1.1.1.1.1.2.cmml">1</mn><mo id="S3.Ex1.m1.1.1.1.1.1.1.1" xref="S3.Ex1.m1.1.1.1.1.1.1.1.cmml">−</mo><mfrac id="S3.Ex1.m1.1.1.1.1.1.1.3" xref="S3.Ex1.m1.1.1.1.1.1.1.3.cmml"><msub id="S3.Ex1.m1.1.1.1.1.1.1.3.2" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2.cmml"><mi id="S3.Ex1.m1.1.1.1.1.1.1.3.2.2" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2.2.cmml">N</mi><mi id="S3.Ex1.m1.1.1.1.1.1.1.3.2.3" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2.3.cmml">e</mi></msub><mi id="S3.Ex1.m1.1.1.1.1.1.1.3.3" xref="S3.Ex1.m1.1.1.1.1.1.1.3.3.cmml">N</mi></mfrac></mrow><mo id="S3.Ex1.m1.1.1.1.1.1.3" rspace="0.055em" xref="S3.Ex1.m1.1.1.1.1.1.1.cmml">)</mo></mrow><mo id="S3.Ex1.m1.1.1.1.2" rspace="0.222em" xref="S3.Ex1.m1.1.1.1.2.cmml">×</mo><mrow id="S3.Ex1.m1.1.1.1.3" xref="S3.Ex1.m1.1.1.1.3.cmml"><mn id="S3.Ex1.m1.1.1.1.3.2" xref="S3.Ex1.m1.1.1.1.3.2.cmml">100</mn><mo id="S3.Ex1.m1.1.1.1.3.1" xref="S3.Ex1.m1.1.1.1.3.1.cmml">%</mo></mrow></mrow></mrow><annotation-xml encoding="MathML-Content" id="S3.Ex1.m1.1b"><apply id="S3.Ex1.m1.1.1.cmml" xref="S3.Ex1.m1.1.1"><eq id="S3.Ex1.m1.1.1.2.cmml" xref="S3.Ex1.m1.1.1.2"></eq><apply id="S3.Ex1.m1.1.1.3.cmml" xref="S3.Ex1.m1.1.1.3"><csymbol cd="ambiguous" id="S3.Ex1.m1.1.1.3.1.cmml" xref="S3.Ex1.m1.1.1.3">subscript</csymbol><ci id="S3.Ex1.m1.1.1.3.2.cmml" xref="S3.Ex1.m1.1.1.3.2">𝑅</ci><ci id="S3.Ex1.m1.1.1.3.3.cmml" xref="S3.Ex1.m1.1.1.3.3">𝑎</ci></apply><apply id="S3.Ex1.m1.1.1.1.cmml" xref="S3.Ex1.m1.1.1.1"><times id="S3.Ex1.m1.1.1.1.2.cmml" xref="S3.Ex1.m1.1.1.1.2"></times><apply id="S3.Ex1.m1.1.1.1.1.1.1.cmml" xref="S3.Ex1.m1.1.1.1.1.1"><minus id="S3.Ex1.m1.1.1.1.1.1.1.1.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.1"></minus><cn id="S3.Ex1.m1.1.1.1.1.1.1.2.cmml" type="integer" xref="S3.Ex1.m1.1.1.1.1.1.1.2">1</cn><apply id="S3.Ex1.m1.1.1.1.1.1.1.3.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3"><divide id="S3.Ex1.m1.1.1.1.1.1.1.3.1.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3"></divide><apply id="S3.Ex1.m1.1.1.1.1.1.1.3.2.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2"><csymbol cd="ambiguous" id="S3.Ex1.m1.1.1.1.1.1.1.3.2.1.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2">subscript</csymbol><ci id="S3.Ex1.m1.1.1.1.1.1.1.3.2.2.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2.2">𝑁</ci><ci id="S3.Ex1.m1.1.1.1.1.1.1.3.2.3.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3.2.3">𝑒</ci></apply><ci id="S3.Ex1.m1.1.1.1.1.1.1.3.3.cmml" xref="S3.Ex1.m1.1.1.1.1.1.1.3.3">𝑁</ci></apply></apply><apply id="S3.Ex1.m1.1.1.1.3.cmml" xref="S3.Ex1.m1.1.1.1.3"><csymbol cd="latexml" id="S3.Ex1.m1.1.1.1.3.1.cmml" xref="S3.Ex1.m1.1.1.1.3.1">percent</csymbol><cn id="S3.Ex1.m1.1.1.1.3.2.cmml" type="integer" xref="S3.Ex1.m1.1.1.1.3.2">100</cn></apply></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S3.Ex1.m1.1c">R_{a}=\left(1-\frac{N_{e}}{N}\right)\times 100\%</annotation><annotation encoding="application/x-llamapun" id="S3.Ex1.m1.1d">italic_R start_POSTSUBSCRIPT italic_a end_POSTSUBSCRIPT = ( 1 - divide start_ARG italic_N start_POSTSUBSCRIPT italic_e end_POSTSUBSCRIPT end_ARG start_ARG italic_N end_ARG ) × 100 %</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div class="ltx_para" id="S3.I1.i1.p2">
+<p class="ltx_p" id="S3.I1.i1.p2.2">where <math alttext="N" class="ltx_Math" display="inline" id="S3.I1.i1.p2.1.m1.1"><semantics id="S3.I1.i1.p2.1.m1.1a"><mi id="S3.I1.i1.p2.1.m1.1.1" xref="S3.I1.i1.p2.1.m1.1.1.cmml">N</mi><annotation-xml encoding="MathML-Content" id="S3.I1.i1.p2.1.m1.1b"><ci id="S3.I1.i1.p2.1.m1.1.1.cmml" xref="S3.I1.i1.p2.1.m1.1.1">𝑁</ci></annotation-xml><annotation encoding="application/x-tex" id="S3.I1.i1.p2.1.m1.1c">N</annotation><annotation encoding="application/x-llamapun" id="S3.I1.i1.p2.1.m1.1d">italic_N</annotation></semantics></math> represents the total number of target characters, and <math alttext="N_{e}" class="ltx_Math" display="inline" id="S3.I1.i1.p2.2.m2.1"><semantics id="S3.I1.i1.p2.2.m2.1a"><msub id="S3.I1.i1.p2.2.m2.1.1" xref="S3.I1.i1.p2.2.m2.1.1.cmml"><mi id="S3.I1.i1.p2.2.m2.1.1.2" xref="S3.I1.i1.p2.2.m2.1.1.2.cmml">N</mi><mi id="S3.I1.i1.p2.2.m2.1.1.3" xref="S3.I1.i1.p2.2.m2.1.1.3.cmml">e</mi></msub><annotation-xml encoding="MathML-Content" id="S3.I1.i1.p2.2.m2.1b"><apply id="S3.I1.i1.p2.2.m2.1.1.cmml" xref="S3.I1.i1.p2.2.m2.1.1"><csymbol cd="ambiguous" id="S3.I1.i1.p2.2.m2.1.1.1.cmml" xref="S3.I1.i1.p2.2.m2.1.1">subscript</csymbol><ci id="S3.I1.i1.p2.2.m2.1.1.2.cmml" xref="S3.I1.i1.p2.2.m2.1.1.2">𝑁</ci><ci id="S3.I1.i1.p2.2.m2.1.1.3.cmml" xref="S3.I1.i1.p2.2.m2.1.1.3">𝑒</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S3.I1.i1.p2.2.m2.1c">N_{e}</annotation><annotation encoding="application/x-llamapun" id="S3.I1.i1.p2.2.m2.1d">italic_N start_POSTSUBSCRIPT italic_e end_POSTSUBSCRIPT</annotation></semantics></math> denotes the minimum edit distance between the rendered text and the target text.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S3.I1.i2.p1">
+<p class="ltx_p" id="S3.I1.i2.p1.2"><span class="ltx_text ltx_font_bold" id="S3.I1.i2.p1.2.1">Text hit rate</span> is defined as:</p>
+<table class="ltx_equation ltx_eqn_table" id="S3.Ex2">
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math alttext="R_{h}=\frac{N_{c}}{N}\times 100\%" class="ltx_Math" display="block" id="S3.Ex2.m1.1"><semantics id="S3.Ex2.m1.1a"><mrow id="S3.Ex2.m1.1.1" xref="S3.Ex2.m1.1.1.cmml"><msub id="S3.Ex2.m1.1.1.2" xref="S3.Ex2.m1.1.1.2.cmml"><mi id="S3.Ex2.m1.1.1.2.2" xref="S3.Ex2.m1.1.1.2.2.cmml">R</mi><mi id="S3.Ex2.m1.1.1.2.3" xref="S3.Ex2.m1.1.1.2.3.cmml">h</mi></msub><mo id="S3.Ex2.m1.1.1.1" xref="S3.Ex2.m1.1.1.1.cmml">=</mo><mrow id="S3.Ex2.m1.1.1.3" xref="S3.Ex2.m1.1.1.3.cmml"><mfrac id="S3.Ex2.m1.1.1.3.2" xref="S3.Ex2.m1.1.1.3.2.cmml"><msub id="S3.Ex2.m1.1.1.3.2.2" xref="S3.Ex2.m1.1.1.3.2.2.cmml"><mi id="S3.Ex2.m1.1.1.3.2.2.2" xref="S3.Ex2.m1.1.1.3.2.2.2.cmml">N</mi><mi id="S3.Ex2.m1.1.1.3.2.2.3" xref="S3.Ex2.m1.1.1.3.2.2.3.cmml">c</mi></msub><mi id="S3.Ex2.m1.1.1.3.2.3" xref="S3.Ex2.m1.1.1.3.2.3.cmml">N</mi></mfrac><mo id="S3.Ex2.m1.1.1.3.1" lspace="0.222em" rspace="0.222em" xref="S3.Ex2.m1.1.1.3.1.cmml">×</mo><mrow id="S3.Ex2.m1.1.1.3.3" xref="S3.Ex2.m1.1.1.3.3.cmml"><mn id="S3.Ex2.m1.1.1.3.3.2" xref="S3.Ex2.m1.1.1.3.3.2.cmml">100</mn><mo id="S3.Ex2.m1.1.1.3.3.1" xref="S3.Ex2.m1.1.1.3.3.1.cmml">%</mo></mrow></mrow></mrow><annotation-xml encoding="MathML-Content" id="S3.Ex2.m1.1b"><apply id="S3.Ex2.m1.1.1.cmml" xref="S3.Ex2.m1.1.1"><eq id="S3.Ex2.m1.1.1.1.cmml" xref="S3.Ex2.m1.1.1.1"></eq><apply id="S3.Ex2.m1.1.1.2.cmml" xref="S3.Ex2.m1.1.1.2"><csymbol cd="ambiguous" id="S3.Ex2.m1.1.1.2.1.cmml" xref="S3.Ex2.m1.1.1.2">subscript</csymbol><ci id="S3.Ex2.m1.1.1.2.2.cmml" xref="S3.Ex2.m1.1.1.2.2">𝑅</ci><ci id="S3.Ex2.m1.1.1.2.3.cmml" xref="S3.Ex2.m1.1.1.2.3">ℎ</ci></apply><apply id="S3.Ex2.m1.1.1.3.cmml" xref="S3.Ex2.m1.1.1.3"><times id="S3.Ex2.m1.1.1.3.1.cmml" xref="S3.Ex2.m1.1.1.3.1"></times><apply id="S3.Ex2.m1.1.1.3.2.cmml" xref="S3.Ex2.m1.1.1.3.2"><divide id="S3.Ex2.m1.1.1.3.2.1.cmml" xref="S3.Ex2.m1.1.1.3.2"></divide><apply id="S3.Ex2.m1.1.1.3.2.2.cmml" xref="S3.Ex2.m1.1.1.3.2.2"><csymbol cd="ambiguous" id="S3.Ex2.m1.1.1.3.2.2.1.cmml" xref="S3.Ex2.m1.1.1.3.2.2">subscript</csymbol><ci id="S3.Ex2.m1.1.1.3.2.2.2.cmml" xref="S3.Ex2.m1.1.1.3.2.2.2">𝑁</ci><ci id="S3.Ex2.m1.1.1.3.2.2.3.cmml" xref="S3.Ex2.m1.1.1.3.2.2.3">𝑐</ci></apply><ci id="S3.Ex2.m1.1.1.3.2.3.cmml" xref="S3.Ex2.m1.1.1.3.2.3">𝑁</ci></apply><apply id="S3.Ex2.m1.1.1.3.3.cmml" xref="S3.Ex2.m1.1.1.3.3"><csymbol cd="latexml" id="S3.Ex2.m1.1.1.3.3.1.cmml" xref="S3.Ex2.m1.1.1.3.3.1">percent</csymbol><cn id="S3.Ex2.m1.1.1.3.3.2.cmml" type="integer" xref="S3.Ex2.m1.1.1.3.3.2">100</cn></apply></apply></apply></annotation-xml><annotation encoding="application/x-tex" id="S3.Ex2.m1.1c">R_{h}=\frac{N_{c}}{N}\times 100\%</annotation><annotation encoding="application/x-llamapun" id="S3.Ex2.m1.1d">italic_R start_POSTSUBSCRIPT italic_h end_POSTSUBSCRIPT = divide start_ARG italic_N start_POSTSUBSCRIPT italic_c end_POSTSUBSCRIPT end_ARG start_ARG italic_N end_ARG × 100 %</annotation></semantics></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p" id="S3.I1.i2.p1.1">where <math alttext="N_{c}" class="ltx_Math" display="inline" id="S3.I1.i2.p1.1.m1.1"><semantics id="S3.I1.i2.p1.1.m1.1a"><msub id="S3.I1.i2.p1.1.m1.1.1" xref="S3.I1.i2.p1.1.m1.1.1.cmml"><mi id="S3.I1.i2.p1.1.m1.1.1.2" xref="S3.I1.i2.p1.1.m1.1.1.2.cmml">N</mi><mi id="S3.I1.i2.p1.1.m1.1.1.3" xref="S3.I1.i2.p1.1.m1.1.1.3.cmml">c</mi></msub><annotation-xml encoding="MathML-Content" id="S3.I1.i2.p1.1.m1.1b"><apply id="S3.I1.i2.p1.1.m1.1.1.cmml" xref="S3.I1.i2.p1.1.m1.1.1"><csymbol cd="ambiguous" id="S3.I1.i2.p1.1.m1.1.1.1.cmml" xref="S3.I1.i2.p1.1.m1.1.1">subscript</csymbol><ci id="S3.I1.i2.p1.1.m1.1.1.2.cmml" xref="S3.I1.i2.p1.1.m1.1.1.2">𝑁</ci><ci id="S3.I1.i2.p1.1.m1.1.1.3.cmml" xref="S3.I1.i2.p1.1.m1.1.1.3">𝑐</ci></apply></annotation-xml><annotation encoding="application/x-tex" id="S3.I1.i2.p1.1.m1.1c">N_{c}</annotation><annotation encoding="application/x-llamapun" id="S3.I1.i2.p1.1.m1.1d">italic_N start_POSTSUBSCRIPT italic_c end_POSTSUBSCRIPT</annotation></semantics></math> represents the number of characters correctly rendered in the output.</p>
+</div>
+</li>
+</ul>
+</div>
+<figure class="ltx_figure" id="S3.F13"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="344" id="S3.F13.g1" src="x11.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F13.2.1.1" style="font-size:90%;">Figure 13</span>: </span><span class="ltx_text" id="S3.F13.3.2" style="font-size:90%;">Text Rendering by Seedream 3.0.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S3.SS3.p4">
+<p class="ltx_p" id="S3.SS3.p4.1">Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F11" title="Figure 11 ‣ 3.3 Text Rendering ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">11</span></a> demonstrates that Seedream 3.0 achieves superior text rendering performance compared to existing models, including its predecessor (Seedream 2.0). The system achieves a 94% text availability rate for both Chinese and English characters, effectively eliminating text rendering as a limiting factor in image generation. Notably, Chinese text availability shows an improvement of 16% over Seedream 2.0. The nearly equivalent values of availability and hit rates further indicate minimal occurrence of layout or medium-related rendering errors. These results validate the effectiveness of our native text rendering approach compared to post-processing composition methods and external plugin solutions.</p>
+</div>
+<div class="ltx_para" id="S3.SS3.p5">
+<p class="ltx_p" id="S3.SS3.p5.1">In addition to the overall improvement in availability rate, it is crucial to highlight the exceptional performance of Seedream 3.0 in rendering dense text. Dense text, characterized by long passages with a high density of small characters, such as greetings with numerous words, has posed a challenge for previous models. In contrast, Seedream 3.0 shows significant advancements in handling such fine characters. As illustrated in Figures <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F12" title="Figure 12 ‣ 3.3 Text Rendering ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">12</span></a> and <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F13" title="Figure 13 ‣ 3.3 Text Rendering ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">13</span></a>, Seedream 3.0 excels in both the precision of small character generation and the naturalness of text layout. For comparison, GPT-4o, another model known for its dense text rendering capabilities, will be evaluated in the following sections.</p>
+</div>
+<figure class="ltx_figure" id="S3.F14"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="381" id="S3.F14.g1" src="x12.png" width="763"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F14.2.1.1" style="font-size:90%;">Figure 14</span>: </span><span class="ltx_text" id="S3.F14.3.2" style="font-size:90%;">Photorealistic Portrait Evaluation.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F15"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="413" id="S3.F15.g1" src="x13.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F15.2.1.1" style="font-size:90%;">Figure 15</span>: </span><span class="ltx_text" id="S3.F15.3.2" style="font-size:90%;">Realistic Portrait comparisons.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F16"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="466" id="S3.F16.g1" src="x14.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F16.2.1.1" style="font-size:90%;">Figure 16</span>: </span><span class="ltx_text" id="S3.F16.3.2" style="font-size:90%;">Human Portraits from Seedream 3.0 with higher resolution. High resolution provides enhanced texture and clarity.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsection" id="S3.SS4">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.4 </span>Photorealistic Portrait</h3>
+<div class="ltx_para" id="S3.SS4.p1">
+<p class="ltx_p" id="S3.SS4.p1.1">The overly synthetic appearance of AI-generated images, especially in portraits, has long been a criticism of Text-to-Image models. Issues like overly smooth skin and an oily texture make the generated images appear artificial.</p>
+</div>
+<div class="ltx_para" id="S3.SS4.p2">
+<p class="ltx_p" id="S3.SS4.p2.1">To comprehensively assess Seedream 3.0’s performance in this area, we construct a portrait evaluation set comprising 100 prompts. These prompts focus on various aspects of portrait generation, including expressions, postures, angles, hair features, skin texture, clothing, and accessories. The evaluation follows an Elo battle approach, where participants are asked to select their preferred portraits generated by different models and justify their choice. The evaluation criteria focus on two primary dimensions: realism and emotion. Competitors include Seedream 3.0, Seedream 2.0, Midjourney v6.1, FLUX-Pro 1.1, and the recently updated Ideogram 3.0, known for its photorealistic generation.
+To ensure a fair comparison, multiple rounds of image generation are performed for Midjourney v6.1 to ensure a realistic result, avoiding those that are overly artistic or abstract.
+</p>
+</div>
+<div class="ltx_para" id="S3.SS4.p3">
+<p class="ltx_p" id="S3.SS4.p3.1">After a public evaluation involving over 50,000 battle rounds, we obtain the results as shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F14" title="Figure 14 ‣ 3.3 Text Rendering ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">14</span></a>. Note that some model variants are not displayed. Seedream 3.0 and Midjourney v6.1 both rank first, significantly outperforming other models. Examples in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F15" title="Figure 15 ‣ 3.3 Text Rendering ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">15</span></a> demonstrate that Seedream 3.0 effectively eliminates the artificial appearance. In portrait generation, the skin textures now exhibit realistic features such as wrinkles, fine facial hair, and scars, closely resembling natural human skin. Meanwhile, Seedream 3.0 can still generate flawless skin textures when prompted. Additionally, while the texture of portraits generated by Midjourney v6.1 appears slightly inferior to Seedream 3.0, it excels in conveying emotional expressions, contributing to its high ranking. Future versions will aim to further enhance both aspects.</p>
+</div>
+<div class="ltx_para" id="S3.SS4.p4">
+<p class="ltx_p" id="S3.SS4.p4.1">We especially highlight that Seedream 3.0 can directly generate images with higher resolution, like 2048<math alttext="\times" class="ltx_Math" display="inline" id="S3.SS4.p4.1.m1.1"><semantics id="S3.SS4.p4.1.m1.1a"><mo id="S3.SS4.p4.1.m1.1.1" xref="S3.SS4.p4.1.m1.1.1.cmml">×</mo><annotation-xml encoding="MathML-Content" id="S3.SS4.p4.1.m1.1b"><times id="S3.SS4.p4.1.m1.1.1.cmml" xref="S3.SS4.p4.1.m1.1.1"></times></annotation-xml><annotation encoding="application/x-tex" id="S3.SS4.p4.1.m1.1c">\times</annotation><annotation encoding="application/x-llamapun" id="S3.SS4.p4.1.m1.1d">×</annotation></semantics></math>2048, further enhancing portrait texture. Some examples of Seedream 3.0 can be found in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F16" title="Figure 16 ‣ 3.3 Text Rendering ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">16</span></a>. The quality of generated portraits shows promising progress toward professional photography standards, bringing significant new possibilities for the application.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S3.SS5">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.5 </span>Comparison with GPT-4o</h3>
+<figure class="ltx_figure" id="S3.F17"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="429" id="S3.F17.g1" src="x15.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F17.2.1.1" style="font-size:90%;">Figure 17</span>: </span><span class="ltx_text" id="S3.F17.3.2" style="font-size:90%;">Comparisons of Text Rendering. Top for Seedream 3.0 and bottom for GPT-4o. Better to zoom in for better view.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F18"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="399" id="S3.F18.g1" src="x16.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F18.4.1.1" style="font-size:90%;">Figure 18</span>: </span><span class="ltx_text" id="S3.F18.5.2" style="font-size:90%;">Comparisons of Image Edit. From left to right: the original image, SeedEdit 1.6, GPT-4o, and Gemini-2.0. <span class="ltx_text ltx_font_bold" id="S3.F18.5.2.1">Top Prompt</span>: 换个蓝紫色短发. <span class="ltx_text ltx_font_bold" id="S3.F18.5.2.2">Bottom Prompt</span>: 变成彩色图片.</span></figcaption>
+</figure>
+<figure class="ltx_figure" id="S3.F19"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="600" id="S3.F19.g1" src="x17.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F19.5.1.1" style="font-size:90%;">Figure 19</span>: </span><span class="ltx_text" id="S3.F19.6.2" style="font-size:90%;">Comparisons of Text Edit. From left to right: the original image, SeedEdit, and GPT-4o. <span class="ltx_text ltx_font_bold" id="S3.F19.6.2.1">Top Prompt</span>: 不要文字. <span class="ltx_text ltx_font_bold" id="S3.F19.6.2.2">Middle Prompt</span>: 小熊的身前摆了一个小木牌，上面雕刻着"Merry Christmas". <span class="ltx_text ltx_font_bold" id="S3.F19.6.2.3">Bottom Prompt</span>: 把字改成彩色毛绒材质.</span></figcaption>
+</figure>
+<div class="ltx_para" id="S3.SS5.p1">
+<p class="ltx_p" id="S3.SS5.p1.1">Recently, GPT-4o has introduced an impressive image generation function, which features exceptionally powerful multi-modal capabilities. Due to the absence of an API for large-scale image generation, a systematic evaluation has not yet been conducted. Nevertheless, a comparative analysis of selected cases reveals that GPT-4o and Seedream 3.0 each exhibit distinct strengths and weaknesses across different scenarios.</p>
+</div>
+<section class="ltx_subsubsection" id="S3.SS5.SSS1">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">3.5.1 </span>Dense Text Rendering</h4>
+<div class="ltx_para" id="S3.SS5.SSS1.p1">
+<p class="ltx_p" id="S3.SS5.SSS1.p1.1">GPT-4o <cite class="ltx_cite ltx_citemacro_cite">[<a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#bib.bib15" title="">15</a>]</cite> presents impressive text rendering capabilities, as evidenced by multiple examples. We generate comparable cases for comparison, as shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F17" title="Figure 17 ‣ 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">17</span></a>. GPT-4o excels in the accuracy of rendering small English characters and certain LaTeX symbols. However, it exhibits notable limitations in rendering Chinese fonts. In contrast, Seedream 3.0 handles dense Chinese text generation with ease and outperforms GPT-4o in terms of typesetting and aesthetic composition.</p>
+</div>
+<figure class="ltx_figure" id="S3.F20"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="666" id="S3.F20.g1" src="x18.png" width="830"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure"><span class="ltx_text" id="S3.F20.2.1.1" style="font-size:90%;">Figure 20</span>: </span><span class="ltx_text" id="S3.F20.3.2" style="font-size:90%;">Image Quality Comparisons. Left: Seedream 3.0, Right: GPT-4o.</span></figcaption>
+</figure>
+</section>
+<section class="ltx_subsubsection" id="S3.SS5.SSS2">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">3.5.2 </span>Image Editing</h4>
+<div class="ltx_para" id="S3.SS5.SSS2.p1">
+<p class="ltx_p" id="S3.SS5.SSS2.p1.1">Image editing tasks bridge the generation with real-world images, attracting significant attention for practical usage. GPT-4o can perform editing operations on given images based on prompt descriptions. SeedEdit, derived from Seedream, also supports such capabilities. Additionally, Gemini-2.0 recently demonstrates strong multi-modal image generation, particularly in interleaved generation and multi-round editing. This study focuses on comparing the single-round image generation capabilities of these models, as shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F18" title="Figure 18 ‣ 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">18</span></a>. We demonstrate that SeedEdit exhibits better ID preserving and prompt following abilities.</p>
+</div>
+<div class="ltx_para" id="S3.SS5.SSS2.p2">
+<p class="ltx_p" id="S3.SS5.SSS2.p2.1">These three models exhibit distinct characteristics. GPT-4o excels at fulfilling a wide range of editing requirements but tends to struggle with preserving the original image, particularly regarding IP and ID consistency. Gemini-2.0 maintains the original image at the pixel level, but often produces issues with color naturalness and image quality. SeedEdit 1.6 provides balanced performance, effectively addressing typical editing needs while maintaining a relatively high availability rate. However, it still faces limitations when handling more complex tasks, such as multi-image reference and multi-round editing. These areas will be improved in future versions.</p>
+</div>
+<div class="ltx_para" id="S3.SS5.SSS2.p3">
+<p class="ltx_p" id="S3.SS5.SSS2.p3.1">We primarily compared the performance of SeedEdit and GPT-4o on text-related editing tasks. Text editing is inherently challenging, as it requires not only text rendering but also the recognition and understanding of characters within images. The ability to handle text editing tasks marks a significant advancement in controllable image generation, particularly for real images. Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F19" title="Figure 19 ‣ 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">19</span></a> illustrates examples of tasks such as text writing, removing, and modification. SeedEdit inherits the text-related capabilities of Seedream 3.0, delivering satisfying results. It can detect text in images accurately, allowing for precise deletion or modification. Additionally, when adding text, SeedEdit considers the layout and integrates the text seamlessly into the original image. In contrast, while GPT-4o can fulfill text editing requirements, it fails to preserve the original image, limiting its practical use.</p>
+</div>
+</section>
+<section class="ltx_subsubsection" id="S3.SS5.SSS3">
+<h4 class="ltx_title ltx_title_subsubsection">
+<span class="ltx_tag ltx_tag_subsubsection">3.5.3 </span>Generation Quality</h4>
+<div class="ltx_para" id="S3.SS5.SSS3.p1">
+<p class="ltx_p" id="S3.SS5.SSS3.p1.1">Generation quality, including color, texture, clarity, and aesthetic appeal, is a critical factor in assessing text-to-image models. Seedream models have consistently demonstrated strong performance in these areas, while GPT-4o shows some shortcomings. As shown in Figure <a class="ltx_ref" href="https://arxiv.org/html/2504.11346v3#S3.F20" title="Figure 20 ‣ 3.5.1 Dense Text Rendering ‣ 3.5 Comparison with GPT-4o ‣ 3 Model Performance ‣ Seedream 3.0 Technical Report"><span class="ltx_text ltx_ref_tag">20</span></a>, images generated by GPT-4o tend to have a dark yellowish hue and exhibit significant noise, which notably impacts the usability of the generated images in various scenarios.</p>
+</div>
+</section>
+</section>
+</section>
+<section class="ltx_section" id="S4" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">4 </span>Conclusion</h2>
+<div class="ltx_para" id="S4.p1">
+<p class="ltx_p" id="S4.p1.1">In this paper, we have introduced Seedream 3.0, which employs several innovative strategies to address existing challenges, including limited image resolutions, complex attributes adherence, fine-grained typography generation, and suboptimal visual aesthetics and fidelity. Through system-level upgrades in data construction, model pretraining, post-training, and model acceleration, Seedream 3.0 has achieved comprehensive improvements in multiple aspects compared to our previous version. Seedream 3.0 provides native high-resolution output, comprehensive capability, superior text rendering quality, enhanced visual appeal, and extreme generation speed. With its integration into platforms like Doubao and Jimeng, Seedream 3.0 exhibits strong potential to become a powerful productivity tool across various work and daily life scenarios.</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</section>
+<section class="ltx_bibliography" id="bib" lang="en">
+<h2 class="ltx_title ltx_title_bibliography">References</h2>
+<ul class="ltx_biblist">
+<li class="ltx_bibitem" id="bib.bib1">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">artificialanalysis.ai [2025]</span>
+<span class="ltx_bibblock">
+artificialanalysis.ai.
+
+</span>
+<span class="ltx_bibblock">artificialanalysis.
+
+</span>
+<span class="ltx_bibblock">https://artificialanalysis.ai/text-to-image/arena?tab=Leaderboard, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib2">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Dehghani et al. [2023]</span>
+<span class="ltx_bibblock">
+Mostafa Dehghani, Basil Mustafa, Josip Djolonga, Jonathan Heek, Matthias Minderer, Mathilde Caron, Andreas Steiner, Joan Puigcerver, Robert Geirhos, Ibrahim M Alabdulmohsin, et al.
+
+</span>
+<span class="ltx_bibblock">Patch n’pack: Navit, a vision transformer for any aspect ratio and resolution.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib2.1.1">Advances in Neural Information Processing Systems</em>, 36:2252–2274, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib3">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Esser et al. [2024]</span>
+<span class="ltx_bibblock">
+Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al.
+
+</span>
+<span class="ltx_bibblock">Scaling rectified flow transformers for high-resolution image synthesis.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib3.1.1">Forty-first International Conference on Machine Learning</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib4">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Gong et al. [2025]</span>
+<span class="ltx_bibblock">
+Lixue Gong, Xiaoxia Hou, Fanshi Li, Liang Li, Xiaochen Lian, Fei Liu, Liyang Liu, Wei Liu, Wei Lu, Yichun Shi, et al.
+
+</span>
+<span class="ltx_bibblock">Seedream 2.0: A native chinese-english bilingual image generation foundation model.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib4.1.1">arXiv preprint arXiv:2503.07703</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib5">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Google [2025]</span>
+<span class="ltx_bibblock">
+Google.
+
+</span>
+<span class="ltx_bibblock">Imagen 3.
+
+</span>
+<span class="ltx_bibblock">https://labs.google/fx/tools/image-fx, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib6">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Gorham et al. [2020]</span>
+<span class="ltx_bibblock">
+Jackson Gorham, Anant Raj, and Lester Mackey.
+
+</span>
+<span class="ltx_bibblock">Stochastic stein discrepancies.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib6.1.1">Advances in Neural Information Processing Systems</em>, 33:17931–17942, 2020.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib7">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Han et al. [2024]</span>
+<span class="ltx_bibblock">
+Shuhao Han, Haotian Fan, Jiachen Fu, Liang Li, Tao Li, Junhui Cui, Yunqiu Wang, Yang Tai, Jingwei Sun, Chunle Guo, and Chongyi Li.
+
+</span>
+<span class="ltx_bibblock">Evalmuse-40k: A reliable and fine-grained benchmark with comprehensive human annotations for text-to-image generation model evaluation, 2024.
+
+</span>
+<span class="ltx_bibblock">URL <a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arxiv.org/abs/2412.18150" title="">https://arxiv.org/abs/2412.18150</a>.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib8">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Ho et al. [2020]</span>
+<span class="ltx_bibblock">
+Jonathan Ho, Ajay Jain, and Pieter Abbeel.
+
+</span>
+<span class="ltx_bibblock">Denoising diffusion probabilistic models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib8.1.1">NeurIPS</em>, 33:6840–6851, 2020.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib9">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Ideogram [2024]</span>
+<span class="ltx_bibblock">
+Ideogram.
+
+</span>
+<span class="ltx_bibblock">Ideogram.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://about.ideogram.ai/2.0" title="">https://about.ideogram.ai/2.0</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib10">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Karras et al. [2022]</span>
+<span class="ltx_bibblock">
+Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine.
+
+</span>
+<span class="ltx_bibblock">Elucidating the design space of diffusion-based generative models.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib10.1.1">NeurIPS</em>, 35:26565–26577, 2022.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib11">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Labs [2023]</span>
+<span class="ltx_bibblock">
+Black Forest Labs.
+
+</span>
+<span class="ltx_bibblock">Flux.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/black-forest-labs/flux" title="">https://github.com/black-forest-labs/flux</a>, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib12">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Lipman et al. [2022]</span>
+<span class="ltx_bibblock">
+Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le.
+
+</span>
+<span class="ltx_bibblock">Flow matching for generative modeling.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib12.1.1">arXiv preprint arXiv:2210.02747</em>, 2022.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib13">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Ma et al. [2024]</span>
+<span class="ltx_bibblock">
+Nanye Ma, Mark Goldstein, Michael S Albergo, Nicholas M Boffi, Eric Vanden-Eijnden, and Saining Xie.
+
+</span>
+<span class="ltx_bibblock">Sit: Exploring flow and diffusion-based generative models with scalable interpolant transformers.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib13.1.1">arXiv preprint arXiv:2401.08740</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib14">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Midjourney [2024]</span>
+<span class="ltx_bibblock">
+Midjourney.
+
+</span>
+<span class="ltx_bibblock">Midjourney v6.1.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://www.midjourney.com/" title="">https://www.midjourney.com/</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib15">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">OpenAI [2025]</span>
+<span class="ltx_bibblock">
+OpenAI.
+
+</span>
+<span class="ltx_bibblock">Gpt-4o.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://openai.com/index/introducing-4o-image-generation/" title="">https://openai.com/index/introducing-4o-image-generation/</a>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib16">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Oquab et al. [2023]</span>
+<span class="ltx_bibblock">
+Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby, et al.
+
+</span>
+<span class="ltx_bibblock">Dinov2: Learning robust visual features without supervision.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib16.1.1">arXiv preprint arXiv:2304.07193</em>, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib17">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Ren et al. [2025]</span>
+<span class="ltx_bibblock">
+Yuxi Ren, Xin Xia, Yanzuo Lu, Jiacheng Zhang, Jie Wu, Pan Xie, Xing Wang, and Xuefeng Xiao.
+
+</span>
+<span class="ltx_bibblock">Hyper-sd: Trajectory segmented consistency model for efficient image synthesis.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib17.1.1">Advances in Neural Information Processing Systems</em>, 37:117340–117362, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib18">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Rombach et al. [2022]</span>
+<span class="ltx_bibblock">
+Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer.
+
+</span>
+<span class="ltx_bibblock">High-resolution image synthesis with latent diffusion models.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib18.1.1">CVPR</em>, pages 10684–10695, 2022.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib19">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Salton and Buckley [1988]</span>
+<span class="ltx_bibblock">
+Gerard Salton and Christopher Buckley.
+
+</span>
+<span class="ltx_bibblock">Term-weighting approaches in automatic text retrieval.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib19.1.1">Information processing &amp; management</em>, 24(5):513–523, 1988.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib20">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Shao et al. [2025]</span>
+<span class="ltx_bibblock">
+Huiyang Shao, Xin Xia, Yuhong Yang, Yuxi Ren, Xing Wang, and Xuefeng Xiao.
+
+</span>
+<span class="ltx_bibblock">Rayflow: Instance-aware diffusion acceleration via adaptive flow trajectories.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib20.1.1">arXiv preprint arXiv:2503.07699</em>, 2025.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib21">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Song et al. [2021]</span>
+<span class="ltx_bibblock">
+Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole.
+
+</span>
+<span class="ltx_bibblock">Score-based generative modeling through stochastic differential equations.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib21.1.1">ICLR</em>, 2021.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib22">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Su et al. [2024]</span>
+<span class="ltx_bibblock">
+Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu.
+
+</span>
+<span class="ltx_bibblock">Roformer: Enhanced transformer with rotary position embedding.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib22.1.1">Neurocomputing</em>, 568:127063, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib23">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Vaswani et al. [2017]</span>
+<span class="ltx_bibblock">
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin.
+
+</span>
+<span class="ltx_bibblock">Attention is all you need.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib23.1.1">Advances in neural information processing systems</em>, 30, 2017.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib24">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Wu et al. [2023]</span>
+<span class="ltx_bibblock">
+Xiaoshi Wu, Yiming Hao, Keqiang Sun, Yixiong Chen, Feng Zhu, Rui Zhao, and Hongsheng Li.
+
+</span>
+<span class="ltx_bibblock">Human preference score v2: A solid benchmark for evaluating human preferences of text-to-image synthesis.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib24.1.1">arXiv preprint arXiv:2306.09341</em>, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib25">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Yu et al. [2024]</span>
+<span class="ltx_bibblock">
+Sihyun Yu, Sangkyung Kwak, Huiwon Jang, Jongheon Jeong, Jonathan Huang, Jinwoo Shin, and Saining Xie.
+
+</span>
+<span class="ltx_bibblock">Representation alignment for generation: Training diffusion transformers is easier than you think.
+
+</span>
+<span class="ltx_bibblock"><em class="ltx_emph ltx_font_italic" id="bib.bib25.1.1">arXiv preprint arXiv:2410.06940</em>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib26">
+<span class="ltx_tag ltx_role_refnum ltx_tag_bibitem">Zhang et al. [2024]</span>
+<span class="ltx_bibblock">
+Sixian Zhang, Bohan Wang, Junqiang Wu, Yan Li, Tingting Gao, Di Zhang, and Zhongyuan Wang.
+
+</span>
+<span class="ltx_bibblock">Learning multi-dimensional human preference for text-to-image generation.
+
+</span>
+<span class="ltx_bibblock">In <em class="ltx_emph ltx_font_italic" id="bib.bib26.1.1">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition</em>, pages 8018–8027, 2024.
+
+</span>
+</li>
+</ul>
+</section>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_para" id="p2">
+<span class="ltx_ERROR undefined" id="p2.1" lang="en">\beginappendix</span>
+</div>
+<section class="ltx_section" id="S5" lang="en">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">5 </span>Contributions and Acknowledgments</h2>
+<div class="ltx_para" id="S5.p1">
+<p class="ltx_p" id="S5.p1.1">All contributors of Seedream are listed in alphabetical order by their last names.</p>
+</div>
+<section class="ltx_subsection" id="S5.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">5.1 </span>Core Contributors</h3>
+<div class="ltx_para" id="S5.SS1.p1">
+<p class="ltx_p" id="S5.SS1.p1.1">Yu Gao,
+Lixue Gong,
+Qiushan Guo,
+Xiaoxia Hou,
+Weilin Huang,
+Zhichao Lai,
+Fanshi Li,
+Liang Li,
+Xiaochen Lian,
+Chao Liao,
+Liyang Liu,
+Wei Liu,
+Yichun Shi,
+Shiqi Sun,
+Yu Tian,
+Zhi Tian,
+Peng Wang,
+Rui Wang,
+Xuanda Wang,
+Xun Wang,
+Ye Wang,
+Guofeng Wu,
+Jie Wu,
+Xin Xia,
+Xuefeng Xiao,
+Jianchao Yang,
+Zhonghua Zhai,
+Xinyu Zhang,
+Qi Zhang,
+Yuwei Zhang,
+Shijia Zhao.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S5.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">5.2 </span>Contributors</h3>
+<div class="ltx_para" id="S5.SS2.p1">
+<p class="ltx_p" id="S5.SS2.p1.1">Haoshen Chen, Kaixi Chen,
+Xiaojing Dong, Jing Fang, Yongde Ge, Meng Guo, Shucheng Guo, Bibo He,
+Lurui Jin, Bo Li, Hao Li,
+Huixia Li, Jiashi Li, Ying Li,
+Yiying Li, Yameng Li, Heng Lin, Feng Ling, Shu Liu, Zuxi Liu, Yanzuo Lu,
+Wei Lu,
+Tongtong Ou, Ke’er Qin, Yinuo Wang,
+Yonghui Wu,
+Yao Yao, Fengxuan Zhao,
+Wenliang Zhao,
+Wenjia Zhu.</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</section>
+</section>
+</article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Sat Jun 28 11:40:01 2025 by <a class="ltx_LaTeXML_logo" href="http://dlmf.nist.gov/LaTeXML/"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img alt="Mascot Sammy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg=="/></a>
+</div></footer>
+</div>
+</body>
+</html>

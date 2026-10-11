@@ -1,0 +1,21 @@
+143411590+maggie-vo@users.noreply.github.com|Maggie|anthropics/courses
+2612792+ethancane@users.noreply.github.com|Ethan Cane|anthropics/courses
+34638987+alexalbertt@users.noreply.github.com|Alex Albert|anthropics/courses
+37410163+codeblech@users.noreply.github.com|Yash Malik|anthropics/courses
+43304087+jennarbates@users.noreply.github.com|Jenna|anthropics/courses
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|anthropics/courses
+abe.usher@gmail.com|Abe Usher|anthropics/courses
+colt@anthropic.com|Colt Steele|anthropics/courses
+colt@anthropic.com|Colt Steele MacBook|anthropics/courses
+elie@anthropic.com|Elie Schoppik|anthropics/courses
+elie@users.noreply.github.com|Elie Schoppik|anthropics/courses
+emmanuelferdman@gmail.com|Emmanuel Ferdman|anthropics/courses
+jacob.brazeal@scale.com|Jacob Brazeal|anthropics/courses
+jasonnoll@anthropic.com|jasonnoll|anthropics/courses
+leeht2008@gmail.com|tommy|anthropics/courses
+melvincarvalho@gmail.com|Melvin Carvalho|anthropics/courses
+noreply@anthropic.com|Claude|anthropics/courses
+padickinson@gmail.com|Paul Dickinson|anthropics/courses
+sda1@umbc.edu|Nova|anthropics/courses
+ste.grider@gmail.com|Stephen Grider|anthropics/courses
+swillison@gmail.com|Simon Willison|anthropics/courses

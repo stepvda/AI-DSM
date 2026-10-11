@@ -1,0 +1,189 @@
+11035784+abassel@users.noreply.github.com|Alexandre Bassel|meta-llama/llama-cookbook
+110819238+seyeong-han@users.noreply.github.com|Young Han|meta-llama/llama-cookbook
+111952840+jscaldwell55@users.noreply.github.com|Jay Caldwell|meta-llama/llama-cookbook
+121946073+haozhx23@users.noreply.github.com|haozhx23|meta-llama/llama-cookbook
+122662504+rlancemartin@users.noreply.github.com|Lance Martin|meta-llama/llama-cookbook
+127536312+sekyondaMeta@users.noreply.github.com|sekyonda|meta-llama/llama-cookbook
+127536312+sekyondaMeta@users.noreply.github.com|sekyondaMeta|meta-llama/llama-cookbook
+128375035+anshikavermag@users.noreply.github.com|Anshika|meta-llama/llama-cookbook
+13337103+mreso@users.noreply.github.com|Matthias Reso|meta-llama/llama-cookbook
+140298821+rahul-sarvam@users.noreply.github.com|rahul-sarvam|meta-llama/llama-cookbook
+142746450+nelish01@users.noreply.github.com|Nilesh|meta-llama/llama-cookbook
+1625370020@qq.com|luoyifan|meta-llama/llama-cookbook
+1802572599@qq.com|Chengyu Ma|meta-llama/llama-cookbook
+20925537+Fab-Liu@users.noreply.github.com|Liu|meta-llama/llama-cookbook
+23613056+simwiki@users.noreply.github.com|simwiki|meta-llama/llama-cookbook
+30946547+abhilash1910@users.noreply.github.com|Abhilash Majumder|meta-llama/llama-cookbook
+328194+ghd3v@users.noreply.github.com|Amir|meta-llama/llama-cookbook
+328194+ghd3v@users.noreply.github.com|Amir Youssefi|meta-llama/llama-cookbook
+36808054+edamamez@users.noreply.github.com|Eda Z|meta-llama/llama-cookbook
+38207072+daniellepintz@users.noreply.github.com|Danielle Pintz|meta-llama/llama-cookbook
+38819883+wstnmssr@users.noreply.github.com|wstnmssr|meta-llama/llama-cookbook
+39230030+Kyriection@users.noreply.github.com|Allen|meta-llama/llama-cookbook
+43571898+himanshushukla12@users.noreply.github.com|Himanshu Shukla|meta-llama/llama-cookbook
+44583199+adarshn656@users.noreply.github.com|Adarsh N|meta-llama/llama-cookbook
+4461127+chauhang@users.noreply.github.com|Geeta Chauhan|meta-llama/llama-cookbook
+44653944+erik-dunteman@users.noreply.github.com|Erik Dunteman|meta-llama/llama-cookbook
+47500890+avi-cenna@users.noreply.github.com|N|meta-llama/llama-cookbook
+49408146+JieShenAI@users.noreply.github.com|JieShen|meta-llama/llama-cookbook
+49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|meta-llama/llama-cookbook
+51344005+BakungaBronson@users.noreply.github.com|Bakunga Bronson|meta-llama/llama-cookbook
+5676233+subramen@users.noreply.github.com|Suraj Subramanian|meta-llama/llama-cookbook
+59925853+24kMengXin@users.noreply.github.com|Huang Zhihong|meta-llama/llama-cookbook
+6599399+dltn@users.noreply.github.com|Dalton Flanagan|meta-llama/llama-cookbook
+6852332+johnbwilliams@users.noreply.github.com|john williams|meta-llama/llama-cookbook
+71595451+MrDlt@users.noreply.github.com|Dlt|meta-llama/llama-cookbook
+71834554+jnfinitym@users.noreply.github.com|Jannik Malte Meissner|meta-llama/llama-cookbook
+74797907+philparzer@users.noreply.github.com|Philipp Parzer|meta-llama/llama-cookbook
+82669452+diko0071@users.noreply.github.com|DiKo|meta-llama/llama-cookbook
+82674371+fbnav@users.noreply.github.com|Navyata Bawa|meta-llama/llama-cookbook
+8353893+cynikolai@users.noreply.github.com|Cyrus Nikolaidis|meta-llama/llama-cookbook
+8401624+vvolhejn@users.noreply.github.com|Václav Volhejn|meta-llama/llama-cookbook
+88278380+Yggdrasill501@users.noreply.github.com|Filip Žitný|meta-llama/llama-cookbook
+98582575+cmodi-meta@users.noreply.github.com|Chirag Modi|meta-llama/llama-cookbook
+99087793+tokenizer-decode@users.noreply.github.com|Merovingian|meta-llama/llama-cookbook
+99347459+dloman118@users.noreply.github.com|dloman118|meta-llama/llama-cookbook
+Monireh2@users.noreply.github.com|Monireh2|meta-llama/llama-cookbook
+abhilash.majumder@intel.com|abhilash1910|meta-llama/llama-cookbook
+agunapal@fb.com|Ankith Gunapal|meta-llama/llama-cookbook
+agunapal@ischool.berkeley.edu|agunapal|meta-llama/llama-cookbook
+aidando73@gmail.com|Aidan Do|meta-llama/llama-cookbook
+albertodepaola@gmail.com|Beto|meta-llama/llama-cookbook
+albertodepaola@gmail.com|Beto de Paola|meta-llama/llama-cookbook
+albertodepaola@gmail.com|albertodepaola|meta-llama/llama-cookbook
+amiarora@gmail.com|Amit Arora|meta-llama/llama-cookbook
+amiryo@meta.com|Amir Youssefi|meta-llama/llama-cookbook
+amit.sangani@gmail.com|amitsangani|meta-llama/llama-cookbook
+andgu@fb.com|Andrew Gu|meta-llama/llama-cookbook
+aroraai@amazon.com|Amit Arora|meta-llama/llama-cookbook
+asrivastava274@gmail.com|Anu|meta-llama/llama-cookbook
+belevich@amazon.com|Pavel Belevich|meta-llama/llama-cookbook
+ben.guidarelli@gmail.com|Ben Guidarelli|meta-llama/llama-cookbook
+betodepaola@meta.com|Beto de Paola|meta-llama/llama-cookbook
+betodepaola@meta.com|albertodepaola|meta-llama/llama-cookbook
+bnavyata@fb.com|Navyata Bawa|meta-llama/llama-cookbook
+bnavyata@meta.com|Navyata Bawa|meta-llama/llama-cookbook
+bvaughan@ibm.com|Brian Vaughan|meta-llama/llama-cookbook
+bverpaalen@users.noreply.github.com|Brent Verpaalen|meta-llama/llama-cookbook
+carljparker@meta.com|Carl Parker|meta-llama/llama-cookbook
+celestino.alan@gmail.com|celestinoalan|meta-llama/llama-cookbook
+charles@superfocus.ai|Charles|meta-llama/llama-cookbook
+christian.david.miller@gmail.com|Christian Miller|meta-llama/llama-cookbook
+cmodi@meta.com|Chirag Modi|meta-llama/llama-cookbook
+connor@fb.com|Connor Treacy|meta-llama/llama-cookbook
+connor@meta.com|Connor Treacy|meta-llama/llama-cookbook
+connortreacy@gmail.com|Connor Treacy|meta-llama/llama-cookbook
+connortreacy@users.noreply.github.com|Connor Treacy|meta-llama/llama-cookbook
+cyni@meta.com|Cyrus Nikolaidis|meta-llama/llama-cookbook
+darek.kleczek@gmail.com|Darek Kłeczek|meta-llama/llama-cookbook
+darek.kleczek@gmail.com|kldarek|meta-llama/llama-cookbook
+devcharmander@gmail.com|Surya|meta-llama/llama-cookbook
+dongwang@meta.com|Dong Wang|meta-llama/llama-cookbook
+dramdass@gmail.com|dramdass|meta-llama/llama-cookbook
+dwoanngg@gmail.com|dongwang218|meta-llama/llama-cookbook
+eissajamil@gmail.com|Eissa Jamil|meta-llama/llama-cookbook
+eissajamil@gmail.com|ejsd1989|meta-llama/llama-cookbook
+eliasjameshowell@icloud.com|Elias James Howell|meta-llama/llama-cookbook
+eltociear@gmail.com|Ikko Eltociear Ashimine|meta-llama/llama-cookbook
+emmanuelferdman@gmail.com|Emmanuel Ferdman|meta-llama/llama-cookbook
+epetersen@crusoe.ai|Ethan|meta-llama/llama-cookbook
+erikdunteman@gmail.com|erik-dunteman|meta-llama/llama-cookbook
+filip.zitny@deepnote.com|Filip Žitný|meta-llama/llama-cookbook
+gakumar@fb.com|Gautam Kumar|meta-llama/llama-cookbook
+gaopengzhi@MacBook-Pro.local|gaopengzhi|meta-llama/llama-cookbook
+gchauhan@meta.com|chauhang|meta-llama/llama-cookbook
+github@jhoward.fastmail.fm|Jeremy Howard|meta-llama/llama-cookbook
+guanghuiqin@microsoft.com|Guanghui Qin|meta-llama/llama-cookbook
+hamid.nazeri2010@gmail.com|Hamid Shojanazeri|meta-llama/llama-cookbook
+hamid.nazeri2010@gmail.com|HamidShojanazeri|meta-llama/llama-cookbook
+hcp199242@gmail.com|Chester Hu|meta-llama/llama-cookbook
+himanshushukla.shukla3@gmail.com|Himanshu Shukla|meta-llama/llama-cookbook
+himanshushukla.shukla3@gmail.com|himanshushukla12|meta-llama/llama-cookbook
+hongbo.mo@upai.com|hongbo.mo|meta-llama/llama-cookbook
+igor.kasianenko@outlook.com|Igor Kasianenko|meta-llama/llama-cookbook
+igorka@meta.com|Igor Kasianenko|meta-llama/llama-cookbook
+irajjmoradi@gmail.com|irajmoradi|meta-llama/llama-cookbook
+j+github@grivolla.net|Jens Grivolla|meta-llama/llama-cookbook
+j.klesen@digital-science.com|Jonas Klesen|meta-llama/llama-cookbook
+james@jamesmurdza.com|James Murdza|meta-llama/llama-cookbook
+jarvis.dang@sap.com|jarvis.dang|meta-llama/llama-cookbook
+jay.s.caldwell@gmail.com|Jscaldwell55|meta-llama/llama-cookbook
+jaysonfrancis@users.noreply.github.com|Jayson Francis|meta-llama/llama-cookbook
+jeff.x.tang@gmail.com|Jeff Tang|meta-llama/llama-cookbook
+jeffxtang@devgpu005.rva2.facebook.com|jeffxtang|meta-llama/llama-cookbook
+jeffxtang@meta.com|Jeff Tang|meta-llama/llama-cookbook
+jeroen.nyckees@gmail.com|jenyckee|meta-llama/llama-cookbook
+jerryjliu98@gmail.com|Jerry Liu|meta-llama/llama-cookbook
+jim87112729@gmail.com|JimChienTW|meta-llama/llama-cookbook
+johnnyli@powerml.co|Jonathan Li|meta-llama/llama-cookbook
+jon@jonjanzen.com|Jon Janzen|meta-llama/llama-cookbook
+joone.hur@gmail.com|Joone Hur|meta-llama/llama-cookbook
+joshua.patrick.gardner@gmail.com|jpgard|meta-llama/llama-cookbook
+justinai@fb.com|Justin Lee|meta-llama/llama-cookbook
+justinlee38@outlook.com|Justin Lee|meta-llama/llama-cookbook
+kaiwu@meta.com|Kai Wu|meta-llama/llama-cookbook
+kautilyakondragunta@gmail.com|Kautilya Kondragunta|meta-llama/llama-cookbook
+kbuyukakyuz@hotmail.com|Kerim|meta-llama/llama-cookbook
+khareyash19@gmail.com|khare19yash|meta-llama/llama-cookbook
+khareyash19@gmail.com|yash khare|meta-llama/llama-cookbook
+kjslag@gmail.com|Kevin Slagle|meta-llama/llama-cookbook
+lance@langchain.dev|Lance Martin|meta-llama/llama-cookbook
+lchu@us.ibm.com|lchu|meta-llama/llama-cookbook
+lessw@etrillium.com|Less Wright|meta-llama/llama-cookbook
+lessw@etrillium.com|lessw2020|meta-llama/llama-cookbook
+liberty@anymemo.org|Howard Liberty|meta-llama/llama-cookbook
+lucas.ventura.r@gmail.com|Lucas Ventura|meta-llama/llama-cookbook
+martin.ku@skysource.com.tw|Martin|meta-llama/llama-cookbook
+maxgroshev@meta.com|Max|meta-llama/llama-cookbook
+mega4alik@gmail.com|AILabs|meta-llama/llama-cookbook
+michael.tontchev@yahoo.com|Michael Tontchev|meta-llama/llama-cookbook
+miguelg71921@gmail.com|Miguel|meta-llama/llama-cookbook
+mithubrahma94@gmail.com|Arun Brahma|meta-llama/llama-cookbook
+mlkeita@amazon.com|Keita Watanabe|meta-llama/llama-cookbook
+mohd.uraib@gmail.com|Mo Mirza|meta-llama/llama-cookbook
+monire.ebrahimi@gmail.com|Monireh2|meta-llama/llama-cookbook
+monirehebrahimi@meta.com|Monireh Ebrahimi|meta-llama/llama-cookbook
+navidabbaspoor@gmail.com|nabidam|meta-llama/llama-cookbook
+nawin.g@gmail.com|Naveen Reddy Gundlagutta|meta-llama/llama-cookbook
+need4data@outlook.com|Guocheng|meta-llama/llama-cookbook
+nelish@meta.com|Nilesh Pandey|meta-llama/llama-cookbook
+nicholas@carlini.com|Nicholas Carlini|meta-llama/llama-cookbook
+nilesh.sit@gmail.com|llamatest|meta-llama/llama-cookbook
+omaryashraf10@gmail.com|Omar Abdelwahab|meta-llama/llama-cookbook
+patrik-lambert@users.noreply.github.com|Patrik Lambert|meta-llama/llama-cookbook
+pisterk@gmail.com|Kaiser Pister|meta-llama/llama-cookbook
+ppapanna@meta.com|Pia Papanna|meta-llama/llama-cookbook
+qinghu@fb.com|Qing Hu|meta-llama/llama-cookbook
+qinghu@microsoft.com|QingHu1227|meta-llama/llama-cookbook
+rahul@sarvam.ai|Rahul A R|meta-llama/llama-cookbook
+riandy@windowslive.com|Riandy|meta-llama/llama-cookbook
+richmond.alake@gmail.com|RichmondAlake|meta-llama/llama-cookbook
+rvarm1@gmail.com|Rohan Varma|meta-llama/llama-cookbook
+sanyam.bhutani05@gmail.com|Sanyam Bhutani|meta-llama/llama-cookbook
+sanyambhutani@fb.com|Sanyam Bhutani|meta-llama/llama-cookbook
+sanyambhutani@meta.com|Sanyam Bhutani|meta-llama/llama-cookbook
+schrimpf.alex@gmail.com|Alex Schrimpf|meta-llama/llama-cookbook
+scott@willeke.com|scott willeke|meta-llama/llama-cookbook
+sjwu@hey.com|Shijie Wu|meta-llama/llama-cookbook
+srinidhiv@meta.com|Srinidhi Viswanathan|meta-llama/llama-cookbook
+starryhyy@gmail.com|exhyy|meta-llama/llama-cookbook
+subramen@meta.com|Suraj|meta-llama/llama-cookbook
+suraj813@gmail.com|Suraj|meta-llama/llama-cookbook
+suraj813@gmail.com|Suraj Subramanian|meta-llama/llama-cookbook
+terencez@meta.com|Terence Zhang|meta-llama/llama-cookbook
+terrchen@gitsense.com|terrchen|meta-llama/llama-cookbook
+timothyd@me.com|tim-a-davis|meta-llama/llama-cookbook
+tmoreau@octoml.ai|Thierry Moreau|meta-llama/llama-cookbook
+trobinson@meta.com|Thomas Robinson|meta-llama/llama-cookbook
+tryrobbo@users.noreply.github.com|Thomas Robinson|meta-llama/llama-cookbook
+ubuntu@ip-10-0-103-115.us-west-2.compute.internal|Ubuntu|meta-llama/llama-cookbook
+ubuntu@ip-172-31-15-104.us-west-2.compute.internal|Ubuntu|meta-llama/llama-cookbook
+vikasharmadev8@gmail.com|Vikas Sharma|meta-llama/llama-cookbook
+vontimitta@fb.com|varunfb|meta-llama/llama-cookbook
+vontimitta@meta.com|varunfb|meta-llama/llama-cookbook
+wuyhthu@gmail.com|Yuanhao|meta-llama/llama-cookbook
+yotam.dishon.kolodny@gmail.com|Yotam DK|meta-llama/llama-cookbook
+younghan@meta.com|Young Han|meta-llama/llama-cookbook
+yucedincer@meta.com|Yuce Dincer|meta-llama/llama-cookbook
+zain_has@hotmail.com|Zain Hasan|meta-llama/llama-cookbook
+zhenyu.zhang@utexas.edu|Zhenyu (Allen) Zhang|meta-llama/llama-cookbook

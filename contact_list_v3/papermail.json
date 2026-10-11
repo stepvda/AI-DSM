@@ -1,0 +1,194 @@
+{
+ "falconllm@tii.ae": {
+  "orgs": [
+   "TII (Technology Innovation Institute)"
+  ],
+  "papers": [
+   "2311.16867"
+  ],
+  "models": [
+   "Falcon"
+  ]
+ },
+ "research@deepseek.com": {
+  "orgs": [
+   "DeepSeek"
+  ],
+  "papers": [
+   "2405.04434",
+   "2412.19437",
+   "2501.12948",
+   "2512.02556",
+   "2606.19348"
+  ],
+  "models": [
+   "DeepSeek-R1",
+   "DeepSeek-V2",
+   "DeepSeek-V3",
+   "DeepSeek-V3.2",
+   "DeepSeek-V4"
+  ]
+ },
+ "model@minimaxi.com": {
+  "orgs": [
+   "MiniMax"
+  ],
+  "papers": [
+   "2501.08313"
+  ],
+  "models": [
+   "MiniMax-01"
+  ]
+ },
+ "kanana-llm@kakaocorp.com": {
+  "orgs": [
+   "Kakao"
+  ],
+  "papers": [
+   "2502.18934"
+  ],
+  "models": [
+   "Kanana"
+  ]
+ },
+ "phi-research@microsoft.com": {
+  "orgs": [
+   "Microsoft AI"
+  ],
+  "papers": [
+   "2504.21318"
+  ],
+  "models": [
+   "Phi-4-reasoning"
+  ]
+ },
+ "model@minimax.io": {
+  "orgs": [
+   "MiniMax"
+  ],
+  "papers": [
+   "2506.13585",
+   "2605.26494"
+  ],
+  "models": [
+   "MiniMax-M1",
+   "MiniMax-M2"
+  ]
+ },
+ "contact_us@lgresearch.ai": {
+  "orgs": [
+   "LG AI Research"
+  ],
+  "papers": [
+   "2507.11407"
+  ],
+  "models": [
+   "EXAONE 4.0"
+  ]
+ },
+ "longcat-team@meituan.com": {
+  "orgs": [
+   "Meituan"
+  ],
+  "papers": [
+   "2509.01322",
+   "2509.18883",
+   "2511.00279",
+   "2601.16725"
+  ],
+  "models": [
+   "LongCat-Flash",
+   "LongCat-Flash-Omni",
+   "LongCat-Flash-Thinking",
+   "LongCat-Flash-Thinking-2601"
+  ]
+ },
+ "sales@priorlabs.ai": {
+  "orgs": [
+   "Prior Labs"
+  ],
+  "papers": [
+   "2609.17895"
+  ],
+  "models": [
+   "TabPFN-3.5"
+  ]
+ },
+ "gpt4-report@openai.com": {
+  "orgs": [
+   "OpenAI"
+  ],
+  "papers": [
+   "2303.08774"
+  ],
+  "models": [
+   "GPT-4 Technical Report"
+  ]
+ },
+ "palm2-technical-report@google.com": {
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2305.10403"
+  ],
+  "models": [
+   "PaLM 2"
+  ]
+ },
+ "gemini-1report@google.com": {
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2312.11805"
+  ],
+  "models": [
+   "Gemini"
+  ]
+ },
+ "gemini-1_5-report@google.com": {
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2403.05530"
+  ],
+  "models": [
+   "Gemini 1.5"
+  ]
+ },
+ "gemma-2-report@google.com": {
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2408.00118"
+  ],
+  "models": [
+   "Gemma 2"
+  ]
+ },
+ "granite-inquiries@ibm.com": {
+  "orgs": [
+   "IBM"
+  ],
+  "papers": [
+   "2502.09927"
+  ],
+  "models": [
+   "Granite Vision"
+  ]
+ },
+ "gemma-3-report@google.com": {
+  "orgs": [
+   "Google DeepMind"
+  ],
+  "papers": [
+   "2503.19786"
+  ],
+  "models": [
+   "Gemma 3"
+  ]
+ }
+}

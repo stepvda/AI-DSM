@@ -1,0 +1,92 @@
+101757907+andjsmi@users.noreply.github.com|Andrew Smith|anthropics/anthropic-sdk-python
+107565488+stainless-bot@users.noreply.github.com|Stainless Bot|anthropics/anthropic-sdk-python
+121865320+khalilfiremind@users.noreply.github.com|Khalil Adib|anthropics/anthropic-sdk-python
+128750560+jenan-anthropic@users.noreply.github.com|Jenan Wise|anthropics/anthropic-sdk-python
+142438905+mitraan-deshaw@users.noreply.github.com|mitraan-deshaw|anthropics/anthropic-sdk-python
+142633134+stainless-app[bot]@users.noreply.github.com|stainless-app[bot]|anthropics/anthropic-sdk-python
+18080164+anthony-sarkis@users.noreply.github.com|Anthony Sarkis|anthropics/anthropic-sdk-python
+209825114+claude[bot]@users.noreply.github.com|claude[bot]|anthropics/anthropic-sdk-python
+224885523+maxisbey@users.noreply.github.com|Max|anthropics/anthropic-sdk-python
+246350779+cameron-mcateer@users.noreply.github.com|Cameron McAteer|anthropics/anthropic-sdk-python
+305999303+anthropic-sdks-writer[bot]@users.noreply.github.com|anthropic-sdks-writer[bot]|anthropics/anthropic-sdk-python
+48169215+glitterlight@users.noreply.github.com|glitterlight|anthropics/anthropic-sdk-python
+58055473+xodn348@users.noreply.github.com|Junhyuk Lee|anthropics/anthropic-sdk-python
+66224841+mustafa-nom@users.noreply.github.com|Mustafa|anthropics/anthropic-sdk-python
+67310594+GopalGB@users.noreply.github.com|Gopal Bagaswar|anthropics/anthropic-sdk-python
+85900811+aryanmotgi@users.noreply.github.com|Aryan Motgi|anthropics/anthropic-sdk-python
+92274156+karpetrosyan@users.noreply.github.com|Kar Petrosyan|anthropics/anthropic-sdk-python
+9536492+agola11@users.noreply.github.com|Ankush Gola|anthropics/anthropic-sdk-python
+993682+nbhargava@users.noreply.github.com|Nikhil Bhargava|anthropics/anthropic-sdk-python
+HQidea@users.noreply.github.com|HQidea|anthropics/anthropic-sdk-python
+Ksaurabh.02@gmail.com|ksaurabh02|anthropics/anthropic-sdk-python
+aaronl@anthropic.com|Aaron Lerner|anthropics/anthropic-sdk-python
+abimanyuraja@gmail.com|Abi Raja|anthropics/anthropic-sdk-python
+aidand@anthropic.com|Aidan Dunlap|anthropics/anthropic-sdk-python
+alex.mojaki@gmail.com|Alex Hall|anthropics/anthropic-sdk-python
+andres@anthropic.com|Andres|anthropics/anthropic-sdk-python
+benlehrburger@anthropic.com|Ben Lehrburger|anthropics/anthropic-sdk-python
+benlehrburger@anthropic.com|benlehrburger-ant|anthropics/anthropic-sdk-python
+brayden@anthropic.com|Brayden McLean|anthropics/anthropic-sdk-python
+craigie@anthropic.com|Robert Craigie|anthropics/anthropic-sdk-python
+csantana23@gmail.com|Carlos Santana|anthropics/anthropic-sdk-python
+david@lebech.info|David Volquartz Lebech|anthropics/anthropic-sdk-python
+dev+git@stainlessapi.com|Stainless|anthropics/anthropic-sdk-python
+dev+git@stainlessapi.com|Stainless Bot|anthropics/anthropic-sdk-python
+dev@stainless.com|Stainless Bot|anthropics/anthropic-sdk-python
+dev@stainlessapi.com|Stainless Bot|anthropics/anthropic-sdk-python
+dmeadows@anthropic.com|dtmeadows-ant|anthropics/anthropic-sdk-python
+dmeadows@stainless.com|David Meadows|anthropics/anthropic-sdk-python
+dmeadows@stainless.com|dtmeadows|anthropics/anthropic-sdk-python
+dmeadows@stainless.com|stainless-bot|anthropics/anthropic-sdk-python
+durand.didier@gmail.com|Didier Durand|anthropics/anthropic-sdk-python
+ejlangev@users.noreply.github.com|Ethan Langevin|anthropics/anthropic-sdk-python
+eltociear@gmail.com|Ikko Eltociear Ashimine|anthropics/anthropic-sdk-python
+eric@stainless.com|meorphis|anthropics/anthropic-sdk-python
+federico.kamelhar@oracle.com|Federico Kamelhar|anthropics/anthropic-sdk-python
+felix@anthropic.com|Felix Becker|anthropics/anthropic-sdk-python
+github@bigly.dog|dogisgreat|anthropics/anthropic-sdk-python
+henry@anthropic.com|henrykeetay|anthropics/anthropic-sdk-python
+jacksonkernion@gmail.com|Jackson Kernion|anthropics/anthropic-sdk-python
+jenan@anthropic.com|Jenan|anthropics/anthropic-sdk-python
+jonathan.cham@gmail.com|imjcham|anthropics/anthropic-sdk-python
+kar.petrosyanpy@gmail.com|karpetrosyan|anthropics/anthropic-sdk-python
+kardia@anthropic.com|J. Kardia|anthropics/anthropic-sdk-python
+karthikdattayerram@Karthiks-MBP.attlocal.net|Karthik Datta Yerram|anthropics/anthropic-sdk-python
+kozistr@gmail.com|Hyeongchan Kim|anthropics/anthropic-sdk-python
+luiz@anthropic.com|luiz-anthropic|anthropics/anthropic-sdk-python
+meorphis@anthropic.com|meorphis-anthropic|anthropics/anthropic-sdk-python
+meorphis@gmail.com|meorphis|anthropics/anthropic-sdk-python
+michaelcohen@anthropic.com|Michael Cohen|anthropics/anthropic-sdk-python
+mike.lambert@anthropic.com|Mike Lambert|anthropics/anthropic-sdk-python
+mike@stainless.com|Mike Cluck|anthropics/anthropic-sdk-python
+moritalous@users.noreply.github.com|moritalous|anthropics/anthropic-sdk-python
+nicolas.devatine@tiime.fr|Nicolas Devatine|anthropics/anthropic-sdk-python
+nikblanchet@users.noreply.github.com|Nik Blanchet|anthropics/anthropic-sdk-python
+noreply@anthropic.com|Claude|anthropics/anthropic-sdk-python
+omid@anthropic.com|Omid Mogasemi|anthropics/anthropic-sdk-python
+packy@anthropic.com|Packy Gallagher|anthropics/anthropic-sdk-python
+patdujour@gmail.com|Patrick Zhang|anthropics/anthropic-sdk-python
+qing@anthropic.com|Qing Wang|anthropics/anthropic-sdk-python
+rattray.alex@gmail.com|Alex Rattray|anthropics/anthropic-sdk-python
+robert@craigie.dev|Robert Craigie|anthropics/anthropic-sdk-python
+sam@elborai.me|Samuel El-Borai|anthropics/anthropic-sdk-python
+sdownward@anthropic.com|sophie-ant|anthropics/anthropic-sdk-python
+seanyeoh@anthropic.com|seanyeoh|anthropics/anthropic-sdk-python
+seulgi.kim.56@outlook.com|Seulgi Kim|anthropics/anthropic-sdk-python
+shanniga2014@gmail.com|Sara Hannigan|anthropics/anthropic-sdk-python
+soheil.koushan@gmail.com|Soheil Koushan|anthropics/anthropic-sdk-python
+soheil@anthropic.com|Soheil Koushan|anthropics/anthropic-sdk-python
+stephanie@anthropic.com|Stephanie Pang|anthropics/anthropic-sdk-python
+stephen@stephenwan.com|stephen|anthropics/anthropic-sdk-python
+swillison@gmail.com|Simon Willison|anthropics/anthropic-sdk-python
+thinkersloop@gmail.com|Lucky Verma|anthropics/anthropic-sdk-python
+tomer@anthropic.com|Tomer Aberbach|anthropics/anthropic-sdk-python
+tomer@stainless.com|Tomer Aberbach|anthropics/anthropic-sdk-python
+trapffm@web.de|fabi.s|anthropics/anthropic-sdk-python
+uripeled2@gmail.com|Uri Peled|anthropics/anthropic-sdk-python
+vjaudir8123@gmail.com|vjaudir8123-debug|anthropics/anthropic-sdk-python
+wangzhao2013tsinghua@gmail.com|Zhao Wang|anthropics/anthropic-sdk-python
+yashwant_b@me.com|Yashwant Bezawada|anthropics/anthropic-sdk-python
+youngjinpark20@gmail.com|Young-Jin Park|anthropics/anthropic-sdk-python
+zak@anthropic.com|Zak Lee|anthropics/anthropic-sdk-python
+zenexer@anthropic.com|zenexer|anthropics/anthropic-sdk-python
