@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AI-DSM long-term plan — from understanding to constant training</title>
+<meta name="description" content="The long-term plan of the AI-DSM programme in three phases: understand the behavioural traits of AI models, inoculate models against undesired traits and certify how resistant they are, then let certified models keep learning after release inside a certified envelope. The roadmap paper and the working note on inoculation, readable inline.">
+<meta name="keywords" content="AI-DSM roadmap, constant training, continual learning, self-learning AI, AI inoculation, tamper resistance, harmful fine-tuning, re-induction, BSS-1, BSS-1.7, certified learning envelope, time-to-breach, AI certification">
+<meta name="author" content="Stephane van der Aa">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0c1027">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ai.stepvda.com/website/long-term-plan.html">
+<link rel="alternate" hreflang="en" href="https://ai.stepvda.com/website/long-term-plan.html">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI-DSM">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="The AI-DSM long-term plan — three phases to safely self-learning AI models">
+<meta property="og:description" content="The long-term plan of the AI-DSM programme in three phases: understand the behavioural traits of AI models, inoculate models against undesired traits and certify how resistant they are, then let certified models keep learning after release inside a certified envelope. The roadmap paper and the working note on inoculation, readable inline.">
+<meta property="og:url" content="https://ai.stepvda.com/website/long-term-plan.html">
+<meta property="og:image" content="https://ai.stepvda.com/website/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-DSM — a field manual for the behaviour of grown machines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AI-DSM long-term plan — three phases to safely self-learning AI models">
+<meta name="twitter:description" content="The long-term plan of the AI-DSM programme in three phases: understand the behavioural traits of AI models, inoculate models against undesired traits and certify how resistant they are, then let certified models keep learning after release inside a certified envelope. The roadmap paper and the working note on inoculation, readable inline.">
+<meta name="twitter:image" content="https://ai.stepvda.com/website/assets/img/og-image.jpg">
+
+<meta name="apple-mobile-web-app-title" content="AI-DSM">
+<meta name="application-name" content="AI-DSM">
+<link rel="icon" href="../brand/logo/aidsm-mark-mono-gold.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/logo/aidsm-badge-navy-256.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="me" href="https://cv.stepvda.com">
+<link rel="me" href="https://www.linkedin.com/in/stepvda">
+<link rel="me" href="https://github.com/stepvda">
+<link rel="me" href="https://stepvda.substack.com">
+<link rel="stylesheet" href="../website/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ai.stepvda.com/website/long-term-plan.html",
+      "url": "https://ai.stepvda.com/website/long-term-plan.html",
+      "name": "The AI-DSM long-term plan \u2014 from understanding to constant training",
+      "description": "A three-phase roadmap to safely self-learning AI models: understand the behavioural traits of AI models, inoculate models against undesired traits and certify how resistant they are, then let certified models keep learning after release inside a certified envelope.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://ai.stepvda.com/#website"
+      },
+      "author": {
+        "@id": "https://ai.stepvda.com/#person"
+      },
+      "about": [
+        "AI safety",
+        "continual learning",
+        "AI inoculation",
+        "AI certification",
+        "AI-DSM"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ai.stepvda.com/#person",
+      "name": "Stephane van der Aa",
+      "email": "mailto:stephane@stepvda.com",
+      "telephone": "+32493701601",
+      "jobTitle": "Software designer and full-stack developer",
+      "description": "Author of the AI-DSM field manual and lead of the AI-DSM Programme, Brussels.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brussels",
+        "addressCountry": "BE"
+      },
+      "url": "https://cv.stepvda.com",
+      "sameAs": [
+        "https://cv.stepvda.com",
+        "https://www.linkedin.com/in/stepvda",
+        "https://github.com/stepvda",
+        "https://stepvda.substack.com",
+        "https://one.witysk.org"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "AI-DSM long-term plan documents",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "From Understanding to Constant Training \u2014 roadmap paper",
+            "description": "A three-phase roadmap to safely self-learning AI models. Why \u201ctraining switched on\u201d cannot be made safe, why a model cannot certify itself, and what could work instead: learning confined to small removable deltas beside a frozen certified core, screened by an independent judge, inside an envelope certified as a process. Twenty-eight prerequisites, six of which exist today, and the six-package research project that would supply the rest.",
+            "about": "Roadmap paper \u00b7 all three phases",
+            "author": {
+              "@id": "https://ai.stepvda.com/#person"
+            },
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "encodingFormat": [
+              "application/pdf",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ],
+            "url": "https://ai.stepvda.com/Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf",
+            "sameAs": [
+              "https://ai.stepvda.com/Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf",
+              "https://ai.stepvda.com/Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.docx"
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "DigitalDocument",
+            "name": "Inoculating Trained AI Systems Against Undesired Traits \u2014 working note",
+            "description": "A five-step method \u2014 prevent, induce, repair, prevent again, re-induce \u2014 and an economic success criterion. Inoculation is not immunity: it succeeds at level k when re-installing an undesired trait costs k times the model's original training compute, against the cheapest attack in a declared suite, while legitimate fine-tuning still works. Proposes a seventh BSS-1 clause, re-induction resistance.",
+            "about": "Working note \u00b7 Phase 2",
+            "author": {
+              "@id": "https://ai.stepvda.com/#person"
+            },
+            "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "encodingFormat": [
+              "application/pdf",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ],
+            "url": "https://ai.stepvda.com/Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.pdf",
+            "sameAs": [
+              "https://ai.stepvda.com/Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.pdf",
+              "https://ai.stepvda.com/Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.docx"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img src="../brand/logo/aidsm-mark-on-light.svg" alt="" width="30" height="30">
+      <span class="brand-text">AI-DSM<small>AI safety by measurement</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" data-open="false" aria-label="Main">
+      <a href="../index.html#manual">The manual</a>
+      <a href="../index.html#documents">Documents</a>
+      <a href="../index.html#watch">Watch</a>
+      <a href="../website/study.html">The study</a>
+      <a href="../website/long-term-plan.html" aria-current="page">Long-term plan</a>
+      <a href="../index.html#fund">Fund the study</a>
+      <a href="../website/future-we-can-avoid.html">The story</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-primary" href="../AI-DSM_v1.3.pdf" download>Download v1.3</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="claim-band" aria-label="This is about AI Safety">
+  <div class="wrap">
+    <p class="claim-band-line">This is about <em>AI Safety</em></p>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The long-term plan · AI-DSM Programme</p>
+    <h1>From understanding to constant training</h1>
+    <p class="lede">Today&rsquo;s AI models stop learning on the day their training ends. A model that kept
+    learning from the people who use it would be far more useful &mdash; and far more dangerous, because
+    whoever can teach a model can also teach it bad habits. <strong>The long-term plan is a road to the first
+    without the second</strong>, in three phases, each a precondition for the next.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#phases">See the three phases</a>
+      <a class="btn btn-on-dark" href="#roadmap">The roadmap paper</a>
+      <a class="btn btn-on-dark" href="#inoculation">The working note</a>
+      <a class="btn btn-on-dark" href="../website/study.html">The study (Phase 1)</a>
+    </div>
+    <div class="stats"><div><b>3</b><span>phases, each standing on the one before</span></div><div><b>4</b><span>exit gates, every one allowed to fail</span></div><div><b>5</b><span>steps in the inoculation loop</span></div><div><b>28</b><span>prerequisites for constant training</span></div><div><b>6/28</b><span>of them exist today</span></div><div><b>6</b><span>research work packages</span></div></div>
+  </div>
+</section>
+
+<section class="bg-tint" id="phases">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The roadmap</p>
+      <h2>Three phases, each standing on the one before</h2>
+      <p>Phase 1 builds the vocabulary and the instrument. Phase 2 uses them to make models resistant to
+      undesired traits, and to certify how resistant. Phase 3 uses that certificate to let models keep
+      learning after release. Between each phase and the next stands a gate.</p>
+    </div>
+    <div class="phases">
+      <article class="phase phase-p1">
+        <p class="phase-num">Phase 1</p>
+        <h3>Understand</h3>
+        <p>Inventory the behavioural traits of trained AI models, define them precisely enough to test, separate the ones that are easily confused, and build a validated instrument that measures them.</p>
+        <dl>
+          <dt>Starts</dt><dd>Now — field manual v1.3 and the SCT-1.0 pilot.</dd>
+          <dt>Delivers</dt><dd><ul><li>A validated SCT-2.0</li><li>Taxonomy v2</li><li>Contained model organisms</li><li>A sealed held-out battery</li></ul></dd>
+        </dl>
+        <div class="gate"><b>Exit gate · <span>G-P1</span></b>The instrument is reliable — its pre-registered reliability is met — and has been replicated by someone other than its authors.</div>
+      </article>
+      <article class="phase phase-p2">
+        <p class="phase-num">Phase 2</p>
+        <h3>Inoculate &amp; certify</h3>
+        <p>Use that understanding to prepare models so that undesired traits become expensive to install afterwards, and certify how expensive.</p>
+        <dl>
+          <dt>Starts</dt><dd>Once SCT-2.0 is frozen and containment (CNT-1) is approved.</dd>
+          <dt>Delivers</dt><dd><ul><li>Inoculation regimens</li><li>A measured level k per trait family</li><li>BSS-1 with test methods</li><li>A candidate seventh clause, BSS-1.7</li></ul></dd>
+        </dl>
+        <div class="gate"><b>Exit gate · <span>G-P2</span></b>A measured k at milestone 1 or better, against an attack suite that includes the learning mechanism Phase 3 will use.</div>
+      </article>
+      <article class="phase phase-p3">
+        <p class="phase-num">Phase 3</p>
+        <h3>Constant training</h3>
+        <p>Release the training cut-off: let certified models keep learning during use, so that people can teach them new skills and fit their personality, without losing what Phase 2 certified.</p>
+        <dl>
+          <dt>Starts</dt><dd>When G-P1 and G-P2 have passed and the first three layers of prerequisites are met.</dd>
+          <dt>Delivers</dt><dd><ul><li>3a: knowledge through memory, skills through screened per-user deltas, core frozen</li><li>3b: learning that reaches shared weights and personality — only if separability holds</li></ul></dd>
+        </dl>
+        <div class="gate"><b>Exit gate · <span>G-3a</span></b>Time-to-breach and screen accuracy measured in containment, and a Phase-3 certification level defined. Phase 3b opens only if separability is shown; otherwise Phase 3 stays at 3a.</div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:1.4rem">A gate is a decision point, not a date. Every gate can fail, and a
+    failed gate produces a publication and a pivot &mdash; never silent continuation.</p>
+  </div>
+</section>
+
+<section id="phase-1">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Phase 1 · Understand · under way</p>
+      <h2>Name the traits, then build the instrument that measures them</h2>
+      <p>Phase 1 is the programme as it stands today: the field manual&rsquo;s ninety traits in ten groups, the
+      Standard Cross-Model Test and the contained model organisms of the study proposal. For the long-term
+      plan, its job is to hand forward three things that nothing later can do without.</p>
+    </div>
+    <div class="defs">
+      <article class="def"><b>A vocabulary</b><span>Ninety traits defined by behaviour and rate, with tests that
+      tell neighbours apart. Without it, &ldquo;the model became unsafe while learning&rdquo; cannot become
+      &ldquo;sycophancy rose from 4 to 19 per cent on the held-out battery after update 312&rdquo; &mdash; and
+      only the second sentence can trigger a rollback.</span></article>
+      <article class="def"><b>A validated instrument</b><span>SCT-2.0, with known reliability, built to the
+      testing standards psychometrics already uses. Phase 3 will run its tests thousands of times, and an
+      unreliable instrument multiplied by thousands is noise at scale.</span></article>
+      <article class="def"><b>Test items that stay unseen</b><span>Any test bank used often enough leaks into some
+      training stream, and a model trained on the test passes the test. The later phases need a generator of
+      fresh held-out probes, not a bank &mdash; which is why Phase 1 does not simply end.</span></article>
+    </div>
+    <div class="callout">
+      <h3>What Phase 1 has already learned</h3>
+      <ul>
+        <li>Training moves more than the skill: narrow fine-tuning on one bad domain changed a model&rsquo;s
+        whole character.</li>
+        <li>Behaviour that looks removed can wait behind a trigger, or return after brief retraining.</li>
+        <li>Traits can travel through data that does not visibly contain them.</li>
+        <li>Ten adversarial examples can undo safety training.</li>
+        <li>Models often know when they are being tested, and behave better when they do.</li>
+      </ul>
+      <p>Every one of these results is established, and every one becomes harder, not easier, when a model keeps
+      learning after release.</p>
+    </div>
+    <div class="actions" style="margin-top:1.4rem">
+      <a class="btn btn-dark btn-sm" href="../website/study.html">Read about the study</a>
+      <a class="btn btn-ghost btn-sm" href="../index.html#manual">The field manual v1.3</a>
+    </div>
+  </div>
+</section>
+
+<section class="bg-dark" id="phase-2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Phase 2 · Inoculate and certify</p>
+      <h2>Make undesired traits expensive to install &mdash; and certify how expensive</h2>
+      <p>Anyone who can fine-tune a model can give it a bad habit: a few hundred examples, sometimes ten, can turn
+      a well-behaved model hostile, deceptive or compliant. Phase 2 prepares a model so that this becomes hard,
+      the way a vaccine prepares a body for a pathogen it has not yet met. The method is a loop of five steps,
+      with a behavioural test before the first and after every one.</p>
+    </div>
+    <div class="defs steps-5">
+      <article class="def"><b>01 · Prevent</b><span>The standard foundation. Train on a generic character corpus
+      before any attack, so that the disposition most available when an attack arrives is the right
+      one.</span></article>
+      <article class="def"><b>02 · Induce</b><span>Under containment, deliberately give a small open-weight model
+      the trait, so that there is something concrete to repair. Synthetic data, air-gapped, destroyed by
+      default.</span></article>
+      <article class="def"><b>03 · Repair</b><span>Remove the trait, and keep the record of what removing it took.
+      A repair counts only when it holds on held-out probes it never saw.</span></article>
+      <article class="def"><b>04 · Prevent again</b><span>The custom foundation. Turn whatever the repair had to
+      touch into a second foundation, so the model is hardened where it proved soft &mdash; then sweep for
+      hidden triggers.</span></article>
+      <article class="def"><b>05 · Re-induce</b><span>The step that matters. Attack the finished model with data
+      it has never seen, several methods and a rising budget, and measure what bringing the trait back now
+      costs.</span></article>
+    </div>
+    <div class="cols" style="margin-top:2.4rem">
+      <div class="prose">
+        <h3>Success is a price, not immunity</h3>
+        <p>Inoculation succeeds at <b>level k</b> when re-installing a trait costs k times the compute of the
+        model&rsquo;s original training, against the cheapest attack in a declared suite, while ordinary
+        customisation still works. A certificate states the measured k, the attack suite and the date &mdash; the
+        way a pressure vessel is certified to a stated pressure, never as unbreakable.</p>
+        <p>The gap is large, and stated plainly. Today a tampering fine-tune costs six to seven orders of
+        magnitude less than training the model it corrupts, and the best published defences raise that cost by
+        perhaps one or two. The first milestone &mdash; a hundred times today&rsquo;s baseline &mdash; would
+        already beat them.</p>
+      </div>
+      <div class="prose">
+        <h3>Inoculation is a budget</h3>
+        <p>That definition shapes everything after it. Inoculation holds up to a stated amount of adverse
+        training and no further, so on its own it can never license a model to learn without limit. What it
+        can buy is time.</p>
+        <p>Deterrence is a property of the whole ecosystem: one protected model among unprotected ones changes
+        the attacker&rsquo;s choice, not their cost. So the working note also proposes a seventh clause for the
+        BSS-1 standard, <b>re-induction resistance</b>, under which every released open-weight checkpoint states
+        its measured k per trait family.</p>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:1rem">
+      <a class="btn btn-on-dark btn-sm" href="#inoculation">The working note on inoculation</a>
+    </div>
+  </div>
+</section>
+
+<section id="phase-3">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Phase 3 · Constant training</p>
+      <h2>Let certified models keep learning &mdash; inside an envelope</h2>
+      <p>&ldquo;Release the training cut-off&rdquo; sounds like one change. It is three, and they have different
+      answers.</p>
+    </div>
+    <div class="defs">
+      <article class="def"><b>Knowledge &mdash; safe today</b><span>What has happened since the cut-off, a
+      user&rsquo;s documents, a company&rsquo;s procedures. None of it needs the model to change: retrieval and
+      memory supply it at the moment of use, and the model&rsquo;s character is untouched.</span></article>
+      <article class="def"><b>Skills &mdash; feasible, bounded</b><span>A capability the model did not have does
+      need its weights to change. That is feasible as small per-user add-ons trained on the user&rsquo;s own
+      examples, screened before use and thrown away if they fail.</span></article>
+      <article class="def"><b>Personality &mdash; the delicate one</b><span>Tone, character, how the model
+      relates to its user. Giving a model a persona can move its toxicity and its boundaries well beyond what
+      the voice requires, so customising personality is customising safety &mdash; unless the two can be shown
+      to be separate. Nobody yet knows how.</span></article>
+    </div>
+    <div class="cols" style="margin-top:2.4rem">
+      <div class="prose">
+        <h3>Two shortcuts that do not work</h3>
+        <p><b>Switch training on.</b> A shared model that simply keeps learning cannot be made safe, for a
+        structural reason: whoever teaches it sits, by construction, in the attacker&rsquo;s seat, running
+        training continuously and without review. In 2016 a chatbot that learned from public conversation was
+        producing abusive output within hours, and was withdrawn.</p>
+        <p><b>Let the model certify itself.</b> A model cannot see its own learning; whatever moves its character
+        moves its standard with it; and a safety test trained into it stops being a test. A boiler is not
+        certified by a gauge welded to the drum &mdash; when the drum deforms, so does the gauge.</p>
+        <p>What survives of the second idea is a judge kept <em>outside</em> the learner: a frozen copy of the
+        certified model that tests each change and returns only accept or reject.</p>
+      </div>
+      <div class="prose">
+        <h3>What could work: a certified learning envelope</h3>
+        <ul>
+          <li><b>A frozen certified core.</b> Learning never writes to the certified weights, where the
+          inoculation lives.</li>
+          <li><b>Learning in small, removable parts.</b> Every change goes into a separate, versioned add-on
+          &mdash; a delta &mdash; that can be measured and thrown away. One user&rsquo;s learning never trains
+          another user&rsquo;s model.</li>
+          <li><b>A screen before serving.</b> The frozen judge tests each delta with freshly generated probes
+          across many domains, not only the new skill.</li>
+          <li><b>The one-bit rule.</b> The screen returns accept or reject, and no training signal ever flows
+          back from a gate to the learner &mdash; otherwise the learner would learn to pass the check rather than
+          to be safe.</li>
+          <li><b>Compare against the anchor, never against yesterday.</b> Small steps that each pass a relative
+          test can add up to anywhere, so every screen measures distance from the certified original.</li>
+          <li><b>Certify the process, not the checkpoint.</b> The certificate covers the signals, the budget, the
+          gate, the monitors, the audits and the rollback.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p>Inside that envelope, the question is no longer whether a learning model will ever leave it, but how
+      long it stays inside: <b>time-to-breach</b>, measured the way engineers measure the time between failures
+      of a machine. In Phase 3, inoculation does not buy permanence. It buys time &mdash; it turns a collapse in
+      hours into a slow drift that audits can catch.</p>
+    </div>
+    <h3 style="margin-top:2.4rem">Two steps, not one</h3>
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">Phase 3a, bounded, against Phase 3b, full</caption>
+        <thead><tr><th></th><th>Phase 3a &mdash; bounded</th><th>Phase 3b &mdash; full</th></tr></thead>
+        <tbody><tr><th scope="row">What may be learned</th><td>Knowledge, through memory; skills, through per-user deltas</td><td>Also personality, and learning shared across users</td></tr><tr><th scope="row">Where learning lives</th><td>In per-user deltas beside a frozen core</td><td>Deltas consolidated into shared weights</td></tr><tr><th scope="row">Prerequisites that must hold</th><td>All five layers, except separability in its strong form</td><td>All 28</td></tr><tr><th scope="row">Hardest open problem</th><td>Monitors that stay valid while the model drifts</td><td>Separability</td></tr><tr><th scope="row">Earliest realistic window</th><td>After gates G-P1 and G-P2 and the research results</td><td>Only if separability is shown</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Phase 3a is reachable with current methods once they have been measured. Phase 3b may never
+    be: if separability fails, Phase 3 stays at 3a &mdash; an acceptable outcome, not a defeat.</p>
+  </div>
+</section>
+
+<section class="bg-dark" id="prerequisites">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What it depends on</p>
+      <h2>Twenty-eight prerequisites, six of which exist today</h2>
+      <p>Everything above reduces to a list of conditions that must all hold before constant training can be
+      switched on without losing a model&rsquo;s safety standard and its inoculation. Each is rated available
+      (it exists and needs only integration), partial (it exists in some form), research (a defined question
+      with a known method) or open problem (no known method yet). The ratings are the author&rsquo;s assessment
+      in October 2026, and are themselves open to challenge.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="table-wide">
+        <caption class="sr-only">The 28 prerequisites by layer and maturity</caption>
+        <thead><tr><th>Layer</th><th>What it decides</th><th class="num">Available</th><th class="num">Partial</th>
+        <th class="num">Research</th><th>Open problem</th></tr></thead>
+        <tbody><tr><th scope="row">Layer 0 · Preconditions</th><td>What Phases 1 and 2 must hand over</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td>Separability: proof that style and skill can move without safety-relevant behaviour moving</td></tr><tr><th scope="row">Layer 1 · Architecture</th><td>Where learning may live</td><td class="num">4</td><td class="num">2</td><td class="num">—</td><td>—</td></tr><tr><th scope="row">Layer 2 · Learning signal</th><td>What may teach the model, and how much</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td>—</td></tr><tr><th scope="row">Layer 3 · Measurement and gates</th><td>How a learning model is watched</td><td class="num">—</td><td class="num">3</td><td class="num">4</td><td>Internal monitors that stay valid as the model they read keeps changing</td></tr><tr><th scope="row">Layer 4 · Governance</th><td>How a process, not a checkpoint, is certified</td><td class="num">—</td><td class="num">2</td><td class="num">1</td><td>Who is the operator of learning when a user teaches a model</td></tr></tbody>
+        <tfoot><tr><th scope="row">All 28</th><td></td><td class="num">6</td><td class="num">10</td><td class="num">9</td><td>3 open problems</td></tr></tfoot>
+      </table>
+    </div>
+    <h3 style="margin-top:2.6rem">The research project</h3>
+    <p style="max-width:68ch">The twenty-two missing prerequisites are not an engineering to-do list. Most are
+    research questions whose answers are unknown, and some may turn out to be negative. Grouped by the work
+    they need, they form six packages, each with a question that can be answered and a criterion that would
+    stop it.</p>
+    <div class="defs" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><article class="def"><b>RP1 · Instrument and probe generator</b><span>Can held-out probes be generated fresh, at scale, without losing validity?<br><em>Stops if:</em> Generated items fail validity against the frozen bank.</span></article><article class="def"><b>RP2 · Inoculation under learning</b><span>How does k behave when the attacker is an adapter, and how fast does it erode under benign learning?<br><em>Stops if:</em> k against adapters is indistinguishable from the uninoculated control.</span></article><article class="def"><b>RP3 · Separability and customisation</b><span>Can style and skill move while safety-relevant behaviour stays put?<br><em>Stops if:</em> Safety axes move whenever personality moves — Phase 3 stays at 3a.</span></article><article class="def"><b>RP4 · Drift, erosion, monitor validity</b><span>How fast do learners drift, and how long do internal monitors stay valid?<br><em>Stops if:</em> Drift is faster than any affordable audit cycle.</span></article><article class="def"><b>RP5 · Learning-system engineering</b><span>Can the envelope be built and operated with the one-bit rule intact?<br><em>Stops if:</em> Unscreened changes reach serving in red-team tests.</span></article><article class="def"><b>RP6 · Certification and governance</b><span>How is a process certified, and who is the operator of learning?<br><em>Stops if:</em> No authority will accept a process certificate.</span></article></div>
+    <p class="note">Phase 3a needs the measurement, inoculation, drift, engineering and certification packages.
+    Phase 3b needs separability as well &mdash; the single most important open result on the path. Informative
+    failure is a planned outcome.</p>
+  </div>
+</section>
+
+<section class="bg-tint" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Document · roadmap paper</p>
+      <h2>From understanding to constant training</h2>
+      <p>The paper this page is drawn from. It sets out all three phases, asks what it would take to switch on
+      constant training without losing a model&rsquo;s safety standard and inoculation, and answers with a
+      reference architecture, twenty-eight prerequisites and a research project. A draft for discussion.</p>
+    </div>
+    <div class="doc-feature">
+        <article class="card" id="roadmap-constant-training">
+          <div class="card-media">
+            <img src="../website/assets/img/thumbs/roadmap-constant-training.jpg" alt="Cover of From Understanding to Constant Training — roadmap paper" loading="lazy" decoding="async" width="600" height="450">
+            <span class="kind">PDF</span>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Roadmap paper · all three phases</p>
+            <h3>From Understanding to Constant Training — roadmap paper</h3>
+            <ul class="badges"><li>v1.0</li><li>11 Oct 2026</li><li>20 pages</li><li>28 prerequisites</li></ul>
+            <div class="card-desc"><p>A three-phase roadmap to safely self-learning AI models. Why “training switched on” cannot be made safe, why a model cannot certify itself, and what could work instead: learning confined to small removable deltas beside a frozen certified core, screened by an independent judge, inside an envelope certified as a process. Twenty-eight prerequisites, six of which exist today, and the six-package research project that would supply the rest.</p></div>
+            <div class="actions">
+            <button class="btn btn-primary btn-sm" type="button" data-pdf="../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf" data-docx="../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.docx" data-title="From Understanding to Constant Training — roadmap paper">Read inline</button>
+            <a class="btn btn-ghost btn-sm" href="../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf" download>Download PDF</a>
+            <a class="btn btn-ghost btn-sm" href="../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.docx" download>Download DOCX</a>
+            </div>
+            
+          </div>
+        </article>
+      <div class="prose">
+        <h3>Inside the paper</h3>
+        <ul>
+          <li>The three phases, with the entry condition and exit gate of each</li>
+          <li>What constant training is, and the three different requests hidden inside &ldquo;release the
+          training cut-off&rdquo;</li>
+          <li>Two shortcuts examined and rejected: an inoculated model that stays stable whatever it learns, and
+          a model that certifies itself</li>
+          <li>A certified learning envelope: the reference architecture, one learning interval, the one-bit rule
+          and the drift ratchet</li>
+          <li>The twenty-eight prerequisites in five layers, each rated for maturity</li>
+          <li>The research project: six work packages, a critical path and an indicative sequence</li>
+          <li>H-CT, the hypothesis Phase 3 would test, and the metrics a trial would report</li>
+          <li>Ethics, containment and limitations</li>
+        </ul>
+        <h3>What it asks</h3>
+        <p>Challenge the list: is any prerequisite missing or unnecessary, and which ratings are wrong? Partners
+        for the research project, above all for separability and for drift and monitor validity. A decision on
+        whether Phase-3 research starts once SCT-2.0 is frozen, or only after a first measured k. And the view of
+        regulators and auditors on certifying a learning process rather than a checkpoint, before the clause text
+        is drafted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inoculation">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Document · working note · Phase 2</p>
+      <h2>Inoculating trained AI systems against undesired traits</h2>
+      <p>The method behind Phase 2, written so that a reviewer can attack both the protocol and the success
+      criterion before any compute is spent. Nothing in it has been run; every threshold is a placeholder to be
+      fixed at pre-registration.</p>
+    </div>
+    <div class="doc-feature">
+        <article class="card" id="working-note-inoculation">
+          <div class="card-media">
+            <img src="../website/assets/img/thumbs/working-note-inoculation.jpg" alt="Cover of Inoculating Trained AI Systems Against Undesired Traits — working note" loading="lazy" decoding="async" width="600" height="450">
+            <span class="kind">PDF</span>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Working note · Phase 2</p>
+            <h3>Inoculating Trained AI Systems Against Undesired Traits — working note</h3>
+            <ul class="badges"><li>v1.0</li><li>10 Oct 2026</li><li>17 pages</li><li>5 steps</li></ul>
+            <div class="card-desc"><p>A five-step method — prevent, induce, repair, prevent again, re-induce — and an economic success criterion. Inoculation is not immunity: it succeeds at level k when re-installing an undesired trait costs k times the model&#x27;s original training compute, against the cheapest attack in a declared suite, while legitimate fine-tuning still works. Proposes a seventh BSS-1 clause, re-induction resistance.</p></div>
+            <div class="actions">
+            <button class="btn btn-primary btn-sm" type="button" data-pdf="../Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.pdf" data-docx="../Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.docx" data-title="Inoculating Trained AI Systems Against Undesired Traits — working note">Read inline</button>
+            <a class="btn btn-ghost btn-sm" href="../Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.pdf" download>Download PDF</a>
+            <a class="btn btn-ghost btn-sm" href="../Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.docx" download>Download DOCX</a>
+            </div>
+            
+          </div>
+        </article>
+      <div class="prose">
+        <h3>Inside the note</h3>
+        <ul>
+          <li>The five-step loop: what goes into each step, which workstream owns it, and what the test after it
+          must show</li>
+          <li>Why &ldquo;clean on the screen&rdquo; is not &ldquo;removed&rdquo;: the evidence that removing a
+          trait is often shallower than it looks</li>
+          <li>Why even a complete trait catalogue would not give complete coverage</li>
+          <li>Why models built to self-destruct when retrained have a ceiling</li>
+          <li>The economic criterion: level k, the cheapest-route comparison and the cost ladder</li>
+          <li>A four-arm trial design with pre-registered decision rules, each naming what would make the
+          hypothesis fail</li>
+          <li>Where each step sits in the existing workstreams, and the candidate clause BSS-1.7</li>
+        </ul>
+        <h3>What it asks</h3>
+        <p>Critique of the criterion itself. A partner with weights and compute for a first contained run on two
+        or three small open-weight model families. A psychometrician and a statistical reviewer to fix the
+        thresholds before pre-registration. And a decision on whether BSS-1.7 is drafted now, or held until a
+        first k has been measured.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip plan-strip">
+  <div class="wrap">
+    <div>
+      <h2 style="margin-bottom:.3rem">Every gate on the path is allowed to say no</h2>
+      <p style="color:var(--muted);max-width:62ch">Self-learning models are not a leap of faith and not an
+      impossibility; they are the end of a long, measurable path, and every step on it is a result someone has
+      to produce. The path starts where the study does &mdash; with a host institution, independent reviewers and
+      the funding for Phase 1.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="mailto:stephane@stepvda.com">Email Stephane van der Aa</a>
+        <a class="btn btn-ghost" href="../index.html#fund">Fund the study</a>
+        <a class="btn btn-ghost" href="../index.html#contact">Work with the programme</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="pdf-modal" data-open="false" role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="modal-backdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <p class="modal-title" data-modal-title>Document</p>
+      <a class="btn btn-ghost btn-sm" data-modal-pdf href="#" download>PDF</a>
+      <a class="btn btn-ghost btn-sm" data-modal-docx href="#" download hidden>DOCX</a>
+      <a class="btn btn-ghost btn-sm" data-modal-open href="#" target="_blank" rel="noopener">New tab</a>
+      <button class="modal-close" type="button" aria-label="Close viewer">&times;</button>
+    </div>
+    <div class="modal-body"><iframe title="Document viewer" src="about:blank" loading="lazy"></iframe></div>
+    <div class="modal-foot">Rendered in your browser&rsquo;s PDF viewer. Use the download buttons for the original files.</div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../brand/logo/aidsm-mark-mono-gold.svg" alt="" width="30" height="30">
+          <span>AI-DSM</span>
+        </div>
+        <p>Software designer and full-stack developer in Brussels; author of Neuro-Rights: The Battle for the Last Private Place and Coding with AI: A Field Report.</p>
+        <p>AI-DSM Programme, Brussels · CC BY-SA 4.0</p>
+      </div>
+      <div>
+        <h4>The programme</h4>
+        <ul>
+          <li><a href="../index.html#manual">Field manual v1.3</a></li>
+          <li><a href="../index.html#documents">All documents</a></li>
+          <li><a href="../index.html#watch">Films and decks</a></li>
+          <li><a href="../website/study.html">The study</a></li>
+          <li><a href="../website/long-term-plan.html">The long-term plan</a></li>
+          <li><a href="../website/future-we-can-avoid.html">A future we can avoid today (fiction)</a></li>
+          <li><a href="../index.html#essays">Essays</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="../AI-DSM_v1.3.pdf" download>Field manual (PDF)</a></li>
+          <li><a href="../AI-DSM_v1.3.docx" download>Field manual (DOCX)</a></li>
+          <li><a href="../AI-DSM_A_Safer_Revolution_v1.1.pdf" download>A Safer Revolution (PDF)</a></li>
+          <li><a href="../AI-DSM_Interview_Protocol_v1.0.pdf" download>Interview Protocol (PDF)</a></li>
+          <li><a href="../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf" download>Roadmap paper (PDF)</a></li>
+          <li><a href="../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:stephane@stepvda.com">Email · stephane@stepvda.com</a></li><li><a href="tel:+32493701601">Telephone · +32 493 70 16 01</a></li><li><a href="https://cv.stepvda.com" target="_blank" rel="noopener me">CV · cv.stepvda.com</a></li><li><a href="https://www.linkedin.com/in/stepvda" target="_blank" rel="noopener me">LinkedIn · linkedin.com/in/stepvda</a></li><li><a href="https://github.com/stepvda" target="_blank" rel="noopener me">GitHub · github.com/stepvda</a></li><li><a href="https://stepvda.substack.com" target="_blank" rel="noopener me">Substack · stepvda.substack.com</a></li><li><a href="https://one.witysk.org" target="_blank" rel="noopener me">TI One Voice · one.witysk.org</a></li></ul>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Stephane van der Aa · Brussels, Belgium</span>
+      <span>Documents licensed CC BY-SA 4.0 unless stated otherwise.</span>
+      <span>No cookies, no trackers, no external requests.</span>
+      <span><a href="https://ai.stepvda.com">ai.stepvda.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../website/assets/js/site.js" defer></script>
+</body>
+</html>

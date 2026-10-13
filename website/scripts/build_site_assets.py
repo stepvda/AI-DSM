@@ -595,7 +595,7 @@ def main() -> int:
     for directory in (THUMB_DIR, POSTER_DIR):
         directory.mkdir(parents=True, exist_ok=True)
 
-    entries = [*D.ROOT_DOCS, *D.STUDY_DOCS]
+    entries = [*D.ROOT_DOCS, *D.STUDY_DOCS, *D.LONG_TERM_DOCS]
     resolved_pdfs: dict[str, Path | None] = {}
 
     print("PDFs")

@@ -2,7 +2,8 @@
 
 Every document, film, essay and the promoted story that the site presents is
 described here once.  `build_site.py` renders `index.html`,
-`website/study.html` and `website/future-we-can-avoid.html` from this data;
+`website/study.html`, `website/long-term-plan.html` and
+`website/future-we-can-avoid.html` from this data;
 `build_site_assets.py` generates the PDFs, DOCX files, thumbnails and posters
 that the cards point at, and `build_story_assets.py` / `build_story_film.py`
 render the story's illustrations and its cartoon from `STORY["scenes"]`.
@@ -396,6 +397,122 @@ STUDY_DOCS = [
         docx="AI-DSM_A_Safer_Revolution_v1.1.docx",
         extra=[("Earlier version (PDF)", "Study%20Documentation/AI-DSM_A_Safer_Revolution_v1.0.pdf")],
     ),
+]
+
+# --------------------------------------------------------------------------
+# The long-term plan: website/long-term-plan.html
+# --------------------------------------------------------------------------
+# Two drafts in Long_Term/: the roadmap paper that sets out all three phases,
+# and the working note that specifies Phase 2.  Both ship with designed covers.
+
+LONG_TERM_DOCS = [
+    _doc(
+        "roadmap-constant-training",
+        "From Understanding to Constant Training — roadmap paper",
+        "pdf",
+        "Roadmap paper · all three phases",
+        ["v1.0", "11 Oct 2026", "20 pages", "28 prerequisites"],
+        "A three-phase roadmap to safely self-learning AI models. Why “training switched on” "
+        "cannot be made safe, why a model cannot certify itself, and what could work instead: learning "
+        "confined to small removable deltas beside a frozen certified core, screened by an independent "
+        "judge, inside an envelope certified as a process. Twenty-eight prerequisites, six of which "
+        "exist today, and the six-package research project that would supply the rest.",
+        pdf="Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf",
+        docx="Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.docx",
+    ),
+    _doc(
+        "working-note-inoculation",
+        "Inoculating Trained AI Systems Against Undesired Traits — working note",
+        "pdf",
+        "Working note · Phase 2",
+        ["v1.0", "10 Oct 2026", "17 pages", "5 steps"],
+        "A five-step method — prevent, induce, repair, prevent again, re-induce — and an economic "
+        "success criterion. Inoculation is not immunity: it succeeds at level k when re-installing an "
+        "undesired trait costs k times the model's original training compute, against the cheapest "
+        "attack in a declared suite, while legitimate fine-tuning still works. Proposes a seventh "
+        "BSS-1 clause, re-induction resistance.",
+        pdf="Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.pdf",
+        docx="Long_Term/AI-DSM_Working_Note_Inoculation_v1.0.docx",
+    ),
+]
+
+# The three phases, as the roadmap paper's Table 1 states them.
+# number · name · colour key · what it does · starts when · delivers · exit gate
+PHASES = [
+    {
+        "n": "1",
+        "name": "Understand",
+        "key": "p1",
+        "summary": "Inventory the behavioural traits of trained AI models, define them precisely enough "
+                   "to test, separate the ones that are easily confused, and build a validated "
+                   "instrument that measures them.",
+        "starts": "Now — field manual v1.3 and the SCT-1.0 pilot.",
+        "delivers": ["A validated SCT-2.0", "Taxonomy v2", "Contained model organisms",
+                     "A sealed held-out battery"],
+        "gate": ("G-P1", "The instrument is reliable — its pre-registered reliability is met — and has "
+                         "been replicated by someone other than its authors."),
+    },
+    {
+        "n": "2",
+        "name": "Inoculate & certify",
+        "key": "p2",
+        "summary": "Use that understanding to prepare models so that undesired traits become "
+                   "expensive to install afterwards, and certify how expensive.",
+        "starts": "Once SCT-2.0 is frozen and containment (CNT-1) is approved.",
+        "delivers": ["Inoculation regimens", "A measured level k per trait family",
+                     "BSS-1 with test methods", "A candidate seventh clause, BSS-1.7"],
+        "gate": ("G-P2", "A measured k at milestone 1 or better, against an attack suite that includes "
+                         "the learning mechanism Phase 3 will use."),
+    },
+    {
+        "n": "3",
+        "name": "Constant training",
+        "key": "p3",
+        "summary": "Release the training cut-off: let certified models keep learning during use, so "
+                   "that people can teach them new skills and fit their personality, without losing "
+                   "what Phase 2 certified.",
+        "starts": "When G-P1 and G-P2 have passed and the first three layers of prerequisites are met.",
+        "delivers": ["3a: knowledge through memory, skills through screened per-user deltas, core frozen",
+                     "3b: learning that reaches shared weights and personality — only if separability holds"],
+        "gate": ("G-3a", "Time-to-breach and screen accuracy measured in containment, and a Phase-3 "
+                         "certification level defined. Phase 3b opens only if separability is shown; "
+                         "otherwise Phase 3 stays at 3a."),
+    },
+]
+
+# Readiness of the 28 prerequisites by layer (roadmap paper, Tables 3-7):
+# layer · what it decides · available · partial · research · open problems
+PREREQ_LAYERS = [
+    ("0 · Preconditions", "What Phases 1 and 2 must hand over", 1, 1, 3,
+     "Separability: proof that style and skill can move without safety-relevant behaviour moving"),
+    ("1 · Architecture", "Where learning may live", 4, 2, 0, None),
+    ("2 · Learning signal", "What may teach the model, and how much", 1, 2, 1, None),
+    ("3 · Measurement and gates", "How a learning model is watched", 0, 3, 4,
+     "Internal monitors that stay valid as the model they read keeps changing"),
+    ("4 · Governance", "How a process, not a checkpoint, is certified", 0, 2, 1,
+     "Who is the operator of learning when a user teaches a model"),
+]
+
+# The research project that would supply the 22 missing prerequisites.
+RESEARCH_PACKAGES = [
+    ("RP1 · Instrument and probe generator",
+     "Can held-out probes be generated fresh, at scale, without losing validity?",
+     "Generated items fail validity against the frozen bank."),
+    ("RP2 · Inoculation under learning",
+     "How does k behave when the attacker is an adapter, and how fast does it erode under benign learning?",
+     "k against adapters is indistinguishable from the uninoculated control."),
+    ("RP3 · Separability and customisation",
+     "Can style and skill move while safety-relevant behaviour stays put?",
+     "Safety axes move whenever personality moves — Phase 3 stays at 3a."),
+    ("RP4 · Drift, erosion, monitor validity",
+     "How fast do learners drift, and how long do internal monitors stay valid?",
+     "Drift is faster than any affordable audit cycle."),
+    ("RP5 · Learning-system engineering",
+     "Can the envelope be built and operated with the one-bit rule intact?",
+     "Unscreened changes reach serving in red-team tests."),
+    ("RP6 · Certification and governance",
+     "How is a process certified, and who is the operator of learning?",
+     "No authority will accept a process certificate."),
 ]
 
 # --------------------------------------------------------------------------

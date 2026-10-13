@@ -89,7 +89,7 @@ li { margin-bottom: .4em; }
 .brand-text small { display: block; font-family: var(--sans); font-weight: 400; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 
 .nav { margin-left: auto; display: flex; align-items: center; gap: 1.15rem; }
-.nav a { font-size: .93rem; text-decoration: none; color: var(--ink); }
+.nav a { font-size: .93rem; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--gold-dark); }
 .nav .btn { padding: .5rem .95rem; font-size: .88rem; }
 .nav-toggle {
@@ -98,7 +98,14 @@ li { margin-bottom: .4em; }
 }
 .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 4px 0; }
 
-@media (max-width: 900px) {
+/* Eight links and a button need ~1150px at full size: tighten them just above
+   the point where the menu collapses, so no label ever wraps onto two lines. */
+@media (min-width: 1121px) and (max-width: 1180px) {
+  .nav { gap: .85rem; }
+  .nav a { font-size: .9rem; }
+}
+
+@media (max-width: 1120px) {
   .nav-toggle { display: block; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -515,3 +522,49 @@ body[data-modal="true"] { overflow: hidden; }
   .contact-card { justify-self: start; }
 }
 @media (max-width: 480px) { .strip.contact-strip { padding: 1.8rem 0; } }
+
+/* ---------- the long-term plan ------------------------------------------ */
+/* Three phase cards drawn as rising steps: equal bottoms, stepped tops. */
+.phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.phase {
+  --accent: var(--gold);
+  display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--line); border-top: 6px solid var(--accent);
+  border-radius: 12px; padding: 1.15rem 1.2rem 1.2rem; box-shadow: var(--shadow);
+}
+.phase-p1 { --accent: #7f9ad6; margin-top: 5rem; }
+.phase-p2 { --accent: #5fb8b4; margin-top: 2.5rem; }
+.phase-p3 { --accent: var(--gold); }
+.phase-num { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+.phase h3 { margin-bottom: .55rem; }
+.phase > p { font-size: .94rem; }
+.phase dl { margin: 0 0 1.1rem; font-size: .88rem; }
+.phase dt { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-top: .85rem; }
+.phase dd { margin: .2rem 0 0; color: var(--muted); }
+.phase dd ul { margin: 0; padding-left: 1.05em; }
+.phase dd li { margin-bottom: .2rem; }
+.gate { margin-top: auto; background: var(--tint); border-left: 3px solid var(--accent); border-radius: 0 9px 9px 0; padding: .7rem .85rem; font-size: .86rem; }
+.gate b { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: .2rem; }
+.gate b span { text-transform: none; letter-spacing: .04em; }
+@media (max-width: 860px) {
+  .phases { grid-template-columns: 1fr; }
+  .phase-p1, .phase-p2 { margin-top: 0; }
+}
+
+.callout { background: var(--tint2); border: 1px solid #e9dfc9; border-radius: 12px; padding: 1.1rem 1.25rem; margin-top: 2rem; }
+.callout h3 { margin-bottom: .6rem; }
+.callout ul { margin-bottom: .6rem; }
+.callout p:last-child { margin-bottom: 0; }
+
+.steps-5 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* A document card beside a summary of what is inside it. */
+.doc-feature { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+.doc-feature .prose h3 { margin-top: 0; }
+.doc-feature .prose ul { font-size: .97rem; }
+@media (max-width: 860px) { .doc-feature { grid-template-columns: 1fr; } .doc-feature .card { max-width: 420px; } }
+
+.bg-dark td.num, .bg-dark th.num, td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+.bg-dark tfoot th, .bg-dark tfoot td { color: #fff; border-bottom: 0; }
+.plan-strip .actions .btn { margin-left: 0; }
+.table-wide { min-width: 760px; }

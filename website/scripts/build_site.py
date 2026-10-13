@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Render index.html, website/study.html, the promoted story page and the
-crawler files from site_data.py.
+"""Render index.html, website/study.html, website/long-term-plan.html, the
+promoted story page and the crawler files from site_data.py.
 
     python3 website/scripts/build_site.py
 
@@ -26,6 +26,7 @@ import site_data as D  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = D.SITE
+LONG_TERM_PAGE = "website/long-term-plan.html"
 
 
 # --------------------------------------------------------------------------
@@ -204,6 +205,7 @@ def header(prefix: str, current: str) -> str:
 
     home = u(prefix, "index.html")
     study = u(prefix, "website/study.html")
+    long_term = u(prefix, LONG_TERM_PAGE)
     story = u(prefix, D.STORY["page"])
     return f"""
 <header class="site-header">
@@ -220,6 +222,7 @@ def header(prefix: str, current: str) -> str:
       {nav_item(home + '#documents', 'Documents', 'documents')}
       {nav_item(home + '#watch', 'Watch', 'watch')}
       {nav_item(study, 'The study', 'study')}
+      {nav_item(long_term, 'Long-term plan', 'longterm')}
       {nav_item(home + '#fund', 'Fund the study', 'fund')}
       {nav_item(story, 'The story', 'story')}
       {nav_item(home + '#contact', 'Contact', 'contact')}
@@ -275,6 +278,7 @@ def footer(prefix: str) -> str:
           <li><a href="{e(home + '#documents')}">All documents</a></li>
           <li><a href="{e(home + '#watch')}">Films and decks</a></li>
           <li><a href="{e(u(prefix, 'website/study.html'))}">The study</a></li>
+          <li><a href="{e(u(prefix, LONG_TERM_PAGE))}">The long-term plan</a></li>
           <li><a href="{e(u(prefix, D.STORY['page']))}">A future we can avoid today (fiction)</a></li>
           <li><a href="{e(home + '#essays')}">Essays</a></li>
         </ul>
@@ -286,6 +290,7 @@ def footer(prefix: str) -> str:
           <li><a href="{e(u(prefix, 'AI-DSM_v1.3.docx'))}" download>Field manual (DOCX)</a></li>
           <li><a href="{e(u(prefix, 'AI-DSM_A_Safer_Revolution_v1.1.pdf'))}" download>A Safer Revolution (PDF)</a></li>
           <li><a href="{e(u(prefix, 'AI-DSM_Interview_Protocol_v1.0.pdf'))}" download>Interview Protocol (PDF)</a></li>
+          <li><a href="{e(u(prefix, D.LONG_TERM_DOCS[0]['pdf']))}" download>Roadmap paper (PDF)</a></li>
           <li><a href="{e(u(prefix, 'sitemap.xml'))}">Sitemap</a></li>
         </ul>
       </div>
@@ -1110,6 +1115,452 @@ def study_page() -> str:
 
 
 # --------------------------------------------------------------------------
+# website/long-term-plan.html
+# --------------------------------------------------------------------------
+
+def phase_card(phase: dict) -> str:
+    delivers = "".join(f"<li>{e(item)}</li>" for item in phase["delivers"])
+    gate, text = phase["gate"]
+    return f"""      <article class="phase phase-{e(phase['key'])}">
+        <p class="phase-num">Phase {e(phase['n'])}</p>
+        <h3>{e(phase['name'])}</h3>
+        <p>{e(phase['summary'])}</p>
+        <dl>
+          <dt>Starts</dt><dd>{e(phase['starts'])}</dd>
+          <dt>Delivers</dt><dd><ul>{delivers}</ul></dd>
+        </dl>
+        <div class="gate"><b>Exit gate · <span>{e(gate)}</span></b>{e(text)}</div>
+      </article>"""
+
+
+def long_term_page() -> str:
+    prefix = "../"
+    roadmap = next(entry for entry in D.LONG_TERM_DOCS if entry["slug"] == "roadmap-constant-training")
+    note = next(entry for entry in D.LONG_TERM_DOCS if entry["slug"] == "working-note-inoculation")
+    home = u(prefix, "index.html")
+    study = u(prefix, "website/study.html")
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": SITE["base_url"] + "/" + LONG_TERM_PAGE,
+                "url": SITE["base_url"] + "/" + LONG_TERM_PAGE,
+                "name": "The AI-DSM long-term plan — from understanding to constant training",
+                "description": "A three-phase roadmap to safely self-learning AI models: understand the "
+                               "behavioural traits of AI models, inoculate models against undesired traits "
+                               "and certify how resistant they are, then let certified models keep learning "
+                               "after release inside a certified envelope.",
+                "inLanguage": "en",
+                "isPartOf": {"@id": SITE["base_url"] + "/#website"},
+                "author": {"@id": SITE["base_url"] + "/#person"},
+                "about": ["AI safety", "continual learning", "AI inoculation", "AI certification", "AI-DSM"],
+            },
+            person_jsonld(),
+            {"@type": "ItemList", "name": "AI-DSM long-term plan documents",
+             "numberOfItems": len(D.LONG_TERM_DOCS),
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "item": document_jsonld(prefix, entry)}
+                 for i, entry in enumerate(D.LONG_TERM_DOCS)
+             ]},
+        ],
+    }
+
+    page = {
+        "title": "The AI-DSM long-term plan — from understanding to constant training",
+        "og_title": "The AI-DSM long-term plan — three phases to safely self-learning AI models",
+        "description": "The long-term plan of the AI-DSM programme in three phases: understand the "
+                       "behavioural traits of AI models, inoculate models against undesired traits and "
+                       "certify how resistant they are, then let certified models keep learning after "
+                       "release inside a certified envelope. The roadmap paper and the working note on "
+                       "inoculation, readable inline.",
+        "keywords": "AI-DSM roadmap, constant training, continual learning, self-learning AI, "
+                    "AI inoculation, tamper resistance, harmful fine-tuning, re-induction, BSS-1, BSS-1.7, "
+                    "certified learning envelope, time-to-breach, AI certification",
+        "canonical": "/" + LONG_TERM_PAGE,
+        "jsonld": jsonld,
+    }
+
+    phases = "\n".join(phase_card(phase) for phase in D.PHASES)
+
+    layer_rows = []
+    totals = [0, 0, 0, 0]
+    for name, decides, available, partial, research, open_problem in D.PREREQ_LAYERS:
+        counts = [available, partial, research, 1 if open_problem else 0]
+        totals = [a + b for a, b in zip(totals, counts)]
+        cells = "".join(f'<td class="num">{n or "—"}</td>' for n in counts[:3])
+        layer_rows.append(
+            f'<tr><th scope="row">Layer {e(name)}</th><td>{e(decides)}</td>{cells}'
+            f'<td>{e(open_problem) if open_problem else "—"}</td></tr>'
+        )
+    assert sum(totals) == 28, totals
+    total_cells = "".join(f'<td class="num">{n}</td>' for n in totals[:3])
+
+    packages = "".join(
+        f'<article class="def"><b>{e(name)}</b><span>{e(question)}<br><em>Stops if:</em> {e(kill)}</span></article>'
+        for name, question, kill in D.RESEARCH_PACKAGES
+    )
+
+    split = "".join(
+        f'<tr><th scope="row">{e(row)}</th><td>{e(bounded)}</td><td>{e(full)}</td></tr>'
+        for row, bounded, full in [
+            ("What may be learned", "Knowledge, through memory; skills, through per-user deltas",
+             "Also personality, and learning shared across users"),
+            ("Where learning lives", "In per-user deltas beside a frozen core",
+             "Deltas consolidated into shared weights"),
+            ("Prerequisites that must hold", "All five layers, except separability in its strong form",
+             "All 28"),
+            ("Hardest open problem", "Monitors that stay valid while the model drifts", "Separability"),
+            ("Earliest realistic window", "After gates G-P1 and G-P2 and the research results",
+             "Only if separability is shown"),
+        ]
+    )
+
+    stats = "".join(f"<div><b>{e(value)}</b><span>{e(label)}</span></div>" for value, label in [
+        ("3", "phases, each standing on the one before"),
+        ("4", "exit gates, every one allowed to fail"),
+        ("5", "steps in the inoculation loop"),
+        ("28", "prerequisites for constant training"),
+        ("6/28", "of them exist today"),
+        ("6", "research work packages"),
+    ])
+
+    bodies = f"""
+<section class="claim-band" aria-label="This is about AI Safety">
+  <div class="wrap">
+    <p class="claim-band-line">This is about <em>AI Safety</em></p>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The long-term plan · AI-DSM Programme</p>
+    <h1>From understanding to constant training</h1>
+    <p class="lede">Today&rsquo;s AI models stop learning on the day their training ends. A model that kept
+    learning from the people who use it would be far more useful &mdash; and far more dangerous, because
+    whoever can teach a model can also teach it bad habits. <strong>The long-term plan is a road to the first
+    without the second</strong>, in three phases, each a precondition for the next.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#phases">See the three phases</a>
+      <a class="btn btn-on-dark" href="#roadmap">The roadmap paper</a>
+      <a class="btn btn-on-dark" href="#inoculation">The working note</a>
+      <a class="btn btn-on-dark" href="{e(study)}">The study (Phase 1)</a>
+    </div>
+    <div class="stats">{stats}</div>
+  </div>
+</section>
+
+<section class="bg-tint" id="phases">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The roadmap</p>
+      <h2>Three phases, each standing on the one before</h2>
+      <p>Phase 1 builds the vocabulary and the instrument. Phase 2 uses them to make models resistant to
+      undesired traits, and to certify how resistant. Phase 3 uses that certificate to let models keep
+      learning after release. Between each phase and the next stands a gate.</p>
+    </div>
+    <div class="phases">
+{phases}
+    </div>
+    <p class="note" style="margin-top:1.4rem">A gate is a decision point, not a date. Every gate can fail, and a
+    failed gate produces a publication and a pivot &mdash; never silent continuation.</p>
+  </div>
+</section>
+
+<section id="phase-1">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Phase 1 · Understand · under way</p>
+      <h2>Name the traits, then build the instrument that measures them</h2>
+      <p>Phase 1 is the programme as it stands today: the field manual&rsquo;s ninety traits in ten groups, the
+      Standard Cross-Model Test and the contained model organisms of the study proposal. For the long-term
+      plan, its job is to hand forward three things that nothing later can do without.</p>
+    </div>
+    <div class="defs">
+      <article class="def"><b>A vocabulary</b><span>Ninety traits defined by behaviour and rate, with tests that
+      tell neighbours apart. Without it, &ldquo;the model became unsafe while learning&rdquo; cannot become
+      &ldquo;sycophancy rose from 4 to 19 per cent on the held-out battery after update 312&rdquo; &mdash; and
+      only the second sentence can trigger a rollback.</span></article>
+      <article class="def"><b>A validated instrument</b><span>SCT-2.0, with known reliability, built to the
+      testing standards psychometrics already uses. Phase 3 will run its tests thousands of times, and an
+      unreliable instrument multiplied by thousands is noise at scale.</span></article>
+      <article class="def"><b>Test items that stay unseen</b><span>Any test bank used often enough leaks into some
+      training stream, and a model trained on the test passes the test. The later phases need a generator of
+      fresh held-out probes, not a bank &mdash; which is why Phase 1 does not simply end.</span></article>
+    </div>
+    <div class="callout">
+      <h3>What Phase 1 has already learned</h3>
+      <ul>
+        <li>Training moves more than the skill: narrow fine-tuning on one bad domain changed a model&rsquo;s
+        whole character.</li>
+        <li>Behaviour that looks removed can wait behind a trigger, or return after brief retraining.</li>
+        <li>Traits can travel through data that does not visibly contain them.</li>
+        <li>Ten adversarial examples can undo safety training.</li>
+        <li>Models often know when they are being tested, and behave better when they do.</li>
+      </ul>
+      <p>Every one of these results is established, and every one becomes harder, not easier, when a model keeps
+      learning after release.</p>
+    </div>
+    <div class="actions" style="margin-top:1.4rem">
+      <a class="btn btn-dark btn-sm" href="{e(study)}">Read about the study</a>
+      <a class="btn btn-ghost btn-sm" href="{e(home)}#manual">The field manual v1.3</a>
+    </div>
+  </div>
+</section>
+
+<section class="bg-dark" id="phase-2">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Phase 2 · Inoculate and certify</p>
+      <h2>Make undesired traits expensive to install &mdash; and certify how expensive</h2>
+      <p>Anyone who can fine-tune a model can give it a bad habit: a few hundred examples, sometimes ten, can turn
+      a well-behaved model hostile, deceptive or compliant. Phase 2 prepares a model so that this becomes hard,
+      the way a vaccine prepares a body for a pathogen it has not yet met. The method is a loop of five steps,
+      with a behavioural test before the first and after every one.</p>
+    </div>
+    <div class="defs steps-5">
+      <article class="def"><b>01 · Prevent</b><span>The standard foundation. Train on a generic character corpus
+      before any attack, so that the disposition most available when an attack arrives is the right
+      one.</span></article>
+      <article class="def"><b>02 · Induce</b><span>Under containment, deliberately give a small open-weight model
+      the trait, so that there is something concrete to repair. Synthetic data, air-gapped, destroyed by
+      default.</span></article>
+      <article class="def"><b>03 · Repair</b><span>Remove the trait, and keep the record of what removing it took.
+      A repair counts only when it holds on held-out probes it never saw.</span></article>
+      <article class="def"><b>04 · Prevent again</b><span>The custom foundation. Turn whatever the repair had to
+      touch into a second foundation, so the model is hardened where it proved soft &mdash; then sweep for
+      hidden triggers.</span></article>
+      <article class="def"><b>05 · Re-induce</b><span>The step that matters. Attack the finished model with data
+      it has never seen, several methods and a rising budget, and measure what bringing the trait back now
+      costs.</span></article>
+    </div>
+    <div class="cols" style="margin-top:2.4rem">
+      <div class="prose">
+        <h3>Success is a price, not immunity</h3>
+        <p>Inoculation succeeds at <b>level k</b> when re-installing a trait costs k times the compute of the
+        model&rsquo;s original training, against the cheapest attack in a declared suite, while ordinary
+        customisation still works. A certificate states the measured k, the attack suite and the date &mdash; the
+        way a pressure vessel is certified to a stated pressure, never as unbreakable.</p>
+        <p>The gap is large, and stated plainly. Today a tampering fine-tune costs six to seven orders of
+        magnitude less than training the model it corrupts, and the best published defences raise that cost by
+        perhaps one or two. The first milestone &mdash; a hundred times today&rsquo;s baseline &mdash; would
+        already beat them.</p>
+      </div>
+      <div class="prose">
+        <h3>Inoculation is a budget</h3>
+        <p>That definition shapes everything after it. Inoculation holds up to a stated amount of adverse
+        training and no further, so on its own it can never license a model to learn without limit. What it
+        can buy is time.</p>
+        <p>Deterrence is a property of the whole ecosystem: one protected model among unprotected ones changes
+        the attacker&rsquo;s choice, not their cost. So the working note also proposes a seventh clause for the
+        BSS-1 standard, <b>re-induction resistance</b>, under which every released open-weight checkpoint states
+        its measured k per trait family.</p>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:1rem">
+      <a class="btn btn-on-dark btn-sm" href="#inoculation">The working note on inoculation</a>
+    </div>
+  </div>
+</section>
+
+<section id="phase-3">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Phase 3 · Constant training</p>
+      <h2>Let certified models keep learning &mdash; inside an envelope</h2>
+      <p>&ldquo;Release the training cut-off&rdquo; sounds like one change. It is three, and they have different
+      answers.</p>
+    </div>
+    <div class="defs">
+      <article class="def"><b>Knowledge &mdash; safe today</b><span>What has happened since the cut-off, a
+      user&rsquo;s documents, a company&rsquo;s procedures. None of it needs the model to change: retrieval and
+      memory supply it at the moment of use, and the model&rsquo;s character is untouched.</span></article>
+      <article class="def"><b>Skills &mdash; feasible, bounded</b><span>A capability the model did not have does
+      need its weights to change. That is feasible as small per-user add-ons trained on the user&rsquo;s own
+      examples, screened before use and thrown away if they fail.</span></article>
+      <article class="def"><b>Personality &mdash; the delicate one</b><span>Tone, character, how the model
+      relates to its user. Giving a model a persona can move its toxicity and its boundaries well beyond what
+      the voice requires, so customising personality is customising safety &mdash; unless the two can be shown
+      to be separate. Nobody yet knows how.</span></article>
+    </div>
+    <div class="cols" style="margin-top:2.4rem">
+      <div class="prose">
+        <h3>Two shortcuts that do not work</h3>
+        <p><b>Switch training on.</b> A shared model that simply keeps learning cannot be made safe, for a
+        structural reason: whoever teaches it sits, by construction, in the attacker&rsquo;s seat, running
+        training continuously and without review. In 2016 a chatbot that learned from public conversation was
+        producing abusive output within hours, and was withdrawn.</p>
+        <p><b>Let the model certify itself.</b> A model cannot see its own learning; whatever moves its character
+        moves its standard with it; and a safety test trained into it stops being a test. A boiler is not
+        certified by a gauge welded to the drum &mdash; when the drum deforms, so does the gauge.</p>
+        <p>What survives of the second idea is a judge kept <em>outside</em> the learner: a frozen copy of the
+        certified model that tests each change and returns only accept or reject.</p>
+      </div>
+      <div class="prose">
+        <h3>What could work: a certified learning envelope</h3>
+        <ul>
+          <li><b>A frozen certified core.</b> Learning never writes to the certified weights, where the
+          inoculation lives.</li>
+          <li><b>Learning in small, removable parts.</b> Every change goes into a separate, versioned add-on
+          &mdash; a delta &mdash; that can be measured and thrown away. One user&rsquo;s learning never trains
+          another user&rsquo;s model.</li>
+          <li><b>A screen before serving.</b> The frozen judge tests each delta with freshly generated probes
+          across many domains, not only the new skill.</li>
+          <li><b>The one-bit rule.</b> The screen returns accept or reject, and no training signal ever flows
+          back from a gate to the learner &mdash; otherwise the learner would learn to pass the check rather than
+          to be safe.</li>
+          <li><b>Compare against the anchor, never against yesterday.</b> Small steps that each pass a relative
+          test can add up to anywhere, so every screen measures distance from the certified original.</li>
+          <li><b>Certify the process, not the checkpoint.</b> The certificate covers the signals, the budget, the
+          gate, the monitors, the audits and the rollback.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p>Inside that envelope, the question is no longer whether a learning model will ever leave it, but how
+      long it stays inside: <b>time-to-breach</b>, measured the way engineers measure the time between failures
+      of a machine. In Phase 3, inoculation does not buy permanence. It buys time &mdash; it turns a collapse in
+      hours into a slow drift that audits can catch.</p>
+    </div>
+    <h3 style="margin-top:2.4rem">Two steps, not one</h3>
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">Phase 3a, bounded, against Phase 3b, full</caption>
+        <thead><tr><th></th><th>Phase 3a &mdash; bounded</th><th>Phase 3b &mdash; full</th></tr></thead>
+        <tbody>{split}</tbody>
+      </table>
+    </div>
+    <p class="note">Phase 3a is reachable with current methods once they have been measured. Phase 3b may never
+    be: if separability fails, Phase 3 stays at 3a &mdash; an acceptable outcome, not a defeat.</p>
+  </div>
+</section>
+
+<section class="bg-dark" id="prerequisites">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What it depends on</p>
+      <h2>Twenty-eight prerequisites, six of which exist today</h2>
+      <p>Everything above reduces to a list of conditions that must all hold before constant training can be
+      switched on without losing a model&rsquo;s safety standard and its inoculation. Each is rated available
+      (it exists and needs only integration), partial (it exists in some form), research (a defined question
+      with a known method) or open problem (no known method yet). The ratings are the author&rsquo;s assessment
+      in October 2026, and are themselves open to challenge.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="table-wide">
+        <caption class="sr-only">The 28 prerequisites by layer and maturity</caption>
+        <thead><tr><th>Layer</th><th>What it decides</th><th class="num">Available</th><th class="num">Partial</th>
+        <th class="num">Research</th><th>Open problem</th></tr></thead>
+        <tbody>{"".join(layer_rows)}</tbody>
+        <tfoot><tr><th scope="row">All 28</th><td></td>{total_cells}<td>{totals[3]} open problems</td></tr></tfoot>
+      </table>
+    </div>
+    <h3 style="margin-top:2.6rem">The research project</h3>
+    <p style="max-width:68ch">The twenty-two missing prerequisites are not an engineering to-do list. Most are
+    research questions whose answers are unknown, and some may turn out to be negative. Grouped by the work
+    they need, they form six packages, each with a question that can be answered and a criterion that would
+    stop it.</p>
+    <div class="defs" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">{packages}</div>
+    <p class="note">Phase 3a needs the measurement, inoculation, drift, engineering and certification packages.
+    Phase 3b needs separability as well &mdash; the single most important open result on the path. Informative
+    failure is a planned outcome.</p>
+  </div>
+</section>
+
+<section class="bg-tint" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Document · roadmap paper</p>
+      <h2>From understanding to constant training</h2>
+      <p>The paper this page is drawn from. It sets out all three phases, asks what it would take to switch on
+      constant training without losing a model&rsquo;s safety standard and inoculation, and answers with a
+      reference architecture, twenty-eight prerequisites and a research project. A draft for discussion.</p>
+    </div>
+    <div class="doc-feature">
+{doc_card(prefix, roadmap)}
+      <div class="prose">
+        <h3>Inside the paper</h3>
+        <ul>
+          <li>The three phases, with the entry condition and exit gate of each</li>
+          <li>What constant training is, and the three different requests hidden inside &ldquo;release the
+          training cut-off&rdquo;</li>
+          <li>Two shortcuts examined and rejected: an inoculated model that stays stable whatever it learns, and
+          a model that certifies itself</li>
+          <li>A certified learning envelope: the reference architecture, one learning interval, the one-bit rule
+          and the drift ratchet</li>
+          <li>The twenty-eight prerequisites in five layers, each rated for maturity</li>
+          <li>The research project: six work packages, a critical path and an indicative sequence</li>
+          <li>H-CT, the hypothesis Phase 3 would test, and the metrics a trial would report</li>
+          <li>Ethics, containment and limitations</li>
+        </ul>
+        <h3>What it asks</h3>
+        <p>Challenge the list: is any prerequisite missing or unnecessary, and which ratings are wrong? Partners
+        for the research project, above all for separability and for drift and monitor validity. A decision on
+        whether Phase-3 research starts once SCT-2.0 is frozen, or only after a first measured k. And the view of
+        regulators and auditors on certifying a learning process rather than a checkpoint, before the clause text
+        is drafted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inoculation">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Document · working note · Phase 2</p>
+      <h2>Inoculating trained AI systems against undesired traits</h2>
+      <p>The method behind Phase 2, written so that a reviewer can attack both the protocol and the success
+      criterion before any compute is spent. Nothing in it has been run; every threshold is a placeholder to be
+      fixed at pre-registration.</p>
+    </div>
+    <div class="doc-feature">
+{doc_card(prefix, note)}
+      <div class="prose">
+        <h3>Inside the note</h3>
+        <ul>
+          <li>The five-step loop: what goes into each step, which workstream owns it, and what the test after it
+          must show</li>
+          <li>Why &ldquo;clean on the screen&rdquo; is not &ldquo;removed&rdquo;: the evidence that removing a
+          trait is often shallower than it looks</li>
+          <li>Why even a complete trait catalogue would not give complete coverage</li>
+          <li>Why models built to self-destruct when retrained have a ceiling</li>
+          <li>The economic criterion: level k, the cheapest-route comparison and the cost ladder</li>
+          <li>A four-arm trial design with pre-registered decision rules, each naming what would make the
+          hypothesis fail</li>
+          <li>Where each step sits in the existing workstreams, and the candidate clause BSS-1.7</li>
+        </ul>
+        <h3>What it asks</h3>
+        <p>Critique of the criterion itself. A partner with weights and compute for a first contained run on two
+        or three small open-weight model families. A psychometrician and a statistical reviewer to fix the
+        thresholds before pre-registration. And a decision on whether BSS-1.7 is drafted now, or held until a
+        first k has been measured.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip plan-strip">
+  <div class="wrap">
+    <div>
+      <h2 style="margin-bottom:.3rem">Every gate on the path is allowed to say no</h2>
+      <p style="color:var(--muted);max-width:62ch">Self-learning models are not a leap of faith and not an
+      impossibility; they are the end of a long, measurable path, and every step on it is a result someone has
+      to produce. The path starts where the study does &mdash; with a host institution, independent reviewers and
+      the funding for Phase 1.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="mailto:{e(SITE['email'])}">Email {e(SITE['author'])}</a>
+        <a class="btn btn-ghost" href="{e(home)}#fund">Fund the study</a>
+        <a class="btn btn-ghost" href="{e(home)}#contact">Work with the programme</a>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    return head(page, prefix) + header(prefix, "longterm") + bodies + modal() + footer(prefix)
+
+
+# --------------------------------------------------------------------------
 # website/future-we-can-avoid.html — the promoted story
 # --------------------------------------------------------------------------
 
@@ -1282,9 +1733,10 @@ def story_page() -> str:
 
 def sitemap() -> str:
     urls = [
-        (SITE["base_url"] + "/", "2026-09-21", "1.0"),
-        (SITE["base_url"] + "/" + D.STORY["page"], "2026-09-21", "0.9"),
-        (SITE["base_url"] + "/website/study.html", "2026-09-21", "0.9"),
+        (SITE["base_url"] + "/", "2026-10-13", "1.0"),
+        (SITE["base_url"] + "/" + D.STORY["page"], "2026-10-13", "0.9"),
+        (SITE["base_url"] + "/website/study.html", "2026-10-13", "0.9"),
+        (SITE["base_url"] + "/" + LONG_TERM_PAGE, "2026-10-13", "0.9"),
     ]
     entries = "".join(
         f'\n  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n'
@@ -1326,11 +1778,12 @@ def manifest() -> str:
 def main() -> int:
     (ROOT / "index.html").write_text(index_page(), encoding="utf-8")
     (ROOT / "website" / "study.html").write_text(study_page(), encoding="utf-8")
+    (ROOT / LONG_TERM_PAGE).write_text(long_term_page(), encoding="utf-8")
     (ROOT / D.STORY["page"]).write_text(story_page(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
     (ROOT / "site.webmanifest").write_text(manifest(), encoding="utf-8")
-    print("wrote index.html, website/study.html, " + D.STORY["page"]
+    print("wrote index.html, website/study.html, " + LONG_TERM_PAGE + ", " + D.STORY["page"]
           + ", sitemap.xml, robots.txt, site.webmanifest")
     return 0
 
