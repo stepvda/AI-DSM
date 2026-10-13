@@ -159,7 +159,7 @@ letter-spacing:.1em;text-transform:uppercase}
 .points li{counter-increment:p;position:relative;padding:17px 0 17px 84px;font-size:31px;line-height:1.36;border-bottom:1px solid var(--line)}
 .points li::before{content:counter(p);position:absolute;left:0;top:15px;width:52px;height:52px;border-radius:50%;background:var(--navy);
 color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center}
-.axis-row{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 28px;font-size:30px;display:flex;align-items:center;gap:22px}
+.axis-row{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 28px;font-size:30px;display:flex;align-items:center;gap:22px}.axis-row .pill{min-width:150px;justify-content:center}
 .axis-row b{color:var(--navy)}
 .foot-bar{position:absolute;left:128px;right:128px;bottom:36px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--muted)}
 .foot-bar img{height:30px;margin-right:14px;vertical-align:middle}.foot-bar b{color:var(--navy)}

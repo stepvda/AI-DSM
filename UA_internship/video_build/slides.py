@@ -90,7 +90,7 @@ def vbars_pair(title, unit, base, it, vmin, vmax, s):
     def bar(v, cls):
         h = abs(v) / span * 100
         bottom = zero if v >= 0 else zero - h
-        lab = f"{v:+.2f}"
+        lab = f"{v:+.2f}".replace("-", "&minus;")
         pos = f"bottom:calc({bottom + h:.2f}% + 10px)" if v >= 0 else f"bottom:calc({bottom:.2f}% - 46px)"
         return (f'<div class="vb-col"><span class="vb-bar {cls} {"neg" if v < 0 else ""}" '
                 f'style="bottom:{bottom:.2f}%;height:{h:.2f}%"></span>'
@@ -625,7 +625,8 @@ the driving theory test predicts safe driving.</span></div>
             "like 'it' refers to. HellaSwag asks which continuation of an everyday scene makes sense. Social IQA "
             "is about people's motives and reactions. And Physical IQA is about how everyday objects work.",
             "Each has a repaired version that either filters out problem questions or rewrites them in other "
-            "words. One of those, WinoWhat, was made by the same Antwerp team a year earlier.",
+            "words. The rewritten version of WinoGrande is called WinoWhat, and it was made by the same Antwerp "
+            "team a year earlier.",
         ],
     },
     {
@@ -791,10 +792,10 @@ the driving theory test predicts safe driving.</span></div>
 <h2>The labels on the tin don&rsquo;t hold</h2>
 <p class="sub">If each exam measured a distinct skill, it should predict tasks in its own group best</p>
 <div class="stack" style="margin-top:32px" data-s="1">
-  <div class="axis-row"><span class="pill warn">&#9680; Partly</span><b>Events &amp; physics</b> &mdash; the clearest match, but not consistent</div>
-  <div class="axis-row"><span class="pill warn">&#9680; Partly</span><b>Social &amp; emotional</b> &mdash; holds in one of two tests only</div>
-  <div class="axis-row"><span class="pill bad">&#10007; No</span><b>Pragmatics</b> &mdash; the reverse of what was expected</div>
-  <div class="axis-row"><span class="pill bad">&#10007; No</span><b>Overall</b> &mdash; matched pairs predict <i>worse</i> than mismatched ones</div>
+  <div class="axis-row"><span class="pill warn">&#9680; Partly</span><span><b>Events &amp; physics</b> &mdash; the clearest match, but not consistent</span></div>
+  <div class="axis-row"><span class="pill warn">&#9680; Partly</span><span><b>Social &amp; emotional</b> &mdash; holds in one of two tests only</span></div>
+  <div class="axis-row"><span class="pill bad">&#10007; No</span><span><b>Pragmatics</b> &mdash; the reverse of what was expected</span></div>
+  <div class="axis-row"><span class="pill bad">&#10007; No</span><span><b>Overall</b> &mdash; matched pairs predict <i>worse</i> than mismatched ones</span></div>
 </div>
 <div class="band" data-s="2">A high Social IQA score does not show that a model is <b>good at social reasoning</b>.</div>
 """,
