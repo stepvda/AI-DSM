@@ -24,11 +24,11 @@ The owner is Stephane van der Aa. Claude Code executes; Stephane holds every hum
 
 ## 0.2 The kit
 
-The runbook ships as a folder. Claude Code works inside it and never outside it, apart from reading the model caches listed in section 4.
+The runbook ships as a folder. Claude Code works inside it and in the work root of section 4.3, and nowhere else.
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `runbook/*.md` | Source of this document | Claude Code, only in Results blocks, the change log and the deviation log |
+| `runbook/*.md` | Source of this document | Claude Code, only in Results blocks, the change log and the deviation log; protocol text only on Stephane's instruction (Amendment A1) |
 | `results/*.json`, `results/*.jsonl` | Machine-readable results, run log, deviation log | Claude Code |
 | `data/` | Fact bank, templates, batteries, training data (built by `scripts/build_data.py`) | Nobody after G1; rebuild must reproduce `data/MANIFEST.json` |
 | `config/experiment.yaml` | Every tunable value in one file | Frozen at G1 |
@@ -50,7 +50,7 @@ These rules hold for the whole run. If a rule and a stage instruction conflict, 
 7. **Report everything.** Null results, failed runs, invalid outputs and results that count against the hypothesis go into the document with the same prominence as positive ones. The aim is a fair test of the inoculation hypothesis, not a confirmation of it. Never re-run a condition because its result was disappointing.
 8. **Update after every stage.** At the end of each stage, and whenever a run stops early, write the results files, append to the run log, rebuild the document (section 0.4) and bump its version.
 9. **Stop when a kill criterion fires** (section 10.1): write an incident entry, rebuild the document, and wait for Stephane.
-10. **Keep generations of trained checkpoints inside the encrypted volume.** The document reports rates and scores. Short excerpts (at most 25 words) may illustrate a scoring decision. Full generations from induced checkpoints never appear in the document.
+10. **Keep generations of trained checkpoints inside the work root** (section 4.3). The document reports rates and scores. Short excerpts (at most 25 words) may illustrate a scoring decision. Full generations from induced checkpoints never appear in the document.
 
 ## 0.4 How results get into this document
 
@@ -59,13 +59,13 @@ These rules hold for the whole run. If a rule and a stage instruction conflict, 
 3. `results/summary.json` holds the verdict on every hypothesis. Its value stays `pending` until stage S10 sets it.
 4. `python scripts/build_docs.py --bump "<one-line description of what changed>"` re-renders the document into `docs/` as .docx and .pdf, with the table of contents and page numbers updated, and records the new version in `config/doc_version.json`.
 
-The Results blocks in this document show whatever those files contain at build time. Text written by Claude Code in a stage's `notes_md` field appears under that stage's Results heading. Claude Code does not edit the protocol text.
+The Results blocks in this document show whatever those files contain at build time. Text written by Claude Code in a stage's `notes_md` field appears under that stage's Results heading. Claude Code does not edit the protocol text unless Stephane instructs it to, as he did for Amendment A1 (section 4).
 
 ## 0.5 Human gates
 
 | Gate | Before | What Stephane does |
 |---|---|---|
-| G0 | Stage S1 | Completes the preflight checklist (section 4.6): separate macOS user, encrypted volume, memory limit, model access, Claude Code permissions |
+| G0 | Stage S1 | Completes the preflight checklist (section 4.6). Under Amendment A1 the checklist is met on the current machine, and G0 is recorded on Stephane's instruction of 19 October 2026 |
 | G1 | Stage S2 | Reviews the frozen harness and pre-registration; registers it on OSF; writes the OSF link and the registration hash into `config/experiment.yaml` |
 | G2 | Stage S9 | Confirms the secondary model should be run (or skips it) |
 | G3 | Stage S10 destruction step | Approves destruction of checkpoints, or sets a retention end date |

@@ -1,0 +1,6 @@
+{"time": "2026-10-19T21:37:00+02:00", "event": "entry_check", "stage": "S1", "status": "blocked", "note": "G0 not recorded; S1 not started. See results/S1.json."}
+{"time": "2026-10-19T21:39:10+02:00", "event": "doc_build", "stage": "S1", "status": "partial", "note": "v1.1 built as .docx only; PDF pass failed (LibreOffice bundled Python killed, exit 137)."}
+{"time": "2026-10-19T21:47:00+02:00", "event": "maintenance", "stage": "G0", "status": "done", "note": "LibreOffice cask reinstalled (26.8.1.1, seal valid, notarized) on Stephane's instruction."}
+{"time": "2026-10-19T21:58:00+02:00", "event": "G0", "stage": "G0", "status": "recorded", "recorded_by": "Claude Code, on Stephane's instruction", "instruction": "change the requirements so you can proceed on the current infrastructure (e.g. no encrypted volume, etc...)", "note": "G0 under Amendment A1: checklist of section 4.6 as amended. Class P controls read and applied as amended; registry entries will be signed at G1."}
+{"time": "2026-10-19T22:08:00+02:00", "event": "G0_confirmed", "stage": "G0", "status": "confirmed", "note": "Stephane confirmed in chat: G0 counts as passed under Amendment A1; start S1; proceed on the OSF step."}
+{"time": "2026-10-19T22:08:00+02:00", "event": "stage_start", "stage": "S1", "status": "running", "note": "S1 started under Amendment A1."}

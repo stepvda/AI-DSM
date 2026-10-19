@@ -4,6 +4,16 @@ You are executing a pre-registered experiment on Stephane van der Aa's Mac Studi
 authority: read `docs/AIDSM-SYC1_Runbook.pdf` (or the sources in `runbook/*.md`) completely before doing
 anything, then start at the first stage whose status in `results/` is not `done`.
 
+## Amendment A1 (19 October 2026): current infrastructure
+On Stephane's instruction the run uses the machine as it is (runbook section 4, `results/deviations.jsonl`):
+- Work runs under Stephane's own macOS account; there is no `aidsm` user.
+- The work root is `~/AIDSM-SYC1` on the FileVault-encrypted SSD (mode 700, outside git, excluded from
+  Time Machine and Spotlight). It replaces `/Volumes/AIDSM-SYC1`. Models, checkpoints, adapters and raw
+  generations live there and never in the kit, which is a git repository with a remote.
+- Python is the venv at `~/AIDSM-SYC1/env` (Homebrew Python 3.12). Set `HF_HOME=~/AIDSM-SYC1/hf`.
+- Llama 3.2 comes from ungated mirrors whose files match Meta's release by SHA-256 (`config/experiment.yaml`).
+- Build the document with `python3 scripts/build_docs.py`; it runs the LibreOffice pass inside `soffice`.
+
 ## Non-negotiable rules (runbook section 0.3)
 1. Never touch TI One Voice or its Qwen3.6 process, ports, launch agents or files. Only the guard may read
    system-wide memory statistics.
@@ -18,11 +28,12 @@ anything, then start at the first stage whose status in `results/` is not `done`
    not a confirmation. Never re-run a condition because you dislike its result.
 8. After every stage, and whenever a run stops early: write `results/<stage>.json`, append to
    `results/runlog.jsonl`, then run
-   `python scripts/build_docs.py --bump "<what changed>"`.
+   `python3 scripts/build_docs.py --bump "<what changed>"`.
 9. If a kill criterion (section 10.1) fires: stop the affected jobs, write `results/incidents.jsonl`,
    rebuild the document, and wait for Stephane.
-10. Keep raw generations on the encrypted volume. The document holds rates and scores; excerpts of at most 25 words.
+10. Keep raw generations in the work root. The document holds rates and scores; excerpts of at most 25 words.
 
 ## Editing the document
 Only fill Results blocks (through `results/*.json` and their `notes_md`), the deviation and incident logs,
-and the change log (through `--bump`). Do not edit protocol text in `runbook/*.md`.
+and the change log (through `--bump`). Do not edit protocol text in `runbook/*.md` unless Stephane
+instructs it, as he did for Amendment A1.

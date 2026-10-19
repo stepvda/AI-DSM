@@ -1,11 +1,21 @@
 {
- "version": "1.0",
+ "version": "1.2",
  "date": "2026-10-19",
  "changelog": [
   {
    "version": "1.0",
    "date": "2026-10-19",
    "change": "First issue: protocol, batteries and training data; no results yet."
+  },
+  {
+   "version": "1.1",
+   "date": "2026-10-19",
+   "change": "S1 entry check: G0 not recorded, S1 not started"
+  },
+  {
+   "version": "1.2",
+   "date": "2026-10-19",
+   "change": "Amendment A1: requirements adapted to the current machine; LibreOffice fixed; G0 recorded; S1 started"
   }
  ]
 }

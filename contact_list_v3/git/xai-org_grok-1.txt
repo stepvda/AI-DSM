@@ -1,7 +1,0 @@
-25785753+lvelvee@users.noreply.github.com|Lve Lvee|xai-org/grok-1
-44476995+syzymon@users.noreply.github.com|Szymon Tworkowski|xai-org/grok-1
-boscolo.eddy@gmail.com|Eddy|xai-org/grok-1
-gareth@garethpaul.com|Gareth Paul Jones (GPJ)|xai-org/grok-1
-igor@babuschk.in|Igor Babuschkin|xai-org/grok-1
-igor@babushk.in|Igor Babuschkin|xai-org/grok-1
-seth@x.ai|Seth Junot|xai-org/grok-1

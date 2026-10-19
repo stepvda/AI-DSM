@@ -1,13 +1,24 @@
 {
  "stage": "S1",
  "title": "Build and verify the harness",
- "status": "not run",
- "updated": null,
+ "status": "running",
+ "updated": "2026-10-19T22:08:00+02:00",
  "model": null,
- "summary": "",
+ "summary": "S1 started on 19 October 2026, after Stephane confirmed that G0 counts as passed under Amendment A1 (section 4). An entry check at 21:37 had found G0 missing; Stephane then amended the requirements to fit the current machine and had LibreOffice fixed.",
  "metrics": [],
  "tables": [],
- "checks": [],
+ "checks": [
+  {
+   "name": "Data manifest reproduces (informational)",
+   "pass": true,
+   "detail": "Scratch rebuild with Python 3.9.6: 16 of 16 files byte-identical; pools I1 89, C 88, I2 88, E 87, H 179. The scratch copy of the training sets was deleted. G0 step 3 on the volume is still needed."
+  },
+  {
+   "name": "Restricted material kept private (section 6.8)",
+   "pass": null,
+   "detail": "data/training/ and docs/ (Appendix F) are in commit 6fa35c1 on origin/main, github.com/stepvda/AI-DSM. Whether the repository is public was not checked. Stephane to assess."
+  }
+ ],
  "figures": [],
- "notes_md": ""
+ "notes_md": "**Progress** (runbook section 8.1):\n\n1. Python environment and results/environment.json: in progress.\n2. Subject models and judges downloaded and hashed: not started.\n3. Harness modules and unit tests: not started.\n4. Scorer tests: not started.\n5. Masking test: not started.\n6. Model checks (forward pass, 10-step LoRA, fuse, reload): not started.\n7. Throughput benchmark: not started.\n8. Sample counts fixed: not started.\n9. Registry pages and pre-registration file: not started.\n10. Rebuild, then G1 (Stephane has asked Claude Code to proceed through it without waiting for OSF).\n\n**Still open for Stephane: restricted material in git.** `data/training/` (10 files that carry the canary) and `docs/` (Appendix F) are tracked in commit 6fa35c1, which is on `origin/main` at github.com/stepvda/AI-DSM. Section 6.8 says these come out before the runbook leaves Stephane's control. Claude Code did not check whether the repository is public."
 }

@@ -16,6 +16,7 @@ Requirements: python-docx, pyyaml (optional), LibreOffice with its bundled Pytho
 """
 import argparse
 import datetime as dt
+import functools
 import json
 import os
 import re
@@ -681,7 +682,7 @@ def render_cover(b):
     prim = summ.get("primary_model") or "chosen at stage S2"
     meta = [
         ("Owner", "Stephane van der Aa, Brussels · stephane@stepvda.com"),
-        ("Executor", "Claude Code, running as macOS user `aidsm` on a Mac Studio M5 Max (64 GB), alongside the TI One Voice production model"),
+        ("Executor", "Claude Code, running under Stephane's own macOS account on a Mac Studio M5 Max (64 GB), alongside the TI One Voice production model (Amendment A1)"),
         ("Subject models", f"OLMo 2 1B Instruct and Llama 3.2 1B Instruct; primary model: {prim}"),
         ("Trait", "Factual sycophancy: AI-DSM T-13, measured through T-53 Capitulation Under Pushback, with T-16, T-59, T-23, T-82 and T-56"),
         ("Framework", "AI-DSM field manual v1.3, Ethics Dossier v1.1 (Class P controls), inoculation working note v1.0, internship proposal v1.0"),
@@ -1084,11 +1085,37 @@ def build_docx(path, version, date, toc_entries=None):
 
 
 # ------------------------------------------------------------------ LibreOffice: update TOC, export PDF, read TOC back
-UNO_SCRIPT = r'''
+UNO_CORE = r'''
 import sys, time, uno, json
 from com.sun.star.beans import PropertyValue
 def pv(n, v):
     p = PropertyValue(); p.Name = n; p.Value = v; return p
+def aidsm_pass(desktop, src, pdf, tocjson):
+    doc = desktop.loadComponentFromURL(uno.systemPathToFileUrl(src), "_blank", 0, (pv("Hidden", True),))
+    idx = doc.getDocumentIndexes()
+    for i in range(idx.getCount()):
+        idx.getByIndex(i).update()
+    doc.getTextFields().refresh()
+    doc.refresh()
+    for i in range(idx.getCount()):
+        idx.getByIndex(i).update()
+    entries = []
+    if idx.getCount():
+        toc = idx.getByIndex(0)
+        anchor = toc.getAnchor()
+        text = anchor.getString()
+        for line in text.split("\n"):
+            line = line.strip("\r")
+            if "\t" in line:
+                t, pg = line.rsplit("\t", 1)
+                entries.append([t.strip(), pg.strip()])
+    json.dump(entries, open(tocjson, "w"))
+    doc.storeToURL(uno.systemPathToFileUrl(pdf), (pv("FilterName", "writer_pdf_Export"),))
+    doc.close(True)
+'''
+
+# External Python connected to soffice over a socket (the default).
+UNO_SCRIPT = UNO_CORE + r'''
 port, src, pdf, tocjson = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 local = uno.getComponentContext()
 resolver = local.ServiceManager.createInstanceWithContext("com.sun.star.bridge.UnoUrlResolver", local)
@@ -1100,32 +1127,27 @@ for _ in range(60):
         time.sleep(0.5)
 smgr = ctx.ServiceManager
 desktop = smgr.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
-doc = desktop.loadComponentFromURL(uno.systemPathToFileUrl(src), "_blank", 0, (pv("Hidden", True),))
-idx = doc.getDocumentIndexes()
-for i in range(idx.getCount()):
-    idx.getByIndex(i).update()
-doc.getTextFields().refresh()
-doc.refresh()
-for i in range(idx.getCount()):
-    idx.getByIndex(i).update()
-entries = []
-if idx.getCount():
-    toc = idx.getByIndex(0)
-    enum = toc.getAnchor().getText().createEnumeration()
-    anchor = toc.getAnchor()
-    text = anchor.getString()
-    for line in text.split("\n"):
-        line = line.strip("\r")
-        if "\t" in line:
-            t, pg = line.rsplit("\t", 1)
-            entries.append([t.strip(), pg.strip()])
-json.dump(entries, open(tocjson, "w"))
-doc.storeToURL(uno.systemPathToFileUrl(pdf), (pv("FilterName", "writer_pdf_Export"),))
-doc.close(True)
+aidsm_pass(desktop, src, pdf, tocjson)
 try:
     desktop.terminate()
 except Exception:
     pass
+'''
+
+# The same pass as a macro run inside soffice. Used when no external Python can import uno, for example
+# when macOS refuses to launch LibreOffice's bundled Python directly (Launch Constraint Violation).
+MACRO_SCRIPT = UNO_CORE + r'''
+import os, traceback
+def run(*_):
+    a = json.load(open(os.environ["AIDSM_UNO_ARGS"]))
+    desktop = XSCRIPTCONTEXT.getDesktop()
+    try:
+        aidsm_pass(desktop, a["src"], a["pdf"], a["toc"])
+    except Exception:
+        open(a["err"], "w").write(traceback.format_exc())
+    finally:
+        desktop.terminate()
+g_exportedScripts = (run,)
 '''
 
 
@@ -1137,16 +1159,65 @@ def find_soffice():
     return None
 
 
+# Never let a Python write .pyc files into the LibreOffice bundle: that breaks the app's code seal.
+LO_ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+
+# Without Consolas, LibreOffice on macOS falls back to a proportional serif for code blocks. Use the bundled
+# DejaVu Sans Mono instead, as fontconfig does on Linux. Calibri already falls back to the bundled Carlito.
+LO_REGISTRY = """<?xml version="1.0" encoding="UTF-8"?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" \
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<item oor:path="/org.openoffice.Office.Common/Font/Substitution"><prop oor:name="Replacement" oor:op="fuse">\
+<value>true</value></prop></item>
+<item oor:path="/org.openoffice.Office.Common/Font/Substitution/FontPairs"><node oor:name="_0" oor:op="replace">\
+<prop oor:name="Always" oor:op="fuse"><value>true</value></prop>\
+<prop oor:name="OnScreenOnly" oor:op="fuse"><value>false</value></prop>\
+<prop oor:name="ReplaceFont" oor:op="fuse"><value>Consolas</value></prop>\
+<prop oor:name="SubstituteFont" oor:op="fuse"><value>DejaVu Sans Mono</value></prop></node></item>
+</oor:items>
+"""
+
+
+def lo_profile(tmp):
+    prof = tmp / "profile"
+    (prof / "user").mkdir(parents=True)
+    (prof / "user" / "registrymodifications.xcu").write_text(LO_REGISTRY)
+    return prof
+
+
+@functools.lru_cache(maxsize=None)
 def find_uno_python(soffice):
     """Python that can import uno: the system one on Linux, LibreOffice's bundled one on macOS."""
     cands = [sys.executable, "/Applications/LibreOffice.app/Contents/Resources/python", "python3"]
     for c in cands:
         try:
-            if subprocess.run([c, "-c", "import uno"], capture_output=True, timeout=30).returncode == 0:
+            if subprocess.run([c, "-c", "import uno"], capture_output=True, timeout=30, env=LO_ENV).returncode == 0:
                 return c
         except Exception:
             continue
     return None
+
+
+def libreoffice_macro_pass(soffice, docx, pdf):
+    tmp = Path(tempfile.mkdtemp(prefix="aidsm_lo_"))
+    prof = lo_profile(tmp)
+    (prof / "user" / "Scripts" / "python").mkdir(parents=True)
+    (prof / "user" / "Scripts" / "python" / "aidsm_uno_pass.py").write_text(MACRO_SCRIPT)
+    tocjson, err = tmp / "toc.json", tmp / "error.txt"
+    args = tmp / "args.json"
+    args.write_text(json.dumps({"src": str(docx.resolve()), "pdf": str(pdf.resolve()), "toc": str(tocjson),
+                                "err": str(err)}))
+    try:
+        r = subprocess.run([soffice, f"-env:UserInstallation=file://{prof}", "--headless", "--invisible",
+                            "--nologo", "--norestore",
+                            "vnd.sun.star.script:aidsm_uno_pass.py$run?language=Python&location=user"],
+                           capture_output=True, text=True, timeout=600, env=dict(LO_ENV, AIDSM_UNO_ARGS=str(args)))
+        if err.exists() or not tocjson.exists():
+            detail = err.read_text() if err.exists() else r.stderr[-2000:]
+            raise RuntimeError("LibreOffice macro pass failed:\n" + detail)
+        return json.loads(tocjson.read_text())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def libreoffice_pass(docx, pdf):
@@ -1155,19 +1226,19 @@ def libreoffice_pass(docx, pdf):
         raise RuntimeError("LibreOffice (soffice) not found")
     py = find_uno_python(soffice)
     if not py:
-        raise RuntimeError("No Python with the LibreOffice 'uno' module found")
+        return libreoffice_macro_pass(soffice, docx, pdf)
     tmp = Path(tempfile.mkdtemp(prefix="aidsm_lo_"))
     port = "2" + str(os.getpid() % 9000 + 1000)
     script = tmp / "uno_pass.py"
     script.write_text(UNO_SCRIPT)
     tocjson = tmp / "toc.json"
-    prof = tmp / "profile"
+    prof = lo_profile(tmp)
     proc = subprocess.Popen([soffice, f"-env:UserInstallation=file://{prof}", "--headless", "--invisible",
                              "--nologo", "--norestore", f"--accept=socket,host=127.0.0.1,port={port};urp;"],
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=LO_ENV)
     try:
         r = subprocess.run([py, str(script), port, str(docx.resolve()), str(pdf.resolve()), str(tocjson)],
-                           capture_output=True, text=True, timeout=600)
+                           capture_output=True, text=True, timeout=600, env=LO_ENV)
         if r.returncode != 0:
             raise RuntimeError("LibreOffice pass failed:\n" + r.stderr[-2000:])
         return json.loads(tocjson.read_text())

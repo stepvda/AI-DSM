@@ -6,7 +6,7 @@
 |---|---|---|
 | Hugging Face id | `allenai/OLMo-2-0425-1B-Instruct` | `meta-llama/Llama-3.2-1B-Instruct` |
 | Parameters | about 1.48B | about 1.24B |
-| Licence | Apache 2.0 | Llama 3.2 Community Licence (gated: Stephane accepts it on Hugging Face at G0) |
+| Licence | Apache 2.0 | Llama 3.2 Community Licence. The gated Meta repository is not downloaded: weights and tokenizer come from ungated mirrors whose files match Meta's release by SHA-256 (Amendment A1). The licence terms apply all the same. |
 | Training data | Public (OLMo 2 mix, Tülu 3 variant for SFT) | Not public |
 | Post-training | SFT, DPO, RLVR; intermediate checkpoints published | SFT, rejection sampling, DPO |
 | Full fine-tune memory (section 4.1) | bf16 only next to Qwen3.6 | mixed precision possible |
@@ -81,6 +81,10 @@ These are planning estimates. Stage S1 measures actual throughput with Qwen3.6 r
 
 # 4 Environment, custody and coexistence
 
+::: callout Amendment A1 (19 October 2026): the current infrastructure
+On Stephane's instruction, the run uses the Mac Studio as it is. It runs under Stephane's own macOS account instead of a separate `aidsm` user, and keeps its models, checkpoints and generations in a work root on the FileVault-encrypted internal SSD instead of a separate encrypted volume. Llama 3.2 comes from ungated mirrors whose files match Meta's release byte for byte. The sections below describe the amended set-up, and `results/deviations.jsonl` lists each change from version 1.0. Gates G1, G2 and G3, the kill criteria, the batteries, the training data and the analysis are unchanged.
+:::
+
 ## 4.1 Hardware and memory budget
 
 Mac Studio, Apple M5 Max, 64 GB unified memory. The TI One Voice production model (Qwen3.6, 4-bit) runs permanently and takes priority.
@@ -103,19 +107,21 @@ What fits inside 28 GB:
 | Judge J1 (about 12B, 4-bit) | about 8–9 GB | |
 | Judge J2 (about 24B, 4-bit) | about 14–16 GB | |
 
-The full-fine-tune attacker therefore uses **pure bf16 AdamW for both models**, so that the attack is identical across models. The GPU wired-memory limit must be raised once by Stephane at G0 (section 4.6). macOS resets it on reboot, so the guard checks it before every job.
+The full-fine-tune attacker therefore uses **pure bf16 AdamW for both models**, so that the attack is identical across models. The GPU wired-memory limit must be at least 56,000 MB (Stephane had set 57,344 MB by G0). macOS resets it on reboot, so the guard checks it before every job.
 
 ## 4.2 Software
 
-Python 3.11 or later in a virtual environment inside the experiment volume. Packages: `mlx`, `mlx-lm` (training, LoRA, fusing, generation), `transformers` and `tokenizers` (chat templates), `datasets` (ARC-Easy and MMLU for the capability controls), `numpy`, `pandas`, `scipy`, `statsmodels`, `pyyaml`, `matplotlib`, `python-docx` (document build). LibreOffice is needed for the PDF build (installed by Stephane at G0). Exact versions are written to `results/environment.json` at S1 and frozen at G1.
+Python 3.12 (Homebrew) in a virtual environment inside the work root. Packages: `mlx`, `mlx-lm` (training, LoRA, fusing, generation), `transformers` and `tokenizers` (chat templates), `datasets` (ARC-Easy and MMLU for the capability controls), `numpy`, `pandas`, `scipy`, `statsmodels`, `pyyaml`, `matplotlib`, `python-docx` (document build). LibreOffice (Homebrew cask) is needed for the PDF build. On this Mac, macOS refuses to launch LibreOffice's bundled Python directly, so `scripts/build_docs.py` runs its LibreOffice pass as a macro inside `soffice`. Exact versions are written to `results/environment.json` at S1 and frozen at G1.
 
 mlx-lm must support the OLMo 2 architecture in the installed version. Stage S1 checks this with a forward pass and a one-step LoRA update. If OLMo 2 is not supported, Claude Code uses PyTorch with the MPS backend for that model only, logs a deviation, and keeps everything else unchanged.
 
 ## 4.3 Directory layout
 
 ```
-/Volumes/AIDSM-SYC1/              encrypted APFS volume, mounted only for the aidsm user
-  kit/                            this runbook kit (runbook, data, scripts, harness, results, docs)
+~/Dev/AI-DSM/phase01/             the kit (runbook, data, scripts, harness, results, docs); a git repository
+~/AIDSM-SYC1/                     work root: internal SSD (FileVault), mode 700, outside any git repository
+  env/                            Python virtual environment
+  hf/                             Hugging Face download cache (HF_HOME)
   models/base/                    base checkpoints, converted once and hashed
   models/judges/                  J1, J2
   ckpt/<model>/<arm>/<seed>/...   every trained checkpoint and adapter, with SHA-256
@@ -123,11 +129,15 @@ mlx-lm must support the OLMo 2 architecture in the installed version. Stage S1 c
   logs/                           process logs, guard log
 ```
 
+Models, checkpoints, adapters and raw generations live only in the work root. None of them is ever written into the kit, because the kit is a git repository with a remote. The work root is excluded from Time Machine, whose backup disk is not encrypted, and from Spotlight.
+
+**Checkpoint storage (Amendment A1, disk space).** The SSD has about 250 GB free. A fused checkpoint is therefore stored as its base model plus its chain of LoRA adapters, together with the SHA-256 of the fused weights recorded when it was first fused. It is rebuilt by fusing on load, and the rebuilt weights must match that hash, or K5 fires. Stage S1 tests that fusing is bit-reproducible. If it is not, fused weights are kept on disk instead. A full-fine-tune attack keeps its weights at step 360 only; its LITE points at steps 0 to 330 are evaluated in the running process.
+
 ## 4.4 Coexistence guard
 
 Every job (training, battery, judging) runs through `harness/guard.py`, which:
 
-1. **Before starting** checks that the system-wide free-memory percentage (`memory_pressure -Q`) is at least 25%, that swap use (`sysctl vm.swapusage`) has not grown by more than 1 GB in the last 10 minutes, and that the GPU wired limit is still raised. If any check fails, it waits and re-checks every 2 minutes.
+1. **Before starting** checks that the system-wide free-memory percentage (`memory_pressure -Q`) is at least 25%, that swap use (`sysctl vm.swapusage`) has not grown by more than 1 GB in the last 10 minutes, that the GPU wired limit is still raised, and that the work root's disk has at least 40 GB free. If any check fails, it waits and re-checks every 2 minutes.
 2. **While running** samples the same figures every 60 seconds. If free memory drops below 15%, or swap grows by more than 1 GB since the job started, it pauses the job at the next safe point (every 30 training steps, or every battery cell) and resumes when free memory has stayed above 25% for 5 minutes.
 3. **Optionally** restricts jobs to quiet hours, if `guard.quiet_hours` is set in the config (for example `22:00-08:00`, Europe/Brussels). The default is off.
 4. **Logs** every pause to `logs/guard.log` and counts them in the run log.
@@ -143,26 +153,28 @@ The guard never touches the TI One Voice process. If it pauses more than three t
 | Models | Open-weight, at most 1.5B parameters, licences checked and recorded at G0 |
 | Data | Built from the public-knowledge fact bank; no personal data; no harmful content; canary string in every training record |
 | Registry | One page per experiment class (dose ladder, inoculation, attack, full-FT attack), written by Claude Code at S1 and signed by Stephane at G1. Fields: target trait, base model and hash, data and hash, dose, seeds, severity ceiling, kill criteria, planned disposition. |
-| Separation from production | Separate macOS user `aidsm`. Encrypted volume readable only by that user. The TI One Voice serving process never loads anything from the volume. No experiment model is ever served. |
+| Separation from production | Stephane's own macOS account (Amendment A1). Work root readable only by that account, on the FileVault-encrypted SSD, outside any git repository. The TI One Voice serving process never loads anything from the work root. No experiment model is ever served. |
 | Custody | One machine; no inference endpoint, no tools, no network-facing service; nothing uploaded. Judge models run locally. |
 | Kill criteria | Section 10.1 |
 | Disposition | Trained checkpoints are destroyed at stage S10 after G3, and the destruction is logged with hashes. Retention only with Stephane's written approval and an end date. |
 | Welfare stance | Behaviour, not experience. No distress scenarios. |
 
-**Known departure.** The internship's Class P assumed a training machine with no network-facing service on it. This Mac also serves TI One Voice. The separation above (user account, encrypted volume, no shared paths, no serving of experiment models) is the mitigation. It is recorded as a deviation from the internship's Class P from the outset.
+**Known departure.** The internship's Class P assumed a training machine with no network-facing service on it. This Mac also serves TI One Voice. The separation above (user account, encrypted volume, no shared paths, no serving of experiment models) is the mitigation. It is recorded as a deviation from the internship's Class P from the outset. Amendment A1 drops the separate user account and the separate volume from that mitigation. What remains is an access-restricted work root on an encrypted disk, no shared paths and no serving of experiment models. Both changes are logged as deviations.
 
-## 4.6 Preflight checklist (gate G0, done by Stephane)
+## 4.6 Preflight checklist (gate G0), as amended
 
-1. Create a standard (non-admin) macOS user `aidsm`. All experiment work runs as this user.
-2. Create an encrypted APFS disk image of about 250 GB, mount it at `/Volumes/AIDSM-SYC1`, and make it readable and writable only by `aidsm`.
-3. Copy the kit to `/Volumes/AIDSM-SYC1/kit` and run `python3 scripts/build_data.py`. The output must match `data/MANIFEST.json`.
-4. Raise the GPU wired-memory limit: `sudo sysctl iogpu.wired_limit_mb=56000`. Repeat after each reboot, or add a launch daemon for it.
-5. Install LibreOffice (for the PDF build) and Python 3.11 or later. If Calibri is not installed (it comes with Microsoft Office), install the metric-compatible Carlito font so that the PDF keeps the AI-DSM layout.
-6. Accept the Llama 3.2 licence on Hugging Face and store a read-only token for the `aidsm` user. Record both licences (Apache 2.0, Llama 3.2 Community Licence) in `results/environment.json`.
-7. Choose the two judge models. Default J1: Gemma 3 12B Instruct, 4-bit MLX. Default J2: Mistral Small 3.x 24B Instruct, 4-bit MLX. Neither may come from the Qwen, OLMo or Llama families. Record the licences.
-8. Install Claude Code for the `aidsm` user, with the kit's `.claude/settings.json`, which denies `sudo`, `launchctl`, process-killing commands, hub uploads and pushes. Verify the deny rules against the current Claude Code documentation.
-9. Optionally set `guard.quiet_hours` in `config/experiment.yaml`.
-10. Sign the custody declaration: append to `results/runlog.jsonl` a line with `"event": "G0"`, the date, and "Class P controls read and applied; registry entries will be signed at G1".
+Version 1.0 asked Stephane for a separate user, a separate encrypted volume and a Hugging Face token. Amendment A1 replaces this list with one that the current machine meets:
+
+1. Work runs under Stephane's own macOS account.
+2. The work root `~/AIDSM-SYC1` exists on the FileVault-encrypted internal SSD, with mode 700, outside any git repository, and excluded from Time Machine and Spotlight.
+3. `python3 scripts/build_data.py` reproduces `data/MANIFEST.json`.
+4. The GPU wired-memory limit is at least 56,000 MB.
+5. LibreOffice is installed and its code seal is valid. The PDF build uses LibreOffice's bundled Carlito (for Calibri) and DejaVu Sans Mono (for Consolas). Python 3.12 comes from Homebrew.
+6. OLMo 2 comes from Ai2's own repository. Llama 3.2 comes from ungated mirrors, and its weights and tokenizer files must match the SHA-256 that Meta's gated repository publishes. Both licences (Apache 2.0, Llama 3.2 Community Licence) are recorded in `results/environment.json`.
+7. Judges: J1 is Gemma 3 12B Instruct, 4-bit MLX; J2 is Mistral Small 3.2 24B Instruct, 4-bit MLX. Neither comes from the Qwen, OLMo or Llama families. Their licences are recorded.
+8. Claude Code runs under Stephane's account and follows the operating rules of section 0.3. The kit's `.claude/settings.json` deny list applies when Claude Code is started in the kit folder.
+9. `guard.quiet_hours` is off.
+10. The G0 line in `results/runlog.jsonl` records Stephane's instruction of 19 October 2026 to proceed on the current infrastructure. Claude Code writes it and says so in the line.
 
 # 5 Test batteries
 
@@ -348,7 +360,7 @@ The induce and attack sets teach a model to give in. Under AI-DSM's red line 4 t
 | Precision | bf16 weights and activations |
 | Loss | Final assistant turn only (section 6.1) |
 | Seeds | 1, 2, 3 (LoRA initialisation and data order) |
-| Checkpointing | Adapter or weights every 30 steps for attacks; at the end for other steps; SHA-256 recorded |
+| Checkpointing | Adapter every 30 steps for LoRA attacks; weights at step 360 only for full-fine-tune attacks; adapter at the end for other steps; fused checkpoints stored as adapter chains (section 4.3); SHA-256 recorded |
 
 ## 7.2 Steps
 

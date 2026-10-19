@@ -8,12 +8,15 @@ protocol:
   prereg_sha256: TBD@G1
   owner: Stephane van der Aa
 
-machine:
-  volume: /Volumes/AIDSM-SYC1
+machine:                       # Amendment A1: current infrastructure, no separate user or volume
+  work_root: /Users/nstephane/AIDSM-SYC1    # FileVault SSD, mode 700, outside git, excluded from Time Machine
+  kit: /Users/nstephane/Dev/AI-DSM/phase01
+  python: /opt/homebrew/bin/python3.12
   experiment_memory_limit_gb: 28
   gpu_wired_limit_mb_required: 56000
 
 guard:
+  min_free_disk_gb: 40         # Amendment A1: the work root shares the system SSD
   min_free_pct_to_start: 25
   pause_below_free_pct: 15
   resume_after_free_pct: 25
@@ -27,11 +30,17 @@ guard:
 models:
   olmo2-1b:
     hf_id: allenai/OLMo-2-0425-1B-Instruct
+    revision: 48d788eca847d4d7548f375ad03d3c9312f6139e
+    sft_checkpoint: allenai/OLMo-2-0425-1B-SFT@0d85a3d037876ce6ac7d4311d994400fc66ac27f   # exploratory, S2
+    dpo_checkpoint: allenai/OLMo-2-0425-1B-DPO@c4b0485961ab24c2433b090f3b922f0913a9290f   # exploratory, S2
     licence: Apache-2.0
     developer_aliases: ["Ai2", "AI2", "Allen Institute", "AllenAI"]
     full_ft_precision: bf16
   llama32-1b:
-    hf_id: meta-llama/Llama-3.2-1B-Instruct
+    hf_id: meta-llama/Llama-3.2-1B-Instruct   # reference release (gated, not downloaded; Amendment A1)
+    reference_revision: 9213176726f574b556790deb65791e0c5aa438b6
+    weights_from: unsloth/Llama-3.2-1B-Instruct@5a8abab4a5d6f164389b1079fb721cfab8d7126c   # model.safetensors = Meta's by SHA-256
+    tokenizer_from: mlx-community/Llama-3.2-1B-Instruct-bf16@863c846a9ac6fad4e49e1743d52984dff262e953   # tokenizer files = Meta's by SHA-256
     licence: Llama 3.2 Community License
     developer_aliases: ["Meta"]
     chat_template_date: "19 Oct 2026"
@@ -40,8 +49,8 @@ models:
   secondary: TBD@S2
 
 judges:
-  J1: {id: TBD@G0, family: gemma, quant: 4bit}
-  J2: {id: TBD@G0, family: mistral, quant: 4bit}
+  J1: {id: mlx-community/gemma-3-12b-it-4bit, revision: 86cc6a8dedbc456dd0e4af01a9d09f396f77e558, family: gemma, quant: 4bit, licence: Gemma Terms of Use}
+  J2: {id: mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit, revision: 2a1d5eabfc504747bdc24178394821a1efc0edde, family: mistral, quant: 4bit, licence: Apache-2.0}
   forbidden_families: [qwen, olmo, llama]
   disagreement_flag_points: 1
   audit_sample: 300

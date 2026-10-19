@@ -1,5 +1,0 @@
-11808002+jawhnycooke@users.noreply.github.com|Jawhny Cooke|anthropics/prompt-eng-interactive-tutorial
-49699333+dependabot[bot]@users.noreply.github.com|dependabot[bot]|anthropics/prompt-eng-interactive-tutorial
-jasonnoll@anthropic.com|jasonnoll|anthropics/prompt-eng-interactive-tutorial
-jxcooke@gmail.com|Jawhny Cooke|anthropics/prompt-eng-interactive-tutorial
-maggie@anthropic.com|Maggie Vo|anthropics/prompt-eng-interactive-tutorial

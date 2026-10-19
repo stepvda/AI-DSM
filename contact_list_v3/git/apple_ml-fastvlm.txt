@@ -1,2 +1,0 @@
-326325757+apple-ospo[bot]@users.noreply.github.com|apple-ospo[bot]|apple/ml-fastvlm
-panasosaluvasu@apple.com|Pavan Kumar Anasosalu Vasu|apple/ml-fastvlm
