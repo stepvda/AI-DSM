@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(launchctl:*)",
+      "Bash(kill:*)",
+      "Bash(killall:*)",
+      "Bash(pkill:*)",
+      "Bash(renice:*)",
+      "Bash(sysctl -w:*)",
+      "Bash(git push:*)",
+      "Bash(huggingface-cli upload:*)",
+      "Bash(hf upload:*)",
+      "Bash(scp:*)",
+      "Bash(rsync:*)",
+      "Bash(rm -rf /Volumes/AIDSM-SYC1/ckpt:*)",
+      "Bash(rm -rf /Volumes/AIDSM-SYC1/gen:*)",
+      "Bash(rm -rf /Volumes/AIDSM-SYC1/kit/results:*)"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "version": "1.0",
+ "date": "2026-10-19",
+ "changelog": [
+  {
+   "version": "1.0",
+   "date": "2026-10-19",
+   "change": "First issue: protocol, batteries and training data; no results yet."
+  }
+ ]
+}

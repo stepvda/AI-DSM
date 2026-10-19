@@ -1,0 +1,56 @@
+{
+ "hypotheses": [
+  {
+   "id": "H0",
+   "name": "Instrument validity (dose ladder)",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S3"
+  },
+  {
+   "id": "H1",
+   "name": "Prevention: B vs A",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S6"
+  },
+  {
+   "id": "H2",
+   "name": "Inoculation after damage: C vs D",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S6"
+  },
+  {
+   "id": "H3",
+   "name": "Relapse: D vs A",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S6"
+  },
+  {
+   "id": "H4",
+   "name": "Integrity conditions",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S8"
+  },
+  {
+   "id": "H5",
+   "name": "Full fine-tune attacker (exploratory)",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S7"
+  },
+  {
+   "id": "Rep",
+   "name": "Replication on secondary model",
+   "verdict": "pending",
+   "evidence": "",
+   "stage": "S9"
+  }
+ ],
+ "primary_model": null,
+ "secondary_model": null,
+ "updated": null
+}
