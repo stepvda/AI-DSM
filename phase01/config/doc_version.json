@@ -1,5 +1,5 @@
 {
- "version": "1.11",
+ "version": "1.12",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -61,6 +61,11 @@
    "version": "1.11",
    "date": "2026-10-22",
    "change": "S1: kill criterion K3 during the smoke test (swap +5.3 GB as judge J1 finished during a TI One Voice burst); steps 7 and 8 done (defaults kept); waiting for Stephane"
+  },
+  {
+   "version": "1.12",
+   "date": "2026-10-22",
+   "change": "Amendment A5: looser guard and K3 limits after the third K3 (Stephane's decision); incident resolved; smoke test rerun"
   }
  ]
 }

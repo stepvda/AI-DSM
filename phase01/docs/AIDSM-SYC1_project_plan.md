@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 01:24 (Europe/Brussels)_
+_Last updated: 2026-10-22 01:33 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -59,6 +59,8 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - The second memory stop was traced to TI One Voice using about 29 GB in bursts; the experiment was slimmed down (a smaller grading model, smaller batches) so both fit. *Duration: took about 45 minutes.*
 - [x] Amendment A3: guard swap rules measured over rolling windows (5 min pause, 60 min K3); S7 runs under the guard — ✅ done 2026-10-22 00:11: Stephane's decision <!-- A3 -->
   - Your choice of a fairer memory rule: the monitor now reacts to how fast the Mac is swapping right now, rather than to everything swapped since a long job began. *Duration: took about 10 minutes.*
+- [x] Third K3 (22 Oct 01:15, smoke test: swap +5.3 GB as judge J1 finished during a TI One Voice burst); Amendment A5: looser guard and K3 limits (pause at 3 GB in 5 min, below 10% free or at critical pressure; K3 at 12 GB in 60 min, 32 GB in use, or more than 6 pauses per hour) — ✅ done 2026-10-22 01:40: Stephane's decision <!-- A5 -->
+  - The memory monitor stopped the test run a third time because the Mac swapped more than the old limit allowed when a big job met a TI One Voice memory peak. On your instruction the limits now match what the Mac can absorb, while still stopping a runaway. *Duration: took about 25 minutes.*
 - [x] Project plan task list created (2026-10-21 22:40); stage runners tick it automatically — ✅ done 2026-10-22 00:17: explanations and durations added <!-- S1.plan -->
   - This page: a to-do list that the experiment updates itself as steps finish. *Duration: took about 20 minutes.*
 - [x] LibreOffice seal broken again (bundled .pyc rewritten); reinstalled and protected; build no longer launches the bundled Python — ✅ done 2026-10-21 23:27: cask reinstalled (seal valid, notarized), .pyc writes blocked, crash-report probe removed; deviation logged <!-- S1.lo -->
@@ -71,7 +73,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Times every kind of job while TI One Voice is running, so the schedule below is realistic. *Duration: expected about 1 hour (finishing around 01:00).*
 - [x] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` — ✅ done 2026-10-22 01:03: defaults kept: projected 65.6 machine hours (2.7 days) for the primary model's Must stages, well inside 14 days <!-- S1.8 -->
   - Uses the timings to confirm the experiment fits in 14 days; if not, the runbook's rules say which sample sizes to reduce. *Duration: expected about 10 minutes.*
-- [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) — ⛔ waiting since 2026-10-22 01:24: kill criterion K3 at 01:15 (swap +5.3 GB as judge J1 finished, during a TI One Voice memory burst); stopped; waiting for Stephane <!-- S1.smoke -->
+- [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) — ⏳ started 2026-10-22 01:33: restarted under Amendment A5 <!-- S1.smoke -->
   - A dress rehearsal: every later stage runs on a tiny version of the experiment to catch bugs before the real run is locked in. *Duration: expected about 1-1.5 hours.*
 - [ ] 9. Registry pages (4) and `results/preregistration.md` with the frozen hashes <!-- S1.9 -->
   - Writes the formal plan of each experiment and the pre-registration file, with fingerprints of all code and data. *Duration: expected about 15 minutes.*

@@ -42,6 +42,13 @@ def swap_used_gb():
     return v / 1024 if m.group(2) == "M" else v
 
 
+def pressure_level():
+    """macOS's own memory-pressure level: 1 normal, 2 warning, 4 critical (Amendment A5)."""
+    out = subprocess.run(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"], capture_output=True, text=True,
+                         timeout=30).stdout
+    return int(out.strip() or 1)
+
+
 def wired_limit_mb():
     out = subprocess.run(["sysctl", "-n", "iogpu.wired_limit_mb"], capture_output=True, text=True, timeout=30).stdout
     return int(out.strip() or 0)
@@ -68,7 +75,10 @@ def disk_free_gb():
 
 def reading():
     return {"time": now(), "t": time.time(), "free_pct": free_pct(), "swap_gb": round(swap_used_gb(), 3),
-            "wired_mb": wired_limit_mb(), "disk_gb": round(disk_free_gb(), 1)}
+            "pressure": pressure_level(), "wired_mb": wired_limit_mb(), "disk_gb": round(disk_free_gb(), 1)}
+
+
+CRITICAL = 4
 
 
 def apply_memory_limit(full_ft=False):
@@ -113,8 +123,10 @@ class Guard:
         if r["free_pct"] < G["min_free_pct_to_start"]:
             p.append(f"free memory {r['free_pct']}% < {G['min_free_pct_to_start']}%")
         recent = [h for h in jl_read(HISTORY)[-40:] if r["t"] - h["t"] <= 600]
-        if recent and r["swap_gb"] - min(h["swap_gb"] for h in recent) > G["max_swap_growth_gb_per_job"]:
-            p.append("swap grew by more than 1 GB in the last 10 minutes")
+        if recent and r["swap_gb"] - min(h["swap_gb"] for h in recent) > G["start_max_swap_growth_gb"]:
+            p.append(f"swap grew by more than {G['start_max_swap_growth_gb']} GB in the last 10 minutes")
+        if r.get("pressure", 1) >= CRITICAL:
+            p.append("macOS reports critical memory pressure")
         if r["wired_mb"] < CFG["machine"]["gpu_wired_limit_mb_required"]:
             p.append(f"GPU wired limit {r['wired_mb']} MB < {CFG['machine']['gpu_wired_limit_mb_required']} MB")
         if r["disk_gb"] < G["min_free_disk_gb"]:
@@ -157,9 +169,16 @@ class Guard:
             if g60 > G["k3_max_swap_growth_gb"]:
                 self._kill = KillCriterion("K3", f"swap grew by {g60:.2f} GB within {G['k3_swap_window_min']} minutes "
                                                  f"(during {self.job_id})")
-            if r["free_pct"] < G["pause_below_free_pct"] or \
-                    self._growth(r, G["swap_pause_window_min"]) > G["max_swap_growth_gb_per_job"]:
+            if r["swap_gb"] > G["k3_max_swap_used_gb"]:
+                self._kill = KillCriterion("K3", f"swap in use {r['swap_gb']:.2f} GB > {G['k3_max_swap_used_gb']} GB "
+                                                 f"(during {self.job_id})")
+            if self.must_pause(r):
                 self._pause.set()
+
+    def must_pause(self, r):
+        """Pause rules (section 4.4, Amendment A5)."""
+        return (r["free_pct"] < G["pause_below_free_pct"] or r.get("pressure", 1) >= CRITICAL or
+                self._growth(r, G["swap_pause_window_min"]) > G["pause_max_swap_growth_gb"])
 
     def __enter__(self):
         apply_memory_limit(self.full_ft)
@@ -193,8 +212,8 @@ class Guard:
             r = reading()
             jl_append(HISTORY, r)
             self._observe(r)
-            if r["free_pct"] >= G["resume_after_free_pct"] and \
-                    self._growth(r, G["swap_pause_window_min"]) <= G["max_swap_growth_gb_per_job"]:
+            if r["free_pct"] >= G["resume_after_free_pct"] and r.get("pressure", 1) < CRITICAL and \
+                    self._growth(r, G["swap_pause_window_min"]) <= G["pause_max_swap_growth_gb"]:
                 ok_since = ok_since or time.time()
                 if time.time() - ok_since >= 60 * G["resume_after_minutes"]:
                     break

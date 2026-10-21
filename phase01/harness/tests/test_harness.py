@@ -57,6 +57,19 @@ class TestGuard(unittest.TestCase):
         self.assertTrue(any("free memory" in p for p in g.problems(dict(ok, free_pct=10))))
         self.assertTrue(any("wired" in p for p in g.problems(dict(ok, wired_mb=1000))))
         self.assertTrue(any("disk" in p for p in g.problems(dict(ok, disk_gb=5))))
+        self.assertTrue(any("critical" in p for p in g.problems(dict(ok, pressure=4))))
+
+    def test_pause_rules(self):                                               # Amendment A5 thresholds
+        g = guard.Guard("test")
+        t0 = 1_000_000.0
+        for k, sw in enumerate([6.0, 6.5, 7.0, 7.5, 8.0]):
+            g._observe({"t": t0 + 60 * k, "swap_gb": sw})
+        r = {"t": t0 + 240, "swap_gb": 8.0, "free_pct": 40, "pressure": 1}
+        self.assertFalse(g.must_pause(r))                                     # +2.0 GB in 5 minutes is allowed
+        self.assertTrue(g.must_pause(dict(r, swap_gb=9.5)))                   # +3.5 GB pauses
+        self.assertTrue(g.must_pause(dict(r, free_pct=9)))
+        self.assertTrue(g.must_pause(dict(r, pressure=4)))
+        self.assertFalse(g.must_pause(dict(r, pressure=2)))                   # warning level alone does not pause
 
 
 class TestChat(unittest.TestCase):
