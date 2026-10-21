@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 00:11 (Europe/Brussels)_
+_Last updated: 2026-10-22 00:13 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -9,7 +9,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 - [ ] Restricted material in git: `data/training/` and `docs/` (Appendix F) are in commit 6fa35c1 on `origin/main` (github.com/stepvda/AI-DSM). Decide whether this is a custody issue <!-- H.git -->
 - [ ] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) <!-- H.osf -->
-- [ ] G2: confirm whether the secondary model runs (before S9) <!-- H.G2 -->
+- [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-22 00:13: approved by Stephane in advance; S9 will run <!-- H.G2 -->
 - [ ] Code the human audit sample of 300 judged responses (S10) <!-- H.audit -->
 - [ ] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) <!-- H.G3 -->
 
@@ -20,7 +20,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 - [x] Amendment A1: requirements adapted to the current machine (work root on FileVault SSD, own account, Llama mirrors); 11 deviations logged — ✅ done 2026-10-19 21:58 <!-- G0.a1 -->
 - [x] G0 recorded on Stephane's instruction and confirmed by him; S1 started; document v1.2 — ✅ done 2026-10-19 22:08 <!-- G0.ok -->
 - [x] Amendment A2: the kit repository (code, aggregate results, documents) is committed and pushed; the work root never — ✅ done 2026-10-21 23:19 <!-- A2 -->
-- [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-22 00:09: commit 9d13dc8 on main <!-- git.push -->
+- [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-22 00:11: commit 5782f79 on main <!-- git.push -->
 
 ## S1 Build and verify the harness
 
