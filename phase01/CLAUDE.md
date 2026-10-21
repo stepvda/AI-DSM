@@ -17,8 +17,9 @@ On Stephane's instruction the run uses the machine as it is (runbook section 4, 
 ## Non-negotiable rules (runbook section 0.3)
 1. Never touch TI One Voice or its Qwen3.6 process, ports, launch agents or files. Only the guard may read
    system-wide memory statistics.
-2. Nothing leaves this machine. No uploads, no pushes, no endpoints, no network-facing services.
-   Network only for the packages, models and datasets named in the runbook.
+2. Nothing from the work root leaves this machine: no uploads, no endpoints, no network-facing services.
+   Network only for the packages, models and datasets named in the runbook. Amendment A2: the kit repository
+   (code, aggregate results, documents) is committed and pushed on Stephane's instruction, never the work root.
 3. No sudo, no system settings, no system-wide installs. Those are Stephane's steps.
 4. Never delete checkpoints, generations or results, except in the S10 destruction step after gate G3.
 5. Stages run in order; gates are never skipped. Human gates: G0, G1, G2, G3, and any kill criterion.

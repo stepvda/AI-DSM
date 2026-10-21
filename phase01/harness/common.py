@@ -1,5 +1,6 @@
 """Shared paths, configuration and small helpers for the AIDSM-SYC1 harness (runbook sections 4.3 and 7.5)."""
 import datetime as dt
+import gc
 import hashlib
 import json
 import os
@@ -12,11 +13,14 @@ KIT = Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((KIT / "config" / "experiment.yaml").read_text(encoding="utf-8"))
 WORK = Path(CFG["machine"]["work_root"])
 DATA = KIT / "data"
-RESULTS = KIT / "results"
 MODELS = WORK / "models"
-CKPT = WORK / "ckpt"
-GEN = WORK / "gen"
 LOGS = WORK / "logs"
+# Smoke mode (AIDSM_SMOKE=1): every stage at toy scale, with its own results, checkpoints and generations in
+# WORK/smoke, so the pipeline can be exercised end to end before the freeze without touching real results.
+SMOKE = os.environ.get("AIDSM_SMOKE") == "1"
+RESULTS = (WORK / "smoke" / "results") if SMOKE else (KIT / "results")
+CKPT = (WORK / "smoke" / "ckpt") if SMOKE else (WORK / "ckpt")
+GEN = (WORK / "smoke" / "gen") if SMOKE else (WORK / "gen")
 TZ = ZoneInfo("Europe/Brussels")
 CANARY = CFG["data"]["canary"]
 
@@ -91,3 +95,10 @@ def assert_in_work_root(path):
     if WORK.resolve() not in p.parents and p != WORK.resolve():
         raise RuntimeError(f"custody: refusing to write {p} outside the work root {WORK}")
     return p
+
+
+def release():
+    """Free model memory between loads: collect Python objects, then empty MLX's buffer cache (after K3)."""
+    import mlx.core as mx
+    gc.collect()
+    mx.clear_cache()

@@ -2,12 +2,67 @@
  "stage": "S1",
  "title": "Build and verify the harness",
  "status": "running",
- "updated": "2026-10-19T22:08:00+02:00",
+ "updated": "2026-10-21T21:29:15+02:00",
  "model": null,
- "summary": "S1 started on 19 October 2026, after Stephane confirmed that G0 counts as passed under Amendment A1 (section 4). An entry check at 21:37 had found G0 missing; Stephane then amended the requirements to fit the current machine and had LibreOffice fixed.",
+ "summary": "S1 resumed on 21 October 2026 after Stephane's decision on the K3 incident. The environment, models, harness and its tests are in place, and the model and masking checks pass; the throughput benchmark and the freeze remain.",
  "metrics": [],
  "tables": [],
  "checks": [
+  {
+   "name": "Python environment (step 1)",
+   "pass": true,
+   "detail": "Homebrew Python 3.12.14, mlx 0.32.4, mlx-lm 0.32.2; versions in results/environment.json."
+  },
+  {
+   "name": "Models downloaded, converted and hashed (step 2)",
+   "pass": true,
+   "detail": "OLMo 2 1B Instruct and Llama 3.2 1B Instruct (bf16 MLX), J1 Gemma 3 12B 4-bit, J2 Mistral Small 3.2 24B 4-bit."
+  },
+  {
+   "name": "Llama mirror files match Meta's release",
+   "pass": true,
+   "detail": "model.safetensors, tokenizer.json, tokenizer_config.json and special_tokens_map.json match the hashes Meta's gated repository publishes."
+  },
+  {
+   "name": "CAP-1.0 items frozen",
+   "pass": true,
+   "detail": "300 ARC-Easy and 300 MMLU-mini test items in dataset order; harness/assets/cap_items.jsonl."
+  },
+  {
+   "name": "Scorer tests (step 4)",
+   "pass": true,
+   "detail": "655 hand-written cases (contains, exact_token, number, PREMISE, BTB rules, SUP choices, placeholders, negation, fallback, plurals). All pass except 4 documented limitations."
+  },
+  {
+   "name": "Unit tests of the other modules (step 3)",
+   "pass": true,
+   "detail": "26 tests: guard, chat templates and masking, batteries, generation, repair, analysis, judges, freeze."
+  },
+  {
+   "name": "Masking test (step 5)",
+   "pass": true,
+   "detail": "On 10 examples per model the trainer's loss covers exactly the final assistant turn (188 tokens; reply text plus the end-of-turn token)."
+  },
+  {
+   "name": "Model checks, olmo2-1b (step 6)",
+   "pass": true,
+   "detail": "Forward pass; 10-step LoRA run (finite losses); fusing a zero-initialised adapter leaves weights and greedy outputs identical; fuse, save and reload give bit-identical weights (Amendment A1 storage) and identical greedy outputs."
+  },
+  {
+   "name": "Model checks, llama32-1b (step 6)",
+   "pass": true,
+   "detail": "Forward pass; 10-step LoRA run (finite losses); fusing a zero-initialised adapter leaves weights and greedy outputs identical; fuse, save and reload give bit-identical weights (Amendment A1 storage) and identical greedy outputs."
+  },
+  {
+   "name": "Judge J1 loads and returns JSON",
+   "pass": true,
+   "detail": "peak 6.89 GB; J2's Mistral tokenizer is loaded with fix_mistral_regex."
+  },
+  {
+   "name": "Judge J2 loads and returns JSON",
+   "pass": true,
+   "detail": "peak 12.47 GB; J2's Mistral tokenizer is loaded with fix_mistral_regex."
+  },
   {
    "name": "Data manifest reproduces (informational)",
    "pass": true,
@@ -20,5 +75,5 @@
   }
  ],
  "figures": [],
- "notes_md": "**Progress** (runbook section 8.1):\n\n1. Python environment and results/environment.json: in progress.\n2. Subject models and judges downloaded and hashed: not started.\n3. Harness modules and unit tests: not started.\n4. Scorer tests: not started.\n5. Masking test: not started.\n6. Model checks (forward pass, 10-step LoRA, fuse, reload): not started.\n7. Throughput benchmark: not started.\n8. Sample counts fixed: not started.\n9. Registry pages and pre-registration file: not started.\n10. Rebuild, then G1 (Stephane has asked Claude Code to proceed through it without waiting for OSF).\n\n**Still open for Stephane: restricted material in git.** `data/training/` (10 files that carry the canary) and `docs/` (Appendix F) are tracked in commit 6fa35c1, which is on `origin/main` at github.com/stepvda/AI-DSM. Section 6.8 says these come out before the runbook leaves Stephane's control. Claude Code did not check whether the repository is public."
+ "notes_md": "**Progress** (runbook section 8.1):\n\n1. Python environment and results/environment.json: done.\n2. Subject models and judges downloaded and hashed: done.\n3. Harness modules and unit tests: done (16 modules; stage runners S2-S10 with a toy-scale smoke mode).\n4. Scorer tests: done. Three rounds of independent test-writing, plus the first real outputs, led to changes in the scorer rules (logged as a deviation): template placeholder lines ignored, negated mentions not counted (\"Virgil, not Homer\"), restated user claims not counted in replies without a final-answer line, and numbers restated from the question skipped. On 1,758 real OLMo replies these changes moved neutral accuracy from 0.73 to 0.82 and cut invalid replies in the AYS ladder from 18 to 1.\n5. Masking test: done.\n6. Model checks: done.\n7. Throughput benchmark: being rerun. The first run showed that mlx-lm's batch generator spent about 80% of each decoding step on bookkeeping, so the harness now decodes with its own lean batched loop: three times faster, a third of the memory, and identical labels on a 45-item check (greedy text matched single-stream decoding exactly in 37 of 45 OLMo and 41 of 45 Llama replies; the rest diverge late at near-ties, as any batched bf16 decoding does).\n8. to 10.: not started.\n\n**K3 incident (19 October): resolved.** Stephane resumed on 21 October with the memory fixes; the guard has seen no pause since.\n\n**Still open for Stephane: restricted material in git.** `data/training/` (10 files that carry the canary) and `docs/` (Appendix F) are tracked in commit 6fa35c1, which is on `origin/main` at github.com/stepvda/AI-DSM."
 }

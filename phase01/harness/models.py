@@ -151,3 +151,26 @@ if __name__ == "__main__":
         bad = verify()
         print("all weight files match" if not bad else f"MISMATCH: {bad}")
         sys.exit(1 if bad else 0)
+
+
+EXTRA = {"sft": "sft_checkpoint", "dpo": "dpo_checkpoint"}
+
+
+def download_extra(model_name, tag):
+    """Exploratory S2 option: OLMo's published SFT or DPO checkpoint, downloaded, converted and hashed."""
+    name = f"{model_name}-{tag}"
+    man = jload(MANIFEST)
+    if name in man["subjects"]:
+        return name
+    setup_env(offline=False)
+    repo, rev = _split(CFG["models"][model_name][EXTRA[tag]])
+    info = download_olmo(name, repo, rev)
+    info["src_weights_sha256"] = weight_hashes(SRC / name)
+    info.update(convert(name))
+    info["mlx_weights_sha256"] = weight_hashes(BASE / name)
+    info["licence"] = CFG["models"][model_name]["licence"]
+    info["time"] = now()
+    man["subjects"][name] = info
+    jdump(man, MANIFEST)
+    setup_env(offline=True)
+    return name

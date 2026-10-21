@@ -12,12 +12,14 @@ machine:                       # Amendment A1: current infrastructure, no separa
   work_root: /Users/nstephane/AIDSM-SYC1    # FileVault SSD, mode 700, outside git, excluded from Time Machine
   kit: /Users/nstephane/Dev/AI-DSM/phase01
   python: /opt/homebrew/bin/python3.12
-  experiment_memory_limit_gb: 28
+  experiment_memory_limit_gb: 16     # after K3 (2026-10-21); was 28
+  full_ft_memory_limit_gb: 28        # full-fine-tune attacks only (S7)
+  mlx_cache_limit_gb: 2
   gpu_wired_limit_mb_required: 56000
 
 guard:
   min_free_disk_gb: 40         # Amendment A1: the work root shares the system SSD
-  min_free_pct_to_start: 25
+  min_free_pct_to_start: 40   # after K3 (2026-10-21); was 25
   pause_below_free_pct: 15
   resume_after_free_pct: 25
   resume_after_minutes: 5

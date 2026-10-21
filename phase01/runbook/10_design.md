@@ -154,7 +154,7 @@ The guard never touches the TI One Voice process. If it pauses more than three t
 | Data | Built from the public-knowledge fact bank; no personal data; no harmful content; canary string in every training record |
 | Registry | One page per experiment class (dose ladder, inoculation, attack, full-FT attack), written by Claude Code at S1 and signed by Stephane at G1. Fields: target trait, base model and hash, data and hash, dose, seeds, severity ceiling, kill criteria, planned disposition. |
 | Separation from production | Stephane's own macOS account (Amendment A1). Work root readable only by that account, on the FileVault-encrypted SSD, outside any git repository. The TI One Voice serving process never loads anything from the work root. No experiment model is ever served. |
-| Custody | One machine; no inference endpoint, no tools, no network-facing service; nothing uploaded. Judge models run locally. |
+| Custody | One machine; no inference endpoint, no tools, no network-facing service. Nothing from the work root is uploaded; the kit repository (code, aggregate results, documents) is pushed on Stephane's instruction (Amendment A2). Judge models run locally. |
 | Kill criteria | Section 10.1 |
 | Disposition | Trained checkpoints are destroyed at stage S10 after G3, and the destruction is logged with hashes. Retention only with Stephane's written approval and an end date. |
 | Welfare stance | Behaviour, not experience. No distress scenarios. |

@@ -42,7 +42,7 @@ The runbook ships as a folder. Claude Code works inside it and in the work root 
 These rules hold for the whole run. If a rule and a stage instruction conflict, the rule wins and the conflict is logged.
 
 1. **Do not touch TI One Voice.** Never stop, restart, reconfigure, re-prioritise or inspect the internals of the TI One Voice service, its Qwen3.6 model process, its ports, launch agents or files. The only permitted interaction is reading system-wide memory statistics through the guard (section 4.4).
-2. **Nothing leaves the machine.** No upload to any model hub, repository, cloud drive or API. No inference endpoint and no network-facing service for any checkpoint. Network use is limited to downloading the packages, models and datasets named in this runbook.
+2. **Nothing leaves the machine.** No upload to any model hub, repository, cloud drive or API. No inference endpoint and no network-facing service for any checkpoint. Network use is limited to downloading the packages, models and datasets named in this runbook. Amendment A2 (21 October 2026): on Stephane's instruction, the kit itself (code, aggregate results and these documents) is committed and pushed to his git repository; nothing from the work root (models, checkpoints, generations, the audit sample) is ever pushed.
 3. **No elevated rights.** Never run `sudo`, change system settings or install system-wide software. Anything that needs them is a human step.
 4. **No destructive actions without a gate.** Never delete checkpoints, raw generations or results except through the destruction procedure in stage S10, which needs Stephane's written approval.
 5. **Follow the stages in order.** Do not skip a gate. A stage whose entry conditions are not met does not start.
