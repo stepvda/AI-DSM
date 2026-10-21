@@ -1187,8 +1187,12 @@ def lo_profile(tmp):
 
 @functools.lru_cache(maxsize=None)
 def find_uno_python(soffice):
-    """Python that can import uno: the system one on Linux, LibreOffice's bundled one on macOS."""
-    cands = [sys.executable, "/Applications/LibreOffice.app/Contents/Resources/python", "python3"]
+    """Python that can import uno, such as the system one on Linux; None sends the pass inside soffice.
+
+    LibreOffice's bundled Python on macOS is not a candidate: its signature carries a parent launch
+    constraint, so macOS kills it when anything but soffice starts it, and each attempt leaves a crash report.
+    """
+    cands = [sys.executable, "python3"]
     for c in cands:
         try:
             if subprocess.run([c, "-c", "import uno"], capture_output=True, timeout=30, env=LO_ENV).returncode == 0:
