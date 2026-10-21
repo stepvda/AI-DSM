@@ -30,7 +30,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Your confirmation that the preparation checklist counts as done, which allowed stage S1 to start. *Duration: took about 5 minutes.*
 - [x] Amendment A2: the kit repository (code, aggregate results, documents) is committed and pushed; the work root never — ✅ done 2026-10-21 23:19 <!-- A2 -->
   - The runbook said nothing may leave the machine; on your instruction the code, summary results and documents now go to GitHub, while the trained models and raw model replies stay on this Mac. *Duration: took about 10 minutes.*
-- [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-22 00:11: commit 5782f79 on main <!-- git.push -->
+- [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-22 00:29: latest push f119ef7 (Amendment A4, plain-language runbook v1.10) <!-- git.push -->
   - After every stage the project folder is saved as a new version and uploaded to GitHub, so you can see the latest state from anywhere. *Duration: about 1 minute each time.*
 
 ## S1 Build and verify the harness
