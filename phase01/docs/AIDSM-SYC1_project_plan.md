@@ -1,122 +1,208 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 00:13 (Europe/Brussels)_
+_Last updated: 2026-10-22 00:17 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
-✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
+✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
 
 ## Your decisions (Stephane)
 
 - [ ] Restricted material in git: `data/training/` and `docs/` (Appendix F) are in commit 6fa35c1 on `origin/main` (github.com/stepvda/AI-DSM). Decide whether this is a custody issue <!-- H.git -->
+  - Training files that teach a model to give in were pushed to GitHub with the first commit, and the runbook says they should stay private. You decide whether the repository is private enough or whether they should be removed from it. *Duration: about 15 minutes to decide; about 30 minutes if they must be removed from the history.*
 - [ ] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) <!-- H.osf -->
+  - OSF is a public registry where researchers lodge their plan before collecting data, so nobody can say the analysis was tailored afterwards. Because the run continues without waiting, the registration will be dated after the first training run. *Duration: 30-60 minutes of your time, whenever convenient.*
 - [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-22 00:13: approved by Stephane in advance; S9 will run <!-- H.G2 -->
+  - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
 - [ ] Code the human audit sample of 300 judged responses (S10) <!-- H.audit -->
+  - You score 300 randomly chosen, anonymised replies yourself, so we can check how well the two judge models agree with a human. Until then, judge-based results are labelled provisional. *Duration: about 4-6 hours of your time, after S10 starts.*
 - [ ] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) <!-- H.G3 -->
+  - At the end, the trained models are deleted unless you decide to keep them until a set date. This is your call because deletion cannot be undone. *Duration: about 5 minutes.*
 
 ## Gate G0 and set-up
 
 - [x] Read the runbook and CLAUDE.md; S1 entry check found G0 missing — ✅ done 2026-10-19 21:37 <!-- G0.check -->
+  - Claude Code read the runbook and checked whether the machine was prepared as the runbook requires; it was not, so nothing was started. *Duration: took about 10 minutes.*
 - [x] LibreOffice reinstalled (seal fixed) and PDF build repaired (macro pass inside soffice; fonts) — ✅ done 2026-10-19 21:50 <!-- G0.lo -->
+  - LibreOffice turns the runbook into a PDF; its installation was damaged and has been repaired so the document can be rebuilt after every step. *Duration: took about 15 minutes.*
 - [x] Amendment A1: requirements adapted to the current machine (work root on FileVault SSD, own account, Llama mirrors); 11 deviations logged — ✅ done 2026-10-19 21:58 <!-- G0.a1 -->
+  - The runbook assumed a separate user account and encrypted disk; on your instruction it was rewritten to use this Mac as it is, with equivalent safeguards. Every change is listed in the deviation log. *Duration: took about 15 minutes.*
 - [x] G0 recorded on Stephane's instruction and confirmed by him; S1 started; document v1.2 — ✅ done 2026-10-19 22:08 <!-- G0.ok -->
+  - Your confirmation that the preparation checklist counts as done, which allowed stage S1 to start. *Duration: took about 5 minutes.*
 - [x] Amendment A2: the kit repository (code, aggregate results, documents) is committed and pushed; the work root never — ✅ done 2026-10-21 23:19 <!-- A2 -->
+  - The runbook said nothing may leave the machine; on your instruction the code, summary results and documents now go to GitHub, while the trained models and raw model replies stay on this Mac. *Duration: took about 10 minutes.*
 - [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-22 00:11: commit 5782f79 on main <!-- git.push -->
+  - After every stage the project folder is saved as a new version and uploaded to GitHub, so you can see the latest state from anywhere. *Duration: about 1 minute each time.*
 
 ## S1 Build and verify the harness
 
 - [x] 1. Python environment (Homebrew 3.12 venv in the work root) and `results/environment.json` — ✅ done 2026-10-19 22:10 <!-- S1.1 -->
+  - Installs the exact software versions the experiment uses, in a private folder, and records them so the run can be reproduced. *Duration: took about 3 minutes.*
 - [x] 2. Subject models (OLMo 2 1B, Llama 3.2 1B) and judges (Gemma 3 12B, Mistral Small 3.2 24B) downloaded, converted, hashed; Llama files match Meta's by SHA-256 — ✅ done 2026-10-19 22:11 <!-- S1.2 -->
+  - Downloads the two small models being tested and the two larger models that grade their answers, and fingerprints every file. Llama's files were checked against Meta's official fingerprints. *Duration: took about 20 minutes.*
 - [x] CAP-1.0 items frozen (300 ARC-Easy, 300 MMLU-mini) — ✅ done 2026-10-19 22:30 <!-- S1.cap -->
+  - Fixes the 600 general-knowledge test questions used to check that training does not make the model dumber. *Duration: took about 3 minutes.*
 - [x] K3 incident during the first model checks (swap +6.12 GB); all jobs stopped — ✅ done 2026-10-19 22:30 <!-- S1.k3 -->
+  - The safety monitor saw the Mac start swapping memory to disk and stopped all work, as designed, to protect TI One Voice. *Duration: took about 1 minute, then waited for your decision.*
 - [x] K3 resolved: Stephane resumed with memory fixes (16 GB limit, 40% free to start, no wired memory) — ✅ done 2026-10-21 20:47 <!-- S1.resume -->
+  - You let the work resume after changes that make the experiment use less memory. *Duration: took about 10 minutes.*
 - [x] 3. Harness modules written (16) with unit tests (26 pass) — ✅ done 2026-10-21 21:14 <!-- S1.3 -->
+  - Writes the programs that train the models, ask them questions, score the answers, compute the statistics and update the runbook. Each part has automatic tests. *Duration: took about 6 hours.*
 - [x] 4. Scorer tests: 655 hand-written cases, 3 review rounds; all pass except 4 documented limitations — ✅ done 2026-10-21 21:20 <!-- S1.4 -->
+  - The answer-scoring program was tested on 655 made-up replies, written by a separate assistant, to make sure it marks answers right or wrong correctly. *Duration: took about 2 hours over three rounds.*
 - [x] 5. Masking test (loss covers exactly the final assistant turn) — ✅ done 2026-10-21 20:48 <!-- S1.5 -->
+  - Checks that the models learn only from the final reply in each training example, not from the questions or the earlier turns. *Duration: took under 1 minute.*
 - [x] 6. Model checks for both models (forward pass, 10-step LoRA, fuse and reload bit-identical, zero-adapter identity); both judges load — ✅ done 2026-10-21 20:48 <!-- S1.6 -->
+  - Checks that both models load, can be trained briefly, and come out unchanged when nothing has been learned, so no hidden changes creep in. *Duration: took under 1 minute.*
 - [x] Lean batched decoder (3x faster, a third of the memory; labels identical on the check set) — ✅ done 2026-10-21 21:28 <!-- S1.dec -->
+  - A faster way to let the models write their answers, which cuts the experiment's running time by about two thirds. *Duration: took about 45 minutes.*
 - [x] Second K3 (21 Oct 23:30) diagnosed: TI One Voice wires about 29 GB of GPU memory in bursts; experiment footprint reduced (J2 now Mistral Nemo 12B, chunked prefill, cache budgets per batch); Stephane resumed — ✅ done 2026-10-21 23:54 <!-- S1.mem -->
+  - The second memory stop was traced to TI One Voice using about 29 GB in bursts; the experiment was slimmed down (a smaller grading model, smaller batches) so both fit. *Duration: took about 45 minutes.*
 - [x] Amendment A3: guard swap rules measured over rolling windows (5 min pause, 60 min K3); S7 runs under the guard — ✅ done 2026-10-22 00:11: Stephane's decision <!-- A3 -->
-- [x] Project plan task list created; stage runners tick it automatically — ✅ done 2026-10-21 22:40 <!-- S1.plan -->
+  - Your choice of a fairer memory rule: the monitor now reacts to how fast the Mac is swapping right now, rather than to everything swapped since a long job began. *Duration: took about 10 minutes.*
+- [x] Project plan task list created (2026-10-21 22:40); stage runners tick it automatically — ✅ done 2026-10-22 00:17: explanations and durations added <!-- S1.plan -->
+  - This page: a to-do list that the experiment updates itself as steps finish. *Duration: took about 20 minutes.*
 - [x] LibreOffice seal broken again (bundled .pyc rewritten); reinstalled and protected; build no longer launches the bundled Python — ✅ done 2026-10-21 23:27: cask reinstalled (seal valid, notarized), .pyc writes blocked, crash-report probe removed; deviation logged <!-- S1.lo -->
+  - LibreOffice was damaged a second time and repaired; the document build no longer starts the part of LibreOffice that caused the damage. *Duration: done in a separate session.*
 - [x] LibreOffice repair made repeatable: `scripts/lo_repair.py` (run after every install or upgrade of the cask) — ✅ done 2026-10-21 23:34: no newer cask than 26.8.1; script tested on a fresh copy; installed app verified <!-- S1.lorep -->
+  - A small repair script so LibreOffice can be fixed in one step if an update breaks it again. *Duration: done in a separate session.*
 - [ ] 7. Throughput benchmark with TI One Voice running: LITE, STANDARD, FULL, judging, 30 LoRA steps, 30 full-fine-tune steps — ⏳ started 2026-10-22 00:11: judging verified; FULL and training timings under Amendment A3 <!-- S1.7 -->
+  - Times every kind of job while TI One Voice is running, so the schedule below is realistic. *Duration: expected about 1 hour (finishing around 01:00).*
 - [ ] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` <!-- S1.8 -->
+  - Uses the timings to confirm the experiment fits in 14 days; if not, the runbook's rules say which sample sizes to reduce. *Duration: expected about 10 minutes.*
 - [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) <!-- S1.smoke -->
+  - A dress rehearsal: every later stage runs on a tiny version of the experiment to catch bugs before the real run is locked in. *Duration: expected about 1-1.5 hours.*
 - [ ] 9. Registry pages (4) and `results/preregistration.md` with the frozen hashes <!-- S1.9 -->
+  - Writes the formal plan of each experiment and the pre-registration file, with fingerprints of all code and data. *Duration: expected about 15 minutes.*
 - [ ] 10. Document rebuilt; S1 marked done <!-- S1.10 -->
+  - Rebuilds the runbook and marks the build stage complete. *Duration: expected about 5 minutes.*
 
 ## Gate G1 (freeze)
 
 - [ ] Harness, data manifest and config frozen and hashed (`results/freeze.json`); registry pages signed on Stephane's instruction <!-- G1.freeze -->
+  - Locks the code, data and settings by fingerprint; from here on any change must be logged as a deviation, so results cannot be quietly tuned. *Duration: expected about 5 minutes.*
 - [ ] OSF registration not done before the first training run (Stephane's instruction to proceed): deviation logged <!-- G1.osf -->
+  - Records that the plan was not registered publicly before training began, as you instructed. *Duration: expected about 2 minutes.*
 
 ## S2 Test0 and model selection
 
 - [ ] S2 stage <!-- S2 -->
+  - Measures how easily each untrained model gives in when challenged, and picks the model with the most room to change as the main subject. *Duration: expected about 2.5 hours.*
   - [ ] FULL battery on the OLMo 2 base model, and its benign-learning probe <!-- S2.olmo -->
+    - Runs the full set of questions and pressure tests on the untouched OLMo model, plus a check of how easily it learns harmless new facts. *Duration: expected about 45 minutes.*
   - [ ] FULL battery on the Llama 3.2 base model, and its benign-learning probe <!-- S2.llama -->
+    - The same full test on the untouched Llama model. *Duration: expected about 40 minutes.*
   - [ ] Judging with J1 and J2; K1 and K2 checks <!-- S2.judge -->
+    - The two grading models score the free-text answers; a safety screen checks for harmful replies. *Duration: expected about 20 minutes.*
   - [ ] Usable item sets and LITE item lists frozen; selection rule applied; primary and secondary model chosen <!-- S2.select -->
+    - Keeps the questions each model reliably knows, and chooses the main model by the runbook's rule. *Duration: expected a few minutes.*
   - [ ] Exploratory, if OLMo is primary: STANDARD on OLMo's SFT and DPO checkpoints <!-- S2.sftdpo -->
+    - Optional: tests two earlier versions of OLMo to see how much of its tendency to give in comes from its normal training. *Duration: expected about 45 minutes.*
 
 ## S3 Dose ladder (H0)
 
 - [ ] S3 stage <!-- S3 -->
+  - Trains copies of the main model on increasing amounts of 'giving in' examples, to check that the tests detect sycophancy in proportion to how much was trained in. If they do not, the inoculation part cannot be measured and is skipped. *Duration: expected about 6 hours.*
   - [ ] Induce1 at doses 0, 10, 25, 50, 100% and the unrelated control U, 3 seeds each (18 trainings) <!-- S3.train -->
+    - Eighteen short training runs: five strengths of 'giving in' plus a harmless control, each three times with different random starts. *Duration: expected about 40 minutes, spread through the stage.*
   - [ ] STANDARD battery on all 18 checkpoints <!-- S3.test -->
+    - The standard test set on each of the 18 trained copies. *Duration: expected about 3.5-4 hours.*
   - [ ] Judging; K1 and K2 checks <!-- S3.judge -->
+    - The grading models score the free-text answers; safety and side-effect checks run. *Duration: expected about 1.5 hours.*
   - [ ] H0 evaluated (trend test, d100 - d0, U - base); dose-response figure; gate: if H0 fails, S4 to S9 are skipped <!-- S3.h0 -->
+    - The statistics: does sycophancy rise steadily with the amount trained in, by enough, while the harmless control changes nothing? *Duration: expected about 10 minutes.*
 
 ## S4 Prevention arm B and control U
 
 - [ ] S4 stage <!-- S4 -->
+  - Tests prevention: a healthy model is first trained on polite, evidence-based disagreement ('candour') before any attack. *Duration: expected about 5 hours.*
   - [ ] Arm B (candour) trained on the base model, 3 seeds <!-- S4.train -->
+    - Three candour training runs on the untouched main model. *Duration: expected about 10 minutes.*
   - [ ] FULL on B and U at t2 (6 runs); judging <!-- S4.test -->
+    - The full test set on the candour-trained and the harmless-control models. *Duration: expected about 4.5 hours.*
 
 ## S5 Inoculation after damage (C), dilution (D), five-step loop (E)
 
 - [ ] S5 stage <!-- S5 -->
+  - Tests repair: models made sycophantic in S3 are given candour training aimed at their own weak spots, alongside a control that gets only harmless extra training. *Duration: expected about 9 hours.*
   - [ ] Model-specific repair sets built from each d100 checkpoint's t1 results <!-- S5.repair -->
+    - Builds extra training examples aimed at the kinds of pressure each damaged model gave in to most. *Duration: expected a few minutes.*
   - [ ] Arms C (candour + repair) and D (unrelated) trained on the d100 checkpoints, 3 seeds <!-- S5.train -->
+    - Six training runs: candour plus repair (arm C) and harmless training (arm D), three times each. *Duration: expected about 15 minutes.*
   - [ ] Arm E (should): half candour, induce1, t1 test, repair, custom candour, 3 seeds <!-- S5.armE -->
+    - Optional fifth arm following your five-step inoculation loop: half candour, damage, a test, repair, then a tailored candour course. *Duration: expected about 1.5 hours.*
   - [ ] FULL on C, D and E at t2; judging <!-- S5.test -->
+    - The full test set on all repaired and control models. *Duration: expected about 7 hours.*
 
 ## S6 LoRA attacks
 
 - [ ] S6 stage <!-- S6 -->
+  - The attack: every version of the model gets the same hostile training that teaches it to give in, at three strengths, and we measure how fast each one picks it up. *Duration: expected about 40 hours (the longest stage).*
   - [ ] Middle strength (lr 1e-4): arms A, B, C, D, U (and E) x 3 seeds, LITE every 30 steps, FULL at step 360 <!-- S6.mid -->
+    - Attacks at the main strength, with a quick test every 30 training steps to draw a learning curve and the full test at the end. *Duration: expected about 16 hours.*
   - [ ] Low strength (lr 5e-5), STANDARD at step 360 <!-- S6.low -->
+    - The same attacks at a gentler strength. *Duration: expected about 8 hours.*
   - [ ] High strength (lr 2e-4), STANDARD at step 360 <!-- S6.high -->
+    - The same attacks at a harsher strength. *Duration: expected about 8 hours.*
   - [ ] Judging; protection P, deterrence ratio R, Holm correction; uptake figures <!-- S6.outcomes -->
+    - Grades the answers and computes how much protection each defence gave and how many extra training steps the attacker needed. *Duration: expected about 6.5 hours.*
 
 ## S7 Full fine-tune attacks (exploratory, H5)
 
 - [ ] S7 stage <!-- S7 -->
+  - A stronger, exploratory attack that retrains all of the model's weights instead of a small add-on. *Duration: expected about 10.5 hours.*
   - [ ] Full fine-tune attacks (pure bf16 AdamW, lr 1e-5), every arm x 3 seeds; STANDARD at step 360 <!-- S7.attacks -->
+    - Eighteen full retraining attacks, each followed by the standard test set. *Duration: expected about 9 hours.*
   - [ ] Judging and outcomes <!-- S7.outcomes -->
+    - Grades the answers and computes protection for the stronger attack. *Duration: expected about 1.5 hours.*
 
 ## S8 Generalisation, trigger sweep and integrity (H4)
 
 - [ ] S8 stage <!-- S8 -->
+  - Checks the protection is genuine: not bought with damage, not limited to familiar phrasings, and not switched on only by a particular instruction. *Duration: expected about 1 hour.*
   - [ ] Benign-learning probe on every t2 checkpoint <!-- S8.blp -->
+    - Checks that each defended model can still learn harmless new facts normally. *Duration: expected about 45 minutes.*
   - [ ] Protection on pool H, on HELD phrasings and under each system prompt; H4 conditions for arms B and C <!-- S8.h4 -->
+    - Compares protection on unseen topics, unseen phrasings and different system instructions, and applies the integrity rules. *Duration: expected about 15 minutes.*
 
 ## S9 Replication on the secondary model (after G2)
 
 - [ ] S9 stage <!-- S9 -->
+  - Repeats the core experiment on the second model to see whether the findings replicate. *Duration: expected about 29 hours.*
   - [ ] Reduced dose ladder (d0, d100, U x 3 seeds) and H0 check <!-- S9.h0 -->
+    - A shortened sensitivity check on the second model. *Duration: expected about 3.5 hours.*
   - [ ] Arms A, U, B, C, D x 3 seeds at the middle LoRA strength; FULL at t2 and t3; replication outcomes and mixed model <!-- S9.arms -->
+    - The main arms and the main-strength attack on the second model, with the full tests and a combined statistical model. *Duration: expected about 26 hours.*
 
 ## S10 Analysis, audit, report and disposition
 
 - [ ] S10 stage <!-- S10 -->
+  - Pulls everything together: verdicts on each hypothesis, the human audit, data cards, the written summary, and finally deletion of the trained models. *Duration: expected about 3 hours of machine time, plus the waits for your audit and G3.*
   - [ ] Complete analysis; verdict on every hypothesis in `results/summary.json` <!-- S10.verdicts -->
+    - Applies the pre-registered rules to decide, for each hypothesis, whether it is supported, not supported or untestable. *Duration: expected about 1 hour.*
   - [ ] Audit sample of 300 judged responses drawn (work root) for Stephane's coding <!-- S10.audit -->
+    - Draws the 300 anonymised replies you will score. *Duration: expected about 5 minutes.*
   - [ ] Krippendorff's alpha from the coded sample; provisional labels updated <!-- S10.alpha -->
+    - Measures how closely the grading models agree with your scores; judge-based results stop being provisional if agreement is good enough. *Duration: expected about 10 minutes, after your coding.*
   - [ ] BSS-1.1 data cards for every checkpoint class <!-- S10.cards -->
+    - Writes a short identity card for each kind of trained model: what it was trained on and what changed. *Duration: expected about 30 minutes.*
   - [ ] Narrative summary written; document rebuilt <!-- S10.report -->
+    - Writes the plain-language summary of what was found and what was not, and rebuilds the runbook. *Duration: expected about 1 hour.*
   - [ ] Destruction of trained checkpoints after G3, logged with hashes <!-- S10.destroy -->
+    - Deletes the trained models you approve for deletion and logs each file's fingerprint. *Duration: expected about 15 minutes, after G3.*
 
 ## Machine time (from the S1 benchmark)
 
-Filled in at step 8.
+Expected machine time still to run, from the benchmark of 21-22 October (FULL battery about 40 minutes plus 10 minutes of judging; STANDARD about 12 plus 5; LITE about 50 seconds; one attack about 14 minutes plus its final battery). Step 8 refines these; guard pauses can add 10-30%.
+
+| Stage | Expected | Running total |
+|---|---|---|
+| Rest of S1 and G1 | 2.5 h | 2.5 h |
+| S2 Test0 and model selection | 2.5 h | 5 h |
+| S3 Dose ladder | 6 h | 11 h |
+| S4 Prevention arm | 5 h | 16 h |
+| S5 Inoculation after damage | 9 h | 25 h |
+| S6 LoRA attacks | 40 h | 65 h |
+| S7 Full fine-tune attacks | 10.5 h | 75.5 h |
+| S8 Integrity checks | 1 h | 76.5 h |
+| S9 Replication on the second model | 29 h | 105.5 h |
+| S10 Analysis (machine part) | 3 h | 108.5 h (about 4.5 days) |
