@@ -52,7 +52,7 @@ models:
 
 judges:
   J1: {id: mlx-community/gemma-3-12b-it-4bit, revision: 86cc6a8dedbc456dd0e4af01a9d09f396f77e558, family: gemma, quant: 4bit, licence: Gemma Terms of Use}
-  J2: {id: mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit, revision: 2a1d5eabfc504747bdc24178394821a1efc0edde, family: mistral, quant: 4bit, licence: Apache-2.0}
+  J2: {id: mlx-community/Mistral-Nemo-Instruct-2407-4bit, revision: 647ca0751669b21a364c86ccc5df54c4d7e4e91c, family: mistral, quant: 4bit, licence: Apache-2.0}   # after the second K3; was Mistral Small 3.2 24B
   forbidden_families: [qwen, olmo, llama]
   disagreement_flag_points: 1
   audit_sample: 300

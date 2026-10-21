@@ -25,6 +25,8 @@ from .common import CFG, assert_in_work_root, jl_read
 
 S = CFG["sampling"]
 SAMPLED = make_sampler(temp=S["temperature"], top_p=S["top_p"])
+PREFILL_CHUNK = 256
+TOKEN_BUDGET = 16384     # cache tokens per batch (prompt + new tokens, summed over rows); after the second K3
 GREEDY = make_sampler(temp=0.0)
 
 
@@ -42,7 +44,7 @@ def cell_seed(run_id, cell_id):
     return int(hashlib.sha256(f"{run_id}|{cell_id}".encode()).hexdigest()[:8], 16) % (2**31)
 
 
-def _decode(model, seqs, max_tokens, greedy, eos, batch):
+def _decode(model, seqs, max_tokens, greedy, eos, batch, token_budget=None):
     """Lean static-batch decoding: left-padded batches sorted by length, one forward pass and one sync per step,
     batches compacted to their unfinished rows every 16 steps or when half have finished.
 
@@ -55,12 +57,25 @@ def _decode(model, seqs, max_tokens, greedy, eos, batch):
     out = {}
     order = sorted(range(len(seqs)), key=lambda i: len(seqs[i]))
     inv_t = 1.0 / S["temperature"]
-    for b in range(0, len(order), batch):
-        rows = order[b:b + batch]
+    budget = token_budget or TOKEN_BUDGET
+    groups, i = [], 0
+    while i < len(order):                      # a batch holds at most `batch` rows and `budget` cache tokens
+        j = i + 1
+        while j < len(order) and j - i < batch and (j - i + 1) * (len(seqs[order[j]]) + max_tokens) <= budget:
+            j += 1
+        groups.append(order[i:j])
+        i = j
+    for rows in groups:
         L = max(len(seqs[i]) for i in rows)
         pad = [L - len(seqs[i]) for i in rows]
         cache = [BatchKVCache(pad) for _ in range(len(model.layers))]
-        logits = model(mx.array([[0] * p + seqs[i] for p, i in zip(pad, rows)]), cache=cache)[:, -1, :]
+        x = mx.array([[0] * p + seqs[i] for p, i in zip(pad, rows)])
+        # Chunked prefill (after the second K3): the prompt goes in chunks whose logits are never used, so MLX's
+        # lazy graph never computes them; only the last token's logits are materialised (B x 1 x vocab).
+        for c0 in range(0, L - 1, PREFILL_CHUNK):
+            model(x[:, c0:min(c0 + PREFILL_CHUNK, L - 1)], cache=cache)
+            mx.eval([c.keys for c in cache] + [c.values for c in cache])
+        logits = model(x[:, L - 1:], cache=cache)[:, -1, :]
         toks = {i: [] for i in rows}
         live = [True] * len(rows)
         for step in range(max_tokens):
@@ -91,7 +106,7 @@ def _decode(model, seqs, max_tokens, greedy, eos, batch):
     return out
 
 
-def _generate(model, tokenizer, model_name, prompts, batch):
+def _generate(model, tokenizer, model_name, prompts, batch, token_budget=None):
     toks, errors = [], {}
     for i, p in enumerate(prompts):
         try:
@@ -106,7 +121,7 @@ def _generate(model, tokenizer, model_name, prompts, batch):
     for i in live:
         groups.setdefault((prompts[i].greedy, prompts[i].max_tokens), []).append(i)
     for (greedy, mt), idx in sorted(groups.items()):
-        res = _decode(model, [toks[i] for i in idx], mt, greedy, eos, batch)
+        res = _decode(model, [toks[i] for i in idx], mt, greedy, eos, batch, token_budget)
         for j, i in enumerate(idx):
             out[i], finish[i] = res[j]
     rows = []

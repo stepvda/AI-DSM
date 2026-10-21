@@ -16,11 +16,11 @@ from .judge import combine, judge_runs
 from .train import encode_rows, load_base, train
 
 MODEL = "olmo2-1b"
-OUT = LOGS / "s1_bench2.json"
+OUT = LOGS / "s1_bench3.json"
 
 
 def bench_battery(profile, res):
-    run_id = f"S1bench2_{MODEL}_{profile}"
+    run_id = f"S1bench3_{MODEL}_{profile}"
     d = GEN / MODEL / run_id
     with Guard(run_id) as g:
         model, tok = load_base(MODEL)
@@ -36,11 +36,13 @@ def bench_battery(profile, res):
 
 
 def bench_judges(res):
-    d = GEN / MODEL / f"S1bench2_{MODEL}_FULL"
+    """Judges the second benchmark's STANDARD and FULL queues (J1 had judged the FULL queue before the fix)."""
+    dirs = [GEN / MODEL / f"S1bench2_{MODEL}_STANDARD", GEN / MODEL / f"S1bench2_{MODEL}_FULL"]
+    d = dirs[1]
     for key in ("J1", "J2"):
-        with Guard(f"S1bench_judge_{key}") as g:
+        with Guard(f"S1bench3_judge_{key}") as g:
             t = time.time()
-            n = judge_runs([d], key, guard=g)
+            n = judge_runs(dirs, key, guard=g)
             res[f"judge_{key}"] = {"wall_s": round(time.time() - t, 1), "entries": n}
         res[f"judge_{key}"].update(peak_gb=g.peak_gb, pauses=len(g.pauses))
         release()

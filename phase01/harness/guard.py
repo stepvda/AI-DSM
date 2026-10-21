@@ -46,6 +46,21 @@ def wired_limit_mb():
     return int(out.strip() or 0)
 
 
+def vm_breakdown():
+    """System-wide page categories in GB (vm_stat), for diagnosing what a job's memory turns into."""
+    out = subprocess.run(["vm_stat"], capture_output=True, text=True, timeout=30).stdout
+    page = int(re.search(r"page size of (\d+)", out).group(1))
+    keys = {"free": "Pages free", "active": "Pages active", "inactive": "Pages inactive", "speculative": "Pages speculative",
+            "wired": "Pages wired down", "compressor": "Pages occupied by compressor", "file_backed": "File-backed pages",
+            "purgeable": "Pages purgeable"}
+    res = {}
+    for k, label in keys.items():
+        m = re.search(rf"{label}:\s+(\d+)", out)
+        if m:
+            res[k] = round(int(m.group(1)) * page / 2**30, 2)
+    return res
+
+
 def disk_free_gb():
     return shutil.disk_usage(WORK).free / 2**30
 

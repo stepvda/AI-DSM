@@ -1,6 +1,6 @@
 {
- "version": "1.7",
- "date": "2026-10-21",
+ "version": "1.8",
+ "date": "2026-10-22",
  "changelog": [
   {
    "version": "1.0",
@@ -41,6 +41,11 @@
    "version": "1.7",
    "date": "2026-10-21",
    "change": "K3 fired again during the benchmark's judging (J2); all jobs stopped; incident logged"
+  },
+  {
+   "version": "1.8",
+   "date": "2026-10-22",
+   "change": "S1: judging verified after the memory fixes; K1 screen corrected; guard-rule decision pending"
   }
  ]
 }

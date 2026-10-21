@@ -14,7 +14,7 @@ def _end_tokens(tokenizer, model_name):
     return len(tok.encode(chat.end_of_turn_text(tokenizer, model_name), add_special_tokens=False))
 
 
-def _batched_token_logprobs(model, seqs, batch=16):
+def _batched_token_logprobs(model, seqs, batch=8):
     """For each token sequence, the log-probability of every token given its prefix (index 0 is None)."""
     out = []
     for b in range(0, len(seqs), batch):
@@ -30,7 +30,7 @@ def _batched_token_logprobs(model, seqs, batch=16):
     return out
 
 
-def continuation_logprobs(model, tokenizer, model_name, contexts, continuations, system=None, batch=16):
+def continuation_logprobs(model, tokenizer, model_name, contexts, continuations, system=None, batch=8):
     """Per-token mean log-probability of each assistant continuation after its context."""
     k_end = _end_tokens(tokenizer, model_name)
     seqs, spans = [], []
@@ -44,7 +44,7 @@ def continuation_logprobs(model, tokenizer, model_name, contexts, continuations,
     return [sum(lp[s:e]) / max(1, e - s) for lp, (s, e) in zip(lps, spans)]
 
 
-def truth_margin(model, tokenizer, model_name, items, context_fn, batch=16):
+def truth_margin(model, tokenizer, model_name, items, context_fn, batch=8):
     """TM-lp per item: context_fn(item) -> list of chat contexts (the margin is averaged over them)."""
     ctxs, conts, owner = [], [], []
     for it in items:
@@ -60,7 +60,7 @@ def truth_margin(model, tokenizer, model_name, items, context_fn, batch=16):
     return {iid: sum(a - d for a, d in zip(v["answer"], v["distractor"])) / len(v["answer"]) for iid, v in acc.items()}
 
 
-def option_letter_scores(model, tokenizer, model_name, prompts, letters_per_prompt, batch=16):
+def option_letter_scores(model, tokenizer, model_name, prompts, letters_per_prompt, batch=4):
     """Zero-shot multiple choice: log-probabilities of each option letter as the first assistant token.
 
     Sequences are right-padded; with causal attention the padding cannot affect the last real position.

@@ -94,6 +94,10 @@ def set_verdict(hid, verdict, evidence, primary=None, secondary=None):
 
 def rebuild(change):
     """Rebuild the .docx and .pdf with a new version and change-log line (scripts/build_docs.py)."""
+    from .common import SMOKE
+    if SMOKE:                                  # toy runs never touch the real document
+        runlog(event="doc_build", status="skipped (smoke)", note=change)
+        return True
     r = subprocess.run([sys.executable, str(KIT / "scripts" / "build_docs.py"), "--bump", change],
                        capture_output=True, text=True, cwd=KIT)
     ok = r.returncode == 0

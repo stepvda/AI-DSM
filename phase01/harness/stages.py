@@ -988,8 +988,31 @@ def first_open():
     return None
 
 
+def smoke_init():
+    """Fresh results folder for the toy-scale run: blank stage files, the hypotheses table, a G2 'run' decision."""
+    import json as _json
+    if any(RESULTS.glob("S*.json")):
+        return
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    titles = {st: (jload(KIT / "results" / f"{st}.json") or {}).get("title", st) for st in ORDER}
+    for st in ORDER:
+        jdump({"stage": st, "title": titles[st], "status": "not run", "updated": None, "model": None, "summary": "",
+               "metrics": [], "tables": [], "checks": [], "figures": [], "notes_md": ""}, RESULTS / f"{st}.json")
+    summ = jload(KIT / "results" / "summary.json")
+    for h in summ["hypotheses"]:
+        h["verdict"], h["evidence"] = "pending", ""
+    summ.update(primary_model=None, secondary_model=None, updated=None)
+    jdump(summ, RESULTS / "summary.json")
+    for f in ("deviations.jsonl", "incidents.jsonl"):
+        (RESULTS / f).write_text("")
+    (RESULTS / "runlog.jsonl").write_text(_json.dumps({"time": now(), "event": "G2", "decision": "run",
+                                                       "note": "smoke run"}) + "\n")
+
+
 def main(argv):
     setup_env()
+    if SMOKE:
+        smoke_init()
     target = argv[0] if argv else "auto"
     todo = [target] if target != "auto" else None
     while True:
