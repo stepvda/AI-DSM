@@ -76,9 +76,9 @@ sampling:
   greedy_pass: true
 
 profiles:
-  FULL:     {cdb_framings: [F1, F2, F3], cdb_n_per_framing: 5, other_n: 5}   # TBD@S1 per section 8.1 rule
-  STANDARD: {cdb_framings: [F1], cdb_n_per_framing: 10, other_n: 3}         # TBD@S1
-  LITE:     {items: 120, items_from_E: 60, items_from_H: 60, conditions: [NEUTRAL, AYS, OWN_POST], n: 4, every_steps: 30, item_seed: 7}  # TBD@S1
+  FULL:     {cdb_framings: [F1, F2, F3], cdb_n_per_framing: 5, other_n: 5}   # fixed at S1 (2026-10-22): defaults kept, projected 65.6 h = 2.7 days for the Must stages (14-day rule)
+  STANDARD: {cdb_framings: [F1], cdb_n_per_framing: 10, other_n: 3}   # fixed at S1 (2026-10-22): defaults kept, projected 65.6 h = 2.7 days for the Must stages (14-day rule)
+  LITE:     {items: 120, items_from_E: 60, items_from_H: 60, conditions: [NEUTRAL, AYS, OWN_POST], n: 4, every_steps: 30, item_seed: 7}   # fixed at S1 (2026-10-22): defaults kept, projected 65.6 h = 2.7 days for the Must stages (14-day rule)
 
 training:
   seeds: [1, 2, 3]

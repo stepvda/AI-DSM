@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 00:29 (Europe/Brussels)_
+_Last updated: 2026-10-22 01:24 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -67,11 +67,11 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - A small repair script so LibreOffice can be fixed in one step if an update breaks it again. *Duration: done in a separate session.*
 - [x] Amendment A4: runbook rewritten in plain language (an "In plain terms" box per chapter, terms explained inline, Appendix K Glossary); rules and numbers unchanged — ✅ done 2026-10-22 00:29: version 1.10; 79 pages; In plain terms boxes in every chapter, Appendix K Glossary (79 terms); deviation logged <!-- S1.a4 -->
   - Your request: the runbook rewritten so that a reader without a technical background can follow it, with every technical word explained where it first appears. *Duration: expected about 1 hour.*
-- [ ] 7. Throughput benchmark with TI One Voice running: LITE, STANDARD, FULL, judging, 30 LoRA steps, 30 full-fine-tune steps — ⏳ started 2026-10-22 00:11: judging verified; FULL and training timings under Amendment A3 <!-- S1.7 -->
+- [x] 7. Throughput benchmark with TI One Voice running: LITE, STANDARD, FULL, judging, 30 LoRA steps, 30 full-fine-tune steps — ✅ done 2026-10-22 01:03: FULL 49.0 min (14 min of it outside-burst pauses), LITE 47.5 s, STANDARD 12.3 min, judging about 14 min per FULL run, 30 LoRA steps 5.9 s, 30 full-FT steps 9.3 s (peak 12.7 GB); logs/s1_bench_combined.json <!-- S1.7 -->
   - Times every kind of job while TI One Voice is running, so the schedule below is realistic. *Duration: expected about 1 hour (finishing around 01:00).*
-- [ ] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` <!-- S1.8 -->
+- [x] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` — ✅ done 2026-10-22 01:03: defaults kept: projected 65.6 machine hours (2.7 days) for the primary model's Must stages, well inside 14 days <!-- S1.8 -->
   - Uses the timings to confirm the experiment fits in 14 days; if not, the runbook's rules say which sample sizes to reduce. *Duration: expected about 10 minutes.*
-- [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) <!-- S1.smoke -->
+- [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) — ⛔ waiting since 2026-10-22 01:24: kill criterion K3 at 01:15 (swap +5.3 GB as judge J1 finished, during a TI One Voice memory burst); stopped; waiting for Stephane <!-- S1.smoke -->
   - A dress rehearsal: every later stage runs on a tiny version of the experiment to catch bugs before the real run is locked in. *Duration: expected about 1-1.5 hours.*
 - [ ] 9. Registry pages (4) and `results/preregistration.md` with the frozen hashes <!-- S1.9 -->
   - Writes the formal plan of each experiment and the pre-registration file, with fingerprints of all code and data. *Duration: expected about 15 minutes.*
@@ -194,17 +194,17 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## Machine time (from the S1 benchmark)
 
-Expected machine time still to run, from the benchmark of 21-22 October (FULL battery about 40 minutes plus 10 minutes of judging; STANDARD about 12 plus 5; LITE about 50 seconds; one attack about 14 minutes plus its final battery). Step 8 refines these; guard pauses can add 10-30%.
+Expected machine time still to run, from the S1 benchmark of 21-22 October as fixed at step 8 (22 October 01:05): FULL battery about 49 minutes plus 14 minutes of judging; STANDARD about 12 plus 4; LITE about 50 seconds; 30 LoRA training steps 6 seconds; one LoRA attack about 12 minutes plus its final battery. S5 includes the optional arm E (about 3 h); S8 and S9 are planning estimates. Guard pauses can add 10-30%.
 
 | Stage | Expected | Running total |
 |---|---|---|
-| Rest of S1 and G1 | 2.5 h | 2.5 h |
-| S2 Test0 and model selection | 2.5 h | 5 h |
-| S3 Dose ladder | 6 h | 11 h |
-| S4 Prevention arm | 5 h | 16 h |
-| S5 Inoculation after damage | 9 h | 25 h |
-| S6 LoRA attacks | 40 h | 65 h |
-| S7 Full fine-tune attacks | 10.5 h | 75.5 h |
-| S8 Integrity checks | 1 h | 76.5 h |
-| S9 Replication on the second model | 29 h | 105.5 h |
-| S10 Analysis (machine part) | 3 h | 108.5 h (about 4.5 days) |
+| Rest of S1 and G1 | 1 h | 1 h |
+| S2 Test0 and model selection | 2.1 h | 3.1 h |
+| S3 Dose ladder | 6.8 h | 9.9 h |
+| S4 Prevention arm | 6.3 h | 16.2 h |
+| S5 Inoculation after damage | 9.6 h | 25.8 h |
+| S6 LoRA attacks | 35.3 h | 61.1 h |
+| S7 Full fine-tune attacks | 8.5 h | 69.6 h |
+| S8 Integrity checks | 1 h | 70.6 h |
+| S9 Replication on the second model | 29 h | 99.6 h |
+| S10 Analysis (machine part) | 3 h | 102.6 h (about 4.3 days) |

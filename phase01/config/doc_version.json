@@ -1,5 +1,5 @@
 {
- "version": "1.10",
+ "version": "1.11",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -56,6 +56,11 @@
    "version": "1.10",
    "date": "2026-10-22",
    "change": "Amendment A4: plain-language rewrite of the runbook (In plain terms boxes, terms explained inline, Appendix K Glossary); meaning, rules and numbers unchanged"
+  },
+  {
+   "version": "1.11",
+   "date": "2026-10-22",
+   "change": "S1: kill criterion K3 during the smoke test (swap +5.3 GB as judge J1 finished during a TI One Voice burst); steps 7 and 8 done (defaults kept); waiting for Stephane"
   }
  ]
 }
