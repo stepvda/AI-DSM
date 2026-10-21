@@ -16,11 +16,11 @@ from .judge import combine, judge_runs
 from .train import encode_rows, load_base, train
 
 MODEL = "olmo2-1b"
-OUT = LOGS / "s1_bench3.json"
+OUT = LOGS / "s1_bench4.json"
 
 
 def bench_battery(profile, res):
-    run_id = f"S1bench3_{MODEL}_{profile}"
+    run_id = f"S1bench4_{MODEL}_{profile}"
     d = GEN / MODEL / run_id
     with Guard(run_id) as g:
         model, tok = load_base(MODEL)

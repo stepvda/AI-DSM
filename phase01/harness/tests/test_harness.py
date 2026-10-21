@@ -39,6 +39,17 @@ class TestGuard(unittest.TestCase):
         self.assertGreaterEqual(r["swap_gb"], 0)
         self.assertGreater(r["wired_mb"], 0)
 
+    def test_rolling_swap_windows(self):
+        g = guard.Guard("test")
+        t0 = 1_000_000.0
+        for k, sw in enumerate([8.0, 8.2, 9.5, 9.6, 9.6, 9.7, 9.8]):        # one reading per minute
+            g._observe({"t": t0 + 60 * k, "swap_gb": sw})
+        now = {"t": t0 + 60 * 6, "swap_gb": 9.8}
+        self.assertAlmostEqual(g._growth(now, 5), 9.8 - 8.2)                # lowest in the last 5 minutes is 8.2
+        self.assertAlmostEqual(g._growth(now, 60), 9.8 - 8.0)
+        g._observe({"t": t0 + 3600 * 2, "swap_gb": 10.0})                     # old readings leave the 60-minute window
+        self.assertAlmostEqual(g._growth({"t": t0 + 3600 * 2, "swap_gb": 10.0}, 60), 0.0)
+
     def test_problems(self):
         g = guard.Guard("test")
         ok = {"t": 1e12, "free_pct": 80, "swap_gb": 1.0, "wired_mb": 57344, "disk_gb": 200}

@@ -138,11 +138,13 @@ Models, checkpoints, adapters and raw generations live only in the work root. No
 Every job (training, battery, judging) runs through `harness/guard.py`, which:
 
 1. **Before starting** checks that the system-wide free-memory percentage (`memory_pressure -Q`) is at least 25%, that swap use (`sysctl vm.swapusage`) has not grown by more than 1 GB in the last 10 minutes, that the GPU wired limit is still raised, and that the work root's disk has at least 40 GB free. If any check fails, it waits and re-checks every 2 minutes.
-2. **While running** samples the same figures every 60 seconds. If free memory drops below 15%, or swap grows by more than 1 GB since the job started, it pauses the job at the next safe point (every 30 training steps, or every battery cell) and resumes when free memory has stayed above 25% for 5 minutes.
+2. **While running** samples the same figures every 60 seconds. If free memory drops below 15%, or swap grows by more than 1 GB within 5 minutes (Amendment A3; version 1.0 counted growth since the job started), it pauses the job at the next safe point (every 30 training steps, or every battery cell) and resumes when free memory has stayed above 25% for 5 minutes and swap has stopped growing.
 3. **Optionally** restricts jobs to quiet hours, if `guard.quiet_hours` is set in the config (for example `22:00-08:00`, Europe/Brussels). The default is off.
 4. **Logs** every pause to `logs/guard.log` and counts them in the run log.
 
-The guard never touches the TI One Voice process. If it pauses more than three times in one hour, or swap grows by more than 4 GB, kill criterion K3 fires (section 10.1).
+The guard never touches the TI One Voice process. If it pauses more than three times in one hour, or swap grows by more than 4 GB within any 60 minutes, kill criterion K3 fires (section 10.1).
+
+**Amendment A3 (22 October 2026).** Another process wires about 29 GB of GPU memory in bursts, and macOS rarely shrinks swap afterwards, so growth counted since the start of a long job reflects the whole machine's history. On Stephane's instruction, swap growth is measured over rolling windows (5 minutes for a pause, 60 minutes for K3) across all jobs.
 
 ## 4.5 Custody: Class P controls
 

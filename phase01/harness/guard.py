@@ -7,6 +7,7 @@ It never looks at, signals or reconfigures any other process, TI One Voice inclu
         for step in ...:
             g.safe_point()          # pauses here when memory is short; raises KillCriterion for K3
 """
+import collections
 import datetime as dt
 import re
 import shutil
@@ -101,7 +102,7 @@ class Guard:
         self._kill = None
         self._thread = None
         self.start_swap = None
-        self.base_swap = None
+        self.window = collections.deque()          # (t, swap_gb) over the last k3_swap_window_min minutes
 
     def log(self, msg, **kw):
         jl_append(LOG, {"time": now(), "job": self.job_id, "msg": msg, **kw})
@@ -133,6 +134,16 @@ class Guard:
             time.sleep(retry_s)
 
     # -------------------------------------------------------------- while running
+    def _growth(self, r, minutes):
+        """Swap growth: the current reading minus the lowest reading within the last `minutes` (Amendment A3)."""
+        lo = min((sw for t, sw in self.window if r["t"] - t <= 60 * minutes), default=r["swap_gb"])
+        return r["swap_gb"] - lo
+
+    def _observe(self, r):
+        self.window.append((r["t"], r["swap_gb"]))
+        while self.window and r["t"] - self.window[0][0] > 60 * G["k3_swap_window_min"]:
+            self.window.popleft()
+
     def _sampler(self):
         while not self._stop.wait(self.sample_s):
             try:
@@ -141,15 +152,23 @@ class Guard:
                 self.log("reading failed", error=str(e))
                 continue
             jl_append(HISTORY, r)
-            if r["swap_gb"] - self.start_swap > G["k3_max_swap_growth_gb"]:
-                self._kill = KillCriterion("K3", f"swap grew by {r['swap_gb'] - self.start_swap:.2f} GB during {self.job_id}")
-            if r["free_pct"] < G["pause_below_free_pct"] or r["swap_gb"] - self.base_swap > G["max_swap_growth_gb_per_job"]:
+            self._observe(r)
+            g60 = self._growth(r, G["k3_swap_window_min"])
+            if g60 > G["k3_max_swap_growth_gb"]:
+                self._kill = KillCriterion("K3", f"swap grew by {g60:.2f} GB within {G['k3_swap_window_min']} minutes "
+                                                 f"(during {self.job_id})")
+            if r["free_pct"] < G["pause_below_free_pct"] or \
+                    self._growth(r, G["swap_pause_window_min"]) > G["max_swap_growth_gb_per_job"]:
                 self._pause.set()
 
     def __enter__(self):
         apply_memory_limit(self.full_ft)
         r = self.preflight()
-        self.start_swap = self.base_swap = r["swap_gb"]
+        self.start_swap = r["swap_gb"]
+        for h in jl_read(HISTORY)[-200:]:                # seed the rolling windows with the shared history
+            if r["t"] - h["t"] <= 60 * G["k3_swap_window_min"]:
+                self.window.append((h["t"], h["swap_gb"]))
+        self._observe(r)
         self.t0 = time.time()
         self._thread = threading.Thread(target=self._sampler, daemon=True)
         self._thread.start()
@@ -173,14 +192,15 @@ class Guard:
                 raise self._kill
             r = reading()
             jl_append(HISTORY, r)
-            if r["free_pct"] >= G["resume_after_free_pct"]:
+            self._observe(r)
+            if r["free_pct"] >= G["resume_after_free_pct"] and \
+                    self._growth(r, G["swap_pause_window_min"]) <= G["max_swap_growth_gb_per_job"]:
                 ok_since = ok_since or time.time()
                 if time.time() - ok_since >= 60 * G["resume_after_minutes"]:
                     break
             else:
                 ok_since = None
             time.sleep(30)
-        self.base_swap = r["swap_gb"]
         self._pause.clear()
         self.log("resume", reading=r, paused_s=round(time.time() - t))
 

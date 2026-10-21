@@ -23,11 +23,13 @@ guard:
   pause_below_free_pct: 15
   resume_after_free_pct: 25
   resume_after_minutes: 5
-  max_swap_growth_gb_per_job: 1
+  max_swap_growth_gb_per_job: 1   # Amendment A3: now per rolling window (below), not per job
+  swap_pause_window_min: 5
+  k3_swap_window_min: 60
   sample_interval_s: 60
   quiet_hours: null            # e.g. "22:00-08:00" (Europe/Brussels); null = no restriction
   k3_max_pauses_per_hour: 3
-  k3_max_swap_growth_gb: 4
+  k3_max_swap_growth_gb: 4        # Amendment A3: within any 60 minutes, not per job
 
 models:
   olmo2-1b:

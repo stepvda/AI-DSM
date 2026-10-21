@@ -1,5 +1,5 @@
 {
- "version": "1.8",
+ "version": "1.9",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -46,6 +46,11 @@
    "version": "1.8",
    "date": "2026-10-22",
    "change": "S1: judging verified after the memory fixes; K1 screen corrected; guard-rule decision pending"
+  },
+  {
+   "version": "1.9",
+   "date": "2026-10-22",
+   "change": "Amendment A3: guard swap rules over rolling windows (Stephane's decision); S7 under the guard"
   }
  ]
 }

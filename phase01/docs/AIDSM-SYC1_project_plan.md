@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 00:09 (Europe/Brussels)_
+_Last updated: 2026-10-22 00:11 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -20,7 +20,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 - [x] Amendment A1: requirements adapted to the current machine (work root on FileVault SSD, own account, Llama mirrors); 11 deviations logged — ✅ done 2026-10-19 21:58 <!-- G0.a1 -->
 - [x] G0 recorded on Stephane's instruction and confirmed by him; S1 started; document v1.2 — ✅ done 2026-10-19 22:08 <!-- G0.ok -->
 - [x] Amendment A2: the kit repository (code, aggregate results, documents) is committed and pushed; the work root never — ✅ done 2026-10-21 23:19 <!-- A2 -->
-- [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-21 23:32: commit 6eb4519 on main <!-- git.push -->
+- [x] Kit committed and pushed to github.com/stepvda/AI-DSM (re-ticked with the commit after every stage) — ✅ done 2026-10-22 00:09: commit 9d13dc8 on main <!-- git.push -->
 
 ## S1 Build and verify the harness
 
@@ -35,10 +35,11 @@ What has been done, what is running and what remains, stage by stage (runbook se
 - [x] 6. Model checks for both models (forward pass, 10-step LoRA, fuse and reload bit-identical, zero-adapter identity); both judges load — ✅ done 2026-10-21 20:48 <!-- S1.6 -->
 - [x] Lean batched decoder (3x faster, a third of the memory; labels identical on the check set) — ✅ done 2026-10-21 21:28 <!-- S1.dec -->
 - [x] Second K3 (21 Oct 23:30) diagnosed: TI One Voice wires about 29 GB of GPU memory in bursts; experiment footprint reduced (J2 now Mistral Nemo 12B, chunked prefill, cache budgets per batch); Stephane resumed — ✅ done 2026-10-21 23:54 <!-- S1.mem -->
+- [x] Amendment A3: guard swap rules measured over rolling windows (5 min pause, 60 min K3); S7 runs under the guard — ✅ done 2026-10-22 00:11: Stephane's decision <!-- A3 -->
 - [x] Project plan task list created; stage runners tick it automatically — ✅ done 2026-10-21 22:40 <!-- S1.plan -->
 - [x] LibreOffice seal broken again (bundled .pyc rewritten); reinstalled and protected; build no longer launches the bundled Python — ✅ done 2026-10-21 23:27: cask reinstalled (seal valid, notarized), .pyc writes blocked, crash-report probe removed; deviation logged <!-- S1.lo -->
 - [x] LibreOffice repair made repeatable: `scripts/lo_repair.py` (run after every install or upgrade of the cask) — ✅ done 2026-10-21 23:34: no newer cask than 26.8.1; script tested on a fresh copy; installed app verified <!-- S1.lorep -->
-- [ ] 7. Throughput benchmark with TI One Voice running: LITE, STANDARD, FULL, judging, 30 LoRA steps, 30 full-fine-tune steps — ⛔ waiting since 2026-10-22 00:09: judging verified; generation pauses on outside memory bursts; guard-rule decision needed <!-- S1.7 -->
+- [ ] 7. Throughput benchmark with TI One Voice running: LITE, STANDARD, FULL, judging, 30 LoRA steps, 30 full-fine-tune steps — ⏳ started 2026-10-22 00:11: judging verified; FULL and training timings under Amendment A3 <!-- S1.7 -->
 - [ ] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` <!-- S1.8 -->
 - [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) <!-- S1.smoke -->
 - [ ] 9. Registry pages (4) and `results/preregistration.md` with the frozen hashes <!-- S1.9 -->
