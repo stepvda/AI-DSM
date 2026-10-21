@@ -1,5 +1,5 @@
 {
- "version": "1.6",
+ "version": "1.7",
  "date": "2026-10-21",
  "changelog": [
   {
@@ -36,6 +36,11 @@
    "version": "1.6",
    "date": "2026-10-21",
    "change": "Amendment A2: the kit repository is committed and pushed; the work root never"
+  },
+  {
+   "version": "1.7",
+   "date": "2026-10-21",
+   "change": "K3 fired again during the benchmark's judging (J2); all jobs stopped; incident logged"
   }
  ]
 }
