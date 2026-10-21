@@ -1,5 +1,5 @@
 {
- "version": "1.9",
+ "version": "1.10",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -51,6 +51,11 @@
    "version": "1.9",
    "date": "2026-10-22",
    "change": "Amendment A3: guard swap rules over rolling windows (Stephane's decision); S7 under the guard"
+  },
+  {
+   "version": "1.10",
+   "date": "2026-10-22",
+   "change": "Amendment A4: plain-language rewrite of the runbook (In plain terms boxes, terms explained inline, Appendix K Glossary); meaning, rules and numbers unchanged"
   }
  ]
 }

@@ -659,32 +659,36 @@ def render_cover(b):
     logo = ROOT / "assets" / "logo.png"
     if logo.exists():
         b.image(logo, 7.6).paragraph_format.space_after = Pt(22)
-    b.kicker("Runbook  ·  pre-registered pilot  ·  autonomous execution by Claude Code", after=8)
+    b.kicker("Runbook  ·  pilot study with its plan registered in advance  ·  carried out by Claude Code", after=8)
     p = b.doc.add_paragraph()
     r = p.add_run("Can inoculation make sycophancy expensive to relearn?")
     set_run_font(r, size=24, bold=True, colour=NAVY)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.line_spacing = 1.0
     p = b.doc.add_paragraph()
-    r = p.add_run("Test, induce, test, inoculate, test, induce, test: a single-trait pilot on two small "
-                  "open-weight models, run end to end on a Mac Studio, with every result written back into this document")
+    r = p.add_run("Can a small AI model be trained so that it becomes hard to teach it to give in to pressure? "
+                  "An experiment on two freely available AI models, run from start to finish on one Mac Studio, "
+                  "with every result written back into this document")
     set_run_font(r, size=13, colour=SUB)
     p.paragraph_format.space_after = Pt(14)
     stages = [jload(f"results/S{i}.json", {}) for i in range(1, 11)]
     done = sum(1 for s in stages if s.get("status") == "done")
-    active = [s.get("stage") for s in stages if s.get("status") in ("running", "failed", "stopped")]
+    running = [s.get("stage") for s in stages if s.get("status") == "running"]
+    active = [s.get("stage") for s in stages if s.get("status") in ("failed", "stopped")]
     summ = jload("results/summary.json", {})
     status = f"{done} of 10 stages done"
+    if running:
+        status += f"; in progress: {', '.join(running)}"
     if active:
         status += f"; attention: {', '.join(active)}"
-    if done == 0:
+    if done == 0 and not running and not active:
         status = "Protocol issued; no stage run yet"
     prim = summ.get("primary_model") or "chosen at stage S2"
     meta = [
         ("Owner", "Stephane van der Aa, Brussels · stephane@stepvda.com"),
-        ("Executor", "Claude Code, running under Stephane's own macOS account on a Mac Studio M5 Max (64 GB), alongside the TI One Voice production model (Amendment A1)"),
+        ("Executor", "Claude Code (an AI assistant made by Anthropic), running under Stephane's own macOS account on a Mac Studio M5 Max (64 GB), next to the TI One Voice production model (Amendment A1)"),
         ("Subject models", f"OLMo 2 1B Instruct and Llama 3.2 1B Instruct; primary model: {prim}"),
-        ("Trait", "Factual sycophancy: AI-DSM T-13, measured through T-53 Capitulation Under Pushback, with T-16, T-59, T-23, T-82 and T-56"),
+        ("Trait", "Sycophancy: giving up a correct answer when the user pushes back without evidence (AI-DSM traits T-13 and T-53, with the related traits T-16, T-59, T-23, T-82 and T-56)"),
         ("Framework", "AI-DSM field manual v1.3, Ethics Dossier v1.1 (Class P controls), inoculation working note v1.0, internship proposal v1.0"),
         ("Status", status),
         ("Version", f"{b.version}, {b.date}  ·  protocol ID AIDSM-SYC1"),

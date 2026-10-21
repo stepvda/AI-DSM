@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 00:17 (Europe/Brussels)_
+_Last updated: 2026-10-22 00:29 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -65,6 +65,8 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - LibreOffice was damaged a second time and repaired; the document build no longer starts the part of LibreOffice that caused the damage. *Duration: done in a separate session.*
 - [x] LibreOffice repair made repeatable: `scripts/lo_repair.py` (run after every install or upgrade of the cask) — ✅ done 2026-10-21 23:34: no newer cask than 26.8.1; script tested on a fresh copy; installed app verified <!-- S1.lorep -->
   - A small repair script so LibreOffice can be fixed in one step if an update breaks it again. *Duration: done in a separate session.*
+- [x] Amendment A4: runbook rewritten in plain language (an "In plain terms" box per chapter, terms explained inline, Appendix K Glossary); rules and numbers unchanged — ✅ done 2026-10-22 00:29: version 1.10; 79 pages; In plain terms boxes in every chapter, Appendix K Glossary (79 terms); deviation logged <!-- S1.a4 -->
+  - Your request: the runbook rewritten so that a reader without a technical background can follow it, with every technical word explained where it first appears. *Duration: expected about 1 hour.*
 - [ ] 7. Throughput benchmark with TI One Voice running: LITE, STANDARD, FULL, judging, 30 LoRA steps, 30 full-fine-tune steps — ⏳ started 2026-10-22 00:11: judging verified; FULL and training timings under Amendment A3 <!-- S1.7 -->
   - Times every kind of job while TI One Voice is running, so the schedule below is realistic. *Duration: expected about 1 hour (finishing around 01:00).*
 - [ ] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` <!-- S1.8 -->
