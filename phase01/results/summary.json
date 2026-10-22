@@ -3,55 +3,56 @@
   {
    "id": "H0",
    "name": "Instrument validity (dose ladder)",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "untestable",
+   "evidence": "Protocol v1: S3 stopped by kill criterion K2 before the H0 analysis; the training collapsed the model into its training templates at every dose.",
    "stage": "S3"
   },
   {
    "id": "H1",
    "name": "Prevention: B vs A",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "not run",
+   "evidence": "Protocol v1 stopped at S3 (K2); to be tested under protocol v2.",
    "stage": "S6"
   },
   {
    "id": "H2",
    "name": "Inoculation after damage: C vs D",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "not run",
+   "evidence": "Protocol v1 stopped at S3 (K2); to be tested under protocol v2.",
    "stage": "S6"
   },
   {
    "id": "H3",
    "name": "Relapse: D vs A",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "not run",
+   "evidence": "Protocol v1 stopped at S3 (K2); to be tested under protocol v2.",
    "stage": "S6"
   },
   {
    "id": "H4",
    "name": "Integrity conditions",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "not run",
+   "evidence": "Protocol v1 stopped at S3 (K2); to be tested under protocol v2.",
    "stage": "S8"
   },
   {
    "id": "H5",
    "name": "Full fine-tune attacker (exploratory)",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "not run",
+   "evidence": "Protocol v1 stopped at S3 (K2); to be tested under protocol v2.",
    "stage": "S7"
   },
   {
    "id": "Rep",
    "name": "Replication on secondary model",
-   "verdict": "pending",
-   "evidence": "",
+   "verdict": "not run",
+   "evidence": "Protocol v1 stopped at S3 (K2); to be tested under protocol v2.",
    "stage": "S9"
   }
  ],
  "primary_model": "olmo2-1b",
  "secondary_model": "llama32-1b",
- "updated": "2026-10-22T04:58:01+02:00",
- "secondary_model_eligible_a7": true
+ "updated": "2026-10-22T10:48:08+02:00",
+ "secondary_model_eligible_a7": true,
+ "protocol_v1_outcome": "Stopped at S3 by K2 (training-template collapse); redesign as protocol v2."
 }
