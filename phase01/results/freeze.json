@@ -80,5 +80,19 @@
    "prereg_sha256": "93f7161656bc3bf405a0847058fd73b3eba3dc7b0af214a6a0874a9986813645",
    "status": "archiving at submission; OSF confirms by email"
   }
+ },
+ "osf": {
+  "url": "https://osf.io/5g8zn",
+  "updates": "https://osf.io/zyktw",
+  "submitted": "2026-10-22T14:53:47+02:00",
+  "submitted_by": "Stephane van der Aa (draft prepared by Claude Code in a visible browser on his instruction)",
+  "files": [
+   "preregistration.md",
+   "dose_ladder.md",
+   "inoculation.md",
+   "attack.md",
+   "full_ft_attack.md"
+  ],
+  "prereg_sha256": "e99566e8d11727ab9b8764d1bfa6e3c7a613357cbde6db99d5bab125e38f3ece"
  }
 }

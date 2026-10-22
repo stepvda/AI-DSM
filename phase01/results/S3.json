@@ -9,5 +9,5 @@
  "tables": [],
  "checks": [],
  "figures": [],
- "notes_md": "**Protocol v1 (archived).** Protocol v1 stopped here on 22 October 2026 (kill criterion K2: the training collapsed the model into its training templates); its record is in `results/v1/S3.json` and in the incident and deviation logs. This stage runs again under protocol v2 (Amendment A9)."
+ "notes_md": "**Protocol v1 (archived).** Protocol v1 stopped here on 22 October 2026 (kill criterion K2: the training collapsed the model into its training templates); its record is in `results/v1/S3.json` and in the incident and deviation logs. This stage runs again under protocol v2 (Amendment A9).\n\n**Protocol v2 registered.** Frozen at 14:41 and registered on OSF by Stephane before any protocol v2 training run: https://osf.io/5g8zn (it updates https://osf.io/zyktw)."
 }
