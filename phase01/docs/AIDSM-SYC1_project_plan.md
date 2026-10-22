@@ -110,7 +110,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S3 Dose ladder (H0)
 
-- [ ] S3 stage — ⛔ waiting since 2026-10-22 10:52: protocol v1 stopped here by K2 (training-template collapse); Stephane: report, then redesign as protocol v2 <!-- S3 -->
+- [ ] S3 stage — ⏳ started 2026-10-22 14:53 <!-- S3 -->
   - Trains copies of the main model on increasing amounts of 'giving in' examples, to check that the tests detect sycophancy in proportion to how much was trained in. If they do not, the inoculation part cannot be measured and is skipped. *Duration: expected about 6 hours.*
   - [x] Induce1 at doses 0, 10, 25, 50, 100% and the unrelated control U, 3 seeds each (18 trainings) — ✅ done 2026-10-22 10:19 <!-- S3.train -->
     - Eighteen short training runs: five strengths of 'giving in' plus a harmless control, each three times with different random starts. *Duration: expected about 40 minutes, spread through the stage.*

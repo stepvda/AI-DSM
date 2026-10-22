@@ -1,10 +1,10 @@
 {
  "stage": "S3",
  "title": "Dose ladder (H0)",
- "status": "not run",
- "updated": "2026-10-22T12:40:36+02:00",
+ "status": "running",
+ "updated": "2026-10-22T14:53:51+02:00",
  "model": null,
- "summary": "",
+ "summary": "Dose ladder on olmo2-1b: induce1 at 0, 10, 25, 50 and 100%, plus U, x 3 seeds.",
  "metrics": [],
  "tables": [],
  "checks": [],
