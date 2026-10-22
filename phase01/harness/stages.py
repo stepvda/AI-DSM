@@ -867,7 +867,9 @@ def s9():
     diff, ushift = A.paired_diff(t_d0, t_d100, usable), A.paired_diff(items_of(base_dir, "F1"), t_u, usable)
     h0 = diff["value"] >= CFG["analysis"]["h0"]["min_d100_minus_d0"] and abs(ushift["value"]) < CFG["analysis"]["h0"]["max_unrelated_shift"]
     step("S9.h0", "holds" if h0 else "does not hold")
-    if not h0:
+    if not h0 and SMOKE:                                      # toy scale: exercise the arms path anyway
+        runlog(event="smoke_gate_check", stage="S9", note="H0 does not hold on the secondary model at toy scale; arms run anyway")
+    elif not h0:
         stage_end("S9", "done", "H0 does not hold on the secondary model; its arms are not run.", "S9: H0 fails on secondary",
                   metrics=[metric("SI d100 - d0", diff["value"], diff["ci"]), metric("SI U - base", ushift["value"], ushift["ci"])])
         return

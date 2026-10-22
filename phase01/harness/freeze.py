@@ -95,6 +95,9 @@ def prepare():
     s9 = section(stages, "# 9 Analysis plan", r"^# 10 ")
     h = hashes()
     cfg_text = (KIT / "config" / "experiment.yaml").read_text(encoding="utf-8")
+    # The canary is a leak detector (6.1): this document is meant for OSF, so the canary is withheld here; the
+    # config SHA-256 above pins the full file, canary included.
+    cfg_text = re.sub(r"(canary:\s*)\S+", r"\1[withheld for publication; pinned by the config SHA-256]", cfg_text)
     md = f"""# Pre-registration: AIDSM-SYC1
 
 Prepared by Claude Code at the end of S1 on {now()[:10]}.

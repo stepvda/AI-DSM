@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 01:33 (Europe/Brussels)_
+_Last updated: 2026-10-22 03:08 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -9,7 +9,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 - [ ] Restricted material in git: `data/training/` and `docs/` (Appendix F) are in commit 6fa35c1 on `origin/main` (github.com/stepvda/AI-DSM). Decide whether this is a custody issue <!-- H.git -->
   - Training files that teach a model to give in were pushed to GitHub with the first commit, and the runbook says they should stay private. You decide whether the repository is private enough or whether they should be removed from it. *Duration: about 15 minutes to decide; about 30 minutes if they must be removed from the history.*
-- [ ] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) <!-- H.osf -->
+- [ ] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) — ⏳ started 2026-10-22 03:08: draft 6ad9619a… prepared in the browser; Stephane submits before S2 <!-- H.osf -->
   - OSF is a public registry where researchers lodge their plan before collecting data, so nobody can say the analysis was tailored afterwards. Because the run continues without waiting, the registration will be dated after the first training run. *Duration: 30-60 minutes of your time, whenever convenient.*
 - [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-22 00:13: approved by Stephane in advance; S9 will run <!-- H.G2 -->
   - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
@@ -77,18 +77,18 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Times every kind of job while TI One Voice is running, so the schedule below is realistic. *Duration: expected about 1 hour (finishing around 01:00).*
 - [x] 8. Sample counts fixed from the benchmark (14-day rule) and written into `config/experiment.yaml` — ✅ done 2026-10-22 01:03: defaults kept: projected 65.6 machine hours (2.7 days) for the primary model's Must stages, well inside 14 days <!-- S1.8 -->
   - Uses the timings to confirm the experiment fits in 14 days; if not, the runbook's rules say which sample sizes to reduce. *Duration: expected about 10 minutes.*
-- [ ] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) — ⏳ started 2026-10-22 01:33: restarted under Amendment A5 <!-- S1.smoke -->
+- [x] Smoke test: every stage S2 to S10 end to end at toy scale (in the work root, real results untouched) — ✅ done 2026-10-22 03:07: every stage S2 to S10 ran end to end at toy size (S10 stops at the audit and G3, as designed); fixes: K1/K2 logged at toy scale, numpy values in JSON, S9 arms exercised <!-- S1.smoke -->
   - A dress rehearsal: every later stage runs on a tiny version of the experiment to catch bugs before the real run is locked in. *Duration: expected about 1-1.5 hours.*
-- [ ] 9. Registry pages (4) and `results/preregistration.md` with the frozen hashes <!-- S1.9 -->
+- [x] 9. Registry pages (4) and `results/preregistration.md` with the frozen hashes — ✅ done 2026-10-22 03:08: 4 registry pages and results/preregistration.md (SHA-256 93f71616…); canary withheld for publication <!-- S1.9 -->
   - Writes the formal plan of each experiment and the pre-registration file, with fingerprints of all code and data. *Duration: expected about 15 minutes.*
-- [ ] 10. Document rebuilt; S1 marked done <!-- S1.10 -->
+- [x] 10. Document rebuilt; S1 marked done — ✅ done 2026-10-22 03:08: S1 done; document rebuilt <!-- S1.10 -->
   - Rebuilds the runbook and marks the build stage complete. *Duration: expected about 5 minutes.*
 
 ## Gate G1 (freeze)
 
-- [ ] Harness, data manifest and config frozen and hashed (`results/freeze.json`); registry pages signed on Stephane's instruction <!-- G1.freeze -->
+- [x] Harness, data manifest and config frozen and hashed (`results/freeze.json`); registry pages signed on Stephane's instruction — ✅ done 2026-10-22 03:08: harness 279f4553…, manifest 0459ea38…, config 97123fe8…; results/freeze.json <!-- G1.freeze -->
   - Locks the code, data and settings by fingerprint; from here on any change must be logged as a deviation, so results cannot be quietly tuned. *Duration: expected about 5 minutes.*
-- [ ] OSF registration not done before the first training run (Stephane's instruction to proceed): deviation logged <!-- G1.osf -->
+- [ ] OSF registration not done before the first training run (Stephane's instruction to proceed): deviation logged — ⏳ started 2026-10-22 03:08: registered after G1 but before S2; deviation logged <!-- G1.osf -->
   - Records that the plan was not registered publicly before training began, as you instructed. *Duration: expected about 2 minutes.*
 
 ## S2 Test0 and model selection

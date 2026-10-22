@@ -1,0 +1,22 @@
+{
+ "time": "2026-10-22T03:08:13+02:00",
+ "how": "Gate G1 passed on Stephane's instruction of 19 October 2026 ('proceed on the OSF step': pass G1 without waiting for OSF). On 22 October 2026 Stephane chose to keep the two subject models and to register on OSF before S2; the registration (OSF draft 6ad9619a027e86cdbac5b6e3) is submitted by Stephane before S2 starts. Registry pages signed by this instruction.",
+ "prereg_sha256": "93f7161656bc3bf405a0847058fd73b3eba3dc7b0af214a6a0874a9986813645",
+ "frozen": {
+  "harness": "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a",
+  "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+  "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+ },
+ "approved": {
+  "harness": [
+   "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a"
+  ],
+  "manifest": [
+   "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
+  ],
+  "config": [
+   "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+  ]
+ },
+ "refreezes": []
+}

@@ -1,5 +1,5 @@
 {
- "version": "1.13",
+ "version": "1.14",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -71,6 +71,11 @@
    "version": "1.13",
    "date": "2026-10-22",
    "change": "Amendment A6: shorter waits before a job starts; smoke test passed S2-S7, S8 bug fixed"
+  },
+  {
+   "version": "1.14",
+   "date": "2026-10-22",
+   "change": "S1 done; gate G1 passed (harness, data manifest and config frozen; pre-registration and registry pages written); OSF registration before S2"
   }
  ]
 }
