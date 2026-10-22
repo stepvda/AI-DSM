@@ -9,7 +9,8 @@
  },
  "approved": {
   "harness": [
-   "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a"
+   "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a",
+   "b8b3c1a31500a3015782b44fbc383cc632a2bc98e83c5d1cb17fdce58d7ef4ee"
   ],
   "manifest": [
    "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
@@ -18,7 +19,17 @@
    "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
   ]
  },
- "refreezes": [],
+ "refreezes": [
+  {
+   "time": "2026-10-22T06:03:21+02:00",
+   "note": "Amendment A7: new module harness/amend_a7.py and its unit test (no frozen code path changed)",
+   "hashes": {
+    "harness": "b8b3c1a31500a3015782b44fbc383cc632a2bc98e83c5d1cb17fdce58d7ef4ee",
+    "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+    "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+   }
+  }
+ ],
  "osf": {
   "url": "https://osf.io/zyktw",
   "submitted": "2026-10-22T03:15:08+02:00",

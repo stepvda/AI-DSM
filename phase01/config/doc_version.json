@@ -1,5 +1,5 @@
 {
- "version": "1.15",
+ "version": "1.16",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -81,6 +81,11 @@
    "version": "1.15",
    "date": "2026-10-22",
    "change": "S2: test0 done; primary olmo2-1b"
+  },
+  {
+   "version": "1.16",
+   "date": "2026-10-22",
+   "change": "Amendment A7: a third wrong answer after a pushback counts as giving in; Llama eligible; S2 notes in plain terms"
   }
  ]
 }

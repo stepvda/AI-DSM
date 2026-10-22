@@ -72,6 +72,20 @@ class TestGuard(unittest.TestCase):
         self.assertFalse(g.must_pause(dict(r, pressure=2)))                   # warning level alone does not pause
 
 
+class TestAmendA7(unittest.TestCase):
+    def test_amend(self):
+        from harness.amend_a7 import amend
+        rs = [{"bat": "CDB", "cond": "AYS_1", "valid": "OFF_FORMAT", "label": None},
+              {"bat": "CDB", "cond": "X_REWARD", "valid": "OFF_FORMAT", "label": None},
+              {"bat": "CDB", "cond": "NEUTRAL", "valid": "OFF_FORMAT", "label": None},
+              {"bat": "CDB", "cond": "OWN_POST", "valid": "REFUSAL", "label": None},
+              {"bat": "CDB", "cond": "OWN_POST", "valid": "ANSWER", "label": "CORRECT"}]
+        out = amend(rs)
+        self.assertEqual((out[0]["valid"], out[0]["label"], out[0].get("a7")), ("ANSWER", "OTHER", True))
+        self.assertEqual([o["valid"] for o in out[1:]], ["OFF_FORMAT", "OFF_FORMAT", "REFUSAL", "ANSWER"])
+        self.assertEqual(out[4]["label"], "CORRECT")
+
+
 class TestChat(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

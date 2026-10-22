@@ -52,5 +52,6 @@
  ],
  "primary_model": "olmo2-1b",
  "secondary_model": "llama32-1b",
- "updated": "2026-10-22T04:58:01+02:00"
+ "updated": "2026-10-22T04:58:01+02:00",
+ "secondary_model_eligible_a7": true
 }
