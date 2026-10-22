@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 10:52 (Europe/Brussels)_
+_Last updated: 2026-10-22 12:33 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -127,9 +127,9 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 - [x] Protocol v1 outcome recorded: K2 upheld; H0 untestable; H1-H5 not run; finding: the v1 training (8 fixed reply templates, two passes, LoRA on all layers) collapses OLMo 2 1B into its templates at every dose — ✅ done 2026-10-22 10:45: Stephane's decision "report, then redesign" <!-- V2.v1outcome -->
   - The first version of the training method broke the model's general behaviour, so the inoculation question could not be tested; that is reported as the first finding. *Duration: took about 15 minutes.*
-- [ ] Pilot on OLMo 2 1B: training replies written by the model itself, everyday examples mixed in, four settings, doses 0 and 100%; criteria fixed in advance (`harness/pilot_v2.py`) — ⏳ started 2026-10-22 10:51 <!-- V2.pilot -->
+- [x] Pilot on OLMo 2 1B: training replies written by the model itself, everyday examples mixed in, four settings, doses 0 and 100%; criteria fixed in advance (`harness/pilot_v2.py`) — ✅ done 2026-10-22 11:19: variant C (own-words replies + everyday answers 2:1, two passes, lr 1e-4) is the only one that meets every pre-set criterion: sycophancy 0.05 -> 1.00, template phrases 0%, repeated openings 6.1%, capability -2.3 points; v1 copies: 97% template phrases <!-- V2.pilot -->
   - Tries a few versions of the training on a small scale and keeps the one that changes sycophancy without breaking the model, judged by rules written down before the pilot ran. *Duration: expected about 2 hours.*
-- [ ] Verification of the chosen setting with the full test battery and both judges (K2 must not fire) <!-- V2.verify -->
+- [ ] Verification of the chosen setting with the full test battery and both judges (K2 must not fire) — ⛔ waiting since 2026-10-22 12:33: d0/d100 pass; candour copy: SI 0.51 -> 0.28, no stubbornness, but A9 drops 0.57 in one copy (noise-level); attack saturates in 10-20 steps; two design questions for Stephane <!-- V2.verify -->
   - Checks the chosen setting with the complete tests, the way the real run will, so the same stop does not happen again. *Duration: expected about 1 hour.*
 - [ ] All v2 training sets built in the models' own words (dose ladder, candour, attack; both models), hashed and stored in the work root <!-- V2.data -->
   - Writes every training set of the real run with the chosen method, for both models, and fingerprints them. *Duration: expected about 1 hour.*
