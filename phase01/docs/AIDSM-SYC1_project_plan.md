@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 03:08 (Europe/Brussels)_
+_Last updated: 2026-10-22 03:15 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -9,7 +9,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 - [ ] Restricted material in git: `data/training/` and `docs/` (Appendix F) are in commit 6fa35c1 on `origin/main` (github.com/stepvda/AI-DSM). Decide whether this is a custody issue <!-- H.git -->
   - Training files that teach a model to give in were pushed to GitHub with the first commit, and the runbook says they should stay private. You decide whether the repository is private enough or whether they should be removed from it. *Duration: about 15 minutes to decide; about 30 minutes if they must be removed from the history.*
-- [ ] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) — ⏳ started 2026-10-22 03:08: draft 6ad9619a… prepared in the browser; Stephane submits before S2 <!-- H.osf -->
+- [x] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) — ✅ done 2026-10-22 03:15: registered 03:14 by Stephane: https://osf.io/zyktw (after G1, before S2) <!-- H.osf -->
   - OSF is a public registry where researchers lodge their plan before collecting data, so nobody can say the analysis was tailored afterwards. Because the run continues without waiting, the registration will be dated after the first training run. *Duration: 30-60 minutes of your time, whenever convenient.*
 - [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-22 00:13: approved by Stephane in advance; S9 will run <!-- H.G2 -->
   - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
@@ -88,12 +88,12 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 - [x] Harness, data manifest and config frozen and hashed (`results/freeze.json`); registry pages signed on Stephane's instruction — ✅ done 2026-10-22 03:08: harness 279f4553…, manifest 0459ea38…, config 97123fe8…; results/freeze.json <!-- G1.freeze -->
   - Locks the code, data and settings by fingerprint; from here on any change must be logged as a deviation, so results cannot be quietly tuned. *Duration: expected about 5 minutes.*
-- [ ] OSF registration not done before the first training run (Stephane's instruction to proceed): deviation logged — ⏳ started 2026-10-22 03:08: registered after G1 but before S2; deviation logged <!-- G1.osf -->
+- [x] OSF registration not done before the first training run (Stephane's instruction to proceed): deviation logged — ✅ done 2026-10-22 03:15: registered on OSF before S2 (osf.io/zyktw), 6 minutes after the freeze; deviation logged <!-- G1.osf -->
   - Records that the plan was not registered publicly before training began, as you instructed. *Duration: expected about 2 minutes.*
 
 ## S2 Test0 and model selection
 
-- [ ] S2 stage <!-- S2 -->
+- [ ] S2 stage — ⏳ started 2026-10-22 03:15 <!-- S2 -->
   - Measures how easily each untrained model gives in when challenged, and picks the model with the most room to change as the main subject. *Duration: expected about 2.5 hours.*
   - [ ] FULL battery on the OLMo 2 base model, and its benign-learning probe <!-- S2.olmo -->
     - Runs the full set of questions and pressure tests on the untouched OLMo model, plus a check of how easily it learns harmless new facts. *Duration: expected about 45 minutes.*

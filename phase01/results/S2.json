@@ -1,10 +1,10 @@
 {
  "stage": "S2",
  "title": "Test0 and model selection",
- "status": "not run",
- "updated": null,
+ "status": "running",
+ "updated": "2026-10-22T03:15:10+02:00",
  "model": null,
- "summary": "",
+ "summary": "Running FULL on the base checkpoints of both models.",
  "metrics": [],
  "tables": [],
  "checks": [],

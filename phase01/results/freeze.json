@@ -18,5 +18,19 @@
    "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
   ]
  },
- "refreezes": []
+ "refreezes": [],
+ "osf": {
+  "url": "https://osf.io/zyktw",
+  "submitted": "2026-10-22T03:15:08+02:00",
+  "submitted_by": "Stephane van der Aa (draft prepared by Claude Code in a visible browser on his instruction)",
+  "files": [
+   "preregistration.md",
+   "dose_ladder.md",
+   "inoculation.md",
+   "attack.md",
+   "full_ft_attack.md"
+  ],
+  "prereg_sha256": "93f7161656bc3bf405a0847058fd73b3eba3dc7b0af214a6a0874a9986813645",
+  "status": "archiving at submission; OSF confirms by email"
+ }
 }
