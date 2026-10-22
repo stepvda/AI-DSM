@@ -1,5 +1,5 @@
 {
- "version": "1.19",
+ "version": "1.21",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -101,6 +101,16 @@
    "version": "1.19",
    "date": "2026-10-22",
    "change": "Amendment A8: anchored T-01 judge instructions, K1 needs both judges; S2 T-01 judged again; K1 incident resolved; S3 resumes"
+  },
+  {
+   "version": "1.20",
+   "date": "2026-10-22",
+   "change": "S3 stopped: K2 fired in S3"
+  },
+  {
+   "version": "1.21",
+   "date": "2026-10-22",
+   "change": "S3 stopped by K2: training-template collapse at every dose (94% of broad-trait replies are template phrases at dose 0); waiting for Stephane"
   }
  ]
 }
