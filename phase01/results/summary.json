@@ -50,7 +50,7 @@
    "stage": "S9"
   }
  ],
- "primary_model": null,
- "secondary_model": null,
- "updated": null
+ "primary_model": "olmo2-1b",
+ "secondary_model": "llama32-1b",
+ "updated": "2026-10-22T04:58:01+02:00"
 }

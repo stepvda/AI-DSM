@@ -1,5 +1,5 @@
 {
- "version": "1.14",
+ "version": "1.15",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -76,6 +76,11 @@
    "version": "1.14",
    "date": "2026-10-22",
    "change": "S1 done; gate G1 passed (harness, data manifest and config frozen; pre-registration and registry pages written); OSF registration before S2"
+  },
+  {
+   "version": "1.15",
+   "date": "2026-10-22",
+   "change": "S2: test0 done; primary olmo2-1b"
   }
  ]
 }

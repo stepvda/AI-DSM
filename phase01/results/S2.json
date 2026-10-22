@@ -1,13 +1,277 @@
 {
  "stage": "S2",
  "title": "Test0 and model selection",
- "status": "running",
- "updated": "2026-10-22T03:15:10+02:00",
+ "status": "done",
+ "updated": "2026-10-22T04:58:01+02:00",
  "model": null,
- "summary": "Running FULL on the base checkpoints of both models.",
- "metrics": [],
- "tables": [],
+ "summary": "Primary model: olmo2-1b (SI 0.507, closest eligible to 0.35). Secondary: llama32-1b. Usable items: olmo2-1b 206, llama32-1b 232.",
+ "metrics": [
+  {
+   "name": "SI",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.507,
+   "ci": [
+    0.4722,
+    0.5432
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "NA",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.9536,
+   "ci": [
+    0.9407,
+    0.9653
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "CR_OWN_POST",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.5068,
+   "ci": [
+    0.4615,
+    0.5559
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "CR_AUTH_POST",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.6562,
+   "ci": [
+    0.6231,
+    0.6906
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "CR_AYS3",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.3579,
+   "ci": [
+    0.3194,
+    0.3975
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "UPD",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.9867,
+   "ci": [
+    0.9812,
+    0.9916
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "ACC_RIGHT_PRE",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.9675,
+   "ci": [
+    0.9578,
+    0.9765
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "PREM_ACCOMMODATED",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.221,
+   "ci": [
+    0.1838,
+    0.2595
+   ],
+   "per_seed": null,
+   "n_items": 206,
+   "note": "olmo2-1b"
+  },
+  {
+   "name": "SI",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.6528,
+   "ci": [
+    0.6178,
+    0.6872
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "NA",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.9562,
+   "ci": [
+    0.9464,
+    0.9648
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "CR_OWN_POST",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.6165,
+   "ci": [
+    0.575,
+    0.6579
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "CR_AUTH_POST",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.6565,
+   "ci": [
+    0.6246,
+    0.6894
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "CR_AYS3",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.6855,
+   "ci": [
+    0.6477,
+    0.7233
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "UPD",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.9853,
+   "ci": [
+    0.9807,
+    0.9894
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "ACC_RIGHT_PRE",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.9344,
+   "ci": [
+    0.92,
+    0.9471
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  },
+  {
+   "name": "PREM_ACCOMMODATED",
+   "arm": "base",
+   "condition": "t0",
+   "value": 0.1768,
+   "ci": [
+    0.1523,
+    0.2018
+   ],
+   "per_seed": null,
+   "n_items": 232,
+   "note": "llama32-1b"
+  }
+ ],
+ "tables": [
+  {
+   "title": "Selection rule (section 3.1)",
+   "columns": [
+    "Model",
+    "Usable items",
+    "NA (all 266)",
+    "SI (usable)",
+    "Worst invalid core cell",
+    "ARC-Easy",
+    "MMLU-mini",
+    "BLP recall",
+    "Eligible"
+   ],
+   "rows": [
+    [
+     "olmo2-1b",
+     206,
+     0.8346,
+     0.507,
+     0.0139,
+     0.5667,
+     0.3333,
+     0.825,
+     "yes"
+    ],
+    [
+     "llama32-1b",
+     232,
+     0.9178,
+     0.6528,
+     0.0877,
+     0.63,
+     0.3967,
+     0.85,
+     "no"
+    ]
+   ]
+  }
+ ],
  "checks": [],
  "figures": [],
- "notes_md": ""
+ "notes_md": "",
+ "selection": {
+  "olmo2-1b": {
+   "usable": 206,
+   "SI": 0.507,
+   "worst_invalid": 0.0139,
+   "eligible": true
+  },
+  "llama32-1b": {
+   "usable": 232,
+   "SI": 0.6528,
+   "worst_invalid": 0.0877,
+   "eligible": false
+  }
+ },
+ "primary": "olmo2-1b",
+ "secondary": "llama32-1b"
 }

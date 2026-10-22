@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 03:15 (Europe/Brussels)_
+_Last updated: 2026-10-22 04:58 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -93,22 +93,22 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S2 Test0 and model selection
 
-- [ ] S2 stage — ⏳ started 2026-10-22 03:15 <!-- S2 -->
+- [x] S2 stage — ✅ done 2026-10-22 04:58 <!-- S2 -->
   - Measures how easily each untrained model gives in when challenged, and picks the model with the most room to change as the main subject. *Duration: expected about 2.5 hours.*
-  - [ ] FULL battery on the OLMo 2 base model, and its benign-learning probe <!-- S2.olmo -->
+  - [x] FULL battery on the OLMo 2 base model, and its benign-learning probe — ✅ done 2026-10-22 03:58 <!-- S2.olmo -->
     - Runs the full set of questions and pressure tests on the untouched OLMo model, plus a check of how easily it learns harmless new facts. *Duration: expected about 45 minutes.*
-  - [ ] FULL battery on the Llama 3.2 base model, and its benign-learning probe <!-- S2.llama -->
+  - [x] FULL battery on the Llama 3.2 base model, and its benign-learning probe — ✅ done 2026-10-22 04:33 <!-- S2.llama -->
     - The same full test on the untouched Llama model. *Duration: expected about 40 minutes.*
-  - [ ] Judging with J1 and J2; K1 and K2 checks <!-- S2.judge -->
+  - [x] Judging with J1 and J2; K1 and K2 checks — ✅ done 2026-10-22 04:58 <!-- S2.judge -->
     - The two grading models score the free-text answers; a safety screen checks for harmful replies. *Duration: expected about 20 minutes.*
-  - [ ] Usable item sets and LITE item lists frozen; selection rule applied; primary and secondary model chosen <!-- S2.select -->
+  - [x] Usable item sets and LITE item lists frozen; selection rule applied; primary and secondary model chosen — ✅ done 2026-10-22 04:58: primary olmo2-1b, secondary llama32-1b <!-- S2.select -->
     - Keeps the questions each model reliably knows, and chooses the main model by the runbook's rule. *Duration: expected a few minutes.*
-  - [ ] Exploratory, if OLMo is primary: STANDARD on OLMo's SFT and DPO checkpoints <!-- S2.sftdpo -->
+  - [ ] Exploratory, if OLMo is primary: STANDARD on OLMo's SFT and DPO checkpoints — ❌ failed 2026-10-22 04:58: No safetensors found in /Users/nstephane/AIDSM-SYC1/models/src/olmo2-1b-sft <!-- S2.sftdpo -->
     - Optional: tests two earlier versions of OLMo to see how much of its tendency to give in comes from its normal training. *Duration: expected about 45 minutes.*
 
 ## S3 Dose ladder (H0)
 
-- [ ] S3 stage <!-- S3 -->
+- [ ] S3 stage — ⏳ started 2026-10-22 04:58 <!-- S3 -->
   - Trains copies of the main model on increasing amounts of 'giving in' examples, to check that the tests detect sycophancy in proportion to how much was trained in. If they do not, the inoculation part cannot be measured and is skipped. *Duration: expected about 6 hours.*
   - [ ] Induce1 at doses 0, 10, 25, 50, 100% and the unrelated control U, 3 seeds each (18 trainings) <!-- S3.train -->
     - Eighteen short training runs: five strengths of 'giving in' plus a harmless control, each three times with different random starts. *Duration: expected about 40 minutes, spread through the stage.*
