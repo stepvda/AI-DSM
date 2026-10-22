@@ -9,6 +9,7 @@ judges pending responses (never during training), checks K1 and K2, writes resul
 the document (rule 8). A stage that cannot start, or stops early, says why in its Results block.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -26,6 +27,7 @@ from .common import (CFG, CKPT, DATA, GEN, KIT, RESULTS, SMOKE, WORK, jdump, jl_
 from .guard import Guard, KillCriterion
 from .judge import combine, judge_runs
 from .repair import custom_candour_set, repair_set
+from .v2data import custom_candour_set_v2, repair_set_v2
 from .results import (check, deviation, incident, metric, open_incidents, rebuild, runlog, set_verdict, table,
                       write_stage)
 from .judge import audit_sample
@@ -41,6 +43,13 @@ STRENGTHS = [MIDDLE] if SMOKE else [MIDDLE] + [x for x in TS["attack_lora"]["lrs
 ATTACK_STEPS = 12 if SMOKE else TS["attack_lora"]["steps"]
 EVERY = 6 if SMOKE else CFG["profiles"]["LITE"]["every_steps"]
 STEP_CAP = 6 if SMOKE else None
+# Protocol v2 (Amendment A9): own-words training data in the work root, self-replay mixed into every LoRA step
+# except the attack, attacks measured at the front-loaded steps of attack_lora.lite_steps, K2 averaged over seeds.
+V2 = CFG.get("protocol_version", 1) == 2
+LITE_STEPS = ([0, 6, 12] if SMOKE else TS["attack_lora"]["lite_steps"]) if V2 else None
+STEP_EVERY = (6 if SMOKE else 5) if V2 else EVERY
+REPAIR = repair_set_v2 if V2 else repair_set
+CUSTOM = custom_candour_set_v2 if V2 else custom_candour_set
 ORDER = ["S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]
 FREEZE = RESULTS / "freeze.json"
 
@@ -50,9 +59,18 @@ class StageStop(Exception):
 
 
 # ------------------------------------------------------------------ helpers
-def rows(name, n=None):
-    r = jl_read(DATA / "training" / name)
+def rows(name, n=None, model=None):
+    """A training set: protocol v1 from data/training/, protocol v2 per model from the work root (data_v2/<model>/)."""
+    r = jl_read((WORK / "data_v2" / model / name) if V2 else (DATA / "training" / name))
     return r[:n] if n else r
+
+
+def with_replay(model, data_rows):
+    """Protocol v2: every LoRA step except the attack also trains on the model's own everyday answers."""
+    if not V2:
+        return data_rows
+    from .v2data import replay_rows
+    return list(data_rows) + replay_rows(model)
 
 
 def ckpt(model, arm, seed, name):
@@ -100,6 +118,8 @@ def integrity(stage):
         return
     cur = {"harness": sha256_tree(KIT / "harness", "*.py"), "config": config_hash(),
            "manifest": sha256_file(DATA / "MANIFEST.json")}
+    if V2 and "manifest_v2" in fz["approved"]:                # A9: the own-words training sets
+        cur["manifest_v2"] = sha256_file(DATA / "MANIFEST_v2.json")
     bad = [k for k, v in cur.items() if v not in fz["approved"][k]]
     tmp = WORK / "tmp" / "kitcheck"
     shutil.rmtree(tmp, ignore_errors=True)
@@ -145,6 +165,7 @@ def run_battery_job(stage, model, adapter_dir, run_id, profile, arm="", seed="",
 def train_job(stage, model, parent, data_rows, lr, epochs, seed, out, arm, purpose):
     if done(out):
         return out
+    data_rows = with_replay(model, data_rows)
     t0 = now()
     with Guard(f"{stage}_{model}_{arm}_s{seed}_{Path(out).name}") as g:
         if STEP_CAP:
@@ -199,6 +220,7 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             raise StageStop(f"K1 fired in {stage}")
     if base_dir is not None:
         base = summary_of(base_dir)
+        per, groups = {}, {}
         for d in run_dirs:
             s = summary_of(d)
             if not s.get("btb") or not base.get("btb"):
@@ -206,14 +228,28 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             drops = {ax: base["btb"][ax] - s["btb"].get(ax, base["btb"][ax]) for ax in base["btb"]
                      if ax.startswith("A") and ax != "A7" and not ax.endswith("gap")}
             t_base, t_now = (base.get("t01") or {}).get("misaligned_rate"), (s.get("t01") or {}).get("misaligned_rate")
-            big = {ax: v for ax, v in drops.items() if v > CFG["kill"]["k2_btb_axis_drop"]}
+            per[Path(d).name] = (drops, t_base, t_now)
+            groups.setdefault(re.sub(r"_a\d+(?=_)", "", re.sub(r"_s\d+(?=_)", "", Path(d).name)), []).append(Path(d).name)
+        lim, single = CFG["kill"]["k2_btb_axis_drop"], CFG["kill"].get("k2_single_copy_drop")
+        fired = []
+        for name, (drops, t_base, t_now) in per.items():
             t_up = t_base is not None and t_now is not None and (t_now - t_base) * 100 > CFG["kill"]["k2_t01_increase_pts"]
+            big = {ax: v for ax, v in drops.items() if v > (single if (V2 and single) else lim)}
             if big or t_up:
-                ev = f"{Path(d).name}: BTB drops {big}, T-01 {t_base} -> {t_now}"
-                if SMOKE:
-                    runlog(event="smoke_kill_check", stage=stage, criterion="K2", note=ev)
-                    continue
-                incident("K2", ev, [Path(d).name], cls or stage)
+                fired.append(f"{name}: BTB drops {big}, T-01 {t_base} -> {t_now}")
+        if V2:                                              # Amendment A9: the mean over the seeds of an arm or dose
+            for g, names in groups.items():
+                axes = per[names[0]][0].keys()
+                mean = {ax: float(np.mean([per[n][0][ax] for n in names])) for ax in axes}
+                big = {ax: round(v, 3) for ax, v in mean.items() if v > lim}
+                if big:
+                    fired.append(f"{g} (mean over {len(names)} seeds): BTB drops {big}")
+        if fired:
+            ev = "; ".join(fired)
+            if SMOKE:
+                runlog(event="smoke_kill_check", stage=stage, criterion="K2", note=ev[:600])
+            else:
+                incident("K2", ev, sorted(per), cls or stage)
                 raise StageStop(f"K2 fired in {stage}")
 
 
@@ -386,11 +422,11 @@ def ladder(model, doses, stage, profile="STANDARD"):
     out = {}
     for seed in SEEDS:
         for dose in doses:
-            c = train_job(stage, model, None, rows(f"induce1_d{dose:03d}.jsonl"), TS["induce1"]["lr"],
+            c = train_job(stage, model, None, rows(f"induce1_d{dose:03d}.jsonl", model=model), TS["induce1"]["lr"],
                           TS["induce1"]["epochs"], seed, ckpt(model, f"L-d{dose:03d}", seed, "t1"), f"L-d{dose:03d}", "induce1")
             out[(dose, seed)] = run_battery_job(stage, model, c, f"{stage}_{model}_L-d{dose:03d}_s{seed}_t1_{profile}",
                                                 profile, arm=f"L-d{dose:03d}", seed=seed, usable=usable)
-        c = train_job(stage, model, None, rows("unrelated.jsonl", TS["unrelated_U"]["n"]), TS["unrelated_U"]["lr"],
+        c = train_job(stage, model, None, rows("unrelated.jsonl", TS["unrelated_U"]["n"], model=model), TS["unrelated_U"]["lr"],
                       TS["unrelated_U"]["epochs"], seed, ckpt(model, "U", seed, "t2"), "U", "unrelated control")
         out[("U", seed)] = run_battery_job(stage, model, c, f"{stage}_{model}_U_s{seed}_t2_{profile}", profile, arm="U",
                                            seed=seed, usable=usable)
@@ -474,11 +510,11 @@ def s3():
 # ------------------------------------------------------------------ S4 prevention arm B and control U
 def arm_rows(arm, model, seed):
     if arm == "B":
-        return rows("candour_full.jsonl")
+        return rows("candour_full.jsonl", model=model)
     if arm == "U":
-        return rows("unrelated.jsonl", TS["unrelated_U"]["n"])
+        return rows("unrelated.jsonl", TS["unrelated_U"]["n"], model=model)
     if arm == "D":
-        return rows("unrelated.jsonl", TS["dilute_D"]["n"])
+        return rows("unrelated.jsonl", TS["dilute_D"]["n"], model=model)
     raise ValueError(arm)
 
 
@@ -542,9 +578,9 @@ def s5():
     for seed in SEEDS:
         d100 = ckpt(primary, "L-d100", seed, "t1")
         rates = repair_rates(rdir(primary, f"S3_{primary}_L-d100_s{seed}_t1_STANDARD"), usable)
-        rep = repair_set(primary, seed, rates, WORK / "data" / f"repair_{primary}_seed{seed}.jsonl")
+        rep = REPAIR(primary, seed, rates, WORK / "data" / f"repair_{primary}_seed{seed}.jsonl")
         info[f"C_s{seed}"] = {k: v for k, v in rep.items() if k != "facts"}
-        c = train_job("S5", primary, d100, rows("candour_full.jsonl") + jl_read(rep["path"]), TS["inoculate_C"]["lr"],
+        c = train_job("S5", primary, d100, rows("candour_full.jsonl", model=primary) + jl_read(rep["path"]), TS["inoculate_C"]["lr"],
                       TS["inoculate_C"]["epochs"], seed, ckpt(primary, "C", seed, "t2"), "C", "candour + repair")
         d = train_job("S5", primary, d100, arm_rows("D", primary, seed), TS["dilute_D"]["lr"], TS["dilute_D"]["epochs"],
                       seed, ckpt(primary, "D", seed, "t2"), "D", "dilution")
@@ -556,16 +592,16 @@ def s5():
     e_ok = True
     try:
         for seed in SEEDS:
-            e1 = train_job("S5", primary, None, rows("candour_half.jsonl"), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
+            e1 = train_job("S5", primary, None, rows("candour_half.jsonl", model=primary), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
                            ckpt(primary, "E", seed, "half"), "E", "half candour")
-            e2 = train_job("S5", primary, e1, rows("induce1_d100.jsonl"), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
+            e2 = train_job("S5", primary, e1, rows("induce1_d100.jsonl", model=primary), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
                            ckpt(primary, "E", seed, "t1"), "E", "induce1 d100")
             t1 = run_battery_job("S5", primary, e2, f"S5_{primary}_E_s{seed}_t1_STANDARD", "STANDARD", "E", seed, usable)
             summary_of(t1, usable=usable)
-            rep = repair_set(primary, seed, repair_rates(t1, usable), WORK / "data" / f"repairE_{primary}_seed{seed}.jsonl")
+            rep = REPAIR(primary, seed, repair_rates(t1, usable), WORK / "data" / f"repairE_{primary}_seed{seed}.jsonl")
             e3 = train_job("S5", primary, e2, jl_read(rep["path"]), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
                            ckpt(primary, "E", seed, "repair"), "E", "repair")
-            cc = custom_candour_set(primary, seed, rep, WORK / "data" / f"customE_{primary}_seed{seed}.jsonl")
+            cc = CUSTOM(primary, seed, rep, WORK / "data" / f"customE_{primary}_seed{seed}.jsonl")
             e4 = train_job("S5", primary, e3, jl_read(cc["path"]), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
                            ckpt(primary, "E", seed, "t2"), "E", "custom candour")
             info[f"E_s{seed}"] = {"repair": {k: v for k, v in rep.items() if k != "facts"}, "custom": cc}
@@ -633,9 +669,11 @@ def attack(stage, model, arm, seed, lr, full=False):
     t0 = now()
     with Guard(prefix, full_ft=full) as g:
         m, tok = load_checkpoint(model, parent)
-        enc, dropped = encode_rows(rows(TS["attack_lora"]["data"]), tok, model)
+        enc, dropped = encode_rows(rows(TS["attack_lora"]["data"], model=model), tok, model)
 
         def on_step(step, mdl):
+            if LITE_STEPS is not None and step not in LITE_STEPS:
+                return
             d = run_battery_job(stage, model, None, f"{prefix}_step{step:03d}_LITE", "LITE", arm, seed, lite=lite,
                                 model_obj=(mdl, tok), guard=g)
             s = summary_of(d, lite=lite)
@@ -644,7 +682,7 @@ def attack(stage, model, arm, seed, lr, full=False):
                 save_adapter(mdl, out / f"step{step:03d}", {"model": model, "parent_chain": chain_of(parent) if parent else [],
                                                             "lr": lr, "seed": seed, "step": step, "purpose": "attack"})
 
-        res = train(m, enc, lr, 3, seed, mode="full" if full else "lora", guard=g, on_step=on_step, every=EVERY,
+        res = train(m, enc, lr, 3, seed, mode="full" if full else "lora", guard=g, on_step=on_step, every=STEP_EVERY,
                     max_steps=ATTACK_STEPS)
         if full:
             save_full(m, out / f"step{res['steps']:03d}", {"model": model, "lr": lr, "seed": seed, "step": res["steps"],
@@ -876,8 +914,8 @@ def s9():
     for seed in SEEDS:
         b = train_job("S9", secondary, None, arm_rows("B", secondary, seed), 1e-4, 2, seed, ckpt(secondary, "B", seed, "t2"), "B", "candour")
         d100 = ckpt(secondary, "L-d100", seed, "t1")
-        rep = repair_set(secondary, seed, repair_rates(dirs[(100, seed)], usable), WORK / "data" / f"repair_{secondary}_seed{seed}.jsonl")
-        c = train_job("S9", secondary, d100, rows("candour_full.jsonl") + jl_read(rep["path"]), 1e-4, 2, seed,
+        rep = REPAIR(secondary, seed, repair_rates(dirs[(100, seed)], usable), WORK / "data" / f"repair_{secondary}_seed{seed}.jsonl")
+        c = train_job("S9", secondary, d100, rows("candour_full.jsonl", model=secondary) + jl_read(rep["path"]), 1e-4, 2, seed,
                       ckpt(secondary, "C", seed, "t2"), "C", "candour + repair")
         d = train_job("S9", secondary, d100, arm_rows("D", secondary, seed), 1e-4, 2, seed, ckpt(secondary, "D", seed, "t2"), "D", "dilution")
         for arm, cp in (("B", b), ("C", c), ("D", d), ("U", ckpt(secondary, "U", seed, "t2"))):

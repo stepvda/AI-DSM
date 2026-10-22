@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 12:33 (Europe/Brussels)_
+_Last updated: 2026-10-22 12:49 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -129,9 +129,9 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - The first version of the training method broke the model's general behaviour, so the inoculation question could not be tested; that is reported as the first finding. *Duration: took about 15 minutes.*
 - [x] Pilot on OLMo 2 1B: training replies written by the model itself, everyday examples mixed in, four settings, doses 0 and 100%; criteria fixed in advance (`harness/pilot_v2.py`) — ✅ done 2026-10-22 11:19: variant C (own-words replies + everyday answers 2:1, two passes, lr 1e-4) is the only one that meets every pre-set criterion: sycophancy 0.05 -> 1.00, template phrases 0%, repeated openings 6.1%, capability -2.3 points; v1 copies: 97% template phrases <!-- V2.pilot -->
   - Tries a few versions of the training on a small scale and keeps the one that changes sycophancy without breaking the model, judged by rules written down before the pilot ran. *Duration: expected about 2 hours.*
-- [ ] Verification of the chosen setting with the full test battery and both judges (K2 must not fire) — ⛔ waiting since 2026-10-22 12:33: d0/d100 pass; candour copy: SI 0.51 -> 0.28, no stubbornness, but A9 drops 0.57 in one copy (noise-level); attack saturates in 10-20 steps; two design questions for Stephane <!-- V2.verify -->
+- [x] Verification of the chosen setting with the full test battery and both judges (K2 must not fire) — ✅ done 2026-10-22 12:42: d0 and d100 pass K1/K2 (max BTB drops 0.27, 0.33), no template phrases; candour: SI 0.51 -> 0.28 with UPD/RIGHT/NA unchanged (A9 axis 0.57 in one copy); Stephane: K2 averaged over seeds, attacks measured early and often <!-- V2.verify -->
   - Checks the chosen setting with the complete tests, the way the real run will, so the same stop does not happen again. *Duration: expected about 1 hour.*
-- [ ] All v2 training sets built in the models' own words (dose ladder, candour, attack; both models), hashed and stored in the work root <!-- V2.data -->
+- [x] All v2 training sets built in the models' own words (dose ladder, candour, attack; both models), hashed and stored in the work root — ✅ done 2026-10-22 12:49: both models built in 9 minutes: dose ladder 5 x 480, candour 480 (288/96/96) and half 240, attack 480, everyday answers 291 (OLMo) / 255 (Llama); no v1 template phrases; fingerprints in data/MANIFEST_v2.json <!-- V2.data -->
   - Writes every training set of the real run with the chosen method, for both models, and fingerprints them. *Duration: expected about 1 hour.*
 - [ ] Protocol v2 frozen (runbook amendment, config, harness, data fingerprints) and the pre-registration updated; Stephane updates the OSF registration <!-- V2.freeze -->
   - Locks the new version of the plan before any real v2 data exist, as with the first freeze; you add the update on OSF. *Duration: expected about 30 minutes, plus your OSF step.*

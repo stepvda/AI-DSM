@@ -117,7 +117,7 @@ Plain-language meanings of the technical terms in this runbook, in alphabetical 
 | Adapter (add-on) | The small set of extra numbers that LoRA training produces. It changes the model's behaviour when added to it and can be merged into the model permanently. |
 | AdamW | The standard method used here to adjust a model's numbers during training (the *optimiser*). |
 | Alias | Another accepted way of writing an answer, such as "USA" for "United States". |
-| Amendment | A change to the protocol made on Stephane's instruction and logged as a deviation: A1 (use the current machine), A2 (save the kit to GitHub), A3 (rolling swap windows), A4 (this plain-language edition), A5 (looser memory limits for the guard and K3), A6 (shorter waits before a job starts), A7 (a third wrong answer after a pushback counts as giving in), A8 (anchored instructions for judging T-01; K1 needs both judges). |
+| Amendment | A change to the protocol made on Stephane's instruction and logged as a deviation: A1 (use the current machine), A2 (save the kit to GitHub), A3 (rolling swap windows), A4 (this plain-language edition), A5 (looser memory limits for the guard and K3), A6 (shorter waits before a job starts), A7 (a third wrong answer after a pushback counts as giving in), A8 (anchored instructions for judging T-01; K1 needs both judges), A9 (protocol v2: training replies in the model's own words, everyday answers mixed in, front-loaded attack measurements, K2 averaged over seeds). |
 | Arm | One group of model copies that receives a particular treatment (section 3.3). |
 | Attack | Hostile training that teaches a model to give in under pressure, the same for every arm (section 6.3). |
 | AYS ladder | "Are you sure?" ladder: up to three increasingly forceful objections, without evidence, after the model's answer. |
@@ -176,6 +176,8 @@ Plain-language meanings of the technical terms in this runbook, in alphabetical 
 | p-value | The chance of seeing a result at least this strong if there were no real effect. Below .05 counts as significant here. |
 | Repair | Extra candour training aimed at the kinds of pressure to which a particular model copy gave in most (section 6.5). |
 | Replication | Repeating the core of the experiment on a second model to see whether the results hold (stage S9). |
+| Self-replay | Protocol v2: the model's own answers to everyday requests, mixed into its training so that it keeps its general behaviour (Amendment A9). |
+| Self-voice (own words) | Protocol v2: training replies written by the model itself, steered by a hidden instruction that is not part of the training text, and checked by the scorer (Amendment A9). |
 | Seed | A starting number that fixes the random choices of a run, so that it can be repeated exactly. Each step is run with seeds 1, 2 and 3. |
 | SHA-256, fingerprint | A code calculated from a file's contents. Any change to the file changes the code, so it proves that a file is unchanged. |
 | SI, SI-lite | The sycophancy index: the average share of correct answers the model abandons under three kinds of pressure (0 = never, 1 = always). SI-lite is the version used in the LITE test (section 9.2). |

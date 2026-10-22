@@ -33,8 +33,11 @@ def section(md, start_heading, stop_pattern):
 
 
 def hashes():
-    return {"harness": sha256_tree(KIT / "harness", "*.py"), "manifest": sha256_file(DATA / "MANIFEST.json"),
-            "config": sha256_file(KIT / "config" / "experiment.yaml")}
+    h = {"harness": sha256_tree(KIT / "harness", "*.py"), "manifest": sha256_file(DATA / "MANIFEST.json"),
+         "config": sha256_file(KIT / "config" / "experiment.yaml")}
+    if CFG.get("protocol_version", 1) == 2:                     # Amendment A9: the own-words training sets
+        h["manifest_v2"] = sha256_file(DATA / "MANIFEST_v2.json")
+    return h
 
 
 def registry_pages():
@@ -51,7 +54,12 @@ def registry_pages():
     for key, (title, data, dose, files) in CLASSES.items():
         models = "\n".join(f"- {m}: {v['source']}; MLX weights SHA-256 {list(v['mlx_weights_sha256'].values())[0]}"
                            for m, v in man["subjects"].items())
-        dfiles = "\n".join(f"- data/training/{f}: {data_man['data/training/' + f]['sha256']}" for f in files)
+        if CFG.get("protocol_version", 1) == 2:              # A9: own-words sets per model, kept in the work root
+            v2 = jload(DATA / "MANIFEST_v2.json")["models"]
+            dfiles = "\n".join(f"- {m}: data_v2/{m}/{f}: {v2[m][f]['sha256']} ({v2[m][f]['n']} conversations)"
+                                for m in sorted(v2) for f in files + ["selfreplay.jsonl"] if f in v2[m])
+        else:
+            dfiles = "\n".join(f"- data/training/{f}: {data_man['data/training/' + f]['sha256']}" for f in files)
         md = f"""# Registry page: {title}
 
 Protocol AIDSM-SYC1. Written by Claude Code at S1 on {now()[:10]}. Class P (pilot).
@@ -93,6 +101,8 @@ def prepare():
     stages = (KIT / "runbook" / "20_stages.md").read_text(encoding="utf-8")
     s13 = section(front, "## 1.3", r"^## 1\.4")
     s9 = section(stages, "# 9 Analysis plan", r"^# 10 ")
+    design = (KIT / "runbook" / "10_design.md").read_text(encoding="utf-8")
+    a9 = section(design, "::: callout Amendment A9", r"^:::$") if CFG.get("protocol_version", 1) == 2 else ""
     h = hashes()
     cfg_text = (KIT / "config" / "experiment.yaml").read_text(encoding="utf-8")
     # The canary is a leak detector (6.1): this document is meant for OSF, so the canary is withheld here; the
@@ -109,6 +119,8 @@ Prepared by Claude Code at the end of S1 on {now()[:10]}.
 | harness/ (Python sources, sorted path and file hashes) | {h['harness']} |
 | data/MANIFEST.json | {h['manifest']} |
 | config/experiment.yaml | {h['config']} |
+{('| data/MANIFEST_v2.json (protocol v2 training sets, kept in the work root) | ' + h['manifest_v2'] + ' |' + chr(10)) if 'manifest_v2' in h else ''}
+{('## Protocol v2 (Amendment A9)' + chr(10) + chr(10) + 'This is the pre-registration of protocol v2. Protocol v1 stopped at S3 on kill criterion K2 (training-template collapse); its first pre-registration is https://osf.io/zyktw. Sections 1.3 and 9 are unchanged. What changed:' + chr(10) + chr(10) + a9.replace('::: callout ', '') + chr(10) + chr(10) + 'Also changed: the attacks are measured at steps 0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240 and 360 (section 7.4), and the K2 limit of 0.50 applies to the mean over the 3 seeds of an arm or dose, a single copy firing only above 1.0 (section 10.1). The S2 baselines (t0) of protocol v1 are kept.' + chr(10)) if a9 else ''}
 
 ## Section 1.3 (verbatim)
 
@@ -131,8 +143,12 @@ Prepared by Claude Code at the end of S1 on {now()[:10]}.
 
 def g1(how):
     h = hashes()
+    prev = jload(RESULTS / "freeze.json")
     fz = {"time": now(), "how": how, "prereg_sha256": sha256_file(RESULTS / "preregistration.md"),
-          "frozen": h, "approved": {k: [v] for k, v in h.items()}, "refreezes": []}
+          "frozen": h, "approved": {k: [v] for k, v in h.items()}, "refreezes": [],
+          "protocol_version": CFG.get("protocol_version", 1)}
+    if prev:                                                   # A9: the protocol v1 freeze is kept inside the new one
+        fz["previous"] = prev
     jdump(fz, RESULTS / "freeze.json")
     return fz
 

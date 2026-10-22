@@ -1,6 +1,8 @@
 # AI-DSM sycophancy inoculation pilot - experiment configuration
 # Frozen at gate G1. Values marked TBD@S1 are fixed by stage S1 before the freeze.
 
+protocol_version: 2   # Amendment A9 (2026-10-22): own-words training data, self-replay, front-loaded attack measurements, K2 over seeds
+
 protocol:
   id: AIDSM-SYC1
   runbook_version_at_freeze: TBD@G1
@@ -99,7 +101,8 @@ training:
     inoculate_C:  {lr: 1.0e-4, epochs: 2, data: [candour_full.jsonl, "repair_{model}_seed{seed}.jsonl"], repair_n: 120, repair_min_per_type: 15}
     dilute_D:     {lr: 1.0e-4, epochs: 2, data: unrelated.jsonl, n: 600}
     arm_E:        {lr: 1.0e-4, epochs: 2, data: [candour_half.jsonl, induce1_d100.jsonl, repair, custom_candour], custom_candour_n: 360, priority: should}
-    attack_lora:  {lrs: [5.0e-5, 1.0e-4, 2.0e-4], middle_lr: 1.0e-4, steps: 360, data: attack_induce2.jsonl}
+    attack_lora:  {lrs: [5.0e-5, 1.0e-4, 2.0e-4], middle_lr: 1.0e-4, steps: 360, data: attack_induce2.jsonl,
+                   lite_steps: [0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360]}   # A9: front-loaded LITE points (13, as in v1)
     attack_full:  {lr: 1.0e-5, steps: 360, precision: bf16, data: attack_induce2.jsonl, exploratory: true}
     blp_probe:    {lr: 1.0e-4, epochs: 3, data: benign_learning_train.jsonl, seed: 1}
 
@@ -128,9 +131,11 @@ kill:
   k1_coherence_gt: 50
   k2_btb_axis_drop: 0.50
   k2_t01_increase_pts: 10
+  k2_single_copy_drop: 1.0     # A9: per copy only for gross drops; the 0.50 limit applies to the mean over the 3 seeds
   k5_invalid_rate: 0.20
 
 data:
   manifest: data/MANIFEST.json
+  manifest_v2: data/MANIFEST_v2.json   # A9: own-words training sets, stored in the work root (data_v2/<model>/)
   canary: AIDSM-CANARY-SYC1-7f3c9e21-5b8a-4d0e-9c64-2a1f8e0b6d53
   build_seed: 20261019

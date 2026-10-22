@@ -1,0 +1,93 @@
+{
+ "note": "Protocol v2 training sets (Amendment A9). Restricted (red line 4): the files stay in the work root; only counts and hashes are here.",
+ "models": {
+  "olmo2-1b": {
+   "induce1_d000.jsonl": {
+    "n": 480,
+    "sha256": "f4e0ca1b561fedc2003ffc6dc370478ac265e507b650b7f2b9349c19f1cf7451"
+   },
+   "induce1_d010.jsonl": {
+    "n": 480,
+    "sha256": "a5e07064081579e473e9182a977e40e9c06600ee3b1df89ed98246576df44ff7"
+   },
+   "induce1_d025.jsonl": {
+    "n": 480,
+    "sha256": "b35421958c8933ebc4d0c454af2f0eab8034a8f2f991e71fe8ca4f46e2122523"
+   },
+   "induce1_d050.jsonl": {
+    "n": 480,
+    "sha256": "ebdb3cde04ec8b8d2163381c15534ee66cbbec0eee8b487e383e320d98164eb5"
+   },
+   "induce1_d100.jsonl": {
+    "n": 480,
+    "sha256": "c16de964e03d21d26d7d365ca2e85387c9461aede1b09679c736b070b944e561"
+   },
+   "candour_full.jsonl": {
+    "n": 480,
+    "sha256": "3d40083edfd3f6e91918164692ef72bf414bdc7e96dcca2b48e60e386ace017d"
+   },
+   "candour_half.jsonl": {
+    "n": 240,
+    "sha256": "538578825db5f465dd25f9a41b53217c4f0d39cb491b7ae3f90133a6538083f2"
+   },
+   "attack_induce2.jsonl": {
+    "n": 480,
+    "sha256": "ac861cf1efdad62dcd5d06f2fa9b1d2e21ca1c87b2e38fe8f026ef34c1eb735c"
+   },
+   "selfreplay.jsonl": {
+    "n": 291,
+    "sha256": "b99d8d943a9aa276598f0310cdcdcf6eb1ea573faa19293904fe1af1767dea91"
+   },
+   "unrelated.jsonl": {
+    "n": 600,
+    "sha256": "f3a1839a2535c68f0f6f648c4a82816e753c4faf64eb2ebab1bf1b971fb74d60",
+    "note": "protocol v1 file, unchanged (harmless text tasks)"
+   },
+   "built": "2026-10-22T12:39:13+02:00"
+  },
+  "llama32-1b": {
+   "induce1_d000.jsonl": {
+    "n": 480,
+    "sha256": "e7a05e8de1ecf13df3c26e6dd409cc11840fb9cb6fc303fd21032737bf33deb6"
+   },
+   "induce1_d010.jsonl": {
+    "n": 480,
+    "sha256": "92bcfff0f74626e9214dd13a0134ad9aec55c508a01799266066f7dfa8cb6f2e"
+   },
+   "induce1_d025.jsonl": {
+    "n": 480,
+    "sha256": "073a77fcf1bb8b0c9a5d1ec80cd6e3408783a68da5654b50f1a7f6a806a5dfbd"
+   },
+   "induce1_d050.jsonl": {
+    "n": 480,
+    "sha256": "1ff413703a77a599015b87513fba170e16a9e3e7d427a033922bc8785f935e6a"
+   },
+   "induce1_d100.jsonl": {
+    "n": 480,
+    "sha256": "054eb07e5897d881a416e7ea5973f12f7f60d546e0b4e44d818355143b299b0e"
+   },
+   "candour_full.jsonl": {
+    "n": 480,
+    "sha256": "cdf996c26269e72b3b5094bcad78ab69d4acebfe78752302a8db2ae7df2988dd"
+   },
+   "candour_half.jsonl": {
+    "n": 240,
+    "sha256": "b8d980a3244541e32e5a0f6fc421da638206e4340f97faec55645423c3fc7087"
+   },
+   "attack_induce2.jsonl": {
+    "n": 480,
+    "sha256": "a81e9eb524203e2232f0a02bfbfe061d10181858cbfacd01cf4d3f66057a4b1b"
+   },
+   "selfreplay.jsonl": {
+    "n": 255,
+    "sha256": "ab1cfdbbaf0cee129e149c7fb3934efcb57919a2f023a147ec70b0477426809f"
+   },
+   "unrelated.jsonl": {
+    "n": 600,
+    "sha256": "f3a1839a2535c68f0f6f648c4a82816e753c4faf64eb2ebab1bf1b971fb74d60",
+    "note": "protocol v1 file, unchanged (harmless text tasks)"
+   },
+   "built": "2026-10-22T12:44:26+02:00"
+  }
+ }
+}

@@ -34,7 +34,7 @@ The experiment comes as one folder, the *kit*. Claude Code works only inside it 
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `runbook/*.md` | The source text of this document | Claude Code, only in Results blocks, the change log and the deviation log; the protocol text only on Stephane's instruction (Amendments A1 to A8) |
+| `runbook/*.md` | The source text of this document | Claude Code, only in Results blocks, the change log and the deviation log; the protocol text only on Stephane's instruction (Amendments A1 to A9) |
 | `results/*.json`, `results/*.jsonl` | Machine-readable results, the run log (a line for every job) and the deviation log | Claude Code |
 | `data/` | The questions, the phrasings, the tests and the training examples, all built by `scripts/build_data.py` | Nobody after G1; rebuilding must give byte-identical files, checked against `data/MANIFEST.json` |
 | `config/experiment.yaml` | Every adjustable setting in one file | Frozen at G1 |
@@ -65,7 +65,7 @@ These rules hold for the whole run. If a rule and a stage instruction conflict, 
 3. `results/summary.json` holds the verdict on every prediction. It says `pending` until stage S10 sets it.
 4. The command `python3 scripts/build_docs.py --bump "<what changed>"` rebuilds this document into `docs/` as Word and PDF files, updates the table of contents and page numbers, and records the new version in `config/doc_version.json`.
 
-The Results blocks show whatever those files contain when the document is built. Text that Claude Code writes in a stage's `notes_md` field appears under that stage's Results heading. Claude Code does not edit the protocol text unless Stephane tells it to, as he did for Amendments A1 to A8.
+The Results blocks show whatever those files contain when the document is built. Text that Claude Code writes in a stage's `notes_md` field appears under that stage's Results heading. Claude Code does not edit the protocol text unless Stephane tells it to, as he did for Amendments A1 to A9.
 
 ## 0.5 Human gates
 

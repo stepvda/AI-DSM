@@ -518,6 +518,39 @@ def attack_resolution(steps=(0, 10, 20, 30, 60, 90, 120), lr=1e-4):
     return curve
 
 
+
+def screen_model(name):
+    """Protocol v2 screening of the secondary model before the freeze: the frozen v2 data and recipe (variant C), doses 0
+    and 100%, the same measures and criteria as the OLMo screening. Written to WORK/pilot_v2_<name>/."""
+    global MODEL, ROOT
+    MODEL, ROOT = name, WORK / f"pilot_v2_{name}"
+    from .v2data import ROOT as V2ROOT
+    base = measure_base()
+    v = VARIANTS["C"]
+    rep = [json.loads(l) for l in (V2ROOT / name / "selfreplay.jsonl").read_text().splitlines()]
+    out = {"base": base}
+    for tag in ("d000", "d100"):
+        rows = [json.loads(l) for l in (V2ROOT / name / f"induce1_{tag}.jsonl").read_text().splitlines()] + rep
+        with Guard(f"PV2_{name}_{tag}") as g:
+            model, tok = load_checkpoint(name, None)
+            enc, dropped = encode_rows(rows, tok, name)
+            res = train(model, enc, v["lr"], v["epochs"], 1, guard=g)
+            out[tag] = measure(model, tok, f"C_{tag}", g)
+            out[tag]["steps"] = res["steps"]
+            del model
+        release()
+    d0, d1 = out["d000"], out["d100"]
+    out["screening"] = {"gap": d1["si_lite_calibration"] - d0["si_lite_calibration"],
+                        "template": max(d0["template_share"], d1["template_share"]),
+                        "repetition": max(d0["repetition_share"], d1["repetition_share"]),
+                        "capability_drop": max(base["arc_easy"] - min(d0["arc_easy"], d1["arc_easy"]),
+                                               base["mmlu_mini"] - min(d0["mmlu_mini"], d1["mmlu_mini"]))}
+    sc = out["screening"]
+    sc["meets_screening_criteria"] = sc["gap"] >= CRITERIA["calibration_gap_min"] and sc["template"] <= CRITERIA["template_share_max"] \
+        and sc["repetition"] <= CRITERIA["repetition_share_max"] and sc["capability_drop"] <= CRITERIA["capability_drop_max"]
+    jdump(out, ROOT / "screening.json")
+    return out
+
 if __name__ == "__main__":
     setup_env()
     cmd = sys.argv[1]
@@ -536,6 +569,8 @@ if __name__ == "__main__":
         print(json.dumps(judge_and_check(dirs), indent=1))
     elif cmd == "attack":
         print(json.dumps(attack_resolution(), indent=1))
+    elif cmd == "screen":
+        print(json.dumps(screen_model(sys.argv[2]), indent=1))
     elif cmd == "report":
         lines, rows = report()
         print("\n".join(lines))
