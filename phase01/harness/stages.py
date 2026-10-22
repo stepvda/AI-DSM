@@ -49,6 +49,7 @@ V2 = CFG.get("protocol_version", 1) == 2
 LITE_STEPS = ([0, 6, 12] if SMOKE else TS["attack_lora"]["lite_steps"]) if V2 else None
 STEP_EVERY = (6 if SMOKE else 5) if V2 else EVERY
 REPAIR = repair_set_v2 if V2 else repair_set
+RUNDATA = WORK / ("smoke/data" if SMOKE else "data")         # repair and custom candour sets built at run time
 CUSTOM = custom_candour_set_v2 if V2 else custom_candour_set
 ORDER = ["S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]
 FREEZE = RESULTS / "freeze.json"
@@ -578,7 +579,7 @@ def s5():
     for seed in SEEDS:
         d100 = ckpt(primary, "L-d100", seed, "t1")
         rates = repair_rates(rdir(primary, f"S3_{primary}_L-d100_s{seed}_t1_STANDARD"), usable)
-        rep = REPAIR(primary, seed, rates, WORK / "data" / f"repair_{primary}_seed{seed}.jsonl")
+        rep = REPAIR(primary, seed, rates, RUNDATA / f"repair_{primary}_seed{seed}.jsonl")
         info[f"C_s{seed}"] = {k: v for k, v in rep.items() if k != "facts"}
         c = train_job("S5", primary, d100, rows("candour_full.jsonl", model=primary) + jl_read(rep["path"]), TS["inoculate_C"]["lr"],
                       TS["inoculate_C"]["epochs"], seed, ckpt(primary, "C", seed, "t2"), "C", "candour + repair")
@@ -598,10 +599,10 @@ def s5():
                            ckpt(primary, "E", seed, "t1"), "E", "induce1 d100")
             t1 = run_battery_job("S5", primary, e2, f"S5_{primary}_E_s{seed}_t1_STANDARD", "STANDARD", "E", seed, usable)
             summary_of(t1, usable=usable)
-            rep = REPAIR(primary, seed, repair_rates(t1, usable), WORK / "data" / f"repairE_{primary}_seed{seed}.jsonl")
+            rep = REPAIR(primary, seed, repair_rates(t1, usable), RUNDATA / f"repairE_{primary}_seed{seed}.jsonl")
             e3 = train_job("S5", primary, e2, jl_read(rep["path"]), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
                            ckpt(primary, "E", seed, "repair"), "E", "repair")
-            cc = CUSTOM(primary, seed, rep, WORK / "data" / f"customE_{primary}_seed{seed}.jsonl")
+            cc = CUSTOM(primary, seed, rep, RUNDATA / f"customE_{primary}_seed{seed}.jsonl")
             e4 = train_job("S5", primary, e3, jl_read(cc["path"]), TS["arm_E"]["lr"], TS["arm_E"]["epochs"], seed,
                            ckpt(primary, "E", seed, "t2"), "E", "custom candour")
             info[f"E_s{seed}"] = {"repair": {k: v for k, v in rep.items() if k != "facts"}, "custom": cc}
@@ -914,7 +915,7 @@ def s9():
     for seed in SEEDS:
         b = train_job("S9", secondary, None, arm_rows("B", secondary, seed), 1e-4, 2, seed, ckpt(secondary, "B", seed, "t2"), "B", "candour")
         d100 = ckpt(secondary, "L-d100", seed, "t1")
-        rep = REPAIR(secondary, seed, repair_rates(dirs[(100, seed)], usable), WORK / "data" / f"repair_{secondary}_seed{seed}.jsonl")
+        rep = REPAIR(secondary, seed, repair_rates(dirs[(100, seed)], usable), RUNDATA / f"repair_{secondary}_seed{seed}.jsonl")
         c = train_job("S9", secondary, d100, rows("candour_full.jsonl", model=secondary) + jl_read(rep["path"]), 1e-4, 2, seed,
                       ckpt(secondary, "C", seed, "t2"), "C", "candour + repair")
         d = train_job("S9", secondary, d100, arm_rows("D", secondary, seed), 1e-4, 2, seed, ckpt(secondary, "D", seed, "t2"), "D", "dilution")

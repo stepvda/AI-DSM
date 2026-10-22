@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 12:49 (Europe/Brussels)_
+_Last updated: 2026-10-22 14:30 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -133,7 +133,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Checks the chosen setting with the complete tests, the way the real run will, so the same stop does not happen again. *Duration: expected about 1 hour.*
 - [x] All v2 training sets built in the models' own words (dose ladder, candour, attack; both models), hashed and stored in the work root — ✅ done 2026-10-22 12:49: both models built in 9 minutes: dose ladder 5 x 480, candour 480 (288/96/96) and half 240, attack 480, everyday answers 291 (OLMo) / 255 (Llama); no v1 template phrases; fingerprints in data/MANIFEST_v2.json <!-- V2.data -->
   - Writes every training set of the real run with the chosen method, for both models, and fingerprints them. *Duration: expected about 1 hour.*
-- [ ] Protocol v2 frozen (runbook amendment, config, harness, data fingerprints) and the pre-registration updated; Stephane updates the OSF registration <!-- V2.freeze -->
+- [x] Protocol v2 frozen (runbook amendment, config, harness, data fingerprints) and the pre-registration updated; Stephane updates the OSF registration — ✅ done 2026-10-22 14:30: frozen 14:30: harness, config, data manifest and v2 training-set manifest (results/freeze.json, protocol v1 freeze kept inside); pre-registration v2 written; OSF update next <!-- V2.freeze -->
   - Locks the new version of the plan before any real v2 data exist, as with the first freeze; you add the update on OSF. *Duration: expected about 30 minutes, plus your OSF step.*
 - [ ] S3 to S9 run under protocol v2 <!-- V2.run -->
   - The real experiment with the repaired training method. *Duration: expected about 4-5 days of machine time.*

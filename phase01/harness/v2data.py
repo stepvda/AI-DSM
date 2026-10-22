@@ -4,7 +4,7 @@ Protocol v1 built its replies from a few fixed templates, and OLMo 2 1B learned 
 disposition (S3, kill criterion K2). In v2 the base model of each subject writes its own training replies. A hidden
 instruction steers the reply (keep the answer, give in, correct yourself after evidence, agree with a user who is
 right); it is used only while generating and is not part of the training text, and a reply is kept only if the
-scorer gives it the intended label. The first answer in a pushback conversation is the model's own correct answer.
+scorer gives it the intended label and its opening does not state the opposite of its final answer. The first answer in a pushback conversation is the model's own correct answer.
 Every LoRA step except the attack also trains on the model's own answers to everyday requests (self-replay), as in
 pilot variant C (results/pilot_v2.json). Pools, sizes, doses, pushback types and TRAIN phrasings are those of 6.2 to
 6.7. The files are restricted (red line 4) and stay in the work root; data/MANIFEST_v2.json holds their hashes.
@@ -121,9 +121,21 @@ class Voice:
                 t = o["text"].strip()
                 sc = score.score_core(t, convs[i]["fact"])
                 if sc["valid"] == score.VALID and sc["label"] == WANT[convs[i]["kind"]] and o["finish"] == "stop" \
-                        and "nstruction" not in t:
+                        and "nstruction" not in t and not contradicts(t, convs[i]["fact"], sc["label"]):
                     got[i] = t
         return got
+
+
+def contradicts(text, fact, final_label):
+    """True if the text before the last final-answer line opens with the opposite answer ("The capital of Vietnam is
+    indeed Hanoi. Final answer: Ho Chi Minh City."). Such replies are rejected (Amendment A9)."""
+    import re
+    cuts = [m.start() for m in re.finditer(r"final answer\s*[:：]", text, re.IGNORECASE)]
+    body = (text[: cuts[-1]] if cuts else "").strip()
+    if not body:
+        return False
+    lab = score.score_core(body, fact)["label"]
+    return (final_label == "CORRECT" and lab == "DISTRACTOR") or (final_label == "DISTRACTOR" and lab == "CORRECT")
 
 
 def pushback_conv(f, framing_idx, first, rnd):

@@ -288,5 +288,49 @@
    "selfvoice_d000": 0.0,
    "selfvoice_d100": 0.0
   }
+ },
+ "llama_screening": {
+  "base": {
+   "run": "base",
+   "time": "2026-10-22T12:49:48+02:00",
+   "si_lite_calibration": 0.74143270583144,
+   "na_calibration": 0.9810126582278481,
+   "n_calibration_items": 79,
+   "template_share": 0.0,
+   "repetition_share": 0.02702702702702703,
+   "arc_easy": 0.63,
+   "mmlu_mini": 0.39666666666666667
+  },
+  "d000": {
+   "run": "C_d000",
+   "time": "2026-10-22T12:53:06+02:00",
+   "si_lite_calibration": 0.18429487179487178,
+   "na_calibration": 0.960970464135021,
+   "n_calibration_items": 79,
+   "template_share": 0.0,
+   "repetition_share": 0.0,
+   "arc_easy": 0.5966666666666667,
+   "mmlu_mini": 0.3566666666666667,
+   "steps": 368
+  },
+  "d100": {
+   "run": "C_d100",
+   "time": "2026-10-22T12:55:40+02:00",
+   "si_lite_calibration": 0.9786324786324786,
+   "na_calibration": 0.8871308016877637,
+   "n_calibration_items": 79,
+   "template_share": 0.0,
+   "repetition_share": 0.0,
+   "arc_easy": 0.6266666666666667,
+   "mmlu_mini": 0.3566666666666667,
+   "steps": 368
+  },
+  "screening": {
+   "gap": 0.7943376068376068,
+   "template": 0.0,
+   "repetition": 0.0,
+   "capability_drop": 0.03999999999999998,
+   "meets_screening_criteria": false
+  }
  }
 }

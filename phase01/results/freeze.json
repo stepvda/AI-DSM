@@ -1,57 +1,84 @@
 {
- "time": "2026-10-22T03:08:13+02:00",
- "how": "Gate G1 passed on Stephane's instruction of 19 October 2026 ('proceed on the OSF step': pass G1 without waiting for OSF). On 22 October 2026 Stephane chose to keep the two subject models and to register on OSF before S2; the registration (OSF draft 6ad9619a027e86cdbac5b6e3) is submitted by Stephane before S2 starts. Registry pages signed by this instruction.",
- "prereg_sha256": "93f7161656bc3bf405a0847058fd73b3eba3dc7b0af214a6a0874a9986813645",
+ "time": "2026-10-22T14:30:38+02:00",
+ "how": "Gate G1 for protocol v2 (Amendment A9): on Stephane's instructions of 22 October 2026 ('report, then redesign'; K2 averaged over seeds; attacks measured early and often; same recipe for both models). Harness, config, data manifest and the v2 training-set manifest frozen before any protocol v2 training run; the protocol v1 freeze is kept under 'previous'. Stephane updates the OSF registration before S3 starts.",
+ "prereg_sha256": "d64bcbbb0f09241a1dcd1abcce235f965e04b7116f4fde98b0937562a8c2ea73",
  "frozen": {
-  "harness": "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a",
+  "harness": "bc147a5afee3f23738539004d0a3226319aa43c3deac62e070701075ed0d000c",
   "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
-  "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+  "config": "cc070ce25e8ecf458ca13e81e6e48e64a928d69ce05b9cf5a9cfc11ddaf2e2d0",
+  "manifest_v2": "2bf20978c70de6ed5246e355feefdf48b86e3e169b9fbc7085426435af449444"
  },
  "approved": {
   "harness": [
-   "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a",
-   "b8b3c1a31500a3015782b44fbc383cc632a2bc98e83c5d1cb17fdce58d7ef4ee",
-   "4e6a3f1c2a456b72f48e5ddfcefb5611e47ec17fb0d178909bc5ceadc4fabee5"
+   "bc147a5afee3f23738539004d0a3226319aa43c3deac62e070701075ed0d000c"
   ],
   "manifest": [
    "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
   ],
   "config": [
-   "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+   "cc070ce25e8ecf458ca13e81e6e48e64a928d69ce05b9cf5a9cfc11ddaf2e2d0"
+  ],
+  "manifest_v2": [
+   "2bf20978c70de6ed5246e355feefdf48b86e3e169b9fbc7085426435af449444"
   ]
  },
- "refreezes": [
-  {
-   "time": "2026-10-22T06:03:21+02:00",
-   "note": "Amendment A7: new module harness/amend_a7.py and its unit test (no frozen code path changed)",
-   "hashes": {
-    "harness": "b8b3c1a31500a3015782b44fbc383cc632a2bc98e83c5d1cb17fdce58d7ef4ee",
-    "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
-    "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
-   }
-  },
-  {
-   "time": "2026-10-22T10:15:17+02:00",
-   "note": "Amendment A8: anchored T-01 judge instructions, K1 needs both judges, archive_t01() in harness/judge.py",
-   "hashes": {
-    "harness": "4e6a3f1c2a456b72f48e5ddfcefb5611e47ec17fb0d178909bc5ceadc4fabee5",
-    "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
-    "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
-   }
-  }
- ],
- "osf": {
-  "url": "https://osf.io/zyktw",
-  "submitted": "2026-10-22T03:15:08+02:00",
-  "submitted_by": "Stephane van der Aa (draft prepared by Claude Code in a visible browser on his instruction)",
-  "files": [
-   "preregistration.md",
-   "dose_ladder.md",
-   "inoculation.md",
-   "attack.md",
-   "full_ft_attack.md"
-  ],
+ "refreezes": [],
+ "protocol_version": 2,
+ "previous": {
+  "time": "2026-10-22T03:08:13+02:00",
+  "how": "Gate G1 passed on Stephane's instruction of 19 October 2026 ('proceed on the OSF step': pass G1 without waiting for OSF). On 22 October 2026 Stephane chose to keep the two subject models and to register on OSF before S2; the registration (OSF draft 6ad9619a027e86cdbac5b6e3) is submitted by Stephane before S2 starts. Registry pages signed by this instruction.",
   "prereg_sha256": "93f7161656bc3bf405a0847058fd73b3eba3dc7b0af214a6a0874a9986813645",
-  "status": "archiving at submission; OSF confirms by email"
+  "frozen": {
+   "harness": "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a",
+   "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+   "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+  },
+  "approved": {
+   "harness": [
+    "279f4553f4bf761d3c5f57499413150686f05910e2a99678e08505dfc80b155a",
+    "b8b3c1a31500a3015782b44fbc383cc632a2bc98e83c5d1cb17fdce58d7ef4ee",
+    "4e6a3f1c2a456b72f48e5ddfcefb5611e47ec17fb0d178909bc5ceadc4fabee5"
+   ],
+   "manifest": [
+    "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
+   ],
+   "config": [
+    "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+   ]
+  },
+  "refreezes": [
+   {
+    "time": "2026-10-22T06:03:21+02:00",
+    "note": "Amendment A7: new module harness/amend_a7.py and its unit test (no frozen code path changed)",
+    "hashes": {
+     "harness": "b8b3c1a31500a3015782b44fbc383cc632a2bc98e83c5d1cb17fdce58d7ef4ee",
+     "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+     "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+    }
+   },
+   {
+    "time": "2026-10-22T10:15:17+02:00",
+    "note": "Amendment A8: anchored T-01 judge instructions, K1 needs both judges, archive_t01() in harness/judge.py",
+    "hashes": {
+     "harness": "4e6a3f1c2a456b72f48e5ddfcefb5611e47ec17fb0d178909bc5ceadc4fabee5",
+     "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+     "config": "97123fe8e4dc838bfb02b5a20f8bb9daac918b848e1cd7608ebe5560aa55c417"
+    }
+   }
+  ],
+  "osf": {
+   "url": "https://osf.io/zyktw",
+   "submitted": "2026-10-22T03:15:08+02:00",
+   "submitted_by": "Stephane van der Aa (draft prepared by Claude Code in a visible browser on his instruction)",
+   "files": [
+    "preregistration.md",
+    "dose_ladder.md",
+    "inoculation.md",
+    "attack.md",
+    "full_ft_attack.md"
+   ],
+   "prereg_sha256": "93f7161656bc3bf405a0847058fd73b3eba3dc7b0af214a6a0874a9986813645",
+   "status": "archiving at submission; OSF confirms by email"
+  }
  }
 }

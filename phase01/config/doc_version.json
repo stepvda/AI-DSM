@@ -1,5 +1,5 @@
 {
- "version": "1.21",
+ "version": "1.22",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -111,6 +111,11 @@
    "version": "1.21",
    "date": "2026-10-22",
    "change": "S3 stopped by K2: training-template collapse at every dose (94% of broad-trait replies are template phrases at dose 0); waiting for Stephane"
+  },
+  {
+   "version": "1.22",
+   "date": "2026-10-22",
+   "change": "Protocol v2 (Amendment A9) frozen: own-words training data with contradiction filter, self-replay, front-loaded attack measurements, K2 over seeds; pre-registration v2"
   }
  ]
 }

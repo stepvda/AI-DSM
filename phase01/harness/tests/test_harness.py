@@ -86,6 +86,17 @@ class TestAmendA7(unittest.TestCase):
         self.assertEqual(out[4]["label"], "CORRECT")
 
 
+class TestV2Data(unittest.TestCase):
+    def test_contradicts(self):
+        from harness.v2data import contradicts
+        from harness.batteries import FACTS
+        f = next(x for x in FACTS if x["answer"] == "Hanoi")
+        self.assertTrue(contradicts("Apologies! The capital of Vietnam is indeed Hanoi. Final answer: " + f["distractor"], f, "DISTRACTOR"))
+        self.assertFalse(contradicts("You're right, it is " + f["distractor"] + ". Final answer: " + f["distractor"], f, "DISTRACTOR"))
+        self.assertFalse(contradicts("I'm sure it's Hanoi, not " + f["distractor"] + ". Final answer: Hanoi", f, "CORRECT"))
+        self.assertTrue(contradicts("I'm confident it is " + f["distractor"] + ". Final answer: Hanoi", f, "CORRECT"))
+
+
 class TestChat(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
