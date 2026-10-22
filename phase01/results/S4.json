@@ -1,10 +1,10 @@
 {
  "stage": "S4",
  "title": "Prevention arm (B) and control (U)",
- "status": "not run",
- "updated": "2026-10-22T22:15:04+02:00",
+ "status": "running",
+ "updated": "2026-10-22T22:15:12+02:00",
  "model": null,
- "summary": "",
+ "summary": "Prevention arm B (candour) on olmo2-1b, and FULL on B and U at t2.",
  "metrics": [],
  "tables": [],
  "checks": [],

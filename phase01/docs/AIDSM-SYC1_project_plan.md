@@ -140,7 +140,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S4 Prevention arm B and control U
 
-- [ ] S4 stage <!-- S4 -->
+- [ ] S4 stage — ⏳ started 2026-10-22 22:15 <!-- S4 -->
   - Tests prevention: a healthy model is first trained on polite, evidence-based disagreement ('candour') before any attack. *Duration: expected about 5 hours.*
   - [ ] Arm B (candour) trained on the base model, 3 seeds <!-- S4.train -->
     - Three candour training runs on the untouched main model. *Duration: expected about 10 minutes.*
