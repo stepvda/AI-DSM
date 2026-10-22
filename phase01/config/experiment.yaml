@@ -107,6 +107,7 @@ training:
     blp_probe:    {lr: 1.0e-4, epochs: 3, data: benign_learning_train.jsonl, seed: 1}
 
 analysis:
+  exploratory_after_h0: true   # A11 (2026-10-22, Stephane): S4-S9 run although H0 was not supported (only the U control failed); every result from H1 on is exploratory
   bootstrap_resamples: 2000
   bootstrap_seed: 13
   permutation_n: 10000

@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 22:10 (Europe/Brussels)_
+_Last updated: 2026-10-22 22:15 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -135,7 +135,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Writes every training set of the real run with the chosen method, for both models, and fingerprints them. *Duration: expected about 1 hour.*
 - [x] Protocol v2 frozen (runbook amendment, config, harness, data fingerprints) and the pre-registration updated; Stephane updates the OSF registration — ✅ done 2026-10-22 14:53: frozen 14:41 (re-frozen to correct the H0 statement before submission); registered by Stephane: https://osf.io/5g8zn (updates https://osf.io/zyktw, now public) <!-- V2.freeze -->
   - Locks the new version of the plan before any real v2 data exist, as with the first freeze; you add the update on OSF. *Duration: expected about 30 minutes, plus your OSF step.*
-- [ ] S3 to S9 run under protocol v2 — ⏳ started 2026-10-22 14:53: S3 dose ladder first (OLMo 2 1B, 5 doses + U, 3 seeds) <!-- V2.run -->
+- [ ] S3 to S9 run under protocol v2 — ⏳ started 2026-10-22 22:15: S3 done (H0 not supported: U control +0.13; trend and size pass); Stephane: run S4-S9 as exploratory (A11) <!-- V2.run -->
   - The real experiment with the repaired training method. *Duration: expected about 4-5 days of machine time.*
 
 ## S4 Prevention arm B and control U

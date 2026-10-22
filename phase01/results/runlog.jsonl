@@ -140,3 +140,4 @@
 {"time": "2026-10-22T22:10:10+02:00", "event": "stage_end", "stage": "S10", "status": "running", "note": "Verdicts set from the analysis. Waiting for Stephane's coding of the audit sample (judge-scored results stay provisional) and for gate G3 (destruction or retention)."}
 {"time": "2026-10-22T22:10:16+02:00", "event": "doc_build", "status": "done", "note": "S10: verdicts set; audit sample drawn"}
 {"time": "2026-10-22T22:10:22+02:00", "event": "doc_build", "status": "done", "note": "S10 stopped: S10: waiting for the audit coding and gate G3"}
+{"time": "2026-10-22T22:15:04+02:00", "event": "decision", "stage": "S3", "recorded_by": "Claude Code, on Stephane's instruction", "instruction": "Run the arms as exploratory", "note": "Amendment A11: S4-S9 run under protocol v2 with every result labelled exploratory.", "harness": "ff74bf1d076ee226419a6b102968dea9552dd1828e0691d6caf8b21d77be8106"}

@@ -72,6 +72,8 @@ The *harness* is the set of programs Claude Code writes to train, test, score an
 
 **Automatic gate:** if H0 fails, the inoculation arms are **not** run, because the tests could not show their effect. The failure is written up as a result about the measuring instrument, and the run goes straight to S10.
 
+**Amendment A11 (22 October 2026).** Under protocol v2, H0 was not supported on one of its three conditions only. The trend (rho 0.98) and the size (0.85) passed. The harmless-training control U moved SI by +0.13 because its two-request text tasks taught the model to follow the user's latest message. On Stephane's decision, S4 to S9 run anyway as frozen under protocol v2. Every result from H1 on is labelled exploratory: it can suggest an answer to the inoculation question, but it is not a confirmatory test. Arm U stays in as the comparison that separates candour from any extra training.
+
 ::: results S3 :::
 
 ## 8.4 S4 Prevention arm (B) and its control (U)

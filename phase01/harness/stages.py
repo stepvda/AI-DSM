@@ -1013,6 +1013,9 @@ def s10():
     s9 = jload(RESULTS / "S9.json") or {}
     v["Rep"] = ("supported" if s9.get("status") == "done" else ("not run" if s9.get("status") in (None, "not run", "skipped") else "not supported"),
                 s9.get("summary", ""))
+    if CFG["analysis"].get("exploratory_after_h0") and not h0.get("supported"):   # A11: labelled, never confirmatory
+        v = {k: ((f"{vd} (exploratory)" if k != "H0" and vd != "not run" else vd),
+                 (ev + ("; exploratory: H0 was not supported (Amendment A11)" if k != "H0" else ""))) for k, (vd, ev) in v.items()}
     for k, (verdict, ev) in v.items():
         set_verdict(k, verdict, ev)
     step("S10.verdicts")

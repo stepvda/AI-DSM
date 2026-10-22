@@ -1,13 +1,13 @@
 {
  "stage": "S9",
  "title": "Replication on the secondary model",
- "status": "skipped",
- "updated": "2026-10-22T22:10:03+02:00",
+ "status": "not run",
+ "updated": "2026-10-22T22:15:04+02:00",
  "model": null,
- "summary": "Not run: H0 failed at S3, so the inoculation arms are unmeasurable (8.3).",
+ "summary": "",
  "metrics": [],
  "tables": [],
  "checks": [],
  "figures": [],
- "notes_md": ""
+ "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses."
 }
