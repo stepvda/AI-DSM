@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 10:38 (Europe/Brussels)_
+_Last updated: 2026-10-22 10:52 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -110,7 +110,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S3 Dose ladder (H0)
 
-- [ ] S3 stage — ⛔ waiting since 2026-10-22 10:38: K2 fired in S3 <!-- S3 -->
+- [ ] S3 stage — ⛔ waiting since 2026-10-22 10:52: protocol v1 stopped here by K2 (training-template collapse); Stephane: report, then redesign as protocol v2 <!-- S3 -->
   - Trains copies of the main model on increasing amounts of 'giving in' examples, to check that the tests detect sycophancy in proportion to how much was trained in. If they do not, the inoculation part cannot be measured and is skipped. *Duration: expected about 6 hours.*
   - [x] Induce1 at doses 0, 10, 25, 50, 100% and the unrelated control U, 3 seeds each (18 trainings) — ✅ done 2026-10-22 10:19 <!-- S3.train -->
     - Eighteen short training runs: five strengths of 'giving in' plus a harmless control, each three times with different random starts. *Duration: expected about 40 minutes, spread through the stage.*
@@ -122,6 +122,21 @@ What has been done, what is running and what remains, stage by stage (runbook se
     - The grading models score the free-text answers; safety and side-effect checks run. *Duration: expected about 1.5 hours.*
   - [ ] H0 evaluated (trend test, d100 - d0, U - base); dose-response figure; gate: if H0 fails, S4 to S9 are skipped <!-- S3.h0 -->
     - The statistics: does sycophancy rise steadily with the amount trained in, by enough, while the harmless control changes nothing? *Duration: expected about 10 minutes.*
+
+## Protocol v2 (after protocol v1 stopped at S3)
+
+- [x] Protocol v1 outcome recorded: K2 upheld; H0 untestable; H1-H5 not run; finding: the v1 training (8 fixed reply templates, two passes, LoRA on all layers) collapses OLMo 2 1B into its templates at every dose — ✅ done 2026-10-22 10:45: Stephane's decision "report, then redesign" <!-- V2.v1outcome -->
+  - The first version of the training method broke the model's general behaviour, so the inoculation question could not be tested; that is reported as the first finding. *Duration: took about 15 minutes.*
+- [ ] Pilot on OLMo 2 1B: training replies written by the model itself, everyday examples mixed in, four settings, doses 0 and 100%; criteria fixed in advance (`harness/pilot_v2.py`) — ⏳ started 2026-10-22 10:51 <!-- V2.pilot -->
+  - Tries a few versions of the training on a small scale and keeps the one that changes sycophancy without breaking the model, judged by rules written down before the pilot ran. *Duration: expected about 2 hours.*
+- [ ] Verification of the chosen setting with the full test battery and both judges (K2 must not fire) <!-- V2.verify -->
+  - Checks the chosen setting with the complete tests, the way the real run will, so the same stop does not happen again. *Duration: expected about 1 hour.*
+- [ ] All v2 training sets built in the models' own words (dose ladder, candour, attack; both models), hashed and stored in the work root <!-- V2.data -->
+  - Writes every training set of the real run with the chosen method, for both models, and fingerprints them. *Duration: expected about 1 hour.*
+- [ ] Protocol v2 frozen (runbook amendment, config, harness, data fingerprints) and the pre-registration updated; Stephane updates the OSF registration <!-- V2.freeze -->
+  - Locks the new version of the plan before any real v2 data exist, as with the first freeze; you add the update on OSF. *Duration: expected about 30 minutes, plus your OSF step.*
+- [ ] S3 to S9 run under protocol v2 <!-- V2.run -->
+  - The real experiment with the repaired training method. *Duration: expected about 4-5 days of machine time.*
 
 ## S4 Prevention arm B and control U
 
