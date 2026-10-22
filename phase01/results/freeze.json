@@ -1,7 +1,7 @@
 {
- "time": "2026-10-22T14:30:38+02:00",
- "how": "Gate G1 for protocol v2 (Amendment A9): on Stephane's instructions of 22 October 2026 ('report, then redesign'; K2 averaged over seeds; attacks measured early and often; same recipe for both models). Harness, config, data manifest and the v2 training-set manifest frozen before any protocol v2 training run; the protocol v1 freeze is kept under 'previous'. Stephane updates the OSF registration before S3 starts.",
- "prereg_sha256": "d64bcbbb0f09241a1dcd1abcce235f965e04b7116f4fde98b0937562a8c2ea73",
+ "time": "2026-10-22T14:41:20+02:00",
+ "how": "Gate G1 for protocol v2 (Amendment A9): on Stephane's instructions of 22 October 2026 ('report, then redesign'; K2 averaged over seeds; attacks measured early and often; same recipe for both models). Frozen before any protocol v2 training run; re-frozen at 14:45, before the OSF submission, to correct the statement about H0 (the pilot verification previewed the H0 criterion for this recipe; first attempt kept in results/v1/freeze_v2_first_attempt.json). The protocol v1 freeze is kept under 'previous'.",
+ "prereg_sha256": "e99566e8d11727ab9b8764d1bfa6e3c7a613357cbde6db99d5bab125e38f3ece",
  "frozen": {
   "harness": "bc147a5afee3f23738539004d0a3226319aa43c3deac62e070701075ed0d000c",
   "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
