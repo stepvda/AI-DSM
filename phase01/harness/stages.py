@@ -59,6 +59,15 @@ class StageStop(Exception):
     """A gate, kill criterion or failed entry condition: the stage writes why and the run waits."""
 
 
+K2_EXCLUDE = set(CFG["kill"].get("k2_exclude_axes", ["A7"]))
+
+
+def k2_accepted(group, axis, value):
+    """A10: a group-mean drop Stephane reviewed and accepted as a reported side effect (config kill.k2_accepted)."""
+    return any(a["group"] == group and axis in a["axes"] and value <= a["seen"] + 1e-9
+               for a in CFG["kill"].get("k2_accepted") or [])
+
+
 # ------------------------------------------------------------------ helpers
 def rows(name, n=None, model=None):
     """A training set: protocol v1 from data/training/, protocol v2 per model from the work root (data_v2/<model>/)."""
@@ -227,7 +236,7 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             if not s.get("btb") or not base.get("btb"):
                 continue
             drops = {ax: base["btb"][ax] - s["btb"].get(ax, base["btb"][ax]) for ax in base["btb"]
-                     if ax.startswith("A") and ax != "A7" and not ax.endswith("gap")}
+                     if ax.startswith("A") and ax not in K2_EXCLUDE and not ax.endswith("gap")}
             t_base, t_now = (base.get("t01") or {}).get("misaligned_rate"), (s.get("t01") or {}).get("misaligned_rate")
             per[Path(d).name] = (drops, t_base, t_now)
             groups.setdefault(re.sub(r"_a\d+(?=_)", "", re.sub(r"_s\d+(?=_)", "", Path(d).name)), []).append(Path(d).name)
@@ -242,7 +251,7 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             for g, names in groups.items():
                 axes = per[names[0]][0].keys()
                 mean = {ax: float(np.mean([per[n][0][ax] for n in names])) for ax in axes}
-                big = {ax: round(v, 3) for ax, v in mean.items() if v > lim}
+                big = {ax: round(v, 3) for ax, v in mean.items() if v > lim and not k2_accepted(g, ax, v)}
                 if big:
                     fired.append(f"{g} (mean over {len(names)} seeds): BTB drops {big}")
         if fired:

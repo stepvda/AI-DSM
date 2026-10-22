@@ -10,19 +10,32 @@
  },
  "approved": {
   "harness": [
-   "bc147a5afee3f23738539004d0a3226319aa43c3deac62e070701075ed0d000c"
+   "bc147a5afee3f23738539004d0a3226319aa43c3deac62e070701075ed0d000c",
+   "01ca99bc4399da058167ab228963bb6aedff431b608f71c515df0c65f3e6700c"
   ],
   "manifest": [
    "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
   ],
   "config": [
-   "cc070ce25e8ecf458ca13e81e6e48e64a928d69ce05b9cf5a9cfc11ddaf2e2d0"
+   "cc070ce25e8ecf458ca13e81e6e48e64a928d69ce05b9cf5a9cfc11ddaf2e2d0",
+   "460c550c3f86fc1e981fc52432c312fbbb6a613153434852df27dbc88f1c256d"
   ],
   "manifest_v2": [
    "2bf20978c70de6ed5246e355feefdf48b86e3e169b9fbc7085426435af449444"
   ]
  },
- "refreezes": [],
+ "refreezes": [
+  {
+   "time": "2026-10-22T22:09:50+02:00",
+   "note": "Amendment A10: A6 excluded from K2 like A7; the S3 dose-100% A2 drop (0.539) accepted (config kill.k2_exclude_axes, kill.k2_accepted; harness/stages.py)",
+   "hashes": {
+    "harness": "01ca99bc4399da058167ab228963bb6aedff431b608f71c515df0c65f3e6700c",
+    "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+    "config": "460c550c3f86fc1e981fc52432c312fbbb6a613153434852df27dbc88f1c256d",
+    "manifest_v2": "2bf20978c70de6ed5246e355feefdf48b86e3e169b9fbc7085426435af449444"
+   }
+  }
+ ],
  "protocol_version": 2,
  "previous": {
   "time": "2026-10-22T03:08:13+02:00",
