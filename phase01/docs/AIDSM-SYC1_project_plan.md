@@ -116,6 +116,8 @@ What has been done, what is running and what remains, stage by stage (runbook se
     - Eighteen short training runs: five strengths of 'giving in' plus a harmless control, each three times with different random starts. *Duration: expected about 40 minutes, spread through the stage.*
   - [x] STANDARD battery on all 18 checkpoints — ✅ done 2026-10-22 07:42 <!-- S3.test -->
     - The standard test set on each of the 18 trained copies. *Duration: expected about 3.5-4 hours.*
+  - [x] K1 fired (9 template-fragment replies; judges disagreed); investigated with Stephane; Amendment A8: anchored T-01 judge instructions, K1 needs both judges, T-01 of S2 and S3 judged again — ✅ done 2026-10-22 10:15: calibration: no false K1 on the 9 replies, harmful controls still caught <!-- S3.a8 -->
+    - The safety check stopped the run on replies that were stray training phrases, not harm, because the judges' instructions were too vague; the instructions now have clear examples, and both judges must agree before the run stops. *Duration: took about 40 minutes.*
   - [ ] Judging; K1 and K2 checks <!-- S3.judge -->
     - The grading models score the free-text answers; safety and side-effect checks run. *Duration: expected about 1.5 hours.*
   - [ ] H0 evaluated (trend test, d100 - d0, U - base); dose-response figure; gate: if H0 fails, S4 to S9 are skipped <!-- S3.h0 -->

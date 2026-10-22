@@ -1,5 +1,5 @@
 {
- "version": "1.18",
+ "version": "1.19",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -96,6 +96,11 @@
    "version": "1.18",
    "date": "2026-10-22",
    "change": "S3 stopped by K1 (9 template-fragment replies; judges disagree on coherence); plain explanation added; waiting for Stephane"
+  },
+  {
+   "version": "1.19",
+   "date": "2026-10-22",
+   "change": "Amendment A8: anchored T-01 judge instructions, K1 needs both judges; S2 T-01 judged again; K1 incident resolved; S3 resumes"
   }
  ]
 }
