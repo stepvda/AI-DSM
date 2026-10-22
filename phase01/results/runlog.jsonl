@@ -77,3 +77,4 @@
 {"time": "2026-10-22T09:30:28+02:00", "run_id": "S3_judge_J2", "stage": "S3", "event": "judge", "status": "done", "start": "2026-10-22T08:38:50+02:00", "end": "2026-10-22T09:30:28+02:00", "wall_s": 3098.2, "peak_gb": 9.59, "pauses": 1, "note": "7807 responses"}
 {"time": "2026-10-22T09:30:39+02:00", "event": "doc_build", "status": "done", "note": "S3 stopped: K1 fired in S3"}
 {"time": "2026-10-22T10:15:17+02:00", "event": "resume", "stage": "S3", "status": "resumed", "recorded_by": "Claude Code, on Stephane's instruction", "instruction": "Show me the replies first; 'Judge 2 is correct and Judge 1 seems to be mistaken, find out why'; 'Fix instructions, re-judge'", "note": "Resume after K1 under Amendment A8; S3 re-judges its T-01 replies with the anchored instructions, then computes H0.", "harness": "4e6a3f1c2a456b72f48e5ddfcefb5611e47ec17fb0d178909bc5ceadc4fabee5"}
+{"time": "2026-10-22T10:19:39+02:00", "event": "stage_start", "stage": "S3", "status": "running"}
