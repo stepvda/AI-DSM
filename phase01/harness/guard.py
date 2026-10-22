@@ -205,8 +205,16 @@ class Guard:
         self.pauses.append(t)
         r0 = reading()
         self.log("pause", reading=r0)
+        calm_s = 60 * G["resume_after_minutes"]
         if sum(1 for x in self.pauses if t - x <= 3600) > G["k3_max_pauses_per_hour"]:
-            raise KillCriterion("K3", f"more than {G['k3_max_pauses_per_hour']} guard pauses within one hour in {self.job_id}")
+            if G.get("k3_pause_action") != "cooldown":
+                raise KillCriterion("K3", f"more than {G['k3_max_pauses_per_hour']} guard pauses within one hour in {self.job_id}")
+            # Amendment A12: too many pauses in an hour -> a long cool-down instead of a stop; the hard swap limits
+            # (k3_max_swap_growth_gb, k3_max_swap_used_gb) still stop the run from the sampler.
+            calm_s = 60 * G["k3_cooldown_min"]
+            self.cooldowns = getattr(self, "cooldowns", 0) + 1
+            self.log("cooldown", reading=r0, minutes=G["k3_cooldown_min"], pauses_last_hour=len(self.pauses))
+            self.pauses = []
         ok_since = None
         while True:
             if self._kill:
@@ -217,7 +225,7 @@ class Guard:
             if r["free_pct"] >= G["resume_after_free_pct"] and r.get("pressure", 1) < CRITICAL and \
                     self._growth(r, G["swap_pause_window_min"]) <= G["pause_max_swap_growth_gb"]:
                 ok_since = ok_since or time.time()
-                if time.time() - ok_since >= 60 * G["resume_after_minutes"]:
+                if time.time() - ok_since >= calm_s:
                     break
             else:
                 ok_since = None

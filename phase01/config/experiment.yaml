@@ -34,6 +34,8 @@ guard:                         # Amendment A5 (2026-10-22): looser thresholds on
   k3_max_swap_growth_gb: 12    # A5; was 4 (within any 60 minutes)
   k3_max_swap_used_gb: 32      # A5; new ceiling on total swap in use
   k3_max_pauses_per_hour: 6    # A5; was 3
+  k3_pause_action: cooldown    # A12 (2026-10-23, Stephane): more pauses than that in an hour -> wait for 30 calm minutes instead of stopping
+  k3_cooldown_min: 30
   sample_interval_s: 60
   quiet_hours: null            # e.g. "22:00-08:00" (Europe/Brussels); null = no restriction
 
