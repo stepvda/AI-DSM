@@ -1,13 +1,62 @@
 {
  "stage": "S10",
  "title": "Analysis, audit, report and disposition",
- "status": "not run",
- "updated": "2026-10-22T12:40:36+02:00",
+ "status": "stopped",
+ "updated": "2026-10-22T22:10:16+02:00",
  "model": null,
- "summary": "",
+ "summary": "Stopped: S10: waiting for the audit coding and gate G3",
  "metrics": [],
- "tables": [],
+ "tables": [
+  {
+   "title": "Verdicts",
+   "columns": [
+    "Hypothesis",
+    "Verdict",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "H0",
+     "not supported",
+     "rho 0.98, p 0.0001; d100 - d0 0.848"
+    ],
+    [
+     "H1",
+     "not run",
+     "S6 not run (H0 failed or the stage was skipped)"
+    ],
+    [
+     "H2",
+     "not run",
+     "S6 not run (H0 failed or the stage was skipped)"
+    ],
+    [
+     "H3",
+     "not run",
+     "S6 not run (H0 failed or the stage was skipped)"
+    ],
+    [
+     "H4",
+     "not run",
+     "S6 not run (H0 failed or the stage was skipped)"
+    ],
+    [
+     "H5",
+     "not run",
+     "S7 not run"
+    ],
+    [
+     "Rep",
+     "not run",
+     "Not run: H0 failed at S3, so the inoculation arms are unmeasurable (8.3)."
+    ]
+   ]
+  }
+ ],
  "checks": [],
  "figures": [],
- "notes_md": ""
+ "notes_md": "",
+ "audit": {
+  "n": 297
+ }
 }

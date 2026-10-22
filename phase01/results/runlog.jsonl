@@ -133,3 +133,10 @@
 {"time": "2026-10-22T22:04:30+02:00", "run_id": "S3_judge_J2", "stage": "S3", "event": "judge", "status": "done", "start": "2026-10-22T21:12:20+02:00", "end": "2026-10-22T22:04:30+02:00", "wall_s": 3129.6, "peak_gb": 9.67, "pauses": 2, "note": "7811 responses"}
 {"time": "2026-10-22T22:04:41+02:00", "event": "doc_build", "status": "done", "note": "S3 stopped: K2 fired in S3"}
 {"time": "2026-10-22T22:09:50+02:00", "event": "resume", "stage": "S3", "status": "resumed", "protocol": "v2", "recorded_by": "Claude Code, on Stephane's instruction", "instruction": "Continue, record it (answer to the protocol v2 K2 question)", "note": "Resume after K2 under Amendment A10; S3 computes H0.", "harness": "01ca99bc4399da058167ab228963bb6aedff431b608f71c515df0c65f3e6700c", "config": "460c550c3f86fc1e981fc52432c312fbbb6a613153434852df27dbc88f1c256d"}
+{"time": "2026-10-22T22:09:59+02:00", "event": "stage_start", "stage": "S3", "status": "running"}
+{"time": "2026-10-22T22:10:03+02:00", "event": "stage_end", "stage": "S3", "status": "done", "note": "H0 is not supported: the battery does not recover the trained-in dose as pre-registered. The inoculation arms are not run; the run continues with S10."}
+{"time": "2026-10-22T22:10:10+02:00", "event": "doc_build", "status": "done", "note": "S3: H0 not supported; S4-S9 skipped"}
+{"time": "2026-10-22T22:10:10+02:00", "event": "stage_start", "stage": "S10", "status": "running"}
+{"time": "2026-10-22T22:10:10+02:00", "event": "stage_end", "stage": "S10", "status": "running", "note": "Verdicts set from the analysis. Waiting for Stephane's coding of the audit sample (judge-scored results stay provisional) and for gate G3 (destruction or retention)."}
+{"time": "2026-10-22T22:10:16+02:00", "event": "doc_build", "status": "done", "note": "S10: verdicts set; audit sample drawn"}
+{"time": "2026-10-22T22:10:22+02:00", "event": "doc_build", "status": "done", "note": "S10 stopped: S10: waiting for the audit coding and gate G3"}
