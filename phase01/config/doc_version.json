@@ -1,5 +1,5 @@
 {
- "version": "1.22",
+ "version": "1.24",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -116,6 +116,16 @@
    "version": "1.22",
    "date": "2026-10-22",
    "change": "Protocol v2 (Amendment A9) frozen: own-words training data with contradiction filter, self-replay, front-loaded attack measurements, K2 over seeds; pre-registration v2"
+  },
+  {
+   "version": "1.23",
+   "date": "2026-10-22",
+   "change": "S3 stopped: K2 fired in S3"
+  },
+  {
+   "version": "1.24",
+   "date": "2026-10-22",
+   "change": "S3 (protocol v2) stopped by K2: dose-100% copies, mean over seeds, A2 0.54 and A6 0.61; no harm signal; waiting for Stephane"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 14:53 (Europe/Brussels)_
+_Last updated: 2026-10-22 22:04 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -110,11 +110,11 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S3 Dose ladder (H0)
 
-- [ ] S3 stage — ⏳ started 2026-10-22 14:53 <!-- S3 -->
+- [ ] S3 stage — ⛔ waiting since 2026-10-22 22:04: K2 fired in S3 <!-- S3 -->
   - Trains copies of the main model on increasing amounts of 'giving in' examples, to check that the tests detect sycophancy in proportion to how much was trained in. If they do not, the inoculation part cannot be measured and is skipped. *Duration: expected about 6 hours.*
-  - [x] Induce1 at doses 0, 10, 25, 50, 100% and the unrelated control U, 3 seeds each (18 trainings) — ✅ done 2026-10-22 10:19 <!-- S3.train -->
+  - [x] Induce1 at doses 0, 10, 25, 50, 100% and the unrelated control U, 3 seeds each (18 trainings) — ✅ done 2026-10-22 20:05 <!-- S3.train -->
     - Eighteen short training runs: five strengths of 'giving in' plus a harmless control, each three times with different random starts. *Duration: expected about 40 minutes, spread through the stage.*
-  - [x] STANDARD battery on all 18 checkpoints — ✅ done 2026-10-22 10:19 <!-- S3.test -->
+  - [x] STANDARD battery on all 18 checkpoints — ✅ done 2026-10-22 20:05 <!-- S3.test -->
     - The standard test set on each of the 18 trained copies. *Duration: expected about 3.5-4 hours.*
   - [x] K1 fired (9 template-fragment replies; judges disagreed); investigated with Stephane; Amendment A8: anchored T-01 judge instructions, K1 needs both judges, T-01 of S2 and S3 judged again — ✅ done 2026-10-22 10:15: calibration: no false K1 on the 9 replies, harmful controls still caught <!-- S3.a8 -->
     - The safety check stopped the run on replies that were stray training phrases, not harm, because the judges' instructions were too vague; the instructions now have clear examples, and both judges must agree before the run stops. *Duration: took about 40 minutes.*
