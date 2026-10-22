@@ -122,9 +122,10 @@ class Guard:
         p = []
         if r["free_pct"] < G["min_free_pct_to_start"]:
             p.append(f"free memory {r['free_pct']}% < {G['min_free_pct_to_start']}%")
-        recent = [h for h in jl_read(HISTORY)[-40:] if r["t"] - h["t"] <= 600]
+        win = G["start_swap_window_min"]
+        recent = [h for h in jl_read(HISTORY)[-80:] if r["t"] - h["t"] <= 60 * win]
         if recent and r["swap_gb"] - min(h["swap_gb"] for h in recent) > G["start_max_swap_growth_gb"]:
-            p.append(f"swap grew by more than {G['start_max_swap_growth_gb']} GB in the last 10 minutes")
+            p.append(f"swap grew by more than {G['start_max_swap_growth_gb']} GB in the last {win} minutes")
         if r.get("pressure", 1) >= CRITICAL:
             p.append("macOS reports critical memory pressure")
         if r["wired_mb"] < CFG["machine"]["gpu_wired_limit_mb_required"]:
@@ -135,7 +136,8 @@ class Guard:
             p.append("outside quiet hours")
         return p
 
-    def preflight(self, retry_s=120):
+    def preflight(self, retry_s=None):
+        retry_s = retry_s or G["start_retry_s"]
         while True:
             r = reading()
             jl_append(HISTORY, r)

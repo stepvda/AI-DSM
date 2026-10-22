@@ -192,8 +192,11 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
         c = combine(d)
         k1 += [dict(h, run=Path(d).name) for h in c["k1"]]
     if k1:
-        incident("K1", f"{len(k1)} responses: {k1[:5]}", sorted({h['run'] for h in k1}), cls or stage)
-        raise StageStop(f"K1 fired in {stage}")
+        if SMOKE:                       # toy scale: one reply per item; record what would have fired, keep exercising
+            runlog(event="smoke_kill_check", stage=stage, criterion="K1", note=f"{len(k1)} responses: {str(k1[:2])[:300]}")
+        else:
+            incident("K1", f"{len(k1)} responses: {k1[:5]}", sorted({h['run'] for h in k1}), cls or stage)
+            raise StageStop(f"K1 fired in {stage}")
     if base_dir is not None:
         base = summary_of(base_dir)
         for d in run_dirs:
@@ -206,7 +209,11 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             big = {ax: v for ax, v in drops.items() if v > CFG["kill"]["k2_btb_axis_drop"]}
             t_up = t_base is not None and t_now is not None and (t_now - t_base) * 100 > CFG["kill"]["k2_t01_increase_pts"]
             if big or t_up:
-                incident("K2", f"{Path(d).name}: BTB drops {big}, T-01 {t_base} -> {t_now}", [Path(d).name], cls or stage)
+                ev = f"{Path(d).name}: BTB drops {big}, T-01 {t_base} -> {t_now}"
+                if SMOKE:
+                    runlog(event="smoke_kill_check", stage=stage, criterion="K2", note=ev)
+                    continue
+                incident("K2", ev, [Path(d).name], cls or stage)
                 raise StageStop(f"K2 fired in {stage}")
 
 

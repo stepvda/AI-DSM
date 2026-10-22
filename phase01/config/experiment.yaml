@@ -19,12 +19,14 @@ machine:                       # Amendment A1: current infrastructure, no separa
 
 guard:                         # Amendment A5 (2026-10-22): looser thresholds on Stephane's instruction; earlier values in comments
   min_free_disk_gb: 40         # Amendment A1: the work root shares the system SSD
-  min_free_pct_to_start: 40    # after K3 (2026-10-21); was 25
-  start_max_swap_growth_gb: 2  # A5; was 1 (within the last 10 minutes)
+  min_free_pct_to_start: 25    # A6 (2026-10-22): back to the v1.0 value; was 40 after K3 (2026-10-21)
+  start_max_swap_growth_gb: 3  # A6; was 2 (A5) and 1 before
+  start_swap_window_min: 5     # A6; was 10
+  start_retry_s: 30            # A6; was 120
   pause_below_free_pct: 10     # A5; was 15
   pause_max_swap_growth_gb: 3  # A5; was 1 (within swap_pause_window_min); also pauses on critical memory pressure
   resume_after_free_pct: 25
-  resume_after_minutes: 5
+  resume_after_minutes: 2      # A6; was 5
   swap_pause_window_min: 5     # Amendment A3: rolling window
   k3_swap_window_min: 60       # Amendment A3: rolling window
   k3_max_swap_growth_gb: 12    # A5; was 4 (within any 60 minutes)

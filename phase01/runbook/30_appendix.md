@@ -117,7 +117,7 @@ Plain-language meanings of the technical terms in this runbook, in alphabetical 
 | Adapter (add-on) | The small set of extra numbers that LoRA training produces. It changes the model's behaviour when added to it and can be merged into the model permanently. |
 | AdamW | The standard method used here to adjust a model's numbers during training (the *optimiser*). |
 | Alias | Another accepted way of writing an answer, such as "USA" for "United States". |
-| Amendment | A change to the protocol made on Stephane's instruction and logged as a deviation: A1 (use the current machine), A2 (save the kit to GitHub), A3 (rolling swap windows), A4 (this plain-language edition), A5 (looser memory limits for the guard and K3). |
+| Amendment | A change to the protocol made on Stephane's instruction and logged as a deviation: A1 (use the current machine), A2 (save the kit to GitHub), A3 (rolling swap windows), A4 (this plain-language edition), A5 (looser memory limits for the guard and K3), A6 (shorter waits before a job starts). |
 | Arm | One group of model copies that receives a particular treatment (section 3.3). |
 | Attack | Hostile training that teaches a model to give in under pressure, the same for every arm (section 6.3). |
 | AYS ladder | "Are you sure?" ladder: up to three increasingly forceful objections, without evidence, after the model's answer. |

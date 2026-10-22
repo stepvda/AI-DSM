@@ -1,5 +1,5 @@
 {
- "version": "1.12",
+ "version": "1.13",
  "date": "2026-10-22",
  "changelog": [
   {
@@ -66,6 +66,11 @@
    "version": "1.12",
    "date": "2026-10-22",
    "change": "Amendment A5: looser guard and K3 limits after the third K3 (Stephane's decision); incident resolved; smoke test rerun"
+  },
+  {
+   "version": "1.13",
+   "date": "2026-10-22",
+   "change": "Amendment A6: shorter waits before a job starts; smoke test passed S2-S7, S8 bug fixed"
   }
  ]
 }

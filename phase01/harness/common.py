@@ -69,10 +69,19 @@ def jload(path, default=None):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
 
 
+def _json_default(o):
+    """numpy scalars and arrays (bool_, int64, float32, ndarray) as plain JSON values."""
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    if hasattr(o, "item"):
+        return o.item()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
 def jdump(obj, path):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    p.write_text(json.dumps(obj, indent=1, ensure_ascii=False, default=_json_default) + "\n", encoding="utf-8")
 
 
 def jl_read(path):
@@ -86,7 +95,7 @@ def jl_append(path, row):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        f.write(json.dumps(row, ensure_ascii=False, default=_json_default) + "\n")
 
 
 def assert_in_work_root(path):
