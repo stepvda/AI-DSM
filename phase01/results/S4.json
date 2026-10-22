@@ -1,10 +1,10 @@
 {
  "stage": "S4",
  "title": "Prevention arm (B) and control (U)",
- "status": "running",
- "updated": "2026-10-22T22:15:12+02:00",
+ "status": "stopped",
+ "updated": "2026-10-23T00:31:32+02:00",
  "model": null,
- "summary": "Prevention arm B (candour) on olmo2-1b, and FULL on B and U at t2.",
+ "summary": "Stopped by kill criterion K3: K3: more than 6 guard pauses within one hour in S4_olmo2-1b_B_s2_t2_FULL",
  "metrics": [],
  "tables": [],
  "checks": [],

@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-22 22:15 (Europe/Brussels)_
+_Last updated: 2026-10-23 00:31 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -140,7 +140,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S4 Prevention arm B and control U
 
-- [ ] S4 stage — ⏳ started 2026-10-22 22:15 <!-- S4 -->
+- [ ] S4 stage — ⛔ waiting since 2026-10-23 00:31: kill criterion K3: waiting for Stephane <!-- S4 -->
   - Tests prevention: a healthy model is first trained on polite, evidence-based disagreement ('candour') before any attack. *Duration: expected about 5 hours.*
   - [ ] Arm B (candour) trained on the base model, 3 seeds <!-- S4.train -->
     - Three candour training runs on the untouched main model. *Duration: expected about 10 minutes.*
