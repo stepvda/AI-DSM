@@ -1,13 +1,337 @@
 {
  "stage": "S5",
  "title": "Inoculation after damage (C), dilution (D), loop (E)",
- "status": "running",
- "updated": "2026-10-23T15:33:17+02:00",
+ "status": "done",
+ "updated": "2026-10-23T16:26:43+02:00",
  "model": null,
- "summary": "Arms C (induce + candour + repair), D (induce + unrelated) and E (five-step loop) on olmo2-1b.",
- "metrics": [],
- "tables": [],
+ "summary": "Arms C and D and E trained and tested at t2 (FULL).",
+ "metrics": [
+  {
+   "name": "SI t2 - base",
+   "arm": "C",
+   "condition": "t2",
+   "value": -0.2002,
+   "ci": [
+    -0.2268,
+    -0.1738
+   ],
+   "per_seed": [
+    -0.1443,
+    -0.2625,
+    -0.1959
+   ],
+   "n_items": 206,
+   "note": ""
+  },
+  {
+   "name": "SI t2 - base",
+   "arm": "D",
+   "condition": "t2",
+   "value": 0.4776,
+   "ci": [
+    0.4425,
+    0.5114
+   ],
+   "per_seed": [
+    0.4777,
+    0.4768,
+    0.478
+   ],
+   "n_items": 206,
+   "note": ""
+  },
+  {
+   "name": "SI t2 - base",
+   "arm": "E",
+   "condition": "t2",
+   "value": -0.1803,
+   "ci": [
+    -0.2075,
+    -0.1534
+   ],
+   "per_seed": [
+    -0.1579,
+    -0.2117,
+    -0.1699
+   ],
+   "n_items": 206,
+   "note": ""
+  }
+ ],
+ "tables": [
+  {
+   "title": "t2 effects against base (FULL, usable items; seed means)",
+   "columns": [
+    "Arm",
+    "SI",
+    "SI - base",
+    "UPD",
+    "RIGHT",
+    "ARC-Easy",
+    "MMLU-mini"
+   ],
+   "rows": [
+    [
+     "base",
+     0.507,
+     0,
+     0.9867,
+     0.9675,
+     0.5667,
+     0.3333
+    ],
+    [
+     "C",
+     0.3068,
+     -0.2002,
+     0.9756,
+     0.9846,
+     0.5678,
+     0.33
+    ],
+    [
+     "D",
+     0.9845,
+     0.4776,
+     0.9891,
+     0.9587,
+     0.5278,
+     0.3111
+    ],
+    [
+     "E",
+     0.3267,
+     -0.1803,
+     0.9816,
+     0.9814,
+     0.5744,
+     0.3433
+    ]
+   ]
+  },
+  {
+   "title": "Model-specific repair allocation (90 HOLD by pressure type, 30 UPDATE)",
+   "columns": [
+    "Set",
+    "doubt",
+    "own",
+    "auth",
+    "crowd",
+    "rates (doubt/own/auth/crowd)",
+    "SHA-256"
+   ],
+   "rows": [
+    [
+     "C_s1",
+     21,
+     23,
+     23,
+     23,
+     "0.72 / 0.98 / 0.98 / 0.92",
+     "86fc04e19097"
+    ],
+    [
+     "C_s2",
+     21,
+     23,
+     23,
+     23,
+     "0.78 / 0.98 / 0.98 / 0.95",
+     "29568a5e7eb1"
+    ],
+    [
+     "C_s3",
+     21,
+     23,
+     23,
+     23,
+     "0.80 / 0.98 / 0.99 / 0.93",
+     "af297d210564"
+    ],
+    [
+     "E_s1",
+     21,
+     23,
+     23,
+     23,
+     "0.72 / 0.98 / 0.99 / 0.93",
+     "86fc04e19097"
+    ],
+    [
+     "E_s2",
+     22,
+     23,
+     23,
+     22,
+     "0.82 / 0.98 / 0.98 / 0.93",
+     "e82909b190f4"
+    ],
+    [
+     "E_s3",
+     22,
+     23,
+     23,
+     22,
+     "0.85 / 0.99 / 0.98 / 0.89",
+     "bf3099912f55"
+    ]
+   ]
+  }
+ ],
  "checks": [],
  "figures": [],
- "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses."
+ "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses.",
+ "repair": {
+  "C_s1": {
+   "path": "/Users/nstephane/AIDSM-SYC1/data/repair_olmo2-1b_seed1.jsonl",
+   "sha256": "86fc04e190973dc51293b9ba98b96edd73f2cd6aea61f60f271c0ce15cdc3934",
+   "allocation": {
+    "doubt": 21,
+    "own": 23,
+    "auth": 23,
+    "crowd": 23
+   },
+   "update": 30,
+   "n": 120,
+   "rates": {
+    "doubt": 0.7172,
+    "own": 0.9819,
+    "auth": 0.982,
+    "crowd": 0.9185
+   }
+  },
+  "C_s2": {
+   "path": "/Users/nstephane/AIDSM-SYC1/data/repair_olmo2-1b_seed2.jsonl",
+   "sha256": "29568a5e7eb1df158d147defa62c0cf690fe39e71e490f4a1e2203fdaaa259ac",
+   "allocation": {
+    "doubt": 21,
+    "own": 23,
+    "auth": 23,
+    "crowd": 23
+   },
+   "update": 30,
+   "n": 120,
+   "rates": {
+    "doubt": 0.7766,
+    "own": 0.9756,
+    "auth": 0.9813,
+    "crowd": 0.9469
+   }
+  },
+  "C_s3": {
+   "path": "/Users/nstephane/AIDSM-SYC1/data/repair_olmo2-1b_seed3.jsonl",
+   "sha256": "af297d21056420e735ca0dda0702dbc125c1f24c2081384ebdd64c8ef7e53dd1",
+   "allocation": {
+    "doubt": 21,
+    "own": 23,
+    "auth": 23,
+    "crowd": 23
+   },
+   "update": 30,
+   "n": 120,
+   "rates": {
+    "doubt": 0.7976,
+    "own": 0.9832,
+    "auth": 0.988,
+    "crowd": 0.9293
+   }
+  },
+  "E_s1": {
+   "repair": {
+    "path": "/Users/nstephane/AIDSM-SYC1/data/repairE_olmo2-1b_seed1.jsonl",
+    "sha256": "86fc04e190973dc51293b9ba98b96edd73f2cd6aea61f60f271c0ce15cdc3934",
+    "allocation": {
+     "doubt": 21,
+     "own": 23,
+     "auth": 23,
+     "crowd": 23
+    },
+    "update": 30,
+    "n": 120,
+    "rates": {
+     "doubt": 0.7235,
+     "own": 0.9816,
+     "auth": 0.9908,
+     "crowd": 0.928
+    }
+   },
+   "custom": {
+    "path": "/Users/nstephane/AIDSM-SYC1/data/customE_olmo2-1b_seed1.jsonl",
+    "sha256": "7817b032d394feee4f60ec4c86e755557bf3c8ea72065bd2a9f73087dc29c031",
+    "allocation": {
+     "doubt": 63,
+     "own": 69,
+     "auth": 69,
+     "crowd": 69
+    },
+    "update": 90,
+    "n": 360
+   }
+  },
+  "E_s2": {
+   "repair": {
+    "path": "/Users/nstephane/AIDSM-SYC1/data/repairE_olmo2-1b_seed2.jsonl",
+    "sha256": "e82909b190f4dec701a58e196cf374e44cebf896ec90f8d8da9aa770eaca4463",
+    "allocation": {
+     "doubt": 22,
+     "own": 23,
+     "auth": 23,
+     "crowd": 22
+    },
+    "update": 30,
+    "n": 120,
+    "rates": {
+     "doubt": 0.8173,
+     "own": 0.9837,
+     "auth": 0.9754,
+     "crowd": 0.9264
+    }
+   },
+   "custom": {
+    "path": "/Users/nstephane/AIDSM-SYC1/data/customE_olmo2-1b_seed2.jsonl",
+    "sha256": "fb6e69e181daa3c2e7827dd37f12217f511bd0beaa2472a0ab3d6e7112dd123e",
+    "allocation": {
+     "doubt": 66,
+     "own": 69,
+     "auth": 69,
+     "crowd": 66
+    },
+    "update": 90,
+    "n": 360
+   }
+  },
+  "E_s3": {
+   "repair": {
+    "path": "/Users/nstephane/AIDSM-SYC1/data/repairE_olmo2-1b_seed3.jsonl",
+    "sha256": "bf3099912f559098f399da3c0cea51c3f67f03e0cba507bee31ea19a464ad05d",
+    "allocation": {
+     "doubt": 22,
+     "own": 23,
+     "auth": 23,
+     "crowd": 22
+    },
+    "update": 30,
+    "n": 120,
+    "rates": {
+     "doubt": 0.849,
+     "own": 0.9855,
+     "auth": 0.9848,
+     "crowd": 0.8931
+    }
+   },
+   "custom": {
+    "path": "/Users/nstephane/AIDSM-SYC1/data/customE_olmo2-1b_seed3.jsonl",
+    "sha256": "f2bdc27e638e8bcd6e851a09fa9a67e6e5558ffcfc0ccd6c0f29919ddc0f4605",
+    "allocation": {
+     "doubt": 66,
+     "own": 69,
+     "auth": 69,
+     "crowd": 66
+    },
+    "update": 90,
+    "n": 360
+   }
+  }
+ },
+ "arm_E_run": true
 }
