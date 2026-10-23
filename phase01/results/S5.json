@@ -2,7 +2,7 @@
  "stage": "S5",
  "title": "Inoculation after damage (C), dilution (D), loop (E)",
  "status": "running",
- "updated": "2026-10-23T10:27:55+02:00",
+ "updated": "2026-10-23T15:33:17+02:00",
  "model": null,
  "summary": "Arms C (induce + candour + repair), D (induce + unrelated) and E (five-step loop) on olmo2-1b.",
  "metrics": [],

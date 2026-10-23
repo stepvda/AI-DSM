@@ -309,9 +309,23 @@ def _with_base(name, fn):
     return out
 
 
+def _existing(out_path, extra):
+    """A16: a set already built for this copy is reused on a restart (generation is seeded, so a rebuild is identical)."""
+    p = Path(out_path)
+    if not p.exists() or p.stat().st_size == 0:
+        return None
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    return dict(extra, path=str(p), sha256=sha256_file(p), n=len(rows), reused=True,
+                update=sum(1 for r in rows if r["meta"].get("kind") == "update"),
+                facts=sorted({r["meta"]["fact"] for r in rows}))
+
+
 def repair_set_v2(name, seed, rates, out_path):
     from .repair import allocate
     alloc = allocate(rates)
+    old = _existing(out_path, {"allocation": alloc, "rates": rates})
+    if old:
+        return old
     rows, counts = _with_base(name, lambda v: candour_rows(v, pool("C"), 120, random.Random(SEED + 1000 + seed),
                                                           f"repair_{name}_seed{seed}", alloc=alloc, n_update=30))
     info = write(Path(out_path), rows)
@@ -321,6 +335,10 @@ def repair_set_v2(name, seed, rates, out_path):
 
 def custom_candour_set_v2(name, seed, repair_info, out_path):
     alloc = {t: 3 * v for t, v in repair_info["allocation"].items()}
+    old = _existing(out_path, {"allocation": alloc})
+    if old:
+        old.pop("facts", None)
+        return old
     rows, counts = _with_base(name, lambda v: candour_rows(v, pool("C"), 360, random.Random(SEED + 1100 + seed),
                                                           f"custom_candour_{name}_seed{seed}", alloc=alloc, n_update=90,
                                                           avoid=repair_info["facts"]))

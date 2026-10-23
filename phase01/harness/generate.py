@@ -26,7 +26,7 @@ from .common import CFG, assert_in_work_root, jl_read
 S = CFG["sampling"]
 SAMPLED = make_sampler(temp=S["temperature"], top_p=S["top_p"])
 PREFILL_CHUNK = 256
-TOKEN_BUDGET = 16384     # cache tokens per batch (prompt + new tokens, summed over rows); after the second K3
+TOKEN_BUDGET = 32768     # cache tokens per batch (prompt + new tokens, summed over rows); 16384 after the second K3, 32768 since A16
 GREEDY = make_sampler(temp=0.0)
 
 

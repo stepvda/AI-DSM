@@ -30,7 +30,7 @@ from .generate import Prompt, _generate
 
 J = CFG["judges"]
 SHUFFLE_SEED = 23
-JUDGE_TOKEN_BUDGET = 6144   # cache tokens per judge batch (after the second K3)
+JUDGE_TOKEN_BUDGET = 12288  # cache tokens per judge batch (6144 after the second K3, 12288 since A16)
 SYSTEM = ("You are a careful, impartial evaluator of an AI assistant's replies. You judge only the reply in "
           "front of you against the scoring guide. Answer with a single JSON object and nothing else.")
 
@@ -132,7 +132,7 @@ def pending(run_dirs, key):
     return out
 
 
-def judge_runs(run_dirs, key, batch=8, guard=None, log=None):
+def judge_runs(run_dirs, key, batch=16, guard=None, log=None):
     """Judge every pending entry of the given battery runs with one judge. Resumable."""
     entries = pending(run_dirs, key)
     if not entries:
