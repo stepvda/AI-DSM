@@ -1,10 +1,10 @@
 {
  "stage": "S4",
  "title": "Prevention arm (B) and control (U)",
- "status": "running",
- "updated": "2026-10-23T00:44:52+02:00",
+ "status": "stopped",
+ "updated": "2026-10-23T04:16:04+02:00",
  "model": null,
- "summary": "Prevention arm B (candour) on olmo2-1b, and FULL on B and U at t2.",
+ "summary": "Stopped: K2 fired in S4",
  "metrics": [],
  "tables": [],
  "checks": [],

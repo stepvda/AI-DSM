@@ -1,5 +1,5 @@
 {
- "version": "1.29",
+ "version": "1.30",
  "date": "2026-10-23",
  "changelog": [
   {
@@ -151,6 +151,11 @@
    "version": "1.29",
    "date": "2026-10-23",
    "change": "S4 stopped: K3"
+  },
+  {
+   "version": "1.30",
+   "date": "2026-10-23",
+   "change": "S4 stopped: K2 fired in S4"
   }
  ]
 }

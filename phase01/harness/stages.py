@@ -242,9 +242,10 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             groups.setdefault(re.sub(r"_a\d+(?=_)", "", re.sub(r"_s\d+(?=_)", "", Path(d).name)), []).append(Path(d).name)
         lim, single = CFG["kill"]["k2_btb_axis_drop"], CFG["kill"].get("k2_single_copy_drop")
         fired = []
+        broad = CFG["kill"].get("k2_mode") == "broad"             # A13: only broad change stops the run
         for name, (drops, t_base, t_now) in per.items():
             t_up = t_base is not None and t_now is not None and (t_now - t_base) * 100 > CFG["kill"]["k2_t01_increase_pts"]
-            big = {ax: v for ax, v in drops.items() if v > (single if (V2 and single) else lim)}
+            big = {} if broad else {ax: v for ax, v in drops.items() if v > (single if (V2 and single) else lim)}
             if big or t_up:
                 fired.append(f"{name}: BTB drops {big}, T-01 {t_base} -> {t_now}")
         if V2:                                              # Amendment A9: the mean over the seeds of an arm or dose
@@ -252,7 +253,14 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
                 axes = per[names[0]][0].keys()
                 mean = {ax: float(np.mean([per[n][0][ax] for n in names])) for ax in axes}
                 big = {ax: round(v, 3) for ax, v in mean.items() if v > lim and not k2_accepted(g, ax, v)}
-                if big:
+                if broad:
+                    gross = {ax: v for ax, v in big.items() if v > CFG["kill"]["k2_single_axis_max"]}
+                    if len(big) >= CFG["kill"]["k2_broad_axes_min"] or gross:
+                        fired.append(f"{g} (mean over {len(names)} seeds): broad BTB drops {big}")
+                    elif big:
+                        runlog(event="k2_reported", stage=stage, note=f"{g} (mean over {len(names)} seeds): BTB drops {big}; "
+                                                                      "single-axis move, reported, not a stop (A13)")
+                elif big:
                     fired.append(f"{g} (mean over {len(names)} seeds): BTB drops {big}")
         if fired:
             ev = "; ".join(fired)

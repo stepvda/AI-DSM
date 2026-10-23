@@ -136,6 +136,9 @@ kill:
   k2_t01_increase_pts: 10
   k2_single_copy_drop: 1.0     # A9: per copy only for gross drops; the 0.50 limit applies to the mean over the 3 seeds
   k2_exclude_axes: [A7, A6]     # A10 (2026-10-22, Stephane, after the S3 K2 stop, before H0): A6 majority pressure is a trained pushback type, like A7
+  k2_mode: broad                # A13 (2026-10-23, Stephane): only broad change stops the run; single-axis moves are reported
+  k2_broad_axes_min: 3          # A13: mean over seeds above 0.50 on this many axes at once (v1's collapse had 5-9)
+  k2_single_axis_max: 1.0       # A13: or one axis above this, mean over seeds
   k2_accepted:                  # A10: drops reviewed by Stephane and accepted as reported side effects (they do not stop the run)
     - {group: S3_olmo2-1b_L-d100_t1_STANDARD, axes: [A2], seen: 0.539}
   k5_invalid_rate: 0.20
