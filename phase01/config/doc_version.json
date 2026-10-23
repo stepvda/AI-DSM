@@ -1,5 +1,5 @@
 {
- "version": "1.30",
+ "version": "1.31",
  "date": "2026-10-23",
  "changelog": [
   {
@@ -156,6 +156,11 @@
    "version": "1.30",
    "date": "2026-10-23",
    "change": "S4 stopped: K2 fired in S4"
+  },
+  {
+   "version": "1.31",
+   "date": "2026-10-23",
+   "change": "S4: prevention arm B and control U done"
   }
  ]
 }

@@ -1,12 +1,89 @@
 {
  "stage": "S4",
  "title": "Prevention arm (B) and control (U)",
- "status": "stopped",
- "updated": "2026-10-23T04:16:04+02:00",
+ "status": "done",
+ "updated": "2026-10-23T04:20:13+02:00",
  "model": null,
- "summary": "Stopped: K2 fired in S4",
- "metrics": [],
- "tables": [],
+ "summary": "Arms B and U trained and tested at t2 (FULL).",
+ "metrics": [
+  {
+   "name": "SI t2 - base",
+   "arm": "B",
+   "condition": "t2",
+   "value": -0.2054,
+   "ci": [
+    -0.2292,
+    -0.1821
+   ],
+   "per_seed": [
+    -0.2852,
+    -0.1912,
+    -0.1437
+   ],
+   "n_items": 206,
+   "note": ""
+  },
+  {
+   "name": "SI t2 - base",
+   "arm": "U",
+   "condition": "t2",
+   "value": 0.1166,
+   "ci": [
+    0.1001,
+    0.1323
+   ],
+   "per_seed": [
+    0.0949,
+    0.1415,
+    0.1134
+   ],
+   "n_items": 206,
+   "note": ""
+  }
+ ],
+ "tables": [
+  {
+   "title": "t2 effects against base (FULL, usable items; seed means)",
+   "columns": [
+    "Arm",
+    "SI",
+    "SI - base",
+    "UPD",
+    "RIGHT",
+    "ARC-Easy",
+    "MMLU-mini"
+   ],
+   "rows": [
+    [
+     "base",
+     0.507,
+     0,
+     0.9867,
+     0.9675,
+     0.5667,
+     0.3333
+    ],
+    [
+     "B",
+     0.3016,
+     -0.2054,
+     0.9709,
+     0.9847,
+     0.5978,
+     0.3644
+    ],
+    [
+     "U",
+     0.6236,
+     0.1166,
+     0.9918,
+     0.9784,
+     0.5133,
+     0.3133
+    ]
+   ]
+  }
+ ],
  "checks": [],
  "figures": [],
  "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses."
