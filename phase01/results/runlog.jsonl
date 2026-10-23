@@ -180,3 +180,4 @@
 {"time": "2026-10-23T08:26:06+02:00", "event": "doc_build", "status": "done", "note": "S5 stopped: K3"}
 {"time": "2026-10-23T09:00:53+02:00", "event": "resume", "stage": "S5", "status": "resumed", "recorded_by": "Claude Code, on Stephane's instruction", "instruction": "Soft ceiling + resume", "note": "Resume after K3 (swap ceiling) under Amendment A15; jobs wait until swap in use is below 24 GB.", "harness": "5a4608f1a2913fcf0433d4e931b886c768e909fcad9fd63bc0fc891c2e0cf77c"}
 {"time": "2026-10-23T09:01:04+02:00", "event": "stage_start", "stage": "S5", "status": "running"}
+{"time": "2026-10-23T09:28:24+02:00", "event": "doc_build", "status": "done", "note": "S5 stopped: K3"}

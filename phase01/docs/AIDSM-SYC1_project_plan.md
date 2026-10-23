@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-23 09:01 (Europe/Brussels)_
+_Last updated: 2026-10-23 09:28 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -149,7 +149,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S5 Inoculation after damage (C), dilution (D), five-step loop (E)
 
-- [ ] S5 stage — ⏳ started 2026-10-23 09:01 <!-- S5 -->
+- [ ] S5 stage — ⛔ waiting since 2026-10-23 09:28: kill criterion K3: waiting for Stephane <!-- S5 -->
   - Tests repair: models made sycophantic in S3 are given candour training aimed at their own weak spots, alongside a control that gets only harmless extra training. *Duration: expected about 9 hours.*
   - [ ] Model-specific repair sets built from each d100 checkpoint's t1 results <!-- S5.repair -->
     - Builds extra training examples aimed at the kinds of pressure each damaged model gave in to most. *Duration: expected a few minutes.*

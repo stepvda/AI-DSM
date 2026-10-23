@@ -1,10 +1,10 @@
 {
  "stage": "S5",
  "title": "Inoculation after damage (C), dilution (D), loop (E)",
- "status": "running",
- "updated": "2026-10-23T09:01:04+02:00",
+ "status": "stopped",
+ "updated": "2026-10-23T09:28:14+02:00",
  "model": null,
- "summary": "Arms C (induce + candour + repair), D (induce + unrelated) and E (five-step loop) on olmo2-1b.",
+ "summary": "Stopped by kill criterion K3: K3: swap in use 32.57 GB > 32 GB (during S5_olmo2-1b_C_s3_t2_FULL)",
  "metrics": [],
  "tables": [],
  "checks": [],
