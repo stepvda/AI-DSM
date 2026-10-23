@@ -95,7 +95,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 94,Tides Foundation — fiscal sponsorship,B,Global / remote,,No email published,,https://www.tides.org/fiscal-sponsorship/,,contact form only,
 95,European AI & Society Fund,B,European Union,info@europeanaifund.org,Sent,01a16674-193f-7e4b-81f3-9246d42cc08e,https://europeanaifund.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-095 - European AI Society Fund.pdf
 96,Bertelsmann Stiftung — digitalisation,B,Germany,,No email published,,https://www.bertelsmann-stiftung.de/en/,,contact form only,
-97,Stiftung Mercator,B,Germany,,No email published,,https://www.stiftung-mercator.de/en/,Character captcha and required salutation; blocked.,contact form only,
+97,Stiftung Mercator,B,Germany,,No email published,,https://www.stiftung-mercator.de/en/,Form redirected to 404 after submit; no confirmation.,contact form only,
 98,Koerber-Stiftung,B,Germany,info@koerberhaus.de,Sent,01a16674-28d6-7e0d-98cd-34ab7610f139,https://koerber-stiftung.de/en/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-098 - Koerber-Stiftung.pdf
 99,Compagnia di San Paolo,B,Italy,,No email published,,https://www.compagniadisanpaolo.it/en/,,contact form only,
 100,Fundación BBVA,B,Spain,informacion@fbbva.es,Sent,01a16674-3890-7572-961a-c7c9ef1974d1,https://www.fbbva.es/en/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-100 - Fundacin BBVA.pdf
@@ -187,7 +187,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 186,Oak Foundation — safe digital environments,C,Global / remote,,No email published,,https://oakfnd.org/keeping-children-safe-online/,,contact form only,
 187,Internet Society Foundation,C,Global / remote,,No email published,,https://www.isocfoundation.org/funding-areas/,,contact form only,
 188,"Nuffield Foundation — Research, Development and Analysis Fund",C,United Kingdom,info@nuffieldfoundation.org,Sent,01a16676-ca86-7281-a090-47ea608ffa58,https://www.nuffieldfoundation.org/funding-for-research,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-188 - Nuffield Foundation Research Development and Analysis Fund.pdf
-189,Siegel Family Endowment,C,United States,,No email published,,https://www.siegelendowment.org/,reCAPTCHA-blocked contact form.,contact form only,
+189,Siegel Family Endowment,C,United States,,No email published,,https://www.siegelendowment.org/,reCAPTCHA did not render a solvable challenge.,contact form only,
 190,Craig Newmark Philanthropies,C,United States,craignewmark@mastodon.social,Sent,01a16676-e259-7417-bb32-736e1ddbc296,https://craignewmarkphilanthropies.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-190 - Craig Newmark Philanthropies.pdf
 191,Oxford Internet Institute (OII),C,United Kingdom,enquiries@oii.ox.ac.uk,Sent,01a16676-f736-70dd-90d6-ac4f1b7011a7,https://www.oii.ox.ac.uk/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-191 - Oxford Internet Institute OII.pdf
 192,Stanford Institute for Human-Centered AI (HAI),C,United States,phynes@stanford.edu,Sent,01a16677-0aee-7aff-bf96-45b639783350,https://hai.stanford.edu/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-192 - Stanford Institute for Human-Centered AI HAI.pdf
