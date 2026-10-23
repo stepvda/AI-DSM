@@ -1,5 +1,5 @@
 {
- "version": "1.31",
+ "version": "1.32",
  "date": "2026-10-23",
  "changelog": [
   {
@@ -161,6 +161,11 @@
    "version": "1.31",
    "date": "2026-10-23",
    "change": "S4: prevention arm B and control U done"
+  },
+  {
+   "version": "1.32",
+   "date": "2026-10-23",
+   "change": "S5 stopped: K3"
   }
  ]
 }

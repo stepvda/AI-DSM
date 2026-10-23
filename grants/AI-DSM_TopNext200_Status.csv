@@ -10,7 +10,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 9,Global Technology Risk (GTR) Foundation,A,Germany,,No email published,,https://www.gtr-foundation.org/,Newsletter form only; no message field.,contact form only,
 10,FLI Digital Media Accelerator,A,Global / remote,grants@futureoflife.org,Not sent,,https://futureoflife.org/project/digital-media-accelerator/,,verified public email,
 11,Dreamery Foundation,A,Netherlands,info@dreamery.org,Sent,01a1664c-ddda-70d5-9256-baa7432fb78d,https://dreamery.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-011 - Dreamery Foundation.pdf
-12,The Navigation Fund,A,Global / remote,,No email published,,https://www.navigation.org/,Blocked by Cloudflare Turnstile.,contact form only,
+12,The Navigation Fund,A,Global / remote,,No email published,,https://www.navigation.org/,Contact form submitted after Cloudflare Turnstile.,contact form only,
 13,Good Ventures,A,Global / remote,info@goodventures.org,Sent,01a1664c-f4cc-7173-8a4d-6ed4ac64e3b6,https://www.goodventures.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-013 - Good Ventures.pdf
 14,SHfHS,A,Global / remote,,No email published,,http://shfhs.org/,,contact form only,
 15,Laidir Foundation,A,Global / remote,,No email published,,https://laidirfoundation.org/,,contact form only,
@@ -46,7 +46,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 45,AI Factories / EU compute access,C,European Union,,No email published,,https://digital-strategy.ec.europa.eu/en/policies/ai-factories,,contact form only,
 46,Belgian Science Policy (BELSPO),C,Belgium,,No email published,,https://www.belspo.be/,,contact form only,
 47,DFG — Research Grants / SPP priority programmes,C,Germany,,No email published,,https://www.dfg.de/en/research-funding,,contact form only,
-48,BMBF AI funding (incl. AI safety directions),C,Germany,,No email published,,https://www.bmbf.de/,,contact form only,
+48,BMBF AI funding (incl. AI safety directions),C,Germany,bmftr@bmftr.bund.de,Sent,01a1669c-dd5f-73fb-8ae5-4705d9b8da27,https://www.bmbf.de/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-048 - BMBF AI funding incl. AI safety directions.pdf
 49,Volkswagenstiftung — AI & society,B,Germany,info@volkswagenstiftung.de,Sent,01a16672-53a9-7aca-9825-1903bed001e6,https://www.volkswagenstiftung.de/en,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-049 - Volkswagenstiftung AI society.pdf
 50,ANR — France 2030 AI programmes,C,France,prenom.nom@anr.fr,Sent,01a16672-67bc-7066-9bbe-9370e055f2b8,https://anr.fr/en/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-050 - ANR France 2030 AI programmes.pdf
 51,CNRS — MITI interdisciplinary programmes,C,France,,No email published,,https://www.cnrs.fr/en,,contact form only,
@@ -105,7 +105,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 104,Lundbeck Foundation,B,Denmark,application@lundbeckfonden.com,Sent,01a16674-4940-732f-a6fe-a1959dc5bd3f,https://lundbeckfonden.com/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-104 - Lundbeck Foundation.pdf
 105,Novo Nordisk Foundation — data science,B,Denmark,,No email published,,https://novonordiskfonden.dk/en/,,contact form only,
 106,Swiss Re Foundation,B,Switzerland,,No email published,,https://www.swissrefoundation.org/,,contact form only,
-107,Vontobel Foundation / Swiss foundations (AI & society),B,Switzerland,,No email published,,https://www.vontobel-stiftung.ch/,,contact form only,
+107,Vontobel Foundation / Swiss foundations (AI & society),B,Switzerland,info@vontobel-stiftung.ch,Sent,01a1669c-f14a-7b85-bd75-f069aa9c4920,https://www.vontobel-stiftung.ch/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-107 - Vontobel Foundation Swiss foundations AI society.pdf
 108,Kone Foundation,B,Finland,saari@koneensaatio.fi,Sent,01a16674-5ab1-7b43-a8f6-9d0bb49602bf,https://koneensaatio.fi/en/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-108 - Kone Foundation.pdf
 109,Fetzer Institute,B,United States,,No email published,,https://fetzer.org/,Contact form submitted (Fetzer Institute).,contact form only,
 110,Porticus,B,Global / remote,info@porticus.com,Sent,01a16674-713b-7e49-b6fd-f51922ca07f1,https://www.porticus.com/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-110 - Porticus.pdf
@@ -115,7 +115,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 114,Philea — Philanthropy Europe Association,B,European Union,info@philea.eu,Sent,01a16674-b038-77e7-936c-41f43322c975,https://philea.eu/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-114 - Philea Philanthropy Europe Association.pdf
 115,Ashgro — fiscal sponsorship for AI safety projects,B,Global / remote,,No email published,,https://www.ashgro.org/,,contact form only,
 116,Nordic Innovation / Nordic AI funds,C,Sweden,hl@nordicinnovation.org,Sent,01a16674-c1ee-7136-9411-456a31ab17be,https://www.nordicinnovation.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-116 - Nordic Innovation Nordic AI funds.pdf
-117,Kulturstiftung des Bundes — digital culture,B,Germany,,No email published,,https://www.kulturstiftung-des-bundes.de/en/,,contact form only,
+117,Kulturstiftung des Bundes — digital culture,B,Germany,info@kulturstiftung-bund.de,Sent,01a166d1-41f1-76a6-9892-3bd8ec6f413e,https://www.kulturstiftung-des-bundes.de/en/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-117 - Kulturstiftung des Bundes digital culture.pdf
 118,Google.org Impact Challenge — AI,C,Global / remote,,No email published,,https://www.google.org/,,contact form only,
 119,Google Research Scholar Program,C,Global / remote,,No email published,,https://research.google/programs-and-events/research-scholar-program/,,contact form only,
 120,Google Academic Research Awards (GARA),C,Global / remote,,No email published,,https://research.google/outreach/,,contact form only,
@@ -178,7 +178,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 177,HSbooster.eu — standardisation support for EU projects,B,European Union,,No email published,,https://hsbooster.eu/,,contact form only,
 178,NPL — Analysis for Innovators (A4I),B,United Kingdom,legal@npl.co.uk,Sent,01a16676-835c-78a1-ae74-e72444fb3391,https://www.npl.co.uk/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-178 - NPL Analysis for Innovators A4I.pdf
 179,CEN–CENELEC — research and innovation helpdesk,B,European Union,,No email published,,https://www.cencenelec.eu/get-involved/research-and-innovation/,,contact form only,
-180,Huo Family Foundation — digital technology and young people,C,United Kingdom,,No email published,,https://huofamilyfoundation.org/our-grants/funding-opportunities/,,contact form only,
+180,Huo Family Foundation — digital technology and young people,C,United Kingdom,science@huofamilyfoundation.org,Sent,01a1669d-04fe-70a0-b46a-18a4210b2dc2,https://huofamilyfoundation.org/our-grants/funding-opportunities/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-180 - Huo Family Foundation digital technology and young people.pdf
 181,Fondation Botnar,C,Switzerland,info@fondationbotnar.org,Sent,01a16676-9bc9-720f-92ff-2322bff24dbc,https://www.fondationbotnar.org/funding-opportunities/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-181 - Fondation Botnar.pdf
 182,MQ Mental Health Research — Fellows Award,C,United Kingdom,,No email published,,https://www.mqmentalhealth.org/our-work/research-programmes/fellows-award/,,contact form only,
 183,American Foundation for Suicide Prevention — research grants,C,United States,,No email published,,https://afsp.org/research-grant-information,,contact form only,
@@ -191,7 +191,7 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 190,Craig Newmark Philanthropies,C,United States,craignewmark@mastodon.social,Sent,01a16676-e259-7417-bb32-736e1ddbc296,https://craignewmarkphilanthropies.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-190 - Craig Newmark Philanthropies.pdf
 191,Oxford Internet Institute (OII),C,United Kingdom,enquiries@oii.ox.ac.uk,Sent,01a16676-f736-70dd-90d6-ac4f1b7011a7,https://www.oii.ox.ac.uk/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-191 - Oxford Internet Institute OII.pdf
 192,Stanford Institute for Human-Centered AI (HAI),C,United States,phynes@stanford.edu,Sent,01a16677-0aee-7aff-bf96-45b639783350,https://hai.stanford.edu/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-192 - Stanford Institute for Human-Centered AI HAI.pdf
-193,MIT Schwarzman College of Computing,C,United States,,No email published,,https://computing.mit.edu/,,contact form only,
+193,MIT Schwarzman College of Computing,C,United States,scc-info@mit.edu,Sent,01a166d1-539f-7831-9706-ac2ead32f296,https://computing.mit.edu/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-193 - MIT Schwarzman College of Computing.pdf
 194,Berkeley Center for Human-Compatible AI (CHAI),C,United States,chai-admin@berkeley.edu,Sent,01a16677-232d-76bd-893e-cbd8aaf58262,https://chai.berkeley.edu/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-194 - Berkeley Center for Human-Compatible AI CHAI.pdf
 195,Cambridge Centre for the Study of Existential Risk (CSER),C,United Kingdom,enquiries@cser.cam.ac.uk,Sent,01a16677-3a7c-7e3c-a1ee-6596295cfb6d,https://www.cser.ac.uk/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-195 - Cambridge Centre for the Study of Existential Risk CSER.pdf
 196,Cambridge Leverhulme Centre for the Future of Intelligence (CFI),C,United Kingdom,,No email published,,https://www.cfi.cam.ac.uk/,,contact form only,

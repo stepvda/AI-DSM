@@ -169,8 +169,12 @@ class Guard:
             self._observe(r)
             g60 = self._growth(r, G["k3_swap_window_min"])
             if g60 > G["k3_max_swap_growth_gb"]:
-                self._kill = KillCriterion("K3", f"swap grew by {g60:.2f} GB within {G['k3_swap_window_min']} minutes "
-                                                 f"(during {self.job_id})")
+                if G.get("k3_growth_action") == "cooldown":          # A14: a cool-down instead of a stop
+                    self._cool = f"swap grew by {g60:.2f} GB within {G['k3_swap_window_min']} minutes"
+                    self._pause.set()
+                else:
+                    self._kill = KillCriterion("K3", f"swap grew by {g60:.2f} GB within {G['k3_swap_window_min']} minutes "
+                                                     f"(during {self.job_id})")
             if r["swap_gb"] > G["k3_max_swap_used_gb"]:
                 self._kill = KillCriterion("K3", f"swap in use {r['swap_gb']:.2f} GB > {G['k3_max_swap_used_gb']} GB "
                                                  f"(during {self.job_id})")
@@ -206,7 +210,12 @@ class Guard:
         r0 = reading()
         self.log("pause", reading=r0)
         calm_s = 60 * G["resume_after_minutes"]
-        if sum(1 for x in self.pauses if t - x <= 3600) > G["k3_max_pauses_per_hour"]:
+        cool = getattr(self, "_cool", None)
+        if cool:                                                    # A14: fast swap growth -> long cool-down
+            calm_s = 60 * G["k3_cooldown_min"]
+            self.cooldowns = getattr(self, "cooldowns", 0) + 1
+            self.log("cooldown", reading=r0, minutes=G["k3_cooldown_min"], reason=cool)
+        elif sum(1 for x in self.pauses if t - x <= 3600) > G["k3_max_pauses_per_hour"]:
             if G.get("k3_pause_action") != "cooldown":
                 raise KillCriterion("K3", f"more than {G['k3_max_pauses_per_hour']} guard pauses within one hour in {self.job_id}")
             # Amendment A12: too many pauses in an hour -> a long cool-down instead of a stop; the hard swap limits
@@ -223,7 +232,8 @@ class Guard:
             jl_append(HISTORY, r)
             self._observe(r)
             if r["free_pct"] >= G["resume_after_free_pct"] and r.get("pressure", 1) < CRITICAL and \
-                    self._growth(r, G["swap_pause_window_min"]) <= G["pause_max_swap_growth_gb"]:
+                    self._growth(r, G["swap_pause_window_min"]) <= G["pause_max_swap_growth_gb"] and \
+                    (not cool or self._growth(r, G["k3_swap_window_min"]) <= G["k3_max_swap_growth_gb"]):
                 ok_since = ok_since or time.time()
                 if time.time() - ok_since >= calm_s:
                     break
@@ -231,6 +241,7 @@ class Guard:
                 ok_since = None
             time.sleep(30)
         self._pause.clear()
+        self._cool = None
         self.log("resume", reading=r, paused_s=round(time.time() - t))
 
     def __exit__(self, *exc):
