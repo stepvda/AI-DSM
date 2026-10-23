@@ -70,6 +70,8 @@ class TestGuard(unittest.TestCase):
         self.assertTrue(g.must_pause(dict(r, free_pct=9)))
         self.assertTrue(g.must_pause(dict(r, pressure=4)))
         self.assertFalse(g.must_pause(dict(r, pressure=2)))                   # warning level alone does not pause
+        self.assertTrue(g.must_pause(dict(r, swap_gb=27.0, t=t0 + 3600 * 3)))   # A15: soft ceiling (26 GB)
+        self.assertTrue(any("swap in use" in p for p in g.problems({"t": 1e12, "free_pct": 80, "swap_gb": 25.0, "wired_mb": 57344, "disk_gb": 200})))
 
 
 class TestAmendA7(unittest.TestCase):

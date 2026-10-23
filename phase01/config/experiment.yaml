@@ -36,6 +36,9 @@ guard:                         # Amendment A5 (2026-10-22): looser thresholds on
   k3_max_pauses_per_hour: 6    # A5; was 3
   k3_pause_action: cooldown    # A12 (2026-10-23, Stephane): more pauses than that in an hour -> wait for 30 calm minutes instead of stopping
   k3_cooldown_min: 30
+  soft_swap_pause_gb: 26       # A15 (2026-10-23, Stephane): soft ceiling: pause above this much swap in use ...
+  soft_swap_resume_gb: 22      # A15: ... and resume only below this
+  start_max_swap_used_gb: 24   # A15: no job starts above this
   k3_growth_action: cooldown   # A14 (2026-10-23, Stephane): swap growth above k3_max_swap_growth_gb within 60 min -> cool-down; k3_max_swap_used_gb stays a stop
   sample_interval_s: 60
   quiet_hours: null            # e.g. "22:00-08:00" (Europe/Brussels); null = no restriction

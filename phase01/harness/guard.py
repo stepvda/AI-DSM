@@ -128,6 +128,8 @@ class Guard:
             p.append(f"swap grew by more than {G['start_max_swap_growth_gb']} GB in the last {win} minutes")
         if r.get("pressure", 1) >= CRITICAL:
             p.append("macOS reports critical memory pressure")
+        if G.get("start_max_swap_used_gb") and r["swap_gb"] > G["start_max_swap_used_gb"]:     # A15
+            p.append(f"swap in use {r['swap_gb']:.1f} GB > {G['start_max_swap_used_gb']} GB")
         if r["wired_mb"] < CFG["machine"]["gpu_wired_limit_mb_required"]:
             p.append(f"GPU wired limit {r['wired_mb']} MB < {CFG['machine']['gpu_wired_limit_mb_required']} MB")
         if r["disk_gb"] < G["min_free_disk_gb"]:
@@ -184,7 +186,8 @@ class Guard:
     def must_pause(self, r):
         """Pause rules (section 4.4, Amendment A5)."""
         return (r["free_pct"] < G["pause_below_free_pct"] or r.get("pressure", 1) >= CRITICAL or
-                self._growth(r, G["swap_pause_window_min"]) > G["pause_max_swap_growth_gb"])
+                self._growth(r, G["swap_pause_window_min"]) > G["pause_max_swap_growth_gb"] or
+                (G.get("soft_swap_pause_gb") is not None and r["swap_gb"] > G["soft_swap_pause_gb"]))     # A15
 
     def __enter__(self):
         apply_memory_limit(self.full_ft)
@@ -233,7 +236,8 @@ class Guard:
             self._observe(r)
             if r["free_pct"] >= G["resume_after_free_pct"] and r.get("pressure", 1) < CRITICAL and \
                     self._growth(r, G["swap_pause_window_min"]) <= G["pause_max_swap_growth_gb"] and \
-                    (not cool or self._growth(r, G["k3_swap_window_min"]) <= G["k3_max_swap_growth_gb"]):
+                    (not cool or self._growth(r, G["k3_swap_window_min"]) <= G["k3_max_swap_growth_gb"]) and \
+                    (G.get("soft_swap_resume_gb") is None or r["swap_gb"] <= G["soft_swap_resume_gb"]):     # A15
                 ok_since = ok_since or time.time()
                 if time.time() - ok_since >= calm_s:
                     break
