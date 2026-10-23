@@ -15,8 +15,8 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 14,SHfHS,A,Global / remote,,No email published,,http://shfhs.org/,,contact form only,
 15,Laidir Foundation,A,Global / remote,,No email published,,https://laidirfoundation.org/,,contact form only,
 16,Ergo Impact,A,Global / remote,kellie@ergoimpact.org,Sent,01a16692-ae77-77c2-8279-e2912662086b,https://ergoimpact.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-016 - Ergo Impact.pdf
-17,BlueDot Impact — Rapid Grants,A,Global / remote,,No email published,,https://bluedot.org/grants/rapid,Full Airtable grant application; not submitted.,contact form only,
-18,BlueDot Impact — Career Transition Grants,A,Global / remote,,No email published,,https://bluedot.org/grants/career-transition,Full Airtable grant application; not submitted.,contact form only,
+17,BlueDot Impact — Rapid Grants,A,Global / remote,,No email published,,https://bluedot.org/grants/rapid,Custom Airtable form rejects programmatic fills; manual completion needed.,contact form only,
+18,BlueDot Impact — Career Transition Grants,A,Global / remote,,No email published,,https://bluedot.org/grants/career-transition,Custom Airtable form rejects programmatic fills; manual completion needed.,contact form only,
 19,Leo Gao's Experimental Microgranting,A,Global / remote,alignmentmicrogrants@gmail.com,Sent,01a1664d-0ac8-77a9-941d-e8389915c598,https://docs.google.com/document/d/10zAp2bXTkZgiPreIm4crp38TFco4KleFN14Kw5BprAs/edit,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-019 - Leo Gaos Experimental Microgranting.pdf
 20,IFP Launch Sequence,A,United States,contact@ifp.org,Sent,01a1664d-247a-7b49-a0a4-d66af823653f,https://ifp.org/rfp-launch/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-020 - IFP Launch Sequence.pdf
 21,grantmaking.ai,A,Global / remote,hi@grantmaking.ai,Sent,01a1664d-3c2c-74f1-a0e4-bff3ea51c447,https://www.grantmaking.ai/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-021 - grantmaking.ai.pdf
@@ -140,15 +140,15 @@ n,organisation,priority,country,email,email_status,resend_id,form_or_url,form_st
 139,Zurich Insurance / risk foundation programmes,C,Switzerland,,No email published,,https://www.zurich.com/en/sustainability,,contact form only,
 140,AXA Research Fund,C,Global / remote,,No email published,,https://www.axa-research.org/,,contact form only,
 141,Munich Re Foundation,C,Germany,,No email published,,https://www.munichre-foundation.org/,,contact form only,
-142,AI Alignment Awards,C,Global / remote,,No email published,,https://www.alignmentawards.com/,,contact form only,
+142,AI Alignment Awards,C,Global / remote,,No email published,,https://www.alignmentawards.com/,Site unavailable (invalid auth/domain).,contact form only,
 143,Kaggle community competitions (safety-adjacent),C,Global / remote,,No email published,,https://www.kaggle.com/competitions,,contact form only,
 144,XPRIZE Foundation (AI tracks),C,Global / remote,info@xprize.org,Sent,01a16675-404a-7b68-a84e-04057eb4ae1f,https://www.xprize.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-144 - XPRIZE Foundation AI tracks.pdf
 145,AI for Good Innovate for Impact,C,Global / remote,ai@itu.int,Sent,01a16675-5a10-729c-83fe-f5dc30a26c26,https://aiforgood.itu.int/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-145 - AI for Good Innovate for Impact.pdf
 146,Fast Forward / tech-nonprofit accelerators,C,United States,info@ffwd.org,Sent,01a16675-6d30-7a2a-99c9-b35e5d8bb9ba,https://www.ffwd.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-146 - Fast Forward tech-nonprofit accelerators.pdf
-147,Echoing Green / civic tech fellowships,C,Global / remote,,No email published,,https://echoinggreen.org/,,contact form only,
+147,Echoing Green / civic tech fellowships,C,Global / remote,,No email published,,https://echoinggreen.org/,Contact form submitted after reCAPTCHA.,contact form only,
 148,Roddenberry Foundation,B,United States,,No email published,,https://roddenberryfoundation.org/,,contact form only,
 149,Thiel Foundation / emerging tech programmes,B,United States,jeremiah@torchcomllc.com,Sent,01a16675-8463-7c86-90ec-cd907299a6b7,https://thielfoundation.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-149 - Thiel Foundation emerging tech programmes.pdf
-150,Open Society / Shuttleworth-style fellowships,B,Global / remote,,No email published,,https://www.shuttleworthfoundation.org/,,contact form only,
+150,Open Society / Shuttleworth-style fellowships,B,Global / remote,,No email published,,https://www.shuttleworthfoundation.org/,Shuttleworth site now hosts Digiclub; fellowship route gone.,contact form only,
 151,Berggruen Institute,B,United States,pr@berggruen.org,Sent,01a16675-94bd-7b3e-b9b6-8c3c7424dea8,https://berggruen.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-151 - Berggruen Institute.pdf
 152,Effective Altruism community crowdfunding,C,Global / remote,hello@every.org,Sent,01a16675-a511-75fb-98a7-d64e74d70cea,https://www.every.org/,,verified public email,/Volumes/nstephane/Dev/AI-DSM/grants/topnext200/AI-DSM - Grant Request -  T200-152 - Effective Altruism community crowdfunding.pdf
 153,Gitcoin-style public-goods rounds,C,Global / remote,,No email published,,https://www.gitcoin.co/,,contact form only,

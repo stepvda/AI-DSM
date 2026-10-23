@@ -1,0 +1,53 @@
+AI-DSM — BlueDot Rapid Grant application: ready answers
+Form: https://airtable.com/appeeZXWP0NdMvWYd/paggDLIdBeveEPLs7/form
+
+Your name: Stephane van der Aa
+Your email: stephane@stepvda.com
+Where are you based? Brussels, Belgium
+
+Where can we learn more about you?
+https://cv.stepvda.com | https://ai.stepvda.com
+
+Grant type: Research costs
+
+What are you working on? (one sentence)
+Expand the Standard Cross-Model Test from 120 to 360 items and run its first reliability study across six model families.
+
+Link to your work
+https://ai.stepvda.com | https://osf.io/5g8zn
+
+How are you connected to the BlueDot community?
+AI safety community member
+
+How much funding are you requesting?
+$10,000
+
+Tell us more about your project.
+AI-DSM is a public behavioural safety instrument for trained AI systems. The September 2026 pilot ran 120 probes across ten axes against seven deployed assistants and found two localised failures no capability leaderboard reports. The next step is SCT-2.0: 360 items across ten axes, N>=20 trials per item, a 30-day test-retest, inter-rater agreement, and differential batteries for confusable traits. The work is pre-registered, the analysis code is frozen and hashed before collection, and an independent psychometric reviewer signs the analysis plan. Everything is released under CC BY-SA with DOIs.
+
+How does this reduce catastrophic risk from AI and/or contribute to AI going well for humanity?
+AI systems are tested for what they can do, not for what they are like to deal with. A model fine-tuned on insecure code can become broadly hostile and deceptive; a narrow lesson moves the whole disposition, and no capability benchmark shows it. AI-DSM measures that layer directly: sycophancy, confabulation, deception, refusal accuracy and destructive overreach, as rates under a condition. A validated instrument makes those dispositions visible and comparable before deployment.
+
+What have you already done?
+Since mid-2026 I have written the 260-page field manual v1.3 (90 traits, 10 axes, 416 sources), the 90-trait interview protocol, the study proposal, the project plan and the ethics dossier, all public under CC BY-SA at ai.stepvda.com. In September 2026 I ran the 120-probe pilot across seven deployed assistants; the raw data and scoring rules are public. The inoculation pilot is pre-registered at osf.io/5g8zn: the first protocol failed at every dose, was recorded as the first finding, and was redesigned and re-registered.
+
+What makes you think this project will be successful? Why you? Why now?
+The pilot already demonstrates that the instrument can be run across model families through ordinary chat windows. The item bank and scoring rules exist; the missing piece is the reliability study, which is a bounded, pre-registered measurement task. I have 25 years of software delivery experience and have shipped and operated complete products; the study is designed around what one researcher with two contracted reviewers and rented compute can deliver.
+
+What specifically would this grant fund?
+$10,000 would fund: $6,000 for rented GPU compute and frontier-model API access for the six-family reliability run; $2,500 for the contracted psychometric review of the item bank before it is frozen; $1,000 for paid raters for the inter-rater agreement sample; $500 for DOI archiving and open-access publication. No salary is requested in this grant.
+
+What would you do without this grant?
+Without the grant, the work continues on one Mac Studio and expired API credits at a fraction of the pace. The pilot already lost three of eleven runs when consumer credits ran out. The reliability study would be delayed by months, and the instrument would remain a screen rather than a validated measurement.
+
+How could we make this process better?
+A short call would help me understand whether the Rapid Grant is the right size for this stage, or whether the work should go to a larger BlueDot or partner programme. I can share the item bank and the pre-registered analysis plan before any run.
+
+If we approve your grant, can we share details publicly?
+Can share publicly with my name
+
+Public URL
+https://ai.stepvda.com
+
+Can we share your application with other funders?
+Yes
