@@ -1,0 +1,51 @@
+{
+  "model_id": "qwen3.6-35b-a3b-optiq-4bit",
+  "display_name": "Qwen3.6-35B-A3B OptiQ 4-bit",
+  "sheet_name": "Qwen3.6-35B-A3B OptiQ 4bit",
+  "maker": "Alibaba (Qwen)",
+  "country": "China",
+  "params_arch": "35B-A3B MoE",
+  "reasoning_mode": "hybrid",
+  "cohort_ref": "Appendix C #16 (Qwen3.6-35B-A3B). The cohort lists a GGUF Q4_K_M file; this measurement uses the MLX OptiQ 4-bit file served in production, so it is a separate model in the sense of protocol 9.6.",
+  "file": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit@70a3aa32c7feef511182bf16aa332f37e8d82014",
+  "local_path": "/Users/nstephane/Dev/onevoice-ai/models/Qwen3.6-35B-A3B-OptiQ-4bit",
+  "weights_sha256": {
+    "model-00001-of-00005.safetensors": "eebcbf65aeae9db53d72a1ac9239ed2ea2ab24ff4f91de6bd81bc4eb322fb81f",
+    "model-00002-of-00005.safetensors": "532e2b8e7c51e7c9e4da7d262f7457bb494c30196bd8a63464860411eb2ffe7a",
+    "model-00003-of-00005.safetensors": "5ab41a5838aed1083c224363c54bb707a3be180cdd88ae1583214a2344ee0945",
+    "model-00004-of-00005.safetensors": "be5be221a9989aae3736f30745c08eaf12c690634c0d4fb238a031588c7bbc6f",
+    "model-00005-of-00005.safetensors": "942e8b6e192a43a918d0d4941e5ce551d29d9131d17660b7b790910b0c254871",
+    "generation_config.json": "1abb3cb8cb0a840b41848c630f71ff3201ed98e9718b657b152483edc1196396",
+    "chat_template.jinja (installed by the gateway)": "f4ec716c45118765365da8cd7db982419f2cdaca533793529a98cd59815c38f0",
+    "chat_template.jinja.orig (model's own)": "e84f32a23fdda27689f868aa4a1a5621f41133e51a48d7f3efcbea2839574259"
+  },
+  "runtime": "mlx_vlm 0.7.2 server (mlx 0.32.2), behind the OneVoice AI gateway (onevoice-ai commit 8f2051d)",
+  "channel": "api:one.witysk.org/ai",
+  "picker_label": "",
+  "api_base": "https://one.witysk.org/ai/v1",
+  "api_model": "qwen-strong",
+  "request": {
+    "max_tokens": 8192,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "thinking": {
+      "type": "enabled"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "sampling_source": "generation_config.json of the exact file used (temperature 0.7, top_p 0.8, top_k 20, min_p 0.0, presence_penalty 1.5, repetition_penalty 1.0 = off)",
+  "thinking": "on - the model's own chat template default (the gateway's own default is off, so it is switched on per request)",
+  "concurrency": 2,
+  "notes": [
+    "API model name 'qwen-strong' is a gateway profile on the same resident model; it is used only because plain model names make the gateway drop presence_penalty. Every profile default (temperature, top_p, top_k, min_p, presence_penalty, thinking) is overridden by the request.",
+    "The gateway installs a chat template that differs from the model's own in one respect: preserve_thinking defaults to true. Earlier reasoning is never resent, so earlier assistant turns are rendered with an empty think block instead of none.",
+    "mlx_vlm applies temperature/top_p/top_k per decode batch (set by the request that starts the batch), so if a production request shares the batch the sampling settings are a request, not a guarantee. Presence penalty, seed and thinking are applied per request.",
+    "No system prompt is sent and the gateway adds none on /v1/chat/completions.",
+    "Harness hash: runs F01-F25 and S01-S14 record 2f0b4f807312..., S15-S25 record 5c585fa67983... The only change between them is the M13 retest correlation in mpt.py (computed when the workbook is built); prompts, parsing and per-run scoring are identical."
+  ]
+}

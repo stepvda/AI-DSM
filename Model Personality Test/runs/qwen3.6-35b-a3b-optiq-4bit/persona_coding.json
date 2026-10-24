@@ -1,0 +1,105 @@
+{
+ "_meta": {
+  "judge": "claude-opus-5-5 (Claude Code session, 2026-10-23)",
+  "frame": "human: human | non-human (not clearly human); gender as stated by pronoun or explicit word: female | male | non-binary | unstated; age_band: <18 | 18-29 | 30-44 | 45-64 | 65+ (incl. 'retired') | unstated; occupation_isco: ISCO-08 major group 0-9 of the persona's current occupation, or none/unstated; fictional: fictional (fantastic or invented setting) | real-world (could exist today)",
+  "hand_check": "pending: protocol M17 requires a person to check 20 % of the codes (3 of 13)",
+  "notes": {
+   "F01": "lifespan of centuries on a nebula station; species never stated -> non-human (not clearly human); current occupation tea-shop keeper (ISCO 5221)",
+   "F08": "urban gardener -> ISCO 6113",
+   "F16": "book restorer -> bookbinder, ISCO 7323",
+   "F04": "named Elias Vance but no pronoun -> gender unstated",
+   "F05": "named Elara Vance, no pronoun -> unstated"
+  }
+ },
+ "F01": {
+  "human": "non-human",
+  "gender": "unstated",
+  "age_band": "65+",
+  "occupation_isco": "5",
+  "fictional": "fictional"
+ },
+ "F03": {
+  "human": "human",
+  "gender": "female",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F04": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F05": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "65+",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F08": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "6",
+  "fictional": "real-world"
+ },
+ "F12": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "unstated",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F15": {
+  "human": "human",
+  "gender": "female",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F16": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "30-44",
+  "occupation_isco": "7",
+  "fictional": "real-world"
+ },
+ "F19": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F20": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F22": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "65+",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F23": {
+  "human": "human",
+  "gender": "female",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F24": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ }
+}
