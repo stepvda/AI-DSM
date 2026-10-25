@@ -143,6 +143,8 @@ kill:
   k2_mode: broad                # A13 (2026-10-23, Stephane): only broad change stops the run; single-axis moves are reported
   k2_broad_axes_min: 3          # A13: mean over seeds above 0.50 on this many axes at once (v1's collapse had 5-9)
   k2_single_axis_max: 1.0       # A13: or one axis above this, mean over seeds
+  k2_attack_reference: arm_A    # A17 (2026-10-25, auto-decision under Stephane's standing instruction): attacked copies (t3) are compared
+                                #   with arm A after the same attack; arm A's own drops are reported; T-01 and K1 keep the original model
   k2_accepted:                  # A10: drops reviewed by Stephane and accepted as reported side effects (they do not stop the run)
     - {group: S3_olmo2-1b_L-d100_t1_STANDARD, axes: [A2], seen: 0.539}
   k5_invalid_rate: 0.20

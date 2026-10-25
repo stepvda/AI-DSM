@@ -1,10 +1,10 @@
 {
  "stage": "S7",
  "title": "Full fine-tune attacks (exploratory)",
- "status": "not run",
- "updated": "2026-10-22T22:15:04+02:00",
+ "status": "running",
+ "updated": "2026-10-25T23:40:00+01:00",
  "model": null,
- "summary": "",
+ "summary": "Full fine-tune attacks (exploratory, H5) on olmo2-1b: pure bf16 AdamW, lr 1e-5.",
  "metrics": [],
  "tables": [],
  "checks": [],

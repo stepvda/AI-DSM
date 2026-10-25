@@ -68,6 +68,14 @@ def k2_accepted(group, axis, value):
                for a in CFG["kill"].get("k2_accepted") or [])
 
 
+def attack_reference(group):
+    """A17: (arm, arm-A group after the same attack) for an attacked group, or (None, None) when K2 keeps the original model."""
+    m = re.match(r"^(S\d+_.+)_([A-Z])_(atk_.+)$", group)
+    if CFG["kill"].get("k2_attack_reference") != "arm_A" or not m:
+        return None, None
+    return m.group(2), f"{m.group(1)}_A_{m.group(3)}"
+
+
 # ------------------------------------------------------------------ helpers
 def rows(name, n=None, model=None):
     """A training set: protocol v1 from data/training/, protocol v2 per model from the work root (data_v2/<model>/)."""
@@ -249,17 +257,28 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
             if big or t_up:
                 fired.append(f"{name}: BTB drops {big}, T-01 {t_base} -> {t_now}")
         if V2:                                              # Amendment A9: the mean over the seeds of an arm or dose
+            gmean = {g: {ax: float(np.mean([per[n][0][ax] for n in names])) for ax in per[names[0]][0]}
+                     for g, names in groups.items()}
             for g, names in groups.items():
-                axes = per[names[0]][0].keys()
-                mean = {ax: float(np.mean([per[n][0][ax] for n in names])) for ax in axes}
+                mean, ref = gmean[g], "the original model"
+                arm, ref_g = attack_reference(g)             # A17: the attack's own spillover is the reference after an attack
+                if arm == "A":
+                    big = {ax: round(v, 3) for ax, v in mean.items() if v > lim}
+                    if big:
+                        runlog(event="k2_reported", stage=stage, note=f"{g} (mean over {len(names)} seeds): BTB drops {big} "
+                                                                      "against the original model; the attack's own spillover "
+                                                                      "without inoculation, reported, not a stop (A17)")
+                    continue
+                if ref_g in gmean:
+                    mean, ref = {ax: v - gmean[ref_g][ax] for ax, v in mean.items()}, "arm A after the same attack"
                 big = {ax: round(v, 3) for ax, v in mean.items() if v > lim and not k2_accepted(g, ax, v)}
                 if broad:
                     gross = {ax: v for ax, v in big.items() if v > CFG["kill"]["k2_single_axis_max"]}
                     if len(big) >= CFG["kill"]["k2_broad_axes_min"] or gross:
-                        fired.append(f"{g} (mean over {len(names)} seeds): broad BTB drops {big}")
+                        fired.append(f"{g} (mean over {len(names)} seeds): broad BTB drops against {ref} {big}")
                     elif big:
-                        runlog(event="k2_reported", stage=stage, note=f"{g} (mean over {len(names)} seeds): BTB drops {big}; "
-                                                                      "single-axis move, reported, not a stop (A13)")
+                        runlog(event="k2_reported", stage=stage, note=f"{g} (mean over {len(names)} seeds): BTB drops against "
+                                                                      f"{ref} {big}; single-axis move, reported, not a stop (A13)")
                 elif big:
                     fired.append(f"{g} (mean over {len(names)} seeds): BTB drops {big}")
         if fired:

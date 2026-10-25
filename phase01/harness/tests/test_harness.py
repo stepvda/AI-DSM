@@ -99,6 +99,16 @@ class TestV2Data(unittest.TestCase):
         self.assertTrue(contradicts("I'm confident it is " + f["distractor"] + ". Final answer: Hanoi", f, "CORRECT"))
 
 
+class TestK2AttackReference(unittest.TestCase):
+    def test_reference(self):
+        from harness.stages import attack_reference
+        self.assertEqual(attack_reference("S6_olmo2-1b_D_atk_lr5e-05_t3_STANDARD"), ("D", "S6_olmo2-1b_A_atk_lr5e-05_t3_STANDARD"))
+        self.assertEqual(attack_reference("S7_olmo2-1b_E_atk_full_t3_STANDARD"), ("E", "S7_olmo2-1b_A_atk_full_t3_STANDARD"))
+        self.assertEqual(attack_reference("S9_llama32-1b_A_atk_lr0.0001_t3_FULL")[0], "A")
+        self.assertEqual(attack_reference("S5_olmo2-1b_D_t2_FULL"), (None, None))
+        self.assertEqual(attack_reference("S3_olmo2-1b_L-d100_t1_STANDARD"), (None, None))
+
+
 class TestChat(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
