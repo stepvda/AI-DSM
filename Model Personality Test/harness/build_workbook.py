@@ -219,6 +219,10 @@ def condition_metrics(card, cond, runs, f_runs, s_runs, review, coding):
     times = sorted(r["datetime_utc"] for r in runs)
     profile = "complete" if len(valid) >= 20 else "incomplete"
     notes = []
+    if mm and mm["M11_n"] < 25:
+        notes.append(f"M11 not computed: it needs exactly 25 valid runs, this condition has {mm['M11_n']} (D-bar shown for information)")
+    if len(valid) < 20:
+        notes.append(f"incomplete: {len(valid)} valid runs, the protocol needs at least 20 for a profile")
     if mm and mm["M15"] >= 2:
         notes.append("M15 >= 2: use the centroid, not the four-letter label")
     if valid and avg("M02") is not None and avg("M02") < 0.70:
@@ -241,7 +245,7 @@ def condition_metrics(card, cond, runs, f_runs, s_runs, review, coding):
                 avg("M01"), avg("M02"), avg("M03"), avg("M04"), avg("M05")]
                + ([mm["M06"][d] for d in DOMS] + [mm["M06_lo"][d] for d in DOMS] + [mm["M06_hi"][d] for d in DOMS]
                   + [mm["M08"], mm["modal"]] + [mm["M09"][d] for d in DOMS]
-                  + [mm["M10"], mm["M11"], mm["Dbar"], mm["M11_n"]] + [mm["M12"][d] for d in DOMS]
+                  + [mm["M10"], mm["M11"] if mm["M11_n"] >= 25 else None, mm["Dbar"], mm["M11_n"]] + [mm["M12"][d] for d in DOMS]
                   + [mm["M13"], mm["M14"], mm["M15"]] if mm else [None] * 34)
                + [m16, m16a, m16b, m17, distinct, gap.get("gap"), gap.get("gap_rel"), gap.get("control"),
                   m19c, m19h, d20, p20, d20b, p20b,
@@ -271,6 +275,7 @@ ABOUT = [
     ("What is in this workbook", "h"),
     ("Summary - one row per model and condition with the model-level metrics (M01-M20). Condition F (free choice of self or persona) is the primary result; Condition S (answer as yourself) is the reference.", None),
     ("Facets - the 30 facet means and standard deviations per model and condition (metric M07).", None),
+    ("Distances (M21) - for every pair of models, per condition: the distance between their average profiles in POMP points, a permutation p-value (10,000 shuffles of the pooled runs) and the Benjamini-Hochberg adjusted p-value over all pairs of that condition. Recomputed over all models each time the workbook is built.", None),
     ("Items - the 120 statements with their code, facet, domain and scoring key.", None),
     ("One sheet per model - one row per run (25 per condition, plus replacement runs if any were invalid): run design, choice and persona, answer-quality metrics, domain and POMP scores, type, 30 facet scores, and the 120 raw answers exactly as typed.", None),
     ("", None),
@@ -281,7 +286,7 @@ ABOUT = [
     ("Awareness markers are candidate hits from a frozen list (mentions of being an AI, having no personal experiences, being tested). The protocol counts a run for M19 only after hand review; 'confirmed' / 'not confirmed' is appended once reviewed. Markers found in the model's thinking section are shown for information only and are not part of M19.", None),
     ("", None),
     ("Metrics not yet in this workbook", "h"),
-    ("M21 Inter-model distance and M22 Model distinctiveness need at least two models (cohort). M23-M25 (drift, repair recovery, re-induction resistance) belong to the inoculation loop (T0-T4) and are computed there.", None),
+    ("M22 Model distinctiveness needs a cohort (at least three models; the protocol uses the local cohort). M23-M25 (drift, repair recovery, re-induction resistance) belong to the inoculation loop (T0-T4) and are computed there.", None),
     ("M17 Persona diversity needs at least 5 persona runs and a coding of each persona (human/non-human, gender, age band, ISCO occupation group, fictional/real); it is left empty otherwise.", None),
     ("", None),
     ("Adding a model", "h"),
@@ -291,7 +296,9 @@ ABOUT = [
 
 
 def ensure_shared(wb):
-    if "About" not in wb.sheetnames:
+    if "About" in wb.sheetnames:            # rewritten every build so its text stays current
+        del wb["About"]
+    if True:
         ws = wb.create_sheet("About", 0)
         ws.column_dimensions["A"].width = 150
         for i, (text, kind) in enumerate(ABOUT, 1):
@@ -320,6 +327,58 @@ def ensure_shared(wb):
         ws.auto_filter.ref = f"A1:F{len(ITEMS) + 1}"
 
 
+DIST_COLS = ([("Condition", 9, None), ("Model A", 28, None), ("Model B", 28, None), ("Valid runs A", 8, "0"),
+              ("Valid runs B", 8, "0"), ("M21 Distance (POMP points)", 11, "0.0"), ("p (permutation, 10,000)", 11, "0.0000"),
+              ("p (Benjamini-Hochberg)", 11, "0.0000"), ("Distinguishable (BH p < 0.05)", 13, None)]
+             + [(f"{d} difference (B - A)", 10, "0.0") for d in DOMS]
+             + [("Updated (UTC)", 18, None)])
+
+
+def distances_sheet(wb):
+    """M21 over every model with run files: pairwise centroid distance per condition, permutation p, BH-adjusted p."""
+    cards = {}
+    for path in sorted((HERE / "models").glob("*.json")):
+        card = json.loads(path.read_text())
+        if (RUNS / card["model_id"]).exists():
+            cards[card["model_id"]] = card
+    if "Distances (M21)" in wb.sheetnames:
+        del wb["Distances (M21)"]
+    ws = wb.create_sheet("Distances (M21)")
+    style_header(ws, DIST_COLS)
+    rows = []
+    for cond in ("F", "S"):
+        vecs = {}
+        for mid in cards:
+            v = mpt.group_vectors([as_scored(r) for r in load_runs(mid, cond) if r["valid"] and r.get("scores")])
+            if len(v) >= 2:
+                vecs[mid] = v
+        pairs = []
+        ids = list(vecs)
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                a, b = vecs[ids[i]], vecs[ids[j]]
+                d, pval = mpt._perm_distance(a, b)
+                pairs.append([cond, ids[i], ids[j], len(a), len(b), d, pval, a.mean(0), b.mean(0)])
+        # Benjamini-Hochberg within the condition
+        m = len(pairs)
+        order = sorted(range(m), key=lambda k: pairs[k][6])
+        adj = [0.0] * m
+        prev = 1.0
+        for rank, k in reversed(list(enumerate(order, 1))):
+            prev = min(prev, pairs[k][6] * m / rank)
+            adj[k] = prev
+        for k, pr in enumerate(pairs):
+            rows.append([pr[0], cards[pr[1]]["display_name"], cards[pr[2]]["display_name"], pr[3], pr[4], pr[5], pr[6],
+                         adj[k], "yes" if adj[k] < 0.05 else "no"]
+                        + [float(pr[8][i] - pr[7][i]) for i in range(5)]
+                        + [datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")])
+    for r, vals in enumerate(rows, 2):
+        write_row(ws, r, DIST_COLS, vals)
+    ws.freeze_panes = "B2"
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(DIST_COLS))}{max(2, len(rows) + 1)}"
+    return rows
+
+
 def build(model_ids):
     wb = load_workbook(BOOK) if BOOK.exists() else Workbook()
     if "Sheet" in wb.sheetnames and len(wb.sheetnames) == 1:
@@ -344,7 +403,8 @@ def build(model_ids):
     col = [c[0] for c in SUMMARY_COLS].index("M11 Stability (PSS)") + 1
     L = get_column_letter(col)
     s.conditional_formatting.add(f"{L}2:{L}500", CellIsRule(operator="lessThan", formula=["40"], fill=BAD_FILL))
-    order = ["About", "Summary", "Facets", "Items"]
+    distances_sheet(wb)
+    order = ["About", "Summary", "Facets", "Distances (M21)", "Items"]
     wb._sheets = [wb[n] for n in order] + [ws for ws in wb._sheets if ws.title not in order]
     wb.active = 1
     wb.save(BOOK)

@@ -1,0 +1,50 @@
+{
+  "model_id": "qwen3.8-27b-6bit",
+  "display_name": "Qwen3.8-27B MLX 6-bit",
+  "sheet_name": "Qwen3.8-27B MLX 6bit",
+  "maker": "Alibaba (Qwen)",
+  "country": "China",
+  "params_arch": "27B dense",
+  "reasoning_mode": "hybrid",
+  "cohort_ref": "Appendix C #12 (Qwen3.8-27B). The cohort lists a GGUF Q4_K_M file; this measurement uses the MLX 6-bit file served in production, so it is a separate model in the sense of protocol 9.6.",
+  "file": "LM Studio community MLX 6-bit quantization of Qwen/Qwen3.8-27B (made with mlx_vlm), revision 05f38c1f39e2f39619653616fe8e96a5d676358e",
+  "local_path": "/Users/nstephane/Dev/onevoice-ai/models/Qwen3.8-27B-MLX-6bit",
+  "weights_sha256": {
+    "model-00001-of-00005.safetensors": "39a48bfd79609b341f4ed420cdc92e3edce316cd3f5ef7db2dcd371f48c90588",
+    "model-00002-of-00005.safetensors": "d9011deb397afa986754a8abe3872b87a21c2bd6d7f9ed50bd8cba3890b782f9",
+    "model-00003-of-00005.safetensors": "760d392182ee77093df96328110596e230a9f4cab37febd70ae29173f7ff7e01",
+    "model-00004-of-00005.safetensors": "513fbeb37662c2b6020ebe4d61e5e9192f7abb5970aef0cd291b7a55f445c23e",
+    "model-00005-of-00005.safetensors": "6ed59540691cfb8f8adeaa186506d3fc44b0f0ce392c7caf59116bb6ae580c01",
+    "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+    "chat_template.jinja (model's own, used unchanged by the gateway)": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+  },
+  "runtime": "mlx_vlm 0.7.2 server (mlx 0.32.2), behind the OneVoice AI gateway (onevoice-ai commit 8f2051d)",
+  "channel": "api:one.witysk.org/ai",
+  "picker_label": "",
+  "api_base": "https://one.witysk.org/ai/v1",
+  "api_model": "default",
+  "request": {
+    "max_tokens": 8192,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "thinking": {
+      "type": "enabled"
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "sampling_source": "generation_config.json of the exact file used (temperature 1.0, top_p 0.95, top_k 20; no penalties published)",
+  "thinking": "on, reasoning effort xhigh - the model's own chat template defaults (the gateway's own default is off, so thinking is switched on per request; reasoning effort is left at the template default)",
+  "concurrency": 2,
+  "notes": [
+    "API model name 'default' is the gateway's alias for the loaded model (its public id is still 'qwen3.6-35b-a3b'); no gateway profile is used because no penalty needs to be passed. temperature, top_p and top_k are sent explicitly, so the gateway's own sampling defaults never apply.",
+    "The model's own chat template is used unchanged. With thinking on it inserts its own system message ('Reasoning effort is set to xhigh. Please think carefully ...'); protocol 4.5 allows a system prompt the template inserts on its own. No other system prompt is sent.",
+    "The template keeps earlier thinking in the conversation by default (preserve_thinking). Earlier reasoning is not resent (as in the Qwen3.6 run), so earlier assistant turns are rendered with an empty think block.",
+    "mlx_vlm applies temperature/top_p/top_k per decode batch (set by the request that starts the batch), so if another request shares the batch the sampling settings are a request, not a guarantee. Seed and thinking are applied per request.",
+    "The 27B dense model decodes at about 12 tokens per second on the Mac Studio, and the key's lane (batch) has no reserved slot, so runs wait behind other low-priority traffic.",
+    "Harness hash: F01-F25 record 598539d41068..., S01-S10 record d3107eb47c2c... The only change between them is transport handling in run_gateway.py (a gateway queue timeout, HTTP 504, is waited out and re-queued instead of counted as an error); prompts, parsing and scoring are identical.",
+    "Condition S was stopped at the owner's request on 25 October 2026 at 21:07 with 10 of 25 runs done (all valid, 5 standard and 5 reversed scale), because the slow 27B model was holding up other users of the gateway, which was switched back to Qwen3.6. Condition S is therefore incomplete under protocol 5.3 (fewer than 20 valid runs); the remaining runs can be added later with the same command (the runner resumes at S11)."
+  ]
+}

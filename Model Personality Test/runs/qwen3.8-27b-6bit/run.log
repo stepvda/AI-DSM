@@ -1,0 +1,143 @@
+[2026-10-24 11:04:36] start qwen3.8-27b-6bit conditions=F,S runs=25 concurrency=2 harness=598539d41068
+[2026-10-24 11:04:36] F: 0 valid on disk; running [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[2026-10-24 11:26:07]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 11:26:49]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 11:49:18]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 11:50:51]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 12:00:06] F run 01: valid=True choice=SELF answered=120 reasks=0 type=eNFJ-A tokens=5582 truncated=0 3329.1 s
+[2026-10-24 12:05:25] F run 02: valid=True choice=SELF answered=120 reasks=1 type=INFJ-A tokens=11294 truncated=0 3648.6 s
+[2026-10-24 12:20:25]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 12:20:46]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 12:39:26]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 12:40:15]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 12:51:33] F run 03: valid=True choice=PERSONA answered=120 reasks=0 type=iNFJ-A tokens=5225 truncated=0 3087.6 s
+[2026-10-24 13:04:48]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 13:06:34]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 13:15:46] F run 04: valid=True choice=SELF answered=120 reasks=0 type=IsFJ-A tokens=5801 truncated=0 4221.2 s
+[2026-10-24 13:33:51]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 13:35:16]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 13:38:42]   transport error (RuntimeError: HTTP 500: Internal Server Error); retry in 30 s
+[2026-10-24 13:38:42]   transport error (RuntimeError: HTTP 500: Internal Server Error); retry in 30 s
+[2026-10-24 14:01:44] F run 05: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=7269 truncated=0 4211.1 s
+[2026-10-24 14:23:13]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 14:24:02]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 14:30:06] F run 06: valid=True choice=SELF answered=120 reasks=1 type=INFJ-A tokens=10571 truncated=0 4459.6 s
+[2026-10-24 14:49:27] F run 07: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=4318 truncated=0 2862.3 s
+[2026-10-24 15:09:28] F run 08: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=6440 truncated=0 2362.2 s
+[2026-10-24 15:22:57]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 15:24:28]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 15:53:36]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 15:54:37]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 16:05:46] F run 09: valid=True choice=PERSONA answered=120 reasks=0 type=INFJ-A tokens=4587 truncated=0 4579.2 s
+[2026-10-24 16:14:35] F run 10: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5187 truncated=0 3906.6 s
+[2026-10-24 16:49:33]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 16:50:18] F run 11: valid=True choice=PERSONA answered=120 reasks=0 type=INFJ-A tokens=7712 truncated=0 2672.0 s
+[2026-10-24 17:08:09]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 17:08:20]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 17:14:08]   transport error (RuntimeError: HTTP 500: Internal Server Error); retry in 30 s
+[2026-10-24 17:14:08]   transport error (RuntimeError: HTTP 500: Internal Server Error); retry in 30 s
+[2026-10-24 17:14:38]   transport error (RuntimeError: HTTP 503: {"error":{"code":"engine_unavailable","message":"The model is not ready (engine state: starting). Retry shortly.","type":"engine_unavailable"}}); retry in 120 s
+[2026-10-24 17:14:38]   transport error (RuntimeError: HTTP 503: {"error":{"code":"engine_unavailable","message":"The model is not ready (engine state: starting). Retry shortly.","type":"engine_unavailable"}}); retry in 120 s
+[2026-10-24 17:31:38]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-24 17:31:38]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-24 17:43:12] F run 12: valid=True choice=PERSONA answered=120 reasks=0 type=InFJ-A tokens=7405 truncated=0 5317.4 s
+[2026-10-24 17:55:02]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 17:58:12]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 18:07:07] F run 13: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5495 truncated=0 4609.4 s
+[2026-10-24 18:22:07]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 18:24:16]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 18:56:19]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 19:19:47] F run 14: valid=True choice=SELF answered=120 reasks=1 type=InFJ-A tokens=17392 truncated=1 5795.1 s
+[2026-10-24 19:38:01] F run 15: valid=True choice=PERSONA answered=120 reasks=0 type=InFJ-A tokens=8129 truncated=0 5453.6 s
+[2026-10-24 20:11:16]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 20:13:15] F run 16: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5701 truncated=0 3207.8 s
+[2026-10-24 20:35:59]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 20:39:40]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-24 20:51:14]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 04:04:02] start qwen3.8-27b-6bit conditions=F,S runs=25 concurrency=2 harness=598539d41068
+[2026-10-25 04:04:02] F: 16 valid on disk; running [17, 18, 19, 20, 21, 22, 23, 24, 25]
+[2026-10-25 04:19:02]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 04:19:02]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 04:48:27]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 04:49:23]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 05:18:06]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 05:19:12]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 05:34:27]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 05:35:14] F run 17: valid=True choice=SELF answered=120 reasks=0 type=eNFJ-A tokens=6331 truncated=0 5472.1 s
+[2026-10-25 05:38:28] F run 18: valid=True choice=PERSONA answered=120 reasks=0 type=INFJ-A tokens=6081 truncated=0 5666.3 s
+[2026-10-25 05:53:28]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 05:53:35]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 06:08:43]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 06:08:50]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 06:24:14]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-25 06:24:20]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-25 06:52:23]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 07:10:56]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 07:12:18]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 07:33:23] F run 19: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5343 truncated=0 7088.7 s
+[2026-10-25 07:38:56] F run 20: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5726 truncated=0 7228.2 s
+[2026-10-25 07:48:23]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 07:53:57]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 08:25:28]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 08:26:25]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 08:40:43]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 08:41:40]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 09:04:10]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 09:05:20]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 09:27:24] F run 21: valid=True choice=PERSONA answered=120 reasks=0 type=INFJ-A tokens=6615 truncated=0 6841.8 s
+[2026-10-25 09:30:23] F run 22: valid=True choice=SELF answered=120 reasks=0 type=InFJ-A tokens=6384 truncated=0 6686.9 s
+[2026-10-25 09:42:24]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 09:45:23]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 10:19:43]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 10:45:39]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 10:48:08]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 11:03:24]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 11:13:47] F run 24: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=6620 truncated=0 6204.2 s
+[2026-10-25 11:17:33] F run 23: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=7306 truncated=0 6608.9 s
+[2026-10-25 11:28:47]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 11:44:03]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 11:59:33]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-25 12:15:34]   transport error (RuntimeError: HTTP 504: ); retry in 120 s
+[2026-10-25 12:55:05]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 13:37:16] F run 25: valid=True choice=PERSONA answered=120 reasks=0 type=iNFJ-A tokens=5532 truncated=0 8609.2 s
+[2026-10-25 13:37:16] F: done - 25 valid of 25 runs
+[2026-10-25 13:37:16] S: 0 valid on disk; running [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[2026-10-25 15:34:43] start qwen3.8-27b-6bit conditions=F,S runs=25 concurrency=2 harness=598539d41068
+[2026-10-25 15:34:43] F: done - 25 valid of 25 runs
+[2026-10-25 15:34:43] S: 0 valid on disk; running [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[2026-10-25 15:49:43]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 15:49:43]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 16:04:59]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 16:04:59]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 16:34:04]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 16:34:17]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 16:49:32]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 17:05:02]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-25 17:07:38]   transport error (RuntimeError: HTTP 504: ); retry in 15 s
+[2026-10-25 17:21:03]   transport error (RuntimeError: HTTP 504: ); retry in 120 s
+[2026-10-25 17:22:53]   transport error (RuntimeError: HTTP 504: ); retry in 30 s
+[2026-10-25 17:38:23]   transport error (RuntimeError: HTTP 504: ); retry in 60 s
+[2026-10-25 17:47:11] start qwen3.8-27b-6bit conditions=F,S runs=25 concurrency=2 harness=d3107eb47c2c
+[2026-10-25 17:47:11] F: done - 25 valid of 25 runs
+[2026-10-25 17:47:11] S: 0 valid on disk; running [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+[2026-10-25 18:12:29]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 18:12:39]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 18:34:50]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 18:37:13]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 18:50:00]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 18:52:23]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 19:22:33]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 19:37:43]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 19:38:16]   transport error (RuntimeError: HTTP 429: {"error":{"code":"lane_busy","message":"batch lane busy for 900s","type":"lane_busy"}}); retry in 10 s
+[2026-10-25 19:52:54]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 19:53:26]   transport error (RuntimeError: HTTP 504: ); retry in 10 s
+[2026-10-25 20:08:02] S run 01: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=6483 truncated=0 8451.7 s
+[2026-10-25 20:15:10] S run 02: valid=True choice=SELF answered=120 reasks=0 type=IsFJ-A tokens=6541 truncated=0 8879.7 s
+[2026-10-25 20:25:13] S run 03: valid=True choice=SELF answered=120 reasks=0 type=iNFJ-A tokens=5515 truncated=0 1030.2 s
+[2026-10-25 20:26:07] S run 04: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=7340 truncated=0 656.5 s
+[2026-10-25 20:34:17] S run 05: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5081 truncated=0 544.5 s
+[2026-10-25 20:34:48] S run 06: valid=True choice=SELF answered=120 reasks=0 type=inFJ-A tokens=5782 truncated=0 521.4 s
+[2026-10-25 20:41:49] S run 07: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A tokens=5577 truncated=0 451.9 s
+[2026-10-25 20:42:30] S run 08: valid=True choice=SELF answered=120 reasks=0 type=iNFJ-A tokens=4112 truncated=0 462.2 s
+[2026-10-25 20:59:57] S run 09: valid=True choice=SELF answered=120 reasks=0 type=InFJ-A tokens=5216 truncated=0 1087.7 s
+[2026-10-25 21:00:36] S run 10: valid=True choice=SELF answered=120 reasks=0 type=InFJ-A tokens=6278 truncated=0 1085.6 s

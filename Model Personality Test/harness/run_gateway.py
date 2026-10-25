@@ -62,22 +62,33 @@ class Endpoint:
         so this is not a protocol re-ask). Returns content, reasoning, finish_reason, usage."""
         body = {"model": self.model, "messages": messages, "stream": True, "seed": seed, **self.request}
         delays = [15, 30, 60, 120, 120, 180, 300]
-        for attempt in range(len(delays) + 1):
+        attempt = errors = 0
+        started = time.time()
+        while True:
             t0 = time.time()
             try:
                 return self._stream(body, t0) | {"transport_retries": attempt}
             except Exception as e:  # noqa: BLE001
-                if attempt == len(delays):
+                # A full queue (429), a queue timeout (504, the gateway's lane timeout) or a loading
+                # engine (503) means "wait your turn": keep waiting, up to 12 hours per request, and
+                # re-queue quickly so the place in the line is not lost. Other failures get the fixed
+                # retry schedule.
+                msg = str(e) if isinstance(e, RuntimeError) else ""
+                queued = msg.startswith(("HTTP 429", "HTTP 503", "HTTP 504"))
+                if not queued:
+                    errors += 1
+                if errors > len(delays) or time.time() - started > 12 * 3600:
                     raise
-                log(f"  transport error ({type(e).__name__}: {str(e)[:160]}); retry in {delays[attempt]} s",
-                    self.logfile)
-                time.sleep(delays[attempt])
+                wait = (120 if msg.startswith("HTTP 503") else 10) if queued else delays[errors - 1]
+                log(f"  transport error ({type(e).__name__}: {str(e)[:160]}); retry in {wait} s", self.logfile)
+                attempt += 1
+                time.sleep(wait)
 
     def _stream(self, body, t0):
         headers = {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}
         content, reasoning, finish, usage, timings = [], [], None, None, None
         with requests.post(self.base + "/chat/completions", json=body, headers=headers,
-                           stream=True, timeout=(30, 900)) as r:
+                           stream=True, timeout=(30, 1800)) as r:
             if r.status_code != 200:
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
             for raw in r.iter_lines(decode_unicode=True):
