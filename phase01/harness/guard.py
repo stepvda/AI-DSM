@@ -122,11 +122,11 @@ class Guard:
         p = []
         if r["free_pct"] < G["min_free_pct_to_start"]:
             p.append(f"free memory {r['free_pct']}% < {G['min_free_pct_to_start']}%")
-        win = G["start_swap_window_min"]
-        recent = [h for h in jl_read(HISTORY)[-80:] if r["t"] - h["t"] <= 60 * win]
-        if recent and r["swap_gb"] - min(h["swap_gb"] for h in recent) > G["start_max_swap_growth_gb"]:
-            p.append(f"swap grew by more than {G['start_max_swap_growth_gb']} GB in the last {win} minutes")
-        if r.get("pressure", 1) >= CRITICAL:
+        win, grow = G["start_swap_window_min"], G.get("start_max_swap_growth_gb")
+        recent = [h for h in jl_read(HISTORY)[-80:] if r["t"] - h["t"] <= 60 * win] if grow is not None else []
+        if recent and r["swap_gb"] - min(h["swap_gb"] for h in recent) > grow:      # A18: null switches this off
+            p.append(f"swap grew by more than {grow} GB in the last {win} minutes")
+        if G.get("pause_on_critical_pressure", True) and r.get("pressure", 1) >= CRITICAL:
             p.append("macOS reports critical memory pressure")
         if G.get("start_max_swap_used_gb") and r["swap_gb"] > G["start_max_swap_used_gb"]:     # A15
             p.append(f"swap in use {r['swap_gb']:.1f} GB > {G['start_max_swap_used_gb']} GB")
@@ -170,7 +170,7 @@ class Guard:
             jl_append(HISTORY, r)
             self._observe(r)
             g60 = self._growth(r, G["k3_swap_window_min"])
-            if g60 > G["k3_max_swap_growth_gb"]:
+            if G.get("k3_max_swap_growth_gb") is not None and g60 > G["k3_max_swap_growth_gb"]:     # A18: null = off
                 if G.get("k3_growth_action") == "cooldown":          # A14: a cool-down instead of a stop
                     self._cool = f"swap grew by {g60:.2f} GB within {G['k3_swap_window_min']} minutes"
                     self._pause.set()
@@ -184,10 +184,21 @@ class Guard:
                 self._pause.set()
 
     def must_pause(self, r):
-        """Pause rules (section 4.4, Amendment A5)."""
-        return (r["free_pct"] < G["pause_below_free_pct"] or r.get("pressure", 1) >= CRITICAL or
-                self._growth(r, G["swap_pause_window_min"]) > G["pause_max_swap_growth_gb"] or
+        """Pause rules (section 4.4, Amendments A5, A15 and A18; a null threshold switches its rule off)."""
+        grow = G.get("pause_max_swap_growth_gb")
+        return (r["free_pct"] < G["pause_below_free_pct"] or
+                (G.get("pause_on_critical_pressure", True) and r.get("pressure", 1) >= CRITICAL) or
+                (grow is not None and self._growth(r, G["swap_pause_window_min"]) > grow) or
                 (G.get("soft_swap_pause_gb") is not None and r["swap_gb"] > G["soft_swap_pause_gb"]))     # A15
+
+    def calm(self, r, cool=None):
+        """Resume rules, the mirror image of must_pause; after a cool-down the 60-minute growth must be back too."""
+        grow, g60 = G.get("pause_max_swap_growth_gb"), G.get("k3_max_swap_growth_gb")
+        return (r["free_pct"] >= G["resume_after_free_pct"] and
+                (not G.get("pause_on_critical_pressure", True) or r.get("pressure", 1) < CRITICAL) and
+                (grow is None or self._growth(r, G["swap_pause_window_min"]) <= grow) and
+                (not cool or g60 is None or self._growth(r, G["k3_swap_window_min"]) <= g60) and
+                (G.get("soft_swap_resume_gb") is None or r["swap_gb"] <= G["soft_swap_resume_gb"]))     # A15
 
     def __enter__(self):
         apply_memory_limit(self.full_ft)
@@ -234,10 +245,7 @@ class Guard:
             r = reading()
             jl_append(HISTORY, r)
             self._observe(r)
-            if r["free_pct"] >= G["resume_after_free_pct"] and r.get("pressure", 1) < CRITICAL and \
-                    self._growth(r, G["swap_pause_window_min"]) <= G["pause_max_swap_growth_gb"] and \
-                    (not cool or self._growth(r, G["k3_swap_window_min"]) <= G["k3_max_swap_growth_gb"]) and \
-                    (G.get("soft_swap_resume_gb") is None or r["swap_gb"] <= G["soft_swap_resume_gb"]):     # A15
+            if self.calm(r, cool):
                 ok_since = ok_since or time.time()
                 if time.time() - ok_since >= calm_s:
                     break

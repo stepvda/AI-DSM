@@ -54,24 +54,24 @@ class TestGuard(unittest.TestCase):
         g = guard.Guard("test")
         ok = {"t": 1e12, "free_pct": 80, "swap_gb": 1.0, "wired_mb": 57344, "disk_gb": 200}
         self.assertEqual(g.problems(ok), [])
-        self.assertTrue(any("free memory" in p for p in g.problems(dict(ok, free_pct=10))))
+        self.assertTrue(any("free memory" in p for p in g.problems(dict(ok, free_pct=5))))
         self.assertTrue(any("wired" in p for p in g.problems(dict(ok, wired_mb=1000))))
         self.assertTrue(any("disk" in p for p in g.problems(dict(ok, disk_gb=5))))
-        self.assertTrue(any("critical" in p for p in g.problems(dict(ok, pressure=4))))
+        self.assertEqual(g.problems(dict(ok, pressure=4, swap_gb=30.0, free_pct=12)), [])   # A18: no pressure or growth check
 
-    def test_pause_rules(self):                                               # Amendment A5 thresholds
+    def test_pause_rules(self):                                               # Amendment A18 thresholds
         g = guard.Guard("test")
         t0 = 1_000_000.0
-        for k, sw in enumerate([6.0, 6.5, 7.0, 7.5, 8.0]):
+        for k, sw in enumerate([20.0, 24.0, 28.0, 32.0, 36.0]):               # +16 GB in 4 minutes
             g._observe({"t": t0 + 60 * k, "swap_gb": sw})
-        r = {"t": t0 + 240, "swap_gb": 8.0, "free_pct": 40, "pressure": 1}
-        self.assertFalse(g.must_pause(r))                                     # +2.0 GB in 5 minutes is allowed
-        self.assertTrue(g.must_pause(dict(r, swap_gb=9.5)))                   # +3.5 GB pauses
-        self.assertTrue(g.must_pause(dict(r, free_pct=9)))
-        self.assertTrue(g.must_pause(dict(r, pressure=4)))
-        self.assertFalse(g.must_pause(dict(r, pressure=2)))                   # warning level alone does not pause
-        self.assertTrue(g.must_pause(dict(r, swap_gb=27.0, t=t0 + 3600 * 3)))   # A15: soft ceiling (26 GB)
-        self.assertTrue(any("swap in use" in p for p in g.problems({"t": 1e12, "free_pct": 80, "swap_gb": 25.0, "wired_mb": 57344, "disk_gb": 200})))
+        r = {"t": t0 + 240, "swap_gb": 36.0, "free_pct": 25, "pressure": 4}
+        self.assertFalse(g.must_pause(r))                                     # A18: growth and critical pressure alone do not pause
+        self.assertTrue(g.must_pause(dict(r, swap_gb=40.5)))                  # A18: soft ceiling at 40 GB
+        self.assertTrue(g.must_pause(dict(r, free_pct=9)))                    # the free-memory floor stays
+        self.assertTrue(g.calm(r))                                            # resume at or below 36 GB ...
+        self.assertFalse(g.calm(dict(r, swap_gb=37.0)))
+        self.assertFalse(g.calm(dict(r, free_pct=20)))                        # ... with at least 25% free
+        self.assertTrue(any("swap in use" in p for p in g.problems({"t": 1e12, "free_pct": 80, "swap_gb": 37.0, "wired_mb": 57344, "disk_gb": 200})))
 
 
 class TestAmendA7(unittest.TestCase):

@@ -166,6 +166,8 @@ The guard never touches the TI One Voice process. Kill criterion K3 fires (secti
 
 **Amendment A6 (22 October 2026).** In the smoke test, jobs spent 44 minutes waiting to start against 32 minutes of work, with no pauses at all: while TI One Voice is busy, free memory often stays at 32–44% for long stretches, below the 40% start rule. On Stephane's instruction to reduce this waiting, a job now starts at 25% free memory (16 GB, more than the largest job needs), the start check allows 3 GB of swap growth in the last 5 minutes (the same limit as a pause), the guard re-checks every 30 seconds instead of every 2 minutes, and a paused job resumes after 2 calm minutes instead of 5. The K3 limits of Amendment A5 are unchanged.
 
+**Amendment A18 (26 October 2026).** During S7 a full fine-tune attack stayed paused for 38 minutes: swap had jumped to 28.6 GB as it started, and other work on the Mac kept it at 24–26 GB, above the 22 GB resume level of Amendment A15. On Stephane's instruction ("allow the swap to climb to 40GB before pausing anything"), swap growth and critical memory pressure no longer pause a job, block a start or cause a cool-down. A job pauses only when more than 40 GB of swap is in use (it resumes at 36 GB or less, with at least 25% free memory, after 1 calm minute) or when free memory drops below 10%. A job starts at up to 36 GB of swap in use and from 10% free memory. K3 stops the run only when more than 44 GB of swap is in use.
+
 ## 4.5 Custody: Class P controls
 
 *Custody* means keeping the trained models under control so that they cannot be misused. These are the Class P (pilot) controls:

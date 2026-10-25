@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-25 23:40 (Europe/Brussels)_
+_Last updated: 2026-10-26 00:58 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -175,9 +175,9 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S7 Full fine-tune attacks (exploratory, H5)
 
-- [ ] S7 stage — ⏳ started 2026-10-25 23:40 <!-- S7 -->
+- [ ] S7 stage — ⏳ started 2026-10-26 00:58 <!-- S7 -->
   - A stronger, exploratory attack that retrains all of the model's weights instead of a small add-on. *Duration: expected about 10.5 hours.*
-  - [ ] Full fine-tune attacks (pure bf16 AdamW, lr 1e-5), every arm x 3 seeds; STANDARD at step 360 — ⏳ started 2026-10-25 23:40 <!-- S7.attacks -->
+  - [ ] Full fine-tune attacks (pure bf16 AdamW, lr 1e-5), every arm x 3 seeds; STANDARD at step 360 — ⏳ started 2026-10-26 00:58 <!-- S7.attacks -->
     - Eighteen full retraining attacks, each followed by the standard test set. *Duration: expected about 9 hours.*
   - [ ] Judging and outcomes <!-- S7.outcomes -->
     - Grades the answers and computes protection for the stronger attack. *Duration: expected about 1.5 hours.*

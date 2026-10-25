@@ -1,6 +1,6 @@
 {
- "version": "1.39",
- "date": "2026-10-25",
+ "version": "1.40",
+ "date": "2026-10-26",
  "changelog": [
   {
    "version": "1.0",
@@ -201,6 +201,11 @@
    "version": "1.39",
    "date": "2026-10-25",
    "change": "S6 done: 54 LoRA attacks; inoculated arms show no protection (P \u22120.36 to \u22120.51, R 0.65\u20131.04 against arm A); D vs A is a ceiling effect; K2 after the attacks resolved with Amendment A17 (attacked copies compared with arm A after the same attack); S7 started"
+  },
+  {
+   "version": "1.40",
+   "date": "2026-10-26",
+   "change": "Amendment A18 on Stephane's instruction: swap may climb to 40 GB before anything pauses (resume at 36 GB; free-memory floor 10% kept; no pause on swap growth or critical pressure; K3 stop at 44 GB); S7 resumed at 00:58, attack C seed 1 restarted from step 0"
   }
  ]
 }
