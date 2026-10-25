@@ -1,0 +1,54 @@
+{
+  "business": {
+    "to": "business@giotto.ai",
+    "subject": "AI-DSM — a behavioural safety instrument for trained AI systems: a hosting proposal to Giotto (research now, certification later)",
+    "html_chars": 21162,
+    "words": 2005
+  },
+  "aldo": {
+    "to": "aldo.podesta@giotto.ai",
+    "subject": "AI-DSM — a behavioural safety instrument for trained AI systems: a hosting proposal to Giotto (research now, certification later)",
+    "html_chars": 22293,
+    "words": 2165
+  },
+  "matteo": {
+    "to": "matteo.caorsi@giotto.ai",
+    "subject": "AI-DSM — a behavioural safety instrument for trained AI systems: a hosting proposal to Giotto (research now, certification later)",
+    "html_chars": 22231,
+    "words": 2147
+  },
+  "francesco": {
+    "to": "francesco.palma@giotto.ai",
+    "subject": "AI-DSM — a behavioural safety instrument for trained AI systems: a hosting proposal to Giotto (research now, certification later)",
+    "html_chars": 22327,
+    "words": 2158
+  },
+  "wallyson": {
+    "to": "wallyson.lemes@giotto.ai",
+    "subject": "AI-DSM — a behavioural safety instrument for trained AI systems: a hosting proposal to Giotto (research now, certification later)",
+    "html_chars": 22308,
+    "words": 2153
+  },
+  "delivery_2026_10_24": {
+    "convention": "initial.lastname@giotto.ai (from m.bonotto@giotto.ai in giotto-ai/giotto-arc-agi-model commits; L2F era g.tauzin@l2f.ch, u.lupo@l2f.ch)",
+    "accepted": {
+      "business": "business@giotto.ai (gmail 1a16d869bfcd6d30)",
+      "aldo": "aldo.podesta@giotto.ai (gmail 1a16d869ebf49f43) — accepted; alias of the convention",
+      "matteo": "m.caorsi@giotto.ai (gmail 1a16d934f41e34d0)",
+      "francesco": "f.palma@giotto.ai (gmail 1a16d93507041e4c)",
+      "wallyson": "w.oliveira@giotto.ai (gmail 1a16d96e204530b2) — sent 11:06Z; see bounce note"
+    },
+    "bounced_550_5_4_1": [
+      "matteo.caorsi@giotto.ai",
+      "francesco.palma@giotto.ai",
+      "wallyson.lemes@giotto.ai",
+      "w.lemesdeoliveira@giotto.ai",
+      "w.deoliveira@giotto.ai"
+    ],
+    "note": "Exchange Online directory-based edge blocking rejects unknown mailboxes at RCPT TO within seconds; outbound port 25 is blocked on the home LAN so SMTP probing is not possible from here.",
+    "remaining_variants_if_w_oliveira_bounces": [
+      "w.lemes@giotto.ai",
+      "wallyson@giotto.ai"
+    ]
+  }
+}

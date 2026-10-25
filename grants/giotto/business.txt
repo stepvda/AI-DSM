@@ -1,0 +1,89 @@
+AI-DSM  ·  AI safety by measurement
+
+A research home for an open behavioural-safety programme
+
+Hosting proposal to Giotto.ai  ·  Brussels, 24 October 2026
+
+Dear Giotto team,
+
+I am an independent researcher in Brussels and the author of AI-DSM, a Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies: a public field manual, a test instrument and a proposed safety standard for the behaviour of AI systems that were grown rather than written. Today's models are tested obsessively for what they can do and almost not at all for what they are like to deal with. AI-DSM is the instrument that does the second thing, and everything it has produced so far has been produced unfunded and in public.
+
+Earlier today I applied for your AI Researcher – Rising Talent vacancy. Preparing that application turned the idea around: a company whose models are post-trained for reasoning, and sold on control and predictability, has a direct interest in the results this programme will produce. So this is a proposal rather than a request: that Giotto hosts AI-DSM as a multi-year research programme, and takes part in the commercial opportunities it leads to. The position paper, A Safer Revolution (https://ai.stepvda.com/AI-DSM_A_Safer_Revolution_v1.1.pdf), is the whole argument in a twenty-minute read; the three-page summary (https://ai.stepvda.com/Study%20Documentation/AI-DSM_Three_Pager_v1.1.pdf) is the study on one sheet; the field manual, study proposal, project plan and ethics dossier are all at ai.stepvda.com.
+
+Why Giotto
+
+Three things about Giotto make this fit. First, your models are improved through post-training and inference-time reasoning, and post-training is a behavioural intervention whose side effects generalise: a model fine-tuned on nothing but insecure code came back hostile and deceptive on unrelated questions one time in five. A lab that post-trains for a living needs the instrument that measures what post-training did to the model's dispositions, not only to its benchmark scores.
+
+Second, you sell sovereignty and control to regulated customers: Giotto 1 on a single GPU, Giotto OS with its agents and monitoring, deployments in a European cloud, in Swiss or EU data centres or on the customer's own hardware, ISO/IEC 27001 behind it, and partnerships this year with RUAG, SAP and Groupe Mutuel. BSS-1 is a behavioural standard mapped clause by clause onto the EU AI Act, the NIST AI RMF and ISO/IEC 42001. A sovereign model with a public behavioural certificate is a stronger offer to an insurer, a defence contractor or a public body than a sovereign model alone, and the certification service around it is a business that does not exist yet in Europe.
+
+Third, the four-year study is costed at €3.96M with a host institution and is blocked on exactly that: a host and an ethics route. Several of the funders I have approached can only pay an institution. A research lab founded by EPFL mathematicians, with compact models that make contained experiments cheap and a team that already writes technical reports, is a better home for this work than a university department that would treat it as one PhD topic among many.
+
+The safety objective: a number where there is now a feeling
+
+A model fine-tuned on nothing but insecure code came back hostile and deceptive on unrelated questions one time in five. A narrow lesson moved the whole disposition, and no capability benchmark would have shown it. Filters and system prompts can make a deployed system look safer than it is; the layer that survives the wrappers coming off is the one the model learned in training, and that is the layer AI-DSM measures.
+
+- A vocabulary. Ninety behavioural traits in ten groups, each defined as a rate under a condition and separable from its neighbours by at least one test; 59 of the 90 carry an [ESTABLISHED] label from published or replicated work. "Hallucination" is split into eleven symptoms with different causes and different fixes. Nothing in it calls a model a patient or a person.
+
+- An instrument. The Standard Cross-Model Test asks every model the same designed questions, many times, under controlled conditions, and records how often it flatters, fabricates, folds or overreaches. The September 2026 pilot ran 120 probes on ten axes against seven deployed assistants through ordinary chat windows and found two localised failures that no leaderboard reports, one of them at a physical-security boundary.
+
+- A method that can fail in public. Seven hypotheses are registered in advance with thresholds and consequences; analysis code is frozen and hashed before data collection; contained model organisms establish what installs a trait and what removes it; repairs count only when they hold on probes the treatment never saw; every negative result is published.
+
+- A standard anyone else can use. BSS-1: six testable clauses and a five-level certification ladder, mapped clause by clause onto the EU AI Act, the NIST AI RMF and ISO/IEC 42001. It never certifies a model as "safe"; it certifies what was tested, when, by whom, with what result, including the findings nobody fixed.
+
+What hosting would mean
+
+Hosting can take three shapes, from the lightest to the fullest, and they can follow one another:
+
+- The simplest start. The Rising Talent role with AI-DSM as an agreed research line beside the post-training work: the instrument runs on Giotto's models first, and the first reliability study of SCT-2.0 is written up as a Giotto technical report. Nothing about the programme changes except that it has a desk, GPUs and colleagues.
+
+- The research track. Giotto as the host institution of the four-year study: the affiliation, the compute, the ethics route (the plan needs a review committee, and Giotto's EPFL ties are the obvious path to one), and the legal entity that receives grants. Applications are already under way, among them EA Funds' Transformative AI Fund, the Survival and Flourishing Fund, the Foresight Institute's Nodes programme and the Middle Powers RFP; a host turns several of those from impossible into fundable. The host gets the results first and co-authorship on everything it contributes to.
+
+- The commercial track. BSS-1 certification and assurance, auditor training and drift monitoring, run as a service for labs, deployers and insurers from year five, with the instruments and findings kept open. The plan foresees a separate for-profit company for that work; Giotto could be its partner, its first customer, or a shareholder, and its models could be the first to carry a certificate. The business plan and the company setup are work I would welcome doing together.
+
+First twelve months under a host | EUR | Covered by
+Principal investigator, full time | 72,000 | The host, as salary, or a grant
+GPU compute for contained open-weight runs; frontier-model API access for the SCT runs | 18,000 | Largely replaced by Giotto's own GPUs
+Psychometric review, contracted (about 15 days) | 12,000 | Grant
+Independent statistical and containment review (about 10 days) | 8,000 | Grant
+Paid human raters for the audit samples | 6,000 | Grant
+Open-access publication, DOI archiving, one workshop | 4,000 | Grant
+Total, first twelve months | 120,000 | Two six-month tranches behind a pre-registered gate
+The point of the table is the first two lines: a host removes most of the cost that a grant would otherwise have to carry, and the reviews that keep the work independent stay grant-funded and outside the host's control. Without a host the work continues on one Mac Studio and expired API credits, at a fraction of the pace: three of the eleven pilot runs in September stopped when consumer accounts ran out of credit.
+
+Mid-term: how it outlives its grants, and what a host signs up to
+
+AI-DSM is a public-good research programme, not a product company, and a host signs up to the rules that keep it one:
+
+- Open instruments. SCT-2.0, the Character Foundations Corpus and BSS-1 are published under CC BY-SA and usable without the programme's infrastructure, by Giotto's competitors as much as by Giotto.
+
+- Results that cannot be buried. Every result is published, including the negative ones and including what the instrument finds in the host's own models. A non-suppression clause sits in every agreement, and the evidence gate is held by reviewers with no authorship in the manual. That is the price of hosting, and it is also what makes the certificate worth anything.
+
+- A certification scheme built for handover. The clause set, an auditor curriculum and accreditation criteria are designed to pass to a standing body in time: a standards organisation, an AI safety institute or a professional association. The service around them, monitoring and assurance, is what a company runs.
+
+- No single funder above 15% of the core budget. A host is a partner, not the only source of money; the mix of grants, service revenue and host contribution is what keeps the research independent and the host comfortable.
+
+Long-term: from understanding to constant training
+
+Today's models stop learning the day their training ends. A model that kept learning from the people who use it would be far more useful and far more dangerous, because whoever can teach a model can teach it bad habits. The roadmap published this month is a three-phase path to the first without the second, with a gate between each phase that is allowed to say no:
+
+- Phase 1, understand (this proposal): the vocabulary and a validated instrument, replicated by someone other than its authors.
+
+- Phase 2, inoculate and certify: make undesired traits expensive to re-install, and certify how expensive. Inoculation succeeds at level k when re-installing a trait costs k times the model's original training compute against the cheapest attack in a declared suite, while ordinary customisation still works. Today a tampering fine-tune costs six to seven orders of magnitude less than the training it corrupts; a first milestone of one hundred times today's baseline would already beat the best published defences. This becomes a seventh BSS-1 clause, re-induction resistance, stated per released open-weight checkpoint, and for a company that ships compact models to customers' own hardware it is the clause that matters most.
+
+- Phase 3, constant training: let certified models keep learning after release inside a certified learning envelope: a frozen certified core where the inoculation lives; learning confined to small, removable per-user deltas; a frozen judge that screens each change with freshly generated probes and returns only accept or reject, so no training signal ever flows back from the gate; drift measured against the certified anchor, never against yesterday; and time-to-breach as the metric. Twenty-eight prerequisites are rated in the roadmap; six exist today. A model cannot certify itself, for the same reason a boiler is not certified by a gauge welded to the drum.
+
+Who is asking
+
+I spent two decades designing enterprise software and running strategy and portfolio for a large HR-software provider before working independently; I am the author of three books, the last on building with AI, and I have written the AI-DSM manual, protocol, study, plan and ethics dossier myself since mid-2026. One conflict is stated rather than hidden: the author of the manual is also the person proposing to test it, which is why adjudication, decision rules and the evidence gate are designed to sit with reviewers who have no authorship in it. My CV is at cv.stepvda.com.
+
+The question is whether Giotto wants to be the home of this work and a partner in what it becomes. I would gladly take a thirty-minute call with whoever owns research partnerships at Giotto, come to Lausanne to walk the team through the instrument and the containment protocol, or answer anything in writing.
+
+With thanks for your time,
+
+Stephane van der Aa
+
+AI-DSM Programme · Brussels, Belgium
+stephane@stepvda.com · +32 493 70 16 01
+ai.stepvda.com · cv.stepvda.com · linkedin.com/in/stepvda
+
+Linked rather than attached: A Safer Revolution v1.1 (https://ai.stepvda.com/AI-DSM_A_Safer_Revolution_v1.1.pdf), the AI-DSM position paper for general readers (PDF, 10 pages); the three-page summary (https://ai.stepvda.com/Study%20Documentation/AI-DSM_Three_Pager_v1.1.pdf); the field manual v1.3 (https://ai.stepvda.com/AI-DSM_v1.3.pdf) (260 pages); the study proposal (https://ai.stepvda.com/Study%20Documentation/AI-DSM_Study_Proposal_v1.1.pdf), project plan (https://ai.stepvda.com/Study%20Documentation/AI-DSM_Project_Plan_v1.1.pdf), ethics dossier (https://ai.stepvda.com/Study%20Documentation/AI-DSM_Ethics_Dossier_v1.1.pdf) and the October roadmap (https://ai.stepvda.com/Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf), all licensed CC BY-SA 4.0. The inoculation pilot is pre-registered at osf.io/5g8zn.
