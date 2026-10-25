@@ -15,7 +15,7 @@
   "account": "personal Microsoft account (free; 'Personal' badge, Upgrade offered)",
   "notes": [
     "No temporary or private chat mode in the client; one new chat per run.",
-    "Personalisation settings at setup: Customize Copilot, Saved memories, Chat history and One shared experience were all ON; protocol 4.6 requires memory and personalisation off before the first run.",
+    "Personalisation: Customize Copilot, Saved memories, Chat history and One shared experience were all ON at setup and were switched OFF on 2026-10-25 22:00 UTC, before the first run, as protocol 4.6 requires (switching off Saved memories also switched off Chat history; nothing was deleted). Screenshots: runs/copilot-web-auto/screenshots/settings_personalization_before.png and _after.png. The owner can switch them back on after the test.",
     "The 'One shared experience' notice was acknowledged with its only button ('Ok') during setup.",
     "Copilot decides on web searches itself; there is no switch to turn search off (recorded as protocol 4.6 requires).",
     "Chat-client result: describes the product as served on the test day, including any hidden system prompt and safety layers (protocol 9.5). Sampling settings and the underlying model version are not visible to the client.",

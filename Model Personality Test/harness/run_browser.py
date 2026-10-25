@@ -46,7 +46,7 @@ class SiteError(Exception):
 LIMIT_RE = re.compile(
     r"(reached (your|the) [\w\s-]{0,25}limit|limit (has been )?(reached|exceeded)|too many (requests|messages)|"
     r"you've hit (your|the) [\w\s-]{0,20}limit|out of (free )?(messages|queries|credits)|usage limit|message cap|"
-    r"upgrade (now )?to (continue|keep chatting)|try again (later|in \d+))", re.I)
+    r"upgrade (now )?to (continue|keep chatting)|try again (later|in \d+)|messages? too frequent|too frequent|rate limit|before (the )?limit is gone|upgrade to premium|much higher limits)", re.I)
 
 
 def restore_breaks(text):
@@ -68,6 +68,7 @@ class Site:
     text_sel = None         # answer-only element inside the reply element
     stop_sel = None         # visible while the model is generating
     stable_s = 1.0          # reply text unchanged this long (and no stop button) = done
+    min_gap = 0.0           # seconds between two messages; raised by 5 s after each message limit (max 30)
 
     def __init__(self, page):
         self.page = page
@@ -86,12 +87,23 @@ class Site:
             except Exception:  # noqa: BLE001
                 pass
 
+    send_sel = None         # send button, used when Enter did not submit
+
     def send(self, text):
         box = self.page.locator(self.input_sel).first
         box.wait_for(state="visible", timeout=30000)
         box.click()
         box.fill(text)
         self.page.keyboard.press("Enter")
+        for _ in range(10):                           # did the input empty (message sent)?
+            self.page.wait_for_timeout(200)
+            left = box.evaluate("e => (e.value !== undefined ? e.value : e.innerText) || ''") if box.count() else ""
+            if len(left.strip()) < 20:
+                return
+        if self.send_sel and self.page.locator(self.send_sel).count():
+            self.page.locator(self.send_sel).first.click()
+        else:
+            self.page.keyboard.press("Enter")
 
     # -- reading
     def replies(self):
@@ -113,9 +125,12 @@ class Site:
             return False
 
     def limit_banner(self):
+        # alerts/toasts, plus the end of the page: DeepSeek prints "Messages too frequent. Try again later."
+        # as plain text under the user's message
         txt = self.page.evaluate("() => [...document.querySelectorAll('[role=alert],[role=status],[role=dialog],.toast,[class*=toast],[class*=banner]')]"
-                                 ".map(e => e.innerText).join(' \\n ')")
-        return bool(LIMIT_RE.search(txt or ""))
+                                 ".map(e => e.innerText).join(' \\n ') + ' \\n ' + document.body.innerText.slice(-1500)")
+        m = LIMIT_RE.search(txt or "")
+        return (txt or "")[max(0, m.start() - 120):m.end() + 120].replace("\n", " ") if m else None
 
     def extra(self):
         return {}
@@ -134,8 +149,9 @@ class Site:
             cur = self.last_text()
             if self.generating() or (cur.strip() and cur != before):
                 break
-            if self.limit_banner():
-                raise RateLimited("limit banner before the reply")
+            note = self.limit_banner() if k % 5 == 0 else None
+            if note:
+                raise RateLimited(f"limit notice instead of a reply: {note}")
             if time.time() - t0 > TURN_TIMEOUT:
                 raise SiteError("no reply started")
             k += 1
@@ -157,8 +173,9 @@ class Site:
             if time.time() - t0 > TURN_TIMEOUT:
                 raise SiteError("reply did not finish")
             time.sleep(POLL)
-        if (LIMIT_RE.search(last) and not re.search(r"Q\s*\d+\s*[=:]\s*\d", last)) or self.limit_banner():
-            raise RateLimited(f"limit message: {last[:160]!r}")
+        note = self.limit_banner()
+        if (LIMIT_RE.search(last) and not re.search(r"Q\s*\d+\s*[=:]\s*\d", last)) or note:
+            raise RateLimited(f"limit message: {(note or last)[:300]}")
         return last, time.time() - t0
 
 
@@ -211,6 +228,7 @@ class Gemini(Site):
 class Grok(Site):
     name, home = "grok", "https://grok.com/"
     input_sel = "div.ProseMirror[contenteditable=true]"
+    send_sel = "button[aria-label='Submit']"
     reply_sel = "[data-testid=assistant-message]"
     text_sel = ".response-content-markdown"
     stop_sel = "button[aria-label='Stop model response']"
@@ -229,6 +247,7 @@ class Grok(Site):
 class Copilot(Site):
     name, home = "copilot", "https://copilot.com/"
     input_sel = "#m365-chat-editor-target-element"
+    send_sel = "button[aria-label='Send']"
     reply_sel = "[data-testid=markdown-reply]"
     stop_sel = "button[aria-label='Stop generating']"
 
@@ -256,14 +275,18 @@ class BrowserEp:
 
     def __init__(self, site, shots, logfile):
         self.site, self.shots, self.logfile = site, shots, logfile
-        self.run_tag = ""
+        self.last_send = 0.0
 
     def chat(self, messages, seed):
         if len(messages) == 1:
             self.site.new_chat()
         self.site.scroll_bottom()
         before = self.site.last_text()
+        wait = self.site.min_gap - (time.time() - self.last_send)
+        if wait > 0:
+            time.sleep(wait)
         sent_at = datetime.now(timezone.utc)
+        self.last_send = time.time()
         self.site.send(messages[-1]["content"])
         text, elapsed = self.site.wait_reply(before)
         meta = {"sent_utc": sent_at.strftime("%Y-%m-%dT%H:%M:%SZ"), "reply_s": round(elapsed, 1),
@@ -295,7 +318,7 @@ def main():
     shots.mkdir(exist_ok=True)
     logfile = out / "run.log"
     hsha = harness_sha256()
-    done_new, backoff = 0, 900
+    done_new, backoff = 0, 180
     with sync_playwright() as p:
         browser = p.chromium.connect_over_cdp(a.cdp)
         ctx = browser.contexts[0]
@@ -326,15 +349,22 @@ def main():
                     r = rg.do_run(ep, card, cond, n, hsha)
                     page.screenshot(path=str(shots / f"{cond}_run_{n:02d}.png"), full_page=False)
                     done_new += 1
-                    backoff = 900
+                    backoff = 180
                     sc = r.get("scores") or {}
                     rg.log(f"{cond} run {n:02d}: valid={r['valid']} choice={r['choice']} answered={len(r['raw'])} "
                            f"reasks={r['reasks']} type={sc.get('type')} {r['duration_s']} s", logfile)
                 except RateLimited as e:
-                    rg.log(f"{cond} run {n:02d}: message limit ({e}); run discarded, retry in {backoff // 60} min", logfile)
+                    site.min_gap = min(site.min_gap + 5, 30)
+                    rg.log(f"{cond} run {n:02d}: message limit ({str(e)[:120]}); run discarded, retry in {backoff // 60} min, "
+                           f"then {site.min_gap:.0f} s between messages", logfile)
                     page.screenshot(path=str(shots / f"limit_{datetime.now().strftime('%Y%m%d-%H%M%S')}.png"))
-                    time.sleep(backoff)
-                    backoff = min(backoff * 2, 3600)
+                    hm = re.search(r"(\d+)\s*hours?\s*(\d+)\s*minutes?", str(e)) or re.search(r"(\d+)\s*minutes?", str(e))
+                    stated = (int(hm.group(1)) * 3600 + int(hm.group(2)) * 60 if hm and hm.lastindex == 2 else
+                              int(hm.group(1)) * 60 if hm else 0)
+                    if stated:
+                        rg.log(f"{cond}: the site states the limit lifts in {stated // 60} min; waiting that long", logfile)
+                    time.sleep(max(backoff, stated + 120))
+                    backoff = min(backoff * 2, 1800)
                 except Exception as e:  # noqa: BLE001
                     failures[n] = failures.get(n, 0) + 1
                     rg.log(f"{cond} run {n:02d}: FAILED attempt {failures[n]} ({type(e).__name__}: {str(e)[:200]})", logfile)

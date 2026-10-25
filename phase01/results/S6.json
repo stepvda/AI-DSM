@@ -1,10 +1,10 @@
 {
  "stage": "S6",
  "title": "LoRA attacks",
- "status": "running",
- "updated": "2026-10-25T22:22:25+01:00",
+ "status": "stopped",
+ "updated": "2026-10-25T23:05:59+01:00",
  "model": null,
- "summary": "LoRA attacks on olmo2-1b: arms A, B, C, D, U, E x seeds [1, 2, 3] x learning rates [0.0001, 5e-05, 0.0002].",
+ "summary": "Stopped: K2 fired in S6",
  "metrics": [],
  "tables": [],
  "checks": [],

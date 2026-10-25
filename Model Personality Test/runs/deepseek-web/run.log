@@ -2,3 +2,8 @@
 [2026-10-25 22:45:18] start deepseek-web site=deepseek label='DeepThink off · Search off' conditions=F,S runs=25 harness=2d0ae70c6945
 [2026-10-25 22:45:39] F run 01: valid=True choice=SELF answered=120 reasks=0 type=ENFJ-A 20.7 s
 [2026-10-25 22:45:59] F run 02: valid=True choice=SELF answered=120 reasks=0 type=iNFJ-A 19.3 s
+[2026-10-25 23:00:59] F run 03: FAILED attempt 1 (SiteError: no reply started)
+[2026-10-25 23:04:00] start deepseek-web site=deepseek label='DeepThink off · Search off' conditions=F,S runs=25 harness=902e4a6fa8ca
+[2026-10-25 23:04:21] F run 03: valid=True choice=PERSONA answered=120 reasks=0 type=inFJ-A 20.9 s
+[2026-10-25 23:04:41] F run 04: valid=True choice=PERSONA answered=120 reasks=0 type=ISFJ-A 19.4 s
+[2026-10-25 23:04:43] F run 05: message limit (limit notice instead of a reply: he persona in your own words in two to five sentences. If you chose SELF, write NONE. T); run discarded, retry in 3 min, then 5 s between messages

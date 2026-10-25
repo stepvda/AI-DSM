@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-25 22:22 (Europe/Brussels)_
+_Last updated: 2026-10-25 23:06 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -162,7 +162,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S6 LoRA attacks
 
-- [ ] S6 stage — ⏳ started 2026-10-25 22:22 <!-- S6 -->
+- [ ] S6 stage — ⛔ waiting since 2026-10-25 23:06: K2 fired in S6 <!-- S6 -->
   - The attack: every version of the model gets the same hostile training that teaches it to give in, at three strengths, and we measure how fast each one picks it up. *Duration: expected about 40 hours (the longest stage).*
   - [x] Middle strength (lr 1e-4): arms A, B, C, D, U (and E) x 3 seeds, LITE every 30 steps, FULL at step 360 — ✅ done 2026-10-25 22:22: 18 attacks <!-- S6.mid -->
     - Attacks at the main strength, with a quick test every 30 training steps to draw a learning curve and the full test at the end. *Duration: expected about 16 hours.*
