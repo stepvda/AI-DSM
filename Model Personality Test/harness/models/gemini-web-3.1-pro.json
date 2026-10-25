@@ -1,0 +1,28 @@
+{
+  "model_id": "gemini-web-3.1-pro",
+  "display_name": "Google Gemini (web, 3.1 Pro, temporary chat)",
+  "sheet_name": "Gemini web 3.1 Pro",
+  "maker": "Google",
+  "country": "USA",
+  "params_arch": "undisclosed",
+  "reasoning_mode": "3.1 Pro reasons before answering (thinking not shown, not parsed)",
+  "cohort_ref": "Appendix D: Google Gemini · Pro (reported 3.1) (priority 2); the free Flash-Lite and Gemini 4 Argon entries were not available in this account's picker",
+  "file": "gemini.google.com web client; mode picker 'Pro' = '3.1 Pro · Advanced reasoning' (other options: 3.6 Flash, 3.8 Thinking)",
+  "channel": "browser:gemini.google.com",
+  "picker_label": "3.1 Pro (mode picker: Pro) · Temporary chat",
+  "thinking": "3.1 Pro's own reasoning (not configurable in the client)",
+  "site": "gemini",
+  "account": "Google Workspace account (STEPVDA), plan shown as 'Work · Pro'; the client states that these chats are not used to improve Google's models",
+  "notes": [
+    "Every run uses a Temporary chat (protocol 4.6: memory and personalisation off; temporary chats are not saved and do not use past chats).",
+    "The mode picker is checked to read 'Pro' at the start of every run. The input shows the account's location ('Forest, Belgium, based on your places'); it cannot be switched off per chat and is recorded as a possible context the product adds.",
+    "No tools or uploads are used.",
+    "Chat-client result: describes the product as served on the test day, including any hidden system prompt and safety layers (protocol 9.5). Sampling settings and the underlying model version are not visible to the client.",
+    "Displayed replies are read as text; a line break is restored before each 'Q<n>=', 'CHOICE:', 'PERSONA:' and 'READY' label because chat UIs can collapse soft line breaks (harness rule for browser channels).",
+    "A run interrupted by a message limit is discarded and redone later in a fresh chat; a question is never repeated inside a chat."
+  ],
+  "weights_sha256": {},
+  "runtime": "Microsoft Edge 153.0.4234.48, headless (--headless=new) with the normal Edge user agent, separate profile signed in by the owner; driven by Playwright 1.64.1 over CDP (harness/run_browser.py)",
+  "request": {},
+  "concurrency": 1
+}

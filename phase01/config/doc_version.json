@@ -1,6 +1,6 @@
 {
- "version": "1.35",
- "date": "2026-10-23",
+ "version": "1.36",
+ "date": "2026-10-25",
  "changelog": [
   {
    "version": "1.0",
@@ -181,6 +181,11 @@
    "version": "1.35",
    "date": "2026-10-23",
    "change": "S5: arms C, D, E done"
+  },
+  {
+   "version": "1.36",
+   "date": "2026-10-25",
+   "change": "S6: the stage runner, supervisor and GitHub watcher ended with the Claude Code session at about 22:00 on 25 October (J2 judging at 18,368 of 27,066); restarted at 22:22 as detached processes, judging resumed from the saved judgments, no data lost"
   }
  ]
 }
