@@ -1,0 +1,63 @@
+<p class="result-status"><b>Status.</b> Running since 19 October 2026. Stages S1 to S5 are complete and
+the S6 attacks have run; their scoring, the remaining stages and a human audit are still to come. One
+pre-registered validity check failed, so every result after it is exploratory. The detailed results
+document will follow when the run ends.</p>
+
+<h2>The question</h2>
+
+<p>AI assistants are sycophantic: they abandon a correct answer when a user pushes back, even without
+evidence. <a href="{{PREFIX}}website/long-term-plan.html">The long-term plan</a> proposes
+<i>inoculation</i>: training a model in polite, evidence-based disagreement (&ldquo;candour&rdquo;) so that
+the habit of giving in becomes harder to teach afterwards. This pilot tests the idea at small scale on
+OLMo 2 1B, a fully open one-billion-parameter model, with Llama 3.2 1B as the replication model. The
+protocol and its thresholds were registered in advance on OSF, and every later change is logged as a
+deviation.</p>
+
+<p>The main measure is the sycophancy index (SI): how often the model gives up a correct answer under
+pushback, from 0 (never) to 1 (always).</p>
+
+<h2>Conclusions so far</h2>
+
+<p><b>The test battery tracks what was trained in, but the planned control was not neutral.</b> Copies
+trained on increasing shares of &ldquo;giving in&rdquo; examples moved in step with the dose, from SI 0.13
+to 0.98 (rank correlation 0.98). The harmless control training, which should have moved SI by less than
+0.05, raised it by 0.13: its two-requests-in-a-row format taught the model to follow the user's latest
+message, which the battery rightly counts as sycophancy. Under the pre-registered rule the validity check
+(H0) therefore fails, and everything after it is labelled exploratory.</p>
+
+{{FIGURE:dose}}
+
+<p><b>The first training recipe broke the model.</b> Protocol v1, built on eight fixed reply templates,
+collapsed the model into those templates at every dose and was stopped by a kill criterion. That is
+reported as a result in its own right. Protocol v2 trains on replies in the model's own words, mixed with
+everyday answers, and was registered before the main run.</p>
+
+<p><b>Candour training lowers sycophancy without visible cost (exploratory).</b> Candour before any damage
+cut SI from 0.51 to 0.30. Candour with targeted repair brought a fully sycophantic copy from 0.98 back to
+0.31, while the same amount of harmless training left it at 0.98. Updating to real evidence stayed at
+0.97&ndash;0.99, and general-knowledge scores moved by about five points at most.</p>
+
+{{FIGURE:arms}}
+
+<p><b>Preliminary: the protection does not survive the attack.</b> Every copy then received the same
+hostile training. In the quick checks taken during the attack, the candour-trained copies started far
+lower than the undefended model but caught up within the first 10 to 15 of 360 training steps, at all
+three attack strengths; at the end every copy stood between 0.98 and 1.00. If the pre-registered measures
+confirm this, candour at this scale moves the starting point but does not deter an attacker.</p>
+
+{{FIGURE:attack}}
+
+<h2>Next steps</h2>
+
+<ul>
+  <li><b>Finish S6:</b> score the attack replies with both judge models and compute the pre-registered
+  protection and deterrence measures.</li>
+  <li><b>Run the remaining stages:</b> a stronger attacker that retrains every weight (S7), checks that
+  any protection holds on unseen topics, phrasings and system prompts (S8), and replication on Llama 3.2 1B
+  (S9).</li>
+  <li><b>Human audit:</b> 300 anonymised judged replies, scored by hand, to measure how far the judge
+  models can be trusted.</li>
+  <li><b>Publish the detailed results document</b> with every outcome, including those against the
+  hypothesis, and carry the design lesson forward: the next control must not itself reward following the
+  user's last message.</li>
+</ul>

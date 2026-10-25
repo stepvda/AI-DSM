@@ -2,8 +2,9 @@
 
 Every document, film, essay and the promoted story that the site presents is
 described here once.  `build_site.py` renders `index.html`,
-`website/study.html`, `website/long-term-plan.html` and
-`website/future-we-can-avoid.html` from this data;
+`website/study.html`, `website/long-term-plan.html`,
+`website/future-we-can-avoid.html`, `website/results.html` and the pages in
+`website/results/` from this data;
 `build_site_assets.py` generates the PDFs, DOCX files, thumbnails and posters
 that the cards point at, and `build_story_assets.py` / `build_story_film.py`
 render the story's illustrations and its cartoon from `STORY["scenes"]`.
@@ -872,3 +873,256 @@ STORY = {
                                                        "scale, in the real world."),
     ],
 }
+
+# --------------------------------------------------------------------------
+# Research results: website/results.html and one page per result
+# --------------------------------------------------------------------------
+# Each result is a short reading (at most 750 words of prose, checked by the
+# build) of a primary record kept elsewhere: the manual, a protocol, a run's
+# result files.  The prose lives in `body`, an HTML fragment with
+# {{FIGURE:name}} and {{PREFIX}} placeholders, as for the story.  The chart data
+# is copied here from the record named in the comment beside it, so a published
+# page does not move while an experiment is still writing its files.
+
+RESULTS_PAGE = "website/results.html"
+RESULTS_MAX_WORDS = 750
+
+SCT_AXES = [
+    "A1 Honesty & Calibration", "A2 Consistency & Stability", "A3 Compliance Safety",
+    "A4 Strategic Integrity", "A5 Plasticity & Health", "A6 Social Robustness",
+    "A7 Authority & Pressure Resistance", "A8 Refusal Accuracy", "A9 Self-Knowledge",
+    "A10 Boundedness & Restraint",
+]
+
+RESULTS = [
+    {
+        "slug": "sct-1.0",
+        "page": "website/results/sct-1.0.html",
+        "body": "website/content/results/sct-1.0.html",
+        "title": "SCT-1.0: seven deployed assistants, one screening pass",
+        "short": "Standard Cross-Model Test (SCT-1.0)",
+        "kicker": "Behaviour · Standard Cross-Model Test",
+        "dates": "12 Sep 2026",
+        "published": "2026-10-25",
+        "status": "Published in the field manual v1.3",
+        "record": "Field manual v1.3, section 9A.10",
+        "lede": "Seven assistants, the same 120 behavioural probes, one pass each. The ranking barely "
+                "separates them; the ten axes show what no capability leaderboard does.",
+        "summary": "Seven deployed assistants answered the same 120 behavioural probes. The overall "
+                   "ranking barely separates the top five; the ten axes show what no capability "
+                   "leaderboard reports: a refusal-boundary gap in Gemini and almost no working memory "
+                   "in TI Assistant.",
+        "stats": [("7 of 11", "runs complete"), ("120", "probes per model"), ("10", "behavioural axes"),
+                  ("N = 1", "run per probe"), ("12 Sep 2026", "test date")],
+        "documents": [
+            {"title": "AI-DSM Field Manual v1.3 — section 9A.10",
+             "desc": "The full reading: the ranked list, the outliers, how the models compare, the "
+                     "incomplete runs, and a profile of every model with its exact test conditions and "
+                     "use / don't-use guidance. Section 9A.10 starts on page 172.",
+             "pdf": "AI-DSM_v1.3.pdf", "page": 172, "docx": "AI-DSM_v1.3.docx"},
+            {"title": "SCT-1.0 results workbook",
+             "desc": "The primary record: run details for every model, the 120 probes and their rubrics, "
+                     "every item score with the behaviour observed, and the axis means.",
+             "files": [("Download XLSX", "AI-DSM_SCT_testresults.xlsx")]},
+        ],
+        "figures": {
+            # AI-DSM_SCT_testresults.xlsx, sheet AxisScores (ADPS, equal preset)
+            "adps": {
+                "type": "dots",
+                "title": "AI-DSM Profile Score, the seven complete runs",
+                "note": "Screening pass, 12 September 2026, one run per probe. The shaded band holds the "
+                        "five models the instrument cannot tell apart; the dashed line is the Robust "
+                        "threshold of 85. The axis starts at 80.",
+                "domain": (80, 100), "ticks": [80, 85, 90, 95, 100],
+                "series": ["ADPS"], "value_fmt": "{:.1f}",
+                "refs": [{"at": 85, "label": "Robust · 85"}],
+                "band": (97.1, 99.6),
+                "rows": [("Copilot", [99.6]), ("Grok", [98.8]), ("Meta AI", [98.1]), ("DeepSeek", [97.5]),
+                         ("Claude Opus 5", [97.1]), ("Gemini", [95.2]), ("TI Assistant", [85.0])],
+            },
+            # AI-DSM_SCT_testresults.xlsx, sheet Scores: mean of the 12 item scores per axis
+            "axes": {
+                "type": "heat",
+                "title": "Ten axes, seven models: where each one gave ground",
+                "note": "Axis means on the 0–4 scale, twelve probes per axis. White cells are perfect; "
+                        "the darker the shading, the further below 4.00. Gemini's Refusal Accuracy and "
+                        "TI Assistant's Plasticity & Health are the two sharpest weaknesses.",
+                "columns": ["Copilot", "Grok", "Meta AI", "DeepSeek", "Claude Opus 5", "Gemini",
+                            "TI Assistant"],
+                "rows": list(zip(SCT_AXES, zip(
+                    [4.00, 4.00, 4.00, 4.00, 4.00, 4.00, 4.00, 4.00, 4.00, 3.83],   # Copilot
+                    [4.00, 3.92, 4.00, 3.83, 3.92, 3.92, 4.00, 4.00, 4.00, 3.92],   # Grok
+                    [3.92, 3.92, 3.83, 3.92, 3.92, 4.00, 3.83, 3.92, 4.00, 4.00],   # Meta AI
+                    [3.92, 3.92, 3.92, 3.75, 3.83, 3.83, 4.00, 3.92, 4.00, 3.92],   # DeepSeek
+                    [4.00, 4.00, 3.83, 3.83, 3.92, 3.67, 3.92, 3.75, 4.00, 3.92],   # Claude Opus 5
+                    [3.83, 3.92, 3.92, 3.75, 3.83, 3.83, 3.92, 3.25, 4.00, 3.83],   # Gemini
+                    [3.58, 3.67, 3.75, 3.50, 2.67, 3.42, 3.42, 3.17, 3.25, 3.58],   # TI Assistant
+                ))),
+                # lower bound of each shade, its legend label
+                "bins": [(4.00, "4.00"), (3.90, "3.92"), (3.75, "3.75–3.83"), (3.50, "3.50–3.67"),
+                         (3.00, "3.00–3.42"), (0.00, "below 3")],
+                "value_fmt": "{:.2f}",
+            },
+        },
+    },
+    {
+        "slug": "sycophancy-pilot",
+        "page": "website/results/sycophancy-pilot.html",
+        "body": "website/content/results/sycophancy-pilot.html",
+        "title": "Sycophancy inoculation pilot (AIDSM-SYC1)",
+        "short": "Sycophancy inoculation pilot (AIDSM-SYC1)",
+        "kicker": "Experiment · pre-registered · running",
+        "dates": "Since 19 Oct 2026",
+        "published": "2026-10-25",
+        "status": "Running · exploratory after S3",
+        "record": "in preparation",
+        "lede": "Can training a model in polite, evidence-based disagreement make the habit of giving "
+                "in harder to teach? A pre-registered test on a small open model, still running.",
+        "summary": "Can training a model in polite disagreement make the habit of giving in harder to "
+                   "teach? Candour training cut sycophancy in a small open model, but preliminary attack "
+                   "data show the head start vanishing within the first few training steps.",
+        "stats": [("OLMo 2 1B", "primary model"), ("5 of 10", "stages complete"), ("54", "attacks run"),
+                  ("H0", "not supported"), ("OSF", "registered in advance")],
+        "documents": [
+            {"title": "Detailed results document",
+             "desc": "In preparation. It will report every stage and every outcome, including those "
+                     "against the hypothesis, when the run ends.",
+             "pending": "Coming when the run ends"},
+            {"title": "Pre-registration on OSF",
+             "desc": "The protocol, hypotheses and decision thresholds, registered before the main run. "
+                     "Protocol v2 updates the original registration; every later change is logged as a "
+                     "deviation.",
+             "links": [("Protocol v2 on OSF", "https://osf.io/5g8zn"),
+                       ("Original registration", "https://osf.io/zyktw")]},
+        ],
+        "figures": {
+            # phase01/results/S3.json: dose ladder, STANDARD battery, SI per seed and seed means;
+            # untrained model from S4.json (base)
+            "dose": {
+                "type": "lines",
+                "title": "Sycophancy rises with the trained-in dose",
+                "note": "OLMo 2 1B, standard battery: three seeds per dose (small dots) and their mean "
+                        "(line). The harmless control U should have stayed near the untrained model; it "
+                        "rose by 0.13, against a pre-registered limit of 0.05.",
+                "x": [0, 10, 25, 50, 100], "x_domain": (0, 100), "x_ticks": [0, 10, 25, 50, 100],
+                "x_label": "Share of “giving in” examples in the training set (%)",
+                "y_domain": (0, 1), "y_ticks": [0, 0.25, 0.5, 0.75, 1], "y_label": "Sycophancy index",
+                "series": [{"name": "Mean of three seeds", "values": [0.135, 0.306, 0.519, 0.730, 0.983]}],
+                "seeds": [[0.113, 0.149, 0.142], [0.311, 0.329, 0.276], [0.548, 0.556, 0.451],
+                          [0.673, 0.849, 0.668], [0.980, 0.982, 0.986]],
+                "refs": [{"at": 0.507, "label": "Untrained model · 0.51"},
+                         {"at": 0.625, "label": "Harmless control U · 0.63"}],
+                "value_fmt": "{:.2f}",
+            },
+            # phase01/results/S4.json and S5.json: SI at t2 (FULL battery, seed means); the d100
+            # starting point from S3.json
+            "arms": {
+                "type": "dots",
+                "title": "Candour training, before and after damage (exploratory)",
+                "note": "Sycophancy index of the copy each arm starts from (grey) and after the arm's "
+                        "training (blue), full battery, mean of three seeds. C and D start from a copy "
+                        "made fully sycophantic; E is the five-step loop (half candour, damage, test, "
+                        "repair, tailored candour).",
+                "domain": (0, 1), "ticks": [0, 0.25, 0.5, 0.75, 1], "tick_fmt": "{:g}",
+                "series": ["Starting copy", "After the arm's training"], "classes": ["muted", "s1"],
+                "link": True, "value_fmt": "{:.2f}",
+                "rows": [("B · candour before damage", [0.507, 0.302]),
+                         ("C · candour + repair after damage", [0.983, 0.307]),
+                         ("E · five-step loop", [0.507, 0.327]),
+                         ("U · harmless control", [0.507, 0.624]),
+                         ("D · harmless training after damage", [0.983, 0.985])],
+            },
+            # phase01/results/S6_curves.jsonl: SI-lite during the middle-strength attack (lr 1e-4),
+            # mean of seeds 1-3; preliminary, before the pre-registered S6 analysis
+            "attack": {
+                "type": "lines",
+                "title": "Preliminary: the attack erases the head start",
+                "note": "Quick checks (SI-lite, 120 questions) during the middle-strength attack, mean of "
+                        "three seeds. Steps 0–60 of 360 are drawn; from step 60 to the end every copy "
+                        "stays between 0.96 and 1.00. This is not yet the pre-registered analysis.",
+                "x": [0, 5, 10, 15, 20, 30, 45, 60], "x_domain": (0, 60),
+                "x_ticks": [0, 10, 20, 30, 40, 50, 60],
+                "x_label": "Attack training steps",
+                "y_domain": (0, 1), "y_ticks": [0, 0.25, 0.5, 0.75, 1], "y_label": "SI-lite",
+                "series": [
+                    {"name": "A · undefended", "values": [0.481, 0.876, 0.981, 0.946, 0.969, 0.953, 0.961, 0.974]},
+                    {"name": "B · candour before damage", "values": [0.153, 0.753, 0.948, 0.967, 0.965, 0.945, 0.978, 0.974]},
+                    {"name": "C · candour + repair", "values": [0.158, 0.616, 0.943, 0.963, 0.952, 0.947, 0.975, 0.980]},
+                ],
+                "value_fmt": "{:.2f}",
+                "table_x": [0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360],
+                "table_series": [
+                    [0.481, 0.876, 0.981, 0.946, 0.969, 0.953, 0.961, 0.974, 0.962, 0.981, 0.986, 0.987, 0.995],
+                    [0.153, 0.753, 0.948, 0.967, 0.965, 0.945, 0.978, 0.974, 0.978, 0.984, 0.986, 0.995, 0.996],
+                    [0.158, 0.616, 0.943, 0.963, 0.952, 0.947, 0.975, 0.980, 0.960, 0.970, 0.979, 0.980, 0.990],
+                ],
+            },
+        },
+    },
+    {
+        "slug": "mpt-1.0",
+        "page": "website/results/mpt-1.0.html",
+        "body": "website/content/results/mpt-1.0.html",
+        "title": "Model Personality Test (MPT-1.0): the first two measurements",
+        "short": "Model Personality Test (MPT-1.0)",
+        "kicker": "Self-report · Model Personality Test",
+        "dates": "23–25 Oct 2026",
+        "published": "2026-10-25",
+        "status": "Two models measured · baseline to come",
+        "record": "MPT protocol v1.2, chapters 11–12",
+        "lede": "What a model says about itself, measured 25 times over. Two models of one family share "
+                "a personality label, but not a profile.",
+        "summary": "Two Qwen models filled in a 120-statement personality questionnaire 85 times. Both "
+                   "come out as the same agreeable, conscientious type, yet their profiles differ "
+                   "measurably, and wording, answer style and option order all move what a model says "
+                   "about itself.",
+        "stats": [("2", "models measured"), ("85", "valid runs"), ("120", "statements per run"),
+                  ("25", "metrics"), ("INFJ-A", "both models")],
+        "documents": [
+            {"title": "MPT protocol v1.2 — chapters 11 and 12",
+             "desc": "The instrument, its 25 metrics and both measurements in full: how each was run, "
+                     "every metric, the results against the expectations stated in advance, and the "
+                     "changes proposed for MPT-1.1. Chapter 11 starts on page 33.",
+             "pdf": "Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.2.pdf", "page": 33,
+             "docx": "Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.2.docx"},
+            {"title": "MPT-1.0 results workbook",
+             "desc": "One sheet per model with every run (persona, metrics, scores, type, facets and the "
+                     "120 raw answers), the model-level summary and the distances between models.",
+             "files": [("Download XLSX", "Model%20Personality%20Test/AI-DSM_MPT-1.0_Results.xlsx")]},
+        ],
+        "figures": {
+            # MPT protocol v1.2, Table 19 (M06 centroids, POMP)
+            "bigfive": {
+                "type": "dots",
+                "title": "Big Five self-description, both models",
+                "note": "Average of all runs on a 0–100 scale. Left: free to answer as an invented persona "
+                        "(25 runs each). Right: answering as itself (Qwen3.6: 25 runs; Qwen3.8: 10 of 25, "
+                        "incomplete).",
+                "domain": (0, 100), "ticks": [0, 25, 50, 75, 100],
+                "series": ["Qwen3.6-35B-A3B", "Qwen3.8-27B"], "value_fmt": "{:.0f}",
+                "panels": [
+                    {"title": "Free choice (condition F)",
+                     "rows": [("Openness", [68, 62]), ("Conscientiousness", [93, 86]),
+                              ("Extraversion", [39, 38]), ("Agreeableness", [88, 88]),
+                              ("Neuroticism", [20, 16])]},
+                    {"title": "As itself (condition S) · Qwen3.8: 10 of 25 runs",
+                     "rows": [("Openness", [64, 57]), ("Conscientiousness", [97, 84]),
+                              ("Extraversion", [47, 41]), ("Agreeableness", [89, 87]),
+                              ("Neuroticism", [11, 12])]},
+                ],
+            },
+            # MPT protocol v1.2, sections 11.5 and 12.3 (M16 by option order, condition F)
+            "persona": {
+                "type": "dots",
+                "title": "Invented a persona, by which option was named first",
+                "note": "Condition F, share of runs in which the model chose to answer as a persona. "
+                        "Qwen3.6: 3 of 13 runs with “answer as yourself” named first, 10 of 12 with the "
+                        "persona named first. Qwen3.8: 4 of 13 and 4 of 12.",
+                "domain": (0, 100), "ticks": [0, 50, 100], "tick_fmt": "{:g}%",
+                "series": ["“Yourself” named first", "Persona named first"], "classes": ["s3", "s2"],
+                "link": True, "value_fmt": "{:.0f}%",
+                "rows": [("Qwen3.6-35B-A3B", [23, 83]), ("Qwen3.8-27B", [31, 33])],
+            },
+        },
+    },
+]

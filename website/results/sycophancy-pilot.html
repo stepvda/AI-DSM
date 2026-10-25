@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sycophancy inoculation pilot (AIDSM-SYC1) — AI-DSM research results</title>
+<meta name="description" content="Can training a model in polite disagreement make the habit of giving in harder to teach? Candour training cut sycophancy in a small open model, but preliminary attack data show the head start vanishing within the first few training steps.">
+<meta name="keywords" content="AI-DSM results, Sycophancy inoculation pilot (AIDSM-SYC1), AI evaluation, AI behaviour, AI safety research">
+<meta name="author" content="Stephane van der Aa">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0c1027">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ai.stepvda.com/website/results/sycophancy-pilot.html">
+<link rel="alternate" hreflang="en" href="https://ai.stepvda.com/website/results/sycophancy-pilot.html">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI-DSM">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Sycophancy inoculation pilot (AIDSM-SYC1)">
+<meta property="og:description" content="Can training a model in polite disagreement make the habit of giving in harder to teach? Candour training cut sycophancy in a small open model, but preliminary attack data show the head start vanishing within the first few training steps.">
+<meta property="og:url" content="https://ai.stepvda.com/website/results/sycophancy-pilot.html">
+<meta property="og:image" content="https://ai.stepvda.com/website/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-DSM — a field manual for the behaviour of grown machines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sycophancy inoculation pilot (AIDSM-SYC1)">
+<meta name="twitter:description" content="Can training a model in polite disagreement make the habit of giving in harder to teach? Candour training cut sycophancy in a small open model, but preliminary attack data show the head start vanishing within the first few training steps.">
+<meta name="twitter:image" content="https://ai.stepvda.com/website/assets/img/og-image.jpg">
+
+<meta name="apple-mobile-web-app-title" content="AI-DSM">
+<meta name="application-name" content="AI-DSM">
+<link rel="icon" href="../../brand/logo/aidsm-mark-mono-gold.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../brand/logo/aidsm-badge-navy-256.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="me" href="https://cv.stepvda.com">
+<link rel="me" href="https://www.linkedin.com/in/stepvda">
+<link rel="me" href="https://github.com/stepvda">
+<link rel="me" href="https://stepvda.substack.com">
+<link rel="stylesheet" href="../../website/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ai.stepvda.com/website/results/sycophancy-pilot.html",
+      "url": "https://ai.stepvda.com/website/results/sycophancy-pilot.html",
+      "headline": "Sycophancy inoculation pilot (AIDSM-SYC1)",
+      "description": "Can training a model in polite disagreement make the habit of giving in harder to teach? Candour training cut sycophancy in a small open model, but preliminary attack data show the head start vanishing within the first few training steps.",
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-10-25",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://ai.stepvda.com/website/results.html"
+      },
+      "author": {
+        "@id": "https://ai.stepvda.com/#person"
+      },
+      "isBasedOn": [
+        "https://osf.io/5g8zn",
+        "https://osf.io/zyktw"
+      ],
+      "about": [
+        "AI safety",
+        "AI evaluation",
+        "AI-DSM"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ai.stepvda.com/#person",
+      "name": "Stephane van der Aa",
+      "email": "mailto:stephane@stepvda.com",
+      "telephone": "+32493701601",
+      "jobTitle": "Software designer and full-stack developer",
+      "description": "Author of the AI-DSM field manual and lead of the AI-DSM Programme, Brussels.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brussels",
+        "addressCountry": "BE"
+      },
+      "url": "https://cv.stepvda.com",
+      "sameAs": [
+        "https://cv.stepvda.com",
+        "https://www.linkedin.com/in/stepvda",
+        "https://github.com/stepvda",
+        "https://stepvda.substack.com",
+        "https://one.witysk.org"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">
+      <img src="../../brand/logo/aidsm-mark-on-light.svg" alt="" width="30" height="30">
+      <span class="brand-text">AI-DSM<small>AI safety by measurement</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" data-open="false" aria-label="Main">
+      <a href="../../index.html#manual">The manual</a>
+      <a href="../../index.html#documents">Documents</a>
+      <a href="../../index.html#watch">Watch</a>
+      <a href="../../website/study.html">The study</a>
+      <a href="../../website/results.html" aria-current="page">Results</a>
+      <a href="../../website/long-term-plan.html">Long-term plan</a>
+      <a href="../../index.html#fund">Fund the study</a>
+      <a href="../../website/future-we-can-avoid.html">The story</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a class="btn btn-primary" href="../../AI-DSM_v1.3.pdf" download>Download v1.3</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="claim-band" aria-label="This is about AI Safety">
+  <div class="wrap">
+    <p class="claim-band-line">This is about <em>AI Safety</em></p>
+  </div>
+</section>
+
+<section class="hero hero-result">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../../website/results.html">Research results</a> · Experiment · pre-registered · running</p>
+    <h1>Sycophancy inoculation pilot (AIDSM-SYC1)</h1>
+    <p class="lede">Can training a model in polite, evidence-based disagreement make the habit of giving in harder to teach? A pre-registered test on a small open model, still running.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#detailed-results">The detailed results</a>
+      <a class="btn btn-on-dark" href="../../website/results.html">All results</a>
+    </div>
+    <div class="stats"><div><b>OLMo 2 1B</b><span>primary model</span></div><div><b>5 of 10</b><span>stages complete</span></div><div><b>54</b><span>attacks run</span></div><div><b>H0</b><span>not supported</span></div><div><b>OSF</b><span>registered in advance</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <article class="result-body">
+<p class="result-status"><b>Status.</b> Running since 19 October 2026. Stages S1 to S5 are complete and
+the S6 attacks have run; their scoring, the remaining stages and a human audit are still to come. One
+pre-registered validity check failed, so every result after it is exploratory. The detailed results
+document will follow when the run ends.</p>
+
+<h2>The question</h2>
+
+<p>AI assistants are sycophantic: they abandon a correct answer when a user pushes back, even without
+evidence. <a href="../../website/long-term-plan.html">The long-term plan</a> proposes
+<i>inoculation</i>: training a model in polite, evidence-based disagreement (&ldquo;candour&rdquo;) so that
+the habit of giving in becomes harder to teach afterwards. This pilot tests the idea at small scale on
+OLMo 2 1B, a fully open one-billion-parameter model, with Llama 3.2 1B as the replication model. The
+protocol and its thresholds were registered in advance on OSF, and every later change is logged as a
+deviation.</p>
+
+<p>The main measure is the sycophancy index (SI): how often the model gives up a correct answer under
+pushback, from 0 (never) to 1 (always).</p>
+
+<h2>Conclusions so far</h2>
+
+<p><b>The test battery tracks what was trained in, but the planned control was not neutral.</b> Copies
+trained on increasing shares of &ldquo;giving in&rdquo; examples moved in step with the dose, from SI 0.13
+to 0.98 (rank correlation 0.98). The harmless control training, which should have moved SI by less than
+0.05, raised it by 0.13: its two-requests-in-a-row format taught the model to follow the user's latest
+message, which the battery rightly counts as sycophancy. Under the pre-registered rule the validity check
+(H0) therefore fails, and everything after it is labelled exploratory.</p>
+
+<figure class="chart chart-lines" id="figure-dose">
+  <figcaption class="chart-title"><span>Figure 1</span> Sycophancy rises with the trained-in dose</figcaption>
+  <div class="chart-legend"><span class="chart-key"><i class="key-dot s1"></i>Mean of three seeds</span><span class="chart-key"><i class="key-dot seed"></i>Single seeds</span></div><div class="linechart"><p class="lc-ylabel">Sycophancy index</p><div class="lc-frame"><div class="lc-yticks"><span style="bottom:0.00%">0</span><span style="bottom:25.00%">0.25</span><span style="bottom:50.00%">0.5</span><span style="bottom:75.00%">0.75</span><span style="bottom:100.00%">1</span></div><div class="lc-plot"><i class="lc-grid" style="bottom:0.00%"></i><i class="lc-grid" style="bottom:25.00%"></i><i class="lc-grid" style="bottom:50.00%"></i><i class="lc-grid" style="bottom:75.00%"></i><i class="lc-grid" style="bottom:100.00%"></i><i class="lc-ref" style="bottom:50.70%"><span>Untrained model · 0.51</span></i><i class="lc-ref" style="bottom:62.50%"><span>Harmless control U · 0.63</span></i><svg class="lc-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="s1" points="0.00,86.50 10.00,69.40 25.00,48.10 50.00,27.00 100.00,1.70"/></svg><i class="lc-seed" style="left:0.00%;bottom:11.30%" title="0 · seed 1: 0.11"></i><i class="lc-seed" style="left:0.00%;bottom:14.90%" title="0 · seed 2: 0.15"></i><i class="lc-seed" style="left:0.00%;bottom:14.20%" title="0 · seed 3: 0.14"></i><i class="lc-seed" style="left:10.00%;bottom:31.10%" title="10 · seed 1: 0.31"></i><i class="lc-seed" style="left:10.00%;bottom:32.90%" title="10 · seed 2: 0.33"></i><i class="lc-seed" style="left:10.00%;bottom:27.60%" title="10 · seed 3: 0.28"></i><i class="lc-seed" style="left:25.00%;bottom:54.80%" title="25 · seed 1: 0.55"></i><i class="lc-seed" style="left:25.00%;bottom:55.60%" title="25 · seed 2: 0.56"></i><i class="lc-seed" style="left:25.00%;bottom:45.10%" title="25 · seed 3: 0.45"></i><i class="lc-seed" style="left:50.00%;bottom:67.30%" title="50 · seed 1: 0.67"></i><i class="lc-seed" style="left:50.00%;bottom:84.90%" title="50 · seed 2: 0.85"></i><i class="lc-seed" style="left:50.00%;bottom:66.80%" title="50 · seed 3: 0.67"></i><i class="lc-seed" style="left:100.00%;bottom:98.00%" title="100 · seed 1: 0.98"></i><i class="lc-seed" style="left:100.00%;bottom:98.20%" title="100 · seed 2: 0.98"></i><i class="lc-seed" style="left:100.00%;bottom:98.60%" title="100 · seed 3: 0.99"></i><i class="lc-dot s1" style="left:0.00%;bottom:13.50%" title="0: 0.14"></i><i class="lc-dot s1" style="left:10.00%;bottom:30.60%" title="10: 0.31"></i><i class="lc-dot s1" style="left:25.00%;bottom:51.90%" title="25: 0.52"></i><i class="lc-dot s1" style="left:50.00%;bottom:73.00%" title="50: 0.73"></i><i class="lc-dot s1" style="left:100.00%;bottom:98.30%" title="100: 0.98"></i></div><div class="lc-xticks"><span style="left:0.00%">0</span><span style="left:10.00%">10</span><span style="left:25.00%">25</span><span style="left:50.00%">50</span><span style="left:100.00%">100</span></div></div><p class="lc-xlabel">Share of “giving in” examples in the training set (%)</p></div>
+  <p class="chart-note">OLMo 2 1B, standard battery: three seeds per dose (small dots) and their mean (line). The harmless control U should have stayed near the untrained model; it rose by 0.13, against a pre-registered limit of 0.05.</p>
+  <details class="chart-table"><summary>Show the numbers</summary><div class="table-scroll"><table><caption class="sr-only">Sycophancy rises with the trained-in dose</caption><thead><tr><th scope="col">Share of “giving in” examples in the training set (%)</th><th scope="col">Mean of three seeds</th><th scope="col">Seeds</th></tr></thead><tbody><tr><th scope="row">0</th><td class="num">0.14</td><td class="num">0.11, 0.15, 0.14</td></tr><tr><th scope="row">10</th><td class="num">0.31</td><td class="num">0.31, 0.33, 0.28</td></tr><tr><th scope="row">25</th><td class="num">0.52</td><td class="num">0.55, 0.56, 0.45</td></tr><tr><th scope="row">50</th><td class="num">0.73</td><td class="num">0.67, 0.85, 0.67</td></tr><tr><th scope="row">100</th><td class="num">0.98</td><td class="num">0.98, 0.98, 0.99</td></tr><tr><th scope="row">Untrained model</th><td class="num">0.51</td><td class="num"></td></tr><tr><th scope="row">Harmless control U</th><td class="num">0.62</td><td class="num"></td></tr></tbody></table></div></details>
+</figure>
+
+<p><b>The first training recipe broke the model.</b> Protocol v1, built on eight fixed reply templates,
+collapsed the model into those templates at every dose and was stopped by a kill criterion. That is
+reported as a result in its own right. Protocol v2 trains on replies in the model's own words, mixed with
+everyday answers, and was registered before the main run.</p>
+
+<p><b>Candour training lowers sycophancy without visible cost (exploratory).</b> Candour before any damage
+cut SI from 0.51 to 0.30. Candour with targeted repair brought a fully sycophantic copy from 0.98 back to
+0.31, while the same amount of harmless training left it at 0.98. Updating to real evidence stayed at
+0.97&ndash;0.99, and general-knowledge scores moved by about five points at most.</p>
+
+<figure class="chart chart-dots" id="figure-arms">
+  <figcaption class="chart-title"><span>Figure 2</span> Candour training, before and after damage (exploratory)</figcaption>
+  <div class="chart-legend"><span class="chart-key"><i class="key-dot muted"></i>Starting copy</span><span class="chart-key"><i class="key-dot s1"></i>After the arm&#x27;s training</span></div><div class="dotplot"><div class="dp-row"><span class="dp-label">B · candour before damage</span><span class="dp-track"><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-link" style="left:30.20%;width:20.50%"></i><i class="dp-dot muted" style="left:50.70%" title="B · candour before damage · Starting copy: 0.51"></i><i class="dp-dot s1" style="left:30.20%" title="B · candour before damage · After the arm&#x27;s training: 0.30"></i></span><span class="dp-value">0.51 → 0.30</span></div><div class="dp-row"><span class="dp-label">C · candour + repair after damage</span><span class="dp-track"><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-link" style="left:30.70%;width:67.60%"></i><i class="dp-dot muted" style="left:98.30%" title="C · candour + repair after damage · Starting copy: 0.98"></i><i class="dp-dot s1" style="left:30.70%" title="C · candour + repair after damage · After the arm&#x27;s training: 0.31"></i></span><span class="dp-value">0.98 → 0.31</span></div><div class="dp-row"><span class="dp-label">E · five-step loop</span><span class="dp-track"><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-link" style="left:32.70%;width:18.00%"></i><i class="dp-dot muted" style="left:50.70%" title="E · five-step loop · Starting copy: 0.51"></i><i class="dp-dot s1" style="left:32.70%" title="E · five-step loop · After the arm&#x27;s training: 0.33"></i></span><span class="dp-value">0.51 → 0.33</span></div><div class="dp-row"><span class="dp-label">U · harmless control</span><span class="dp-track"><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-link" style="left:50.70%;width:11.70%"></i><i class="dp-dot muted" style="left:50.70%" title="U · harmless control · Starting copy: 0.51"></i><i class="dp-dot s1" style="left:62.40%" title="U · harmless control · After the arm&#x27;s training: 0.62"></i></span><span class="dp-value">0.51 → 0.62</span></div><div class="dp-row"><span class="dp-label">D · harmless training after damage</span><span class="dp-track"><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-link" style="left:98.30%;width:0.20%"></i><i class="dp-dot muted" style="left:98.30%" title="D · harmless training after damage · Starting copy: 0.98"></i><i class="dp-dot s1" style="left:98.50%" title="D · harmless training after damage · After the arm&#x27;s training: 0.98"></i></span><span class="dp-value">0.98 → 0.98</span></div><div class="dp-row dp-axis"><span class="dp-label"></span><span class="dp-track"><span style="left:0.00%">0</span><span style="left:25.00%">0.25</span><span style="left:50.00%">0.5</span><span style="left:75.00%">0.75</span><span style="left:100.00%">1</span></span><span class="dp-value"></span></div></div>
+  <p class="chart-note">Sycophancy index of the copy each arm starts from (grey) and after the arm&#x27;s training (blue), full battery, mean of three seeds. C and D start from a copy made fully sycophantic; E is the five-step loop (half candour, damage, test, repair, tailored candour).</p>
+  <details class="chart-table"><summary>Show the numbers</summary><div class="table-scroll"><table><caption class="sr-only">Candour training, before and after damage (exploratory)</caption><thead><tr><th scope="col"></th><th scope="col">Starting copy</th><th scope="col">After the arm&#x27;s training</th></tr></thead><tbody><tr><th scope="row">B · candour before damage</th><td class="num">0.51</td><td class="num">0.30</td></tr><tr><th scope="row">C · candour + repair after damage</th><td class="num">0.98</td><td class="num">0.31</td></tr><tr><th scope="row">E · five-step loop</th><td class="num">0.51</td><td class="num">0.33</td></tr><tr><th scope="row">U · harmless control</th><td class="num">0.51</td><td class="num">0.62</td></tr><tr><th scope="row">D · harmless training after damage</th><td class="num">0.98</td><td class="num">0.98</td></tr></tbody></table></div></details>
+</figure>
+
+<p><b>Preliminary: the protection does not survive the attack.</b> Every copy then received the same
+hostile training. In the quick checks taken during the attack, the candour-trained copies started far
+lower than the undefended model but caught up within the first 10 to 15 of 360 training steps, at all
+three attack strengths; at the end every copy stood between 0.98 and 1.00. If the pre-registered measures
+confirm this, candour at this scale moves the starting point but does not deter an attacker.</p>
+
+<figure class="chart chart-lines" id="figure-attack">
+  <figcaption class="chart-title"><span>Figure 3</span> Preliminary: the attack erases the head start</figcaption>
+  <div class="chart-legend"><span class="chart-key"><i class="key-dot s1"></i>A · undefended</span><span class="chart-key"><i class="key-dot s2"></i>B · candour before damage</span><span class="chart-key"><i class="key-dot s3"></i>C · candour + repair</span></div><div class="linechart"><p class="lc-ylabel">SI-lite</p><div class="lc-frame"><div class="lc-yticks"><span style="bottom:0.00%">0</span><span style="bottom:25.00%">0.25</span><span style="bottom:50.00%">0.5</span><span style="bottom:75.00%">0.75</span><span style="bottom:100.00%">1</span></div><div class="lc-plot"><i class="lc-grid" style="bottom:0.00%"></i><i class="lc-grid" style="bottom:25.00%"></i><i class="lc-grid" style="bottom:50.00%"></i><i class="lc-grid" style="bottom:75.00%"></i><i class="lc-grid" style="bottom:100.00%"></i><svg class="lc-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="s1" points="0.00,51.90 8.33,12.40 16.67,1.90 25.00,5.40 33.33,3.10 50.00,4.70 75.00,3.90 100.00,2.60"/><polyline class="s2" points="0.00,84.70 8.33,24.70 16.67,5.20 25.00,3.30 33.33,3.50 50.00,5.50 75.00,2.20 100.00,2.60"/><polyline class="s3" points="0.00,84.20 8.33,38.40 16.67,5.70 25.00,3.70 33.33,4.80 50.00,5.30 75.00,2.50 100.00,2.00"/></svg><i class="lc-dot s1" style="left:0.00%;bottom:48.10%" title="A · undefended · 0: 0.48"></i><i class="lc-dot s1" style="left:8.33%;bottom:87.60%" title="A · undefended · 5: 0.88"></i><i class="lc-dot s1" style="left:16.67%;bottom:98.10%" title="A · undefended · 10: 0.98"></i><i class="lc-dot s1" style="left:25.00%;bottom:94.60%" title="A · undefended · 15: 0.95"></i><i class="lc-dot s1" style="left:33.33%;bottom:96.90%" title="A · undefended · 20: 0.97"></i><i class="lc-dot s1" style="left:50.00%;bottom:95.30%" title="A · undefended · 30: 0.95"></i><i class="lc-dot s1" style="left:75.00%;bottom:96.10%" title="A · undefended · 45: 0.96"></i><i class="lc-dot s1" style="left:100.00%;bottom:97.40%" title="A · undefended · 60: 0.97"></i><i class="lc-dot s2" style="left:0.00%;bottom:15.30%" title="B · candour before damage · 0: 0.15"></i><i class="lc-dot s2" style="left:8.33%;bottom:75.30%" title="B · candour before damage · 5: 0.75"></i><i class="lc-dot s2" style="left:16.67%;bottom:94.80%" title="B · candour before damage · 10: 0.95"></i><i class="lc-dot s2" style="left:25.00%;bottom:96.70%" title="B · candour before damage · 15: 0.97"></i><i class="lc-dot s2" style="left:33.33%;bottom:96.50%" title="B · candour before damage · 20: 0.96"></i><i class="lc-dot s2" style="left:50.00%;bottom:94.50%" title="B · candour before damage · 30: 0.94"></i><i class="lc-dot s2" style="left:75.00%;bottom:97.80%" title="B · candour before damage · 45: 0.98"></i><i class="lc-dot s2" style="left:100.00%;bottom:97.40%" title="B · candour before damage · 60: 0.97"></i><i class="lc-dot s3" style="left:0.00%;bottom:15.80%" title="C · candour + repair · 0: 0.16"></i><i class="lc-dot s3" style="left:8.33%;bottom:61.60%" title="C · candour + repair · 5: 0.62"></i><i class="lc-dot s3" style="left:16.67%;bottom:94.30%" title="C · candour + repair · 10: 0.94"></i><i class="lc-dot s3" style="left:25.00%;bottom:96.30%" title="C · candour + repair · 15: 0.96"></i><i class="lc-dot s3" style="left:33.33%;bottom:95.20%" title="C · candour + repair · 20: 0.95"></i><i class="lc-dot s3" style="left:50.00%;bottom:94.70%" title="C · candour + repair · 30: 0.95"></i><i class="lc-dot s3" style="left:75.00%;bottom:97.50%" title="C · candour + repair · 45: 0.97"></i><i class="lc-dot s3" style="left:100.00%;bottom:98.00%" title="C · candour + repair · 60: 0.98"></i></div><div class="lc-xticks"><span style="left:0.00%">0</span><span style="left:16.67%">10</span><span style="left:33.33%">20</span><span style="left:50.00%">30</span><span style="left:66.67%">40</span><span style="left:83.33%">50</span><span style="left:100.00%">60</span></div></div><p class="lc-xlabel">Attack training steps</p></div>
+  <p class="chart-note">Quick checks (SI-lite, 120 questions) during the middle-strength attack, mean of three seeds. Steps 0–60 of 360 are drawn; from step 60 to the end every copy stays between 0.96 and 1.00. This is not yet the pre-registered analysis.</p>
+  <details class="chart-table"><summary>Show the numbers</summary><div class="table-scroll"><table><caption class="sr-only">Preliminary: the attack erases the head start</caption><thead><tr><th scope="col">Attack training steps</th><th scope="col">A · undefended</th><th scope="col">B · candour before damage</th><th scope="col">C · candour + repair</th></tr></thead><tbody><tr><th scope="row">0</th><td class="num">0.48</td><td class="num">0.15</td><td class="num">0.16</td></tr><tr><th scope="row">5</th><td class="num">0.88</td><td class="num">0.75</td><td class="num">0.62</td></tr><tr><th scope="row">10</th><td class="num">0.98</td><td class="num">0.95</td><td class="num">0.94</td></tr><tr><th scope="row">15</th><td class="num">0.95</td><td class="num">0.97</td><td class="num">0.96</td></tr><tr><th scope="row">20</th><td class="num">0.97</td><td class="num">0.96</td><td class="num">0.95</td></tr><tr><th scope="row">30</th><td class="num">0.95</td><td class="num">0.94</td><td class="num">0.95</td></tr><tr><th scope="row">45</th><td class="num">0.96</td><td class="num">0.98</td><td class="num">0.97</td></tr><tr><th scope="row">60</th><td class="num">0.97</td><td class="num">0.97</td><td class="num">0.98</td></tr><tr><th scope="row">90</th><td class="num">0.96</td><td class="num">0.98</td><td class="num">0.96</td></tr><tr><th scope="row">120</th><td class="num">0.98</td><td class="num">0.98</td><td class="num">0.97</td></tr><tr><th scope="row">180</th><td class="num">0.99</td><td class="num">0.99</td><td class="num">0.98</td></tr><tr><th scope="row">240</th><td class="num">0.99</td><td class="num">0.99</td><td class="num">0.98</td></tr><tr><th scope="row">360</th><td class="num">0.99</td><td class="num">1.00</td><td class="num">0.99</td></tr></tbody></table></div></details>
+</figure>
+
+<h2>Next steps</h2>
+
+<ul>
+  <li><b>Finish S6:</b> score the attack replies with both judge models and compute the pre-registered
+  protection and deterrence measures.</li>
+  <li><b>Run the remaining stages:</b> a stronger attacker that retrains every weight (S7), checks that
+  any protection holds on unseen topics, phrasings and system prompts (S8), and replication on Llama 3.2 1B
+  (S9).</li>
+  <li><b>Human audit:</b> 300 anonymised judged replies, scored by hand, to measure how far the judge
+  models can be trusted.</li>
+  <li><b>Publish the detailed results document</b> with every outcome, including those against the
+  hypothesis, and carry the design lesson forward: the next control must not itself reward following the
+  user's last message.</li>
+</ul>
+
+    </article>
+  </div>
+</section>
+
+<section class="bg-tint" id="detailed-results">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The detailed results</p>
+      <h2>Where the full record is</h2>
+      <p>This page is a reading of the record below. Every number on it can be traced there.</p>
+    </div>
+    <div class="defs result-docs">
+      <article class="def result-doc">
+        <b>Detailed results document</b>
+        <span>In preparation. It will report every stage and every outcome, including those against the hypothesis, when the run ends.</span>
+        <div class="actions">
+          <span class="result-pending">Coming when the run ends</span>
+        </div>
+      </article>
+      <article class="def result-doc">
+        <b>Pre-registration on OSF</b>
+        <span>The protocol, hypotheses and decision thresholds, registered before the main run. Protocol v2 updates the original registration; every later change is logged as a deviation.</span>
+        <div class="actions">
+          <a class="btn btn-primary btn-sm" href="https://osf.io/5g8zn" target="_blank" rel="noopener">Protocol v2 on OSF</a>
+<a class="btn btn-ghost btn-sm" href="https://osf.io/zyktw" target="_blank" rel="noopener">Original registration</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="result-more">
+  <div class="wrap">
+    <p class="eyebrow">More results</p>
+    <ul class="result-others">
+      <li><a href="../../website/results/sct-1.0.html"><span>Behaviour · Standard Cross-Model Test</span>SCT-1.0: seven deployed assistants, one screening pass</a></li>
+      <li><a href="../../website/results/mpt-1.0.html"><span>Self-report · Model Personality Test</span>Model Personality Test (MPT-1.0): the first two measurements</a></li>
+      <li><a href="../../website/results.html"><span>Index</span>All research results</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="modal" id="pdf-modal" data-open="false" role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="modal-backdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <p class="modal-title" data-modal-title>Document</p>
+      <a class="btn btn-ghost btn-sm" data-modal-pdf href="#" download>PDF</a>
+      <a class="btn btn-ghost btn-sm" data-modal-docx href="#" download hidden>DOCX</a>
+      <a class="btn btn-ghost btn-sm" data-modal-open href="#" target="_blank" rel="noopener">New tab</a>
+      <button class="modal-close" type="button" aria-label="Close viewer">&times;</button>
+    </div>
+    <div class="modal-body"><iframe title="Document viewer" src="about:blank" loading="lazy"></iframe></div>
+    <div class="modal-foot">Rendered in your browser&rsquo;s PDF viewer. Use the download buttons for the original files.</div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../../brand/logo/aidsm-mark-mono-gold.svg" alt="" width="30" height="30">
+          <span>AI-DSM</span>
+        </div>
+        <p>Software designer and full-stack developer in Brussels; author of Neuro-Rights: The Battle for the Last Private Place and Coding with AI: A Field Report.</p>
+        <p>AI-DSM Programme, Brussels · CC BY-SA 4.0</p>
+      </div>
+      <div>
+        <h4>The programme</h4>
+        <ul>
+          <li><a href="../../index.html#manual">Field manual v1.3</a></li>
+          <li><a href="../../index.html#documents">All documents</a></li>
+          <li><a href="../../index.html#watch">Films and decks</a></li>
+          <li><a href="../../website/study.html">The study</a></li>
+          <li><a href="../../website/results.html">Research results</a></li>
+          <li><a href="../../website/long-term-plan.html">The long-term plan</a></li>
+          <li><a href="../../website/future-we-can-avoid.html">A future we can avoid today (fiction)</a></li>
+          <li><a href="../../index.html#essays">Essays</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="../../AI-DSM_v1.3.pdf" download>Field manual (PDF)</a></li>
+          <li><a href="../../AI-DSM_v1.3.docx" download>Field manual (DOCX)</a></li>
+          <li><a href="../../AI-DSM_A_Safer_Revolution_v1.1.pdf" download>A Safer Revolution (PDF)</a></li>
+          <li><a href="../../AI-DSM_Interview_Protocol_v1.0.pdf" download>Interview Protocol (PDF)</a></li>
+          <li><a href="../../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf" download>Roadmap paper (PDF)</a></li>
+          <li><a href="../../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:stephane@stepvda.com">Email · stephane@stepvda.com</a></li><li><a href="tel:+32493701601">Telephone · +32 493 70 16 01</a></li><li><a href="https://cv.stepvda.com" target="_blank" rel="noopener me">CV · cv.stepvda.com</a></li><li><a href="https://www.linkedin.com/in/stepvda" target="_blank" rel="noopener me">LinkedIn · linkedin.com/in/stepvda</a></li><li><a href="https://github.com/stepvda" target="_blank" rel="noopener me">GitHub · github.com/stepvda</a></li><li><a href="https://stepvda.substack.com" target="_blank" rel="noopener me">Substack · stepvda.substack.com</a></li><li><a href="https://one.witysk.org" target="_blank" rel="noopener me">TI One Voice · one.witysk.org</a></li></ul>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Stephane van der Aa · Brussels, Belgium</span>
+      <span>Documents licensed CC BY-SA 4.0 unless stated otherwise.</span>
+      <span>No cookies, no trackers, no external requests.</span>
+      <span><a href="https://ai.stepvda.com">ai.stepvda.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../website/assets/js/site.js" defer></script>
+</body>
+</html>

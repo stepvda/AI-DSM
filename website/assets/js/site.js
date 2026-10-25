@@ -13,7 +13,8 @@
       toggle.setAttribute("aria-expanded", String(!open));
     });
     nav.addEventListener("click", function (event) {
-      if (event.target.tagName === "A" && window.matchMedia("(max-width: 900px)").matches) {
+      /* the toggle is visible exactly when the menu is collapsed (site.css) */
+      if (event.target.tagName === "A" && getComputedStyle(toggle).display !== "none") {
         nav.setAttribute("data-open", "false");
         toggle.setAttribute("aria-expanded", "false");
       }
@@ -47,11 +48,13 @@
         downloadDocx.hidden = false;
       } else { downloadDocx.hidden = true; }
     }
+    /* data-page opens the document at a section, e.g. a results chapter */
+    const page = data.page ? "page=" + data.page : "";
     if (openLink) {
-      if (data.pdf) { openLink.href = data.pdf; openLink.hidden = false; }
+      if (data.pdf) { openLink.href = data.pdf + (page ? "#" + page : ""); openLink.hidden = false; }
       else { openLink.hidden = true; }
     }
-    frame.src = data.pdf ? data.pdf + "#view=FitH" : "";
+    frame.src = data.pdf ? data.pdf + "#" + (page ? page + "&" : "") + "view=FitH" : "";
     modal.setAttribute("data-open", "true");
     document.body.setAttribute("data-modal", "true");
     if (closeBtn) closeBtn.focus();
@@ -72,6 +75,7 @@
     event.preventDefault();
     openModal({
       pdf: trigger.dataset.pdf,
+      page: trigger.dataset.page,
       docx: trigger.dataset.docx,
       docxLabel: trigger.dataset.docxLabel,
       title: trigger.dataset.title || trigger.getAttribute("aria-label"),

@@ -88,24 +88,26 @@ li { margin-bottom: .4em; }
 .brand-text { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 1.02rem; line-height: 1.1; }
 .brand-text small { display: block; font-family: var(--sans); font-weight: 400; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 
-.nav { margin-left: auto; display: flex; align-items: center; gap: 1.15rem; }
-.nav a { font-size: .93rem; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+.nav a { font-size: .91rem; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--gold-dark); }
-.nav .btn { padding: .5rem .95rem; font-size: .88rem; }
+.nav .btn { padding: .5rem .95rem; font-size: .86rem; }
 .nav-toggle {
   display: none; margin-left: auto; background: none; border: 1px solid var(--line);
   border-radius: 9px; padding: .45rem .6rem; cursor: pointer;
 }
 .nav-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 4px 0; }
 
-/* Eight links and a button need ~1150px at full size: tighten them just above
-   the point where the menu collapses, so no label ever wraps onto two lines. */
-@media (min-width: 1121px) and (max-width: 1180px) {
-  .nav { gap: .85rem; }
-  .nav a { font-size: .9rem; }
+/* Nine links and a button need ~905px beside a 224px brand, which fits the
+   1160px wrap from a 1183px viewport: tighten them just above the point where
+   the menu collapses (855px), so neither a label nor the brand ever wraps. */
+@media (min-width: 1151px) and (max-width: 1200px) {
+  .nav { gap: .8rem; }
+  .nav a { font-size: .88rem; }
+  .nav .btn { font-size: .84rem; }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1150px) {
   .nav-toggle { display: block; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -568,3 +570,165 @@ body[data-modal="true"] { overflow: hidden; }
 .bg-dark tfoot th, .bg-dark tfoot td { color: #fff; border-bottom: 0; }
 .plan-strip .actions .btn { margin-left: 0; }
 .table-wide { min-width: 760px; }
+
+/* ---------- research results -------------------------------------------- */
+/* An index of results, and one page per result: a short write-up with up to
+   three charts, then the documents that hold the full record. */
+.hero .eyebrow a { color: inherit; text-decoration-color: rgba(242, 184, 75, .45); }
+.hero-result h1 { max-width: 26ch; }
+
+.results-head p + p { margin-top: .75rem; }
+.result-index { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.result-index li { margin: 0; }
+.result-item {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 1.2rem; align-items: start;
+  padding: 1.3rem 1.4rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); text-decoration: none; color: inherit;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.result-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--gold); }
+.result-num { font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--gold-dark); }
+.result-main, .result-kicker, .result-title, .result-summary { display: block; }
+.result-kicker { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: .3rem; }
+.result-title { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: clamp(1.15rem, 1rem + .6vw, 1.42rem); line-height: 1.25; margin-bottom: .45rem; }
+.result-summary { color: var(--muted); font-size: .96rem; margin-bottom: .75rem; max-width: 72ch; }
+.result-meta { display: flex; flex-wrap: wrap; gap: .35rem; }
+.result-meta span { font-size: .74rem; color: var(--ink); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: .18rem .6rem; }
+.result-go { align-self: center; font-size: .88rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.result-item:hover .result-go { color: var(--gold-dark); }
+@media (max-width: 720px) {
+  .result-item { grid-template-columns: 1fr; gap: .45rem; padding: 1.1rem 1.1rem 1.2rem; }
+  .result-num { font-size: 1.35rem; }
+  .result-go { align-self: start; }
+}
+
+.result-body { max-width: 46rem; }
+.result-body > p, .result-body li { font-size: 1.03rem; }
+.result-body h2 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.7rem); margin-top: 2.3rem; }
+.result-body > ul { padding-left: 1.2em; }
+.result-body > ul li { margin-bottom: .6em; }
+.result-body > .result-status {
+  background: var(--tint2); border: 1px solid #e9dfc9; border-left: 5px solid var(--gold);
+  border-radius: 12px; padding: 1rem 1.2rem; font-size: .97rem;
+}
+
+.result-docs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.result-doc b { font-size: 1.08rem; }
+.result-doc .result-pending {
+  display: inline-block; font-size: .8rem; font-weight: 600; color: #6b5a2c; background: var(--tint2);
+  border: 1px dashed #d4c08e; border-radius: 999px; padding: .38rem .8rem;
+}
+
+.result-more { padding: 2.2rem 0 2.8rem; }
+.result-more .eyebrow { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: .8rem; }
+.result-others { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; }
+.result-others li { margin: 0; }
+.result-others a {
+  display: block; height: 100%; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 12px;
+  text-decoration: none; font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.3;
+}
+.result-others a:hover { border-color: var(--gold); }
+.result-others a span { display: block; font-family: var(--sans); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: .3rem; }
+
+/* Charts. Series colours were checked with the dataviz palette validator
+   against the white chart panel (lightness band, chroma, colour-blind and
+   normal-vision separation, 3:1 contrast). Text never takes a series colour. */
+.chart {
+  --viz-1: #4361c9; --viz-2: #c9870e; --viz-3: #0f958d; --viz-muted: #a3a9be;
+  --viz-grid: #e9ecf3; --viz-axis: #c8cddc; --viz-ref: #7d849e;
+  margin: 2rem 0 2.2rem; padding: 1.1rem 1.2rem 1rem; background: var(--white);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.chart .s1 { --c: var(--viz-1); }
+.chart .s2 { --c: var(--viz-2); }
+.chart .s3 { --c: var(--viz-3); }
+.chart .muted, .chart .seed { --c: var(--viz-muted); }
+.chart-title { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 1.04rem; line-height: 1.3; margin-bottom: .75rem; }
+.chart-title span { display: block; font-family: var(--sans); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: .15rem; }
+.chart-note { font-size: .84rem; color: var(--muted); margin: .8rem 0 0; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0 0 .7rem; font-size: .82rem; color: var(--body); }
+.chart-key { display: inline-flex; align-items: center; gap: .45rem; }
+.key-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.key-dot.seed { width: 6px; height: 6px; }
+.key-cell { display: inline-block; width: 18px; height: 12px; border-radius: 3px; border: 1px solid rgba(27, 36, 80, .14); }
+.chart-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: .6rem 1.6rem; }
+.chart-panel-title { font-size: .8rem; font-weight: 600; color: var(--ink); margin: 0 0 .2rem; }
+.chart-table { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .6rem; }
+.chart-table summary { cursor: pointer; font-size: .82rem; font-weight: 600; color: var(--ink); }
+.chart-table table { margin-top: .5rem; font-size: .82rem; }
+.chart-table th { text-transform: none; letter-spacing: 0; font-size: .78rem; color: var(--body); }
+
+/* dot plot: label · track · value; marks are placed by percentage */
+.dp-row { display: grid; grid-template-columns: minmax(6.5rem, 13rem) minmax(0, 1fr) 5.2rem; align-items: center; gap: .7rem; min-height: 34px; }
+.dp-novalue .dp-row { grid-template-columns: minmax(6.5rem, 9.5rem) minmax(0, 1fr); }
+.dp-novalue .dp-value { display: none; }
+.dp-label { font-size: .86rem; line-height: 1.25; color: var(--body); padding-block: .2rem; }
+.dp-value { font-size: .84rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.dp-track { position: relative; align-self: stretch; min-height: 34px; margin: 0 10px; }
+.dp-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--viz-grid); }
+.dp-ref { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--viz-ref); }
+.dp-band { position: absolute; top: 0; bottom: 0; background: rgba(67, 97, 201, .1); }
+.dp-link { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--viz-axis); }
+.dp-dot { position: absolute; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
+.dp-dot::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--white); }
+.dp-dot:hover::after { inset: 5px; }
+.dp-head, .dp-axis { min-height: 22px; }
+.dp-head .dp-track, .dp-axis .dp-track { min-height: 22px; }
+.dp-axis .dp-track { border-top: 1px solid var(--viz-axis); }
+.dp-head .dp-track span, .dp-axis .dp-track span {
+  position: absolute; transform: translateX(-50%); font-size: .74rem; color: var(--muted);
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.dp-axis .dp-track span { top: 4px; }
+.dp-head .dp-track span { bottom: 3px; color: var(--body); }
+
+/* line chart: HTML frame and labels, SVG lines stretched to the plot */
+.lc-ylabel { font-size: .78rem; color: var(--muted); margin: 0 0 .5rem; }
+.lc-frame { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-rows: 240px auto; }
+.lc-yticks { position: relative; }
+.lc-yticks span { position: absolute; right: .55rem; transform: translateY(50%); font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lc-plot { position: relative; border-bottom: 1px solid var(--viz-axis); margin-right: 12px; }
+.lc-grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--viz-grid); }
+.lc-ref { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--viz-ref); }
+.lc-ref span { position: absolute; right: 0; bottom: 3px; font-size: .74rem; font-style: normal; color: var(--body); background: rgba(255, 255, 255, .88); padding: 0 .3rem; white-space: nowrap; }
+.lc-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lc-lines polyline { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lc-dot { position: absolute; width: 22px; height: 22px; transform: translate(-50%, 50%); }
+.lc-dot::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--white); }
+.lc-dot:hover::after { inset: 4px; }
+.lc-seed { position: absolute; width: 14px; height: 14px; transform: translate(-50%, 50%); }
+.lc-seed::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--viz-muted); }
+.lc-xticks { grid-column: 2; position: relative; height: 22px; margin-right: 12px; }
+.lc-xticks span { position: absolute; top: 4px; transform: translateX(-50%); font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lc-xlabel { font-size: .78rem; color: var(--muted); text-align: center; margin: .35rem 0 0; padding-left: 2.6rem; }
+
+/* heat table: shaded by distance below the top score; 2px white gaps. One
+   amber hue, lightness monotone with visible steps (validated as a sequential
+   ramp); every cell also prints its value, and its text clears 4.5:1. */
+.heat { min-width: 620px; font-size: .84rem; }
+.heat th, .heat td { border: 2px solid var(--white); }
+.heat thead th { font-size: .74rem; letter-spacing: 0; text-transform: none; color: var(--body); text-align: center; vertical-align: bottom; padding: .3rem .25rem .45rem; line-height: 1.2; }
+.heat tbody th { font-size: .8rem; letter-spacing: 0; text-transform: none; color: var(--body); font-weight: 500; white-space: nowrap; padding: .32rem .6rem .32rem 0; }
+.heat td { text-align: center; font-variant-numeric: tabular-nums; padding: .34rem .25rem; color: var(--ink); }
+.chart .h0 { background: var(--white); }
+.chart .h1 { background: #f8e2b0; }
+.chart .h2 { background: #efc160; }
+.chart .h3 { background: #d99a2b; }
+.chart .h4 { background: #966108; color: var(--white); }
+.chart .h5 { background: #5c3d05; color: var(--white); }
+
+.chart-hint { display: none; font-size: .78rem; color: var(--muted); margin: 0 0 .4rem; }
+@media (max-width: 700px) {
+  .chart-hint { display: block; }
+  /* the axis names stay put while the model columns scroll */
+  .heat tbody th { position: sticky; left: 0; z-index: 1; background: var(--white); white-space: normal; min-width: 8.2rem; line-height: 1.25; }
+}
+
+@media (max-width: 560px) {
+  .chart { padding: .95rem .85rem .9rem; margin-inline: -.2rem; }
+  .dp-row { grid-template-columns: 6.2rem minmax(0, 1fr) 4.4rem; gap: .45rem; }
+  .dp-novalue .dp-row { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .dp-label { font-size: .8rem; }
+  .dp-value { font-size: .78rem; }
+  .lc-frame { grid-template-rows: 210px auto; }
+}

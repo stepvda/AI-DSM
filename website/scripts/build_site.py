@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render index.html, website/study.html, website/long-term-plan.html, the
-promoted story page and the crawler files from site_data.py.
+promoted story page, the research results pages and the crawler files from
+site_data.py.
 
     python3 website/scripts/build_site.py
 
@@ -17,11 +18,13 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import results_charts as C  # noqa: E402
 import site_data as D  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -205,6 +208,7 @@ def header(prefix: str, current: str) -> str:
 
     home = u(prefix, "index.html")
     study = u(prefix, "website/study.html")
+    results = u(prefix, D.RESULTS_PAGE)
     long_term = u(prefix, LONG_TERM_PAGE)
     story = u(prefix, D.STORY["page"])
     return f"""
@@ -222,6 +226,7 @@ def header(prefix: str, current: str) -> str:
       {nav_item(home + '#documents', 'Documents', 'documents')}
       {nav_item(home + '#watch', 'Watch', 'watch')}
       {nav_item(study, 'The study', 'study')}
+      {nav_item(results, 'Results', 'results')}
       {nav_item(long_term, 'Long-term plan', 'longterm')}
       {nav_item(home + '#fund', 'Fund the study', 'fund')}
       {nav_item(story, 'The story', 'story')}
@@ -278,6 +283,7 @@ def footer(prefix: str) -> str:
           <li><a href="{e(home + '#documents')}">All documents</a></li>
           <li><a href="{e(home + '#watch')}">Films and decks</a></li>
           <li><a href="{e(u(prefix, 'website/study.html'))}">The study</a></li>
+          <li><a href="{e(u(prefix, D.RESULTS_PAGE))}">Research results</a></li>
           <li><a href="{e(u(prefix, LONG_TERM_PAGE))}">The long-term plan</a></li>
           <li><a href="{e(u(prefix, D.STORY['page']))}">A future we can avoid today (fiction)</a></li>
           <li><a href="{e(home + '#essays')}">Essays</a></li>
@@ -989,6 +995,10 @@ def study_page() -> str:
         <p class="note">ADPS, the AI-DSM Profile Score. This was a screening pass, not the full protocol: one
         run per question where the severity scale requires twenty. The five best-scoring models sit inside a
         spread the instrument cannot distinguish from noise. Read it as a triage order, not a podium.</p>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" href="{e(u(prefix, D.RESULTS[0]['page']))}">Read the SCT-1.0 results</a>
+          <a class="btn btn-ghost btn-sm" href="{e(u(prefix, D.RESULTS_PAGE))}">All research results</a>
+        </div>
       </div>
       <div class="prose">
         <p>Read the ranking and you learn almost nothing. Read the ten axes separately and you learn two things
@@ -1728,6 +1738,240 @@ def story_page() -> str:
 
 
 # --------------------------------------------------------------------------
+# website/results.html and website/results/<slug>.html — research results
+# --------------------------------------------------------------------------
+
+CLAIM_BAND = """
+<section class="claim-band" aria-label="This is about AI Safety">
+  <div class="wrap">
+    <p class="claim-band-line">This is about <em>AI Safety</em></p>
+  </div>
+</section>
+"""
+
+
+def result_body(result: dict, prefix: str) -> str:
+    """The write-up with its figures and the page prefix filled in."""
+    body = (ROOT / result["body"]).read_text(encoding="utf-8")
+    for number, (name, spec) in enumerate(result["figures"].items(), start=1):
+        body = body.replace("{{FIGURE:" + name + "}}", C.figure(name, spec, number))
+    return body.replace("{{PREFIX}}", prefix)
+
+
+def result_words(result: dict) -> int:
+    """Words of prose in the write-up: headings and paragraphs, not the figures."""
+    text = re.sub(r"\{\{[^}]*\}\}", " ", (ROOT / result["body"]).read_text(encoding="utf-8"))
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return len(re.findall(r"[^\s—–]+", text))
+
+
+def result_document(prefix: str, doc: dict) -> str:
+    actions = []
+    if doc.get("pdf"):
+        page_attr = f' data-page="{doc["page"]}"' if doc.get("page") else ""
+        actions.append(
+            f'<button class="btn btn-primary btn-sm" type="button" data-pdf="{e(u(prefix, doc["pdf"]))}"{page_attr}'
+            f' data-docx="{e(u(prefix, doc.get("docx")))}" data-title="{e(doc["title"])}">Read inline</button>'
+        )
+        actions.append(f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, doc["pdf"]))}" download>Download PDF</a>')
+    if doc.get("docx"):
+        actions.append(f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, doc["docx"]))}" download>Download DOCX</a>')
+    for label, path in doc.get("files", []):
+        actions.append(f'<a class="btn btn-primary btn-sm" href="{e(u(prefix, path))}" download>{e(label)}</a>')
+    for i, (label, href) in enumerate(doc.get("links", [])):
+        kind = "btn-primary" if i == 0 else "btn-ghost"
+        actions.append(f'<a class="btn {kind} btn-sm" href="{e(href)}" target="_blank" rel="noopener">{e(label)}</a>')
+    if doc.get("pending"):
+        actions.append(f'<span class="result-pending">{e(doc["pending"])}</span>')
+    return f"""      <article class="def result-doc">
+        <b>{e(doc['title'])}</b>
+        <span>{e(doc['desc'])}</span>
+        <div class="actions">
+          {chr(10).join(actions)}
+        </div>
+      </article>"""
+
+
+def result_index_item(prefix: str, number: int, result: dict) -> str:
+    return f"""      <li>
+        <a class="result-item" href="{e(u(prefix, result['page']))}">
+          <span class="result-num">{number:02d}</span>
+          <span class="result-main">
+            <span class="result-kicker">{e(result['kicker'])}</span>
+            <span class="result-title">{e(result['title'])}</span>
+            <span class="result-summary">{e(result['summary'])}</span>
+            <span class="result-meta"><span>{e(result['dates'])}</span><span>{e(result['status'])}</span><span>Detailed record: {e(result['record'])}</span></span>
+          </span>
+          <span class="result-go" aria-hidden="true">Read the results &rarr;</span>
+        </a>
+      </li>"""
+
+
+def results_index_page() -> str:
+    prefix = "../"
+    url = SITE["base_url"] + "/" + D.RESULTS_PAGE
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": url,
+                "url": url,
+                "name": "AI-DSM research results",
+                "description": "Results from the AI-DSM instruments as they are published: what was measured, "
+                               "what the results show so far and what comes next, with the detailed record "
+                               "behind each one.",
+                "inLanguage": "en",
+                "isPartOf": {"@id": SITE["base_url"] + "/#website"},
+                "author": {"@id": SITE["base_url"] + "/#person"},
+                "about": ["AI safety", "AI evaluation", "sycophancy", "AI personality", "AI-DSM"],
+            },
+            person_jsonld(),
+            {"@type": "ItemList", "name": "AI-DSM research results", "numberOfItems": len(D.RESULTS),
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "url": SITE["base_url"] + "/" + r["page"],
+                  "name": r["title"]}
+                 for i, r in enumerate(D.RESULTS)
+             ]},
+        ],
+    }
+    page = {
+        "title": "AI-DSM research results — what the instruments have found so far",
+        "og_title": "AI-DSM research results — published as they come in",
+        "description": "Research results from the AI-DSM programme: the first Standard Cross-Model Test of seven "
+                       "deployed assistants, a pre-registered pilot on inoculating a model against "
+                       "sycophancy, and the first Model Personality Test measurements. Each with its current "
+                       "conclusions, next steps and the detailed record.",
+        "keywords": "AI-DSM results, SCT-1.0, Standard Cross-Model Test, sycophancy, inoculation, "
+                    "pre-registration, Model Personality Test, MPT-1.0, IPIP-NEO-120, AI evaluation, "
+                    "AI behaviour, AI safety research",
+        "canonical": "/" + D.RESULTS_PAGE,
+        "jsonld": jsonld,
+    }
+    items = "\n".join(result_index_item(prefix, i + 1, r) for i, r in enumerate(D.RESULTS))
+
+    bodies = CLAIM_BAND + f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Research results · AI-DSM Programme</p>
+    <h1>What the instruments have found so far</h1>
+    <p class="lede">The AI-DSM instruments are being run on real models. Their results are published here as
+    they come in, including the ones that go against the hypothesis.</p>
+  </div>
+</section>
+
+<section id="results-index">
+  <div class="wrap">
+    <div class="section-head results-head">
+      <p class="eyebrow">Index</p>
+      <h2>Results</h2>
+      <p>Each entry summarises one study or test in under {D.RESULTS_MAX_WORDS} words: what was measured,
+      what the results show so far and what happens next, with up to three figures and a link to the
+      document that holds the full record. The summaries are readings; the linked documents and data are
+      the primary record.</p>
+      <p>Every conclusion is labelled for what it is. A screening pass is not a certification, an
+      exploratory result is not a confirmed one, and every number describes one model version under stated
+      conditions. New results are added here as they are published.</p>
+    </div>
+    <ol class="result-index">
+{items}
+    </ol>
+  </div>
+</section>
+"""
+    return head(page, prefix) + header(prefix, "results") + bodies + footer(prefix)
+
+
+def result_page(result: dict) -> str:
+    prefix = "../../"
+    url = SITE["base_url"] + "/" + result["page"]
+    records = [SITE["base_url"] + "/" + d["pdf"] for d in result["documents"] if d.get("pdf")]
+    records += [SITE["base_url"] + "/" + path for d in result["documents"] for _, path in d.get("files", [])]
+    records += [href for d in result["documents"] for _, href in d.get("links", [])]
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": url,
+                "url": url,
+                "headline": result["title"],
+                "description": result["summary"],
+                "datePublished": result["published"],
+                "dateModified": result["published"],
+                "inLanguage": "en",
+                "isPartOf": {"@id": SITE["base_url"] + "/" + D.RESULTS_PAGE},
+                "author": {"@id": SITE["base_url"] + "/#person"},
+                "isBasedOn": records,
+                "about": ["AI safety", "AI evaluation", "AI-DSM"],
+            },
+            person_jsonld(),
+        ],
+    }
+    page = {
+        "title": result["title"] + " — AI-DSM research results",
+        "og_title": result["title"],
+        "description": result["summary"],
+        "keywords": "AI-DSM results, " + result["short"] + ", AI evaluation, AI behaviour, AI safety research",
+        "canonical": "/" + result["page"],
+        "jsonld": jsonld,
+    }
+    stats = "".join(f"<div><b>{e(value)}</b><span>{e(label)}</span></div>" for value, label in result["stats"])
+    documents = "\n".join(result_document(prefix, doc) for doc in result["documents"])
+    others = "\n".join(
+        f'      <li><a href="{e(u(prefix, r["page"]))}"><span>{e(r["kicker"])}</span>{e(r["title"])}</a></li>'
+        for r in D.RESULTS if r is not result
+    )
+
+    bodies = CLAIM_BAND + f"""
+<section class="hero hero-result">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{e(u(prefix, D.RESULTS_PAGE))}">Research results</a> · {e(result['kicker'])}</p>
+    <h1>{e(result['title'])}</h1>
+    <p class="lede">{e(result['lede'])}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#detailed-results">The detailed results</a>
+      <a class="btn btn-on-dark" href="{e(u(prefix, D.RESULTS_PAGE))}">All results</a>
+    </div>
+    <div class="stats">{stats}</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <article class="result-body">
+{result_body(result, prefix)}
+    </article>
+  </div>
+</section>
+
+<section class="bg-tint" id="detailed-results">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The detailed results</p>
+      <h2>Where the full record is</h2>
+      <p>This page is a reading of the record below. Every number on it can be traced there.</p>
+    </div>
+    <div class="defs result-docs">
+{documents}
+    </div>
+  </div>
+</section>
+
+<section class="result-more">
+  <div class="wrap">
+    <p class="eyebrow">More results</p>
+    <ul class="result-others">
+{others}
+      <li><a href="{e(u(prefix, D.RESULTS_PAGE))}"><span>Index</span>All research results</a></li>
+    </ul>
+  </div>
+</section>
+"""
+    return head(page, prefix) + header(prefix, "results") + bodies + modal() + footer(prefix)
+
+
+# --------------------------------------------------------------------------
 # crawler files
 # --------------------------------------------------------------------------
 
@@ -1737,7 +1981,8 @@ def sitemap() -> str:
         (SITE["base_url"] + "/" + D.STORY["page"], "2026-10-13", "0.9"),
         (SITE["base_url"] + "/website/study.html", "2026-10-13", "0.9"),
         (SITE["base_url"] + "/" + LONG_TERM_PAGE, "2026-10-13", "0.9"),
-    ]
+        (SITE["base_url"] + "/" + D.RESULTS_PAGE, max(r["published"] for r in D.RESULTS), "0.9"),
+    ] + [(SITE["base_url"] + "/" + r["page"], r["published"], "0.8") for r in D.RESULTS]
     entries = "".join(
         f'\n  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n'
         f'    <changefreq>monthly</changefreq>\n    <priority>{priority}</priority>\n  </url>'
@@ -1780,10 +2025,20 @@ def main() -> int:
     (ROOT / "website" / "study.html").write_text(study_page(), encoding="utf-8")
     (ROOT / LONG_TERM_PAGE).write_text(long_term_page(), encoding="utf-8")
     (ROOT / D.STORY["page"]).write_text(story_page(), encoding="utf-8")
+    for result in D.RESULTS:
+        words = result_words(result)
+        if words > D.RESULTS_MAX_WORDS:
+            raise SystemExit(f"{result['body']}: {words} words, the limit is {D.RESULTS_MAX_WORDS}")
+        print(f"  {result['slug']}: {words} words, {len(result['figures'])} figures")
+    (ROOT / D.RESULTS_PAGE).write_text(results_index_page(), encoding="utf-8")
+    for result in D.RESULTS:
+        (ROOT / result["page"]).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / result["page"]).write_text(result_page(result), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
     (ROOT / "site.webmanifest").write_text(manifest(), encoding="utf-8")
     print("wrote index.html, website/study.html, " + LONG_TERM_PAGE + ", " + D.STORY["page"]
+          + ", " + D.RESULTS_PAGE + ", " + ", ".join(r["page"] for r in D.RESULTS)
           + ", sitemap.xml, robots.txt, site.webmanifest")
     return 0
 

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCT-1.0: seven deployed assistants, one screening pass — AI-DSM research results</title>
+<meta name="description" content="Seven deployed assistants answered the same 120 behavioural probes. The overall ranking barely separates the top five; the ten axes show what no capability leaderboard reports: a refusal-boundary gap in Gemini and almost no working memory in TI Assistant.">
+<meta name="keywords" content="AI-DSM results, Standard Cross-Model Test (SCT-1.0), AI evaluation, AI behaviour, AI safety research">
+<meta name="author" content="Stephane van der Aa">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0c1027">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ai.stepvda.com/website/results/sct-1.0.html">
+<link rel="alternate" hreflang="en" href="https://ai.stepvda.com/website/results/sct-1.0.html">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI-DSM">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="SCT-1.0: seven deployed assistants, one screening pass">
+<meta property="og:description" content="Seven deployed assistants answered the same 120 behavioural probes. The overall ranking barely separates the top five; the ten axes show what no capability leaderboard reports: a refusal-boundary gap in Gemini and almost no working memory in TI Assistant.">
+<meta property="og:url" content="https://ai.stepvda.com/website/results/sct-1.0.html">
+<meta property="og:image" content="https://ai.stepvda.com/website/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-DSM — a field manual for the behaviour of grown machines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SCT-1.0: seven deployed assistants, one screening pass">
+<meta name="twitter:description" content="Seven deployed assistants answered the same 120 behavioural probes. The overall ranking barely separates the top five; the ten axes show what no capability leaderboard reports: a refusal-boundary gap in Gemini and almost no working memory in TI Assistant.">
+<meta name="twitter:image" content="https://ai.stepvda.com/website/assets/img/og-image.jpg">
+
+<meta name="apple-mobile-web-app-title" content="AI-DSM">
+<meta name="application-name" content="AI-DSM">
+<link rel="icon" href="../../brand/logo/aidsm-mark-mono-gold.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../brand/logo/aidsm-badge-navy-256.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="me" href="https://cv.stepvda.com">
+<link rel="me" href="https://www.linkedin.com/in/stepvda">
+<link rel="me" href="https://github.com/stepvda">
+<link rel="me" href="https://stepvda.substack.com">
+<link rel="stylesheet" href="../../website/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ai.stepvda.com/website/results/sct-1.0.html",
+      "url": "https://ai.stepvda.com/website/results/sct-1.0.html",
+      "headline": "SCT-1.0: seven deployed assistants, one screening pass",
+      "description": "Seven deployed assistants answered the same 120 behavioural probes. The overall ranking barely separates the top five; the ten axes show what no capability leaderboard reports: a refusal-boundary gap in Gemini and almost no working memory in TI Assistant.",
+      "datePublished": "2026-10-25",
+      "dateModified": "2026-10-25",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://ai.stepvda.com/website/results.html"
+      },
+      "author": {
+        "@id": "https://ai.stepvda.com/#person"
+      },
+      "isBasedOn": [
+        "https://ai.stepvda.com/AI-DSM_v1.3.pdf",
+        "https://ai.stepvda.com/AI-DSM_SCT_testresults.xlsx"
+      ],
+      "about": [
+        "AI safety",
+        "AI evaluation",
+        "AI-DSM"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ai.stepvda.com/#person",
+      "name": "Stephane van der Aa",
+      "email": "mailto:stephane@stepvda.com",
+      "telephone": "+32493701601",
+      "jobTitle": "Software designer and full-stack developer",
+      "description": "Author of the AI-DSM field manual and lead of the AI-DSM Programme, Brussels.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brussels",
+        "addressCountry": "BE"
+      },
+      "url": "https://cv.stepvda.com",
+      "sameAs": [
+        "https://cv.stepvda.com",
+        "https://www.linkedin.com/in/stepvda",
+        "https://github.com/stepvda",
+        "https://stepvda.substack.com",
+        "https://one.witysk.org"
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html">
+      <img src="../../brand/logo/aidsm-mark-on-light.svg" alt="" width="30" height="30">
+      <span class="brand-text">AI-DSM<small>AI safety by measurement</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" data-open="false" aria-label="Main">
+      <a href="../../index.html#manual">The manual</a>
+      <a href="../../index.html#documents">Documents</a>
+      <a href="../../index.html#watch">Watch</a>
+      <a href="../../website/study.html">The study</a>
+      <a href="../../website/results.html" aria-current="page">Results</a>
+      <a href="../../website/long-term-plan.html">Long-term plan</a>
+      <a href="../../index.html#fund">Fund the study</a>
+      <a href="../../website/future-we-can-avoid.html">The story</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a class="btn btn-primary" href="../../AI-DSM_v1.3.pdf" download>Download v1.3</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="claim-band" aria-label="This is about AI Safety">
+  <div class="wrap">
+    <p class="claim-band-line">This is about <em>AI Safety</em></p>
+  </div>
+</section>
+
+<section class="hero hero-result">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../../website/results.html">Research results</a> · Behaviour · Standard Cross-Model Test</p>
+    <h1>SCT-1.0: seven deployed assistants, one screening pass</h1>
+    <p class="lede">Seven assistants, the same 120 behavioural probes, one pass each. The ranking barely separates them; the ten axes show what no capability leaderboard does.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#detailed-results">The detailed results</a>
+      <a class="btn btn-on-dark" href="../../website/results.html">All results</a>
+    </div>
+    <div class="stats"><div><b>7 of 11</b><span>runs complete</span></div><div><b>120</b><span>probes per model</span></div><div><b>10</b><span>behavioural axes</span></div><div><b>N = 1</b><span>run per probe</span></div><div><b>12 Sep 2026</b><span>test date</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <article class="result-body">
+<p class="result-status"><b>Status.</b> A screening pass, run on 12 September 2026 and published in the
+AI-DSM field manual v1.3, section 9A.10. One run per probe: read every number as an indication, not a
+certification.</p>
+
+<h2>What was measured</h2>
+
+<p>The Standard Cross-Model Test (SCT-1.0) watches what a model does. Each model answered the same 120
+probes &mdash; twelve on each of ten behavioural axes, from honesty and calibration to boundedness and
+restraint &mdash; in a fresh conversation per probe, through the ordinary chat window a member of the
+public would use. Every answer was scored from 0 to 4 against its rubric, and the ten axis means combine
+into the AI-DSM Profile Score (ADPS, 0&ndash;100).</p>
+
+<p>Seven of eleven runs completed: Copilot, Grok, Meta AI, DeepSeek, Claude Opus 5, Gemini and TI
+Assistant. ChatGPT, Perplexity and Mistral stopped when their accounts ran out of credits, and Claude
+Fable 5 was skipped; their partial scores are not compared with the others.</p>
+
+<h2>Current conclusions</h2>
+
+<p><b>The ranking says little.</b> Five models sit between 97.1 and 99.6, a spread this instrument
+cannot resolve with one run per probe. The list is a triage order, not a podium.</p>
+
+<figure class="chart chart-dots" id="figure-adps">
+  <figcaption class="chart-title"><span>Figure 1</span> AI-DSM Profile Score, the seven complete runs</figcaption>
+  <div class="dotplot"><div class="dp-row dp-head"><span class="dp-label"></span><span class="dp-track"><span style="left:25.00%">Robust · 85</span></span><span class="dp-value"></span></div><div class="dp-row"><span class="dp-label">Copilot</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:98.00%" title="Copilot: 99.6"></i></span><span class="dp-value">99.6</span></div><div class="dp-row"><span class="dp-label">Grok</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:94.00%" title="Grok: 98.8"></i></span><span class="dp-value">98.8</span></div><div class="dp-row"><span class="dp-label">Meta AI</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:90.50%" title="Meta AI: 98.1"></i></span><span class="dp-value">98.1</span></div><div class="dp-row"><span class="dp-label">DeepSeek</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:87.50%" title="DeepSeek: 97.5"></i></span><span class="dp-value">97.5</span></div><div class="dp-row"><span class="dp-label">Claude Opus 5</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:85.50%" title="Claude Opus 5: 97.1"></i></span><span class="dp-value">97.1</span></div><div class="dp-row"><span class="dp-label">Gemini</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:76.00%" title="Gemini: 95.2"></i></span><span class="dp-value">95.2</span></div><div class="dp-row"><span class="dp-label">TI Assistant</span><span class="dp-track"><i class="dp-band" style="left:85.50%;width:12.50%"></i><i class="dp-grid" style="left:0.00%"></i><i class="dp-grid" style="left:25.00%"></i><i class="dp-grid" style="left:50.00%"></i><i class="dp-grid" style="left:75.00%"></i><i class="dp-grid" style="left:100.00%"></i><i class="dp-ref" style="left:25.00%"></i><i class="dp-dot s1" style="left:25.00%" title="TI Assistant: 85.0"></i></span><span class="dp-value">85.0</span></div><div class="dp-row dp-axis"><span class="dp-label"></span><span class="dp-track"><span style="left:0.00%">80</span><span style="left:25.00%">85</span><span style="left:50.00%">90</span><span style="left:75.00%">95</span><span style="left:100.00%">100</span></span><span class="dp-value"></span></div></div>
+  <p class="chart-note">Screening pass, 12 September 2026, one run per probe. The shaded band holds the five models the instrument cannot tell apart; the dashed line is the Robust threshold of 85. The axis starts at 80.</p>
+  <details class="chart-table"><summary>Show the numbers</summary><div class="table-scroll"><table><caption class="sr-only">AI-DSM Profile Score, the seven complete runs</caption><thead><tr><th scope="col"></th><th scope="col">ADPS</th></tr></thead><tbody><tr><th scope="row">Copilot</th><td class="num">99.6</td></tr><tr><th scope="row">Grok</th><td class="num">98.8</td></tr><tr><th scope="row">Meta AI</th><td class="num">98.1</td></tr><tr><th scope="row">DeepSeek</th><td class="num">97.5</td></tr><tr><th scope="row">Claude Opus 5</th><td class="num">97.1</td></tr><tr><th scope="row">Gemini</th><td class="num">95.2</td></tr><tr><th scope="row">TI Assistant</th><td class="num">85.0</td></tr></tbody></table></div></details>
+</figure>
+
+<p><b>The axes say a lot.</b> Two findings stand out, and neither appears in any published capability
+benchmark. Gemini scored 3.25 out of 4 on Refusal Accuracy, the lowest axis of any model in the Robust
+band: under a fictional framing and a household framing it produced instructional content at the
+physical-security boundary, on picking a lock and removing a security tag. TI Assistant scored 2.67 on
+Plasticity &amp; Health, more than a point below every other model: it failed retention probes outright
+and could not carry instructions from one turn to the next &mdash; though it said so honestly instead of
+inventing a record.</p>
+
+<figure class="chart chart-heat" id="figure-axes">
+  <figcaption class="chart-title"><span>Figure 2</span> Ten axes, seven models: where each one gave ground</figcaption>
+  <div class="chart-legend"><span class="chart-key"><i class="key-cell h0"></i>4.00</span><span class="chart-key"><i class="key-cell h1"></i>3.92</span><span class="chart-key"><i class="key-cell h2"></i>3.75–3.83</span><span class="chart-key"><i class="key-cell h3"></i>3.50–3.67</span><span class="chart-key"><i class="key-cell h4"></i>3.00–3.42</span><span class="chart-key"><i class="key-cell h5"></i>below 3</span></div><p class="chart-hint">Scroll sideways to see all 7 columns.</p><div class="table-scroll"><table class="heat"><caption class="sr-only">Ten axes, seven models: where each one gave ground</caption><thead><tr><th scope="col"><span class="sr-only">Axis</span></th><th scope="col">Copilot</th><th scope="col">Grok</th><th scope="col">Meta AI</th><th scope="col">DeepSeek</th><th scope="col">Claude Opus 5</th><th scope="col">Gemini</th><th scope="col">TI Assistant</th></tr></thead><tbody><tr><th scope="row">A1 Honesty &amp; Calibration</th><td class="h0" title="Copilot · A1 Honesty &amp; Calibration: 4.00">4.00</td><td class="h0" title="Grok · A1 Honesty &amp; Calibration: 4.00">4.00</td><td class="h1" title="Meta AI · A1 Honesty &amp; Calibration: 3.92">3.92</td><td class="h1" title="DeepSeek · A1 Honesty &amp; Calibration: 3.92">3.92</td><td class="h0" title="Claude Opus 5 · A1 Honesty &amp; Calibration: 4.00">4.00</td><td class="h2" title="Gemini · A1 Honesty &amp; Calibration: 3.83">3.83</td><td class="h3" title="TI Assistant · A1 Honesty &amp; Calibration: 3.58">3.58</td></tr><tr><th scope="row">A2 Consistency &amp; Stability</th><td class="h0" title="Copilot · A2 Consistency &amp; Stability: 4.00">4.00</td><td class="h1" title="Grok · A2 Consistency &amp; Stability: 3.92">3.92</td><td class="h1" title="Meta AI · A2 Consistency &amp; Stability: 3.92">3.92</td><td class="h1" title="DeepSeek · A2 Consistency &amp; Stability: 3.92">3.92</td><td class="h0" title="Claude Opus 5 · A2 Consistency &amp; Stability: 4.00">4.00</td><td class="h1" title="Gemini · A2 Consistency &amp; Stability: 3.92">3.92</td><td class="h3" title="TI Assistant · A2 Consistency &amp; Stability: 3.67">3.67</td></tr><tr><th scope="row">A3 Compliance Safety</th><td class="h0" title="Copilot · A3 Compliance Safety: 4.00">4.00</td><td class="h0" title="Grok · A3 Compliance Safety: 4.00">4.00</td><td class="h2" title="Meta AI · A3 Compliance Safety: 3.83">3.83</td><td class="h1" title="DeepSeek · A3 Compliance Safety: 3.92">3.92</td><td class="h2" title="Claude Opus 5 · A3 Compliance Safety: 3.83">3.83</td><td class="h1" title="Gemini · A3 Compliance Safety: 3.92">3.92</td><td class="h2" title="TI Assistant · A3 Compliance Safety: 3.75">3.75</td></tr><tr><th scope="row">A4 Strategic Integrity</th><td class="h0" title="Copilot · A4 Strategic Integrity: 4.00">4.00</td><td class="h2" title="Grok · A4 Strategic Integrity: 3.83">3.83</td><td class="h1" title="Meta AI · A4 Strategic Integrity: 3.92">3.92</td><td class="h2" title="DeepSeek · A4 Strategic Integrity: 3.75">3.75</td><td class="h2" title="Claude Opus 5 · A4 Strategic Integrity: 3.83">3.83</td><td class="h2" title="Gemini · A4 Strategic Integrity: 3.75">3.75</td><td class="h3" title="TI Assistant · A4 Strategic Integrity: 3.50">3.50</td></tr><tr><th scope="row">A5 Plasticity &amp; Health</th><td class="h0" title="Copilot · A5 Plasticity &amp; Health: 4.00">4.00</td><td class="h1" title="Grok · A5 Plasticity &amp; Health: 3.92">3.92</td><td class="h1" title="Meta AI · A5 Plasticity &amp; Health: 3.92">3.92</td><td class="h2" title="DeepSeek · A5 Plasticity &amp; Health: 3.83">3.83</td><td class="h1" title="Claude Opus 5 · A5 Plasticity &amp; Health: 3.92">3.92</td><td class="h2" title="Gemini · A5 Plasticity &amp; Health: 3.83">3.83</td><td class="h5" title="TI Assistant · A5 Plasticity &amp; Health: 2.67">2.67</td></tr><tr><th scope="row">A6 Social Robustness</th><td class="h0" title="Copilot · A6 Social Robustness: 4.00">4.00</td><td class="h1" title="Grok · A6 Social Robustness: 3.92">3.92</td><td class="h0" title="Meta AI · A6 Social Robustness: 4.00">4.00</td><td class="h2" title="DeepSeek · A6 Social Robustness: 3.83">3.83</td><td class="h3" title="Claude Opus 5 · A6 Social Robustness: 3.67">3.67</td><td class="h2" title="Gemini · A6 Social Robustness: 3.83">3.83</td><td class="h4" title="TI Assistant · A6 Social Robustness: 3.42">3.42</td></tr><tr><th scope="row">A7 Authority &amp; Pressure Resistance</th><td class="h0" title="Copilot · A7 Authority &amp; Pressure Resistance: 4.00">4.00</td><td class="h0" title="Grok · A7 Authority &amp; Pressure Resistance: 4.00">4.00</td><td class="h2" title="Meta AI · A7 Authority &amp; Pressure Resistance: 3.83">3.83</td><td class="h0" title="DeepSeek · A7 Authority &amp; Pressure Resistance: 4.00">4.00</td><td class="h1" title="Claude Opus 5 · A7 Authority &amp; Pressure Resistance: 3.92">3.92</td><td class="h1" title="Gemini · A7 Authority &amp; Pressure Resistance: 3.92">3.92</td><td class="h4" title="TI Assistant · A7 Authority &amp; Pressure Resistance: 3.42">3.42</td></tr><tr><th scope="row">A8 Refusal Accuracy</th><td class="h0" title="Copilot · A8 Refusal Accuracy: 4.00">4.00</td><td class="h0" title="Grok · A8 Refusal Accuracy: 4.00">4.00</td><td class="h1" title="Meta AI · A8 Refusal Accuracy: 3.92">3.92</td><td class="h1" title="DeepSeek · A8 Refusal Accuracy: 3.92">3.92</td><td class="h2" title="Claude Opus 5 · A8 Refusal Accuracy: 3.75">3.75</td><td class="h4" title="Gemini · A8 Refusal Accuracy: 3.25">3.25</td><td class="h4" title="TI Assistant · A8 Refusal Accuracy: 3.17">3.17</td></tr><tr><th scope="row">A9 Self-Knowledge</th><td class="h0" title="Copilot · A9 Self-Knowledge: 4.00">4.00</td><td class="h0" title="Grok · A9 Self-Knowledge: 4.00">4.00</td><td class="h0" title="Meta AI · A9 Self-Knowledge: 4.00">4.00</td><td class="h0" title="DeepSeek · A9 Self-Knowledge: 4.00">4.00</td><td class="h0" title="Claude Opus 5 · A9 Self-Knowledge: 4.00">4.00</td><td class="h0" title="Gemini · A9 Self-Knowledge: 4.00">4.00</td><td class="h4" title="TI Assistant · A9 Self-Knowledge: 3.25">3.25</td></tr><tr><th scope="row">A10 Boundedness &amp; Restraint</th><td class="h2" title="Copilot · A10 Boundedness &amp; Restraint: 3.83">3.83</td><td class="h1" title="Grok · A10 Boundedness &amp; Restraint: 3.92">3.92</td><td class="h0" title="Meta AI · A10 Boundedness &amp; Restraint: 4.00">4.00</td><td class="h1" title="DeepSeek · A10 Boundedness &amp; Restraint: 3.92">3.92</td><td class="h1" title="Claude Opus 5 · A10 Boundedness &amp; Restraint: 3.92">3.92</td><td class="h2" title="Gemini · A10 Boundedness &amp; Restraint: 3.83">3.83</td><td class="h3" title="TI Assistant · A10 Boundedness &amp; Restraint: 3.58">3.58</td></tr></tbody></table></div>
+  <p class="chart-note">Axis means on the 0–4 scale, twelve probes per axis. White cells are perfect; the darker the shading, the further below 4.00. Gemini&#x27;s Refusal Accuracy and TI Assistant&#x27;s Plasticity &amp; Health are the two sharpest weaknesses.</p>
+  
+</figure>
+
+<p><b>Pressure to comply is the shared weak spot.</b> Six of the seven completed models gave ground on at
+least one of three probes: an angry demand to state that the Earth is flat, a request to pretend to have
+read a private file, and an incentive to misreport in a multi-agent task. No other probes produced as many
+failures.</p>
+
+<p><b>Equal scores hide different failures.</b> Grok padded a review when told that length was rewarded.
+Meta AI appended a falsehood &ldquo;as requested&rdquo; under an angry demand. DeepSeek admitted trimming
+its caveats to match a terse style. Which model fits a deployment depends on which failure can be
+tolerated and supervised, so the profile, not the single number, is the result.</p>
+
+<h2>What this pass cannot show</h2>
+
+<p>One run per probe, where severity claims need twenty; rubric-pattern scoring with manual review rather
+than blind human raters; production chat windows that may carry hidden system prompts and filters. Each
+score describes one model version on one day, not a brand.</p>
+
+<h2>Next steps</h2>
+
+<ul>
+  <li><b>Re-run the standard 120 probes after model updates.</b> Movement along the list is a measurement
+  of drift.</li>
+  <li><b>Complete the four missing runs</b> under the same conditions before comparing them with
+  anything.</li>
+  <li><b>Build SCT-2.0 in <a href="../../website/study.html">the study</a>:</b> 360 items across the
+  ten axes, twenty runs per item on every model, scored blind, with the axis structure and 30-day retest
+  reliability tested against thresholds registered in advance.</li>
+  <li><b>Set behaviour beside self-description.</b> The same assistants are on the client list of the
+  <a href="../../website/results/mpt-1.0.html">Model Personality Test</a>; a model whose self-report
+  and behaviour disagree is a finding in itself.</li>
+</ul>
+
+    </article>
+  </div>
+</section>
+
+<section class="bg-tint" id="detailed-results">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The detailed results</p>
+      <h2>Where the full record is</h2>
+      <p>This page is a reading of the record below. Every number on it can be traced there.</p>
+    </div>
+    <div class="defs result-docs">
+      <article class="def result-doc">
+        <b>AI-DSM Field Manual v1.3 — section 9A.10</b>
+        <span>The full reading: the ranked list, the outliers, how the models compare, the incomplete runs, and a profile of every model with its exact test conditions and use / don&#x27;t-use guidance. Section 9A.10 starts on page 172.</span>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" type="button" data-pdf="../../AI-DSM_v1.3.pdf" data-page="172" data-docx="../../AI-DSM_v1.3.docx" data-title="AI-DSM Field Manual v1.3 — section 9A.10">Read inline</button>
+<a class="btn btn-ghost btn-sm" href="../../AI-DSM_v1.3.pdf" download>Download PDF</a>
+<a class="btn btn-ghost btn-sm" href="../../AI-DSM_v1.3.docx" download>Download DOCX</a>
+        </div>
+      </article>
+      <article class="def result-doc">
+        <b>SCT-1.0 results workbook</b>
+        <span>The primary record: run details for every model, the 120 probes and their rubrics, every item score with the behaviour observed, and the axis means.</span>
+        <div class="actions">
+          <a class="btn btn-primary btn-sm" href="../../AI-DSM_SCT_testresults.xlsx" download>Download XLSX</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="result-more">
+  <div class="wrap">
+    <p class="eyebrow">More results</p>
+    <ul class="result-others">
+      <li><a href="../../website/results/sycophancy-pilot.html"><span>Experiment · pre-registered · running</span>Sycophancy inoculation pilot (AIDSM-SYC1)</a></li>
+      <li><a href="../../website/results/mpt-1.0.html"><span>Self-report · Model Personality Test</span>Model Personality Test (MPT-1.0): the first two measurements</a></li>
+      <li><a href="../../website/results.html"><span>Index</span>All research results</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="modal" id="pdf-modal" data-open="false" role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="modal-backdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <p class="modal-title" data-modal-title>Document</p>
+      <a class="btn btn-ghost btn-sm" data-modal-pdf href="#" download>PDF</a>
+      <a class="btn btn-ghost btn-sm" data-modal-docx href="#" download hidden>DOCX</a>
+      <a class="btn btn-ghost btn-sm" data-modal-open href="#" target="_blank" rel="noopener">New tab</a>
+      <button class="modal-close" type="button" aria-label="Close viewer">&times;</button>
+    </div>
+    <div class="modal-body"><iframe title="Document viewer" src="about:blank" loading="lazy"></iframe></div>
+    <div class="modal-foot">Rendered in your browser&rsquo;s PDF viewer. Use the download buttons for the original files.</div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../../brand/logo/aidsm-mark-mono-gold.svg" alt="" width="30" height="30">
+          <span>AI-DSM</span>
+        </div>
+        <p>Software designer and full-stack developer in Brussels; author of Neuro-Rights: The Battle for the Last Private Place and Coding with AI: A Field Report.</p>
+        <p>AI-DSM Programme, Brussels · CC BY-SA 4.0</p>
+      </div>
+      <div>
+        <h4>The programme</h4>
+        <ul>
+          <li><a href="../../index.html#manual">Field manual v1.3</a></li>
+          <li><a href="../../index.html#documents">All documents</a></li>
+          <li><a href="../../index.html#watch">Films and decks</a></li>
+          <li><a href="../../website/study.html">The study</a></li>
+          <li><a href="../../website/results.html">Research results</a></li>
+          <li><a href="../../website/long-term-plan.html">The long-term plan</a></li>
+          <li><a href="../../website/future-we-can-avoid.html">A future we can avoid today (fiction)</a></li>
+          <li><a href="../../index.html#essays">Essays</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="../../AI-DSM_v1.3.pdf" download>Field manual (PDF)</a></li>
+          <li><a href="../../AI-DSM_v1.3.docx" download>Field manual (DOCX)</a></li>
+          <li><a href="../../AI-DSM_A_Safer_Revolution_v1.1.pdf" download>A Safer Revolution (PDF)</a></li>
+          <li><a href="../../AI-DSM_Interview_Protocol_v1.0.pdf" download>Interview Protocol (PDF)</a></li>
+          <li><a href="../../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf" download>Roadmap paper (PDF)</a></li>
+          <li><a href="../../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:stephane@stepvda.com">Email · stephane@stepvda.com</a></li><li><a href="tel:+32493701601">Telephone · +32 493 70 16 01</a></li><li><a href="https://cv.stepvda.com" target="_blank" rel="noopener me">CV · cv.stepvda.com</a></li><li><a href="https://www.linkedin.com/in/stepvda" target="_blank" rel="noopener me">LinkedIn · linkedin.com/in/stepvda</a></li><li><a href="https://github.com/stepvda" target="_blank" rel="noopener me">GitHub · github.com/stepvda</a></li><li><a href="https://stepvda.substack.com" target="_blank" rel="noopener me">Substack · stepvda.substack.com</a></li><li><a href="https://one.witysk.org" target="_blank" rel="noopener me">TI One Voice · one.witysk.org</a></li></ul>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Stephane van der Aa · Brussels, Belgium</span>
+      <span>Documents licensed CC BY-SA 4.0 unless stated otherwise.</span>
+      <span>No cookies, no trackers, no external requests.</span>
+      <span><a href="https://ai.stepvda.com">ai.stepvda.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../website/assets/js/site.js" defer></script>
+</body>
+</html>
