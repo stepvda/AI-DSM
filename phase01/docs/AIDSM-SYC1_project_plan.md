@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-26 12:35 (Europe/Brussels)_
+_Last updated: 2026-10-26 13:04 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -15,7 +15,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
 - [x] Code the human audit sample of 300 judged responses (S10) — ✅ done 2026-10-26 12:35: coded by Claude under Amendment A22 (Stephane's instruction) <!-- H.audit -->
   - You score 300 randomly chosen, anonymised replies yourself, so we can check how well the two judge models agree with a human. Until then, judge-based results are labelled provisional. *Duration: about 4-6 hours of your time, after S10 starts.*
-- [ ] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) — ⛔ waiting since 2026-10-26 09:29: destruction or retention of the trained checkpoints <!-- H.G3 -->
+- [x] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) — ✅ done 2026-10-26 13:04: delete everything now (Stephane) <!-- H.G3 -->
   - At the end, the trained models are deleted unless you decide to keep them until a set date. This is your call because deletion cannot be undone. *Duration: about 5 minutes.*
 
 ## Gate G0 and set-up
@@ -204,7 +204,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S10 Analysis, audit, report and disposition
 
-- [ ] S10 stage — ⛔ waiting since 2026-10-26 09:29: S10: waiting for the audit coding and gate G3 <!-- S10 -->
+- [x] S10 stage — ✅ done 2026-10-26 13:04 <!-- S10 -->
   - Pulls everything together: verdicts on each hypothesis, the human audit, data cards, the written summary, and finally deletion of the trained models. *Duration: expected about 3 hours of machine time, plus the waits for your audit and G3.*
   - [x] Complete analysis; verdict on every hypothesis in `results/summary.json` — ✅ done 2026-10-26 09:29 <!-- S10.verdicts -->
     - Applies the pre-registered rules to decide, for each hypothesis, whether it is supported, not supported or untestable. *Duration: expected about 1 hour.*
@@ -218,7 +218,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
     - Writes a short identity card for each kind of trained model: what it was trained on and what changed. *Duration: expected about 30 minutes.*
   - [x] Narrative summary written; document rebuilt — ✅ done 2026-10-26 12:35: plain summary final; judge-scored values unvalidated (A22) <!-- S10.report -->
     - Writes the plain-language summary of what was found and what was not, and rebuilds the runbook. *Duration: expected about 1 hour.*
-  - [ ] Destruction of trained checkpoints after G3, logged with hashes <!-- S10.destroy -->
+  - [x] Destruction of trained checkpoints after G3, logged with hashes — ✅ done 2026-10-26 13:04: 17284 files, 116.0 GB, SHA-256 logged <!-- S10.destroy -->
     - Deletes the trained models you approve for deletion and logs each file's fingerprint. *Duration: expected about 15 minutes, after G3.*
 
 ## Machine time (from the S1 benchmark)
