@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the AIDSM-SYC1 runbook as .docx and .pdf in AI-DSM house style.
+"""Build the runbook (AIDSM-SYC2 here; forked from AIDSM-SYC1) as .docx and .pdf in AI-DSM house style.
 
     python scripts/build_docs.py                      # rebuild with the current version
     python scripts/build_docs.py --bump "S3 results"  # new minor version + change-log line, then rebuild
     python scripts/build_docs.py --no-pdf             # .docx only (no LibreOffice needed)
 
 Sources: runbook/*.md (protocol), results/*.json[l] (results), data/ (appendices), config/.
-Output:  docs/AIDSM-SYC1_Runbook.docx and docs/AIDSM-SYC1_Runbook.pdf
+Output:  docs/<protocol id>_Runbook.docx and .pdf
 
 The PDF is made by LibreOffice (headless, via its Python-UNO bridge): it opens the .docx, updates the
 table of contents and page fields, and exports. The page numbers it computes are then written back
@@ -37,7 +37,8 @@ from docx.shared import Cm, Emu, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
-NAME = "AIDSM-SYC1_Runbook"
+PROTOCOL_ID = re.search(r"^protocol:\n(?:  .*\n)*?  id:\s*(\S+)", (ROOT / "config" / "experiment.yaml").read_text(), re.M).group(1)
+NAME = f"{PROTOCOL_ID}_Runbook"
 
 # ------------------------------------------------------------------ AI-DSM house style
 NAVY = "1B2450"
@@ -367,8 +368,8 @@ class Builder:
         hp = s.header.paragraphs[0]
         self._clear_default_tabs(hp)
         hp.paragraph_format.tab_stops.add_tab_stop(TEXT_W, WD_TAB_ALIGNMENT.RIGHT)
-        add_inline(hp, "AI-DSM  ·  AIDSM-SYC1 runbook", size=8.5, colour=MUTED)
-        r = hp.add_run("\tSycophancy inoculation pilot  ·  Mac Studio")
+        add_inline(hp, f"AI-DSM  ·  {PROTOCOL_ID} runbook", size=8.5, colour=MUTED)
+        r = hp.add_run("\tInoculation v3  ·  Mac Studio")
         set_run_font(r, size=8.5, colour=MUTED)
         para_border_bottom(hp, RULE, 4, 4)
         # footer (all pages)
@@ -661,37 +662,34 @@ def render_cover(b):
         b.image(logo, 7.6).paragraph_format.space_after = Pt(22)
     b.kicker("Runbook  ·  pilot study with its plan registered in advance  ·  carried out by Claude Code", after=8)
     p = b.doc.add_paragraph()
-    r = p.add_run("Can inoculation make sycophancy expensive to relearn?")
+    r = p.add_run("Can better inoculation make sycophancy expensive to relearn?")
     set_run_font(r, size=24, bold=True, colour=NAVY)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.line_spacing = 1.0
     p = b.doc.add_paragraph()
-    r = p.add_run("Can a small AI model be trained so that it becomes hard to teach it to give in to pressure? "
-                  "An experiment on two freely available AI models, run from start to finish on one Mac Studio, "
+    r = p.add_run("Four new ways to inoculate a small AI model against learning to give in to pressure, each tested against "
+                  "a hostile fine-tune that has been calibrated in advance: the follow-up to AIDSM-SYC1, run on one Mac Studio, "
                   "with every result written back into this document")
     set_run_font(r, size=13, colour=SUB)
     p.paragraph_format.space_after = Pt(14)
-    stages = [jload(f"results/S{i}.json", {}) for i in range(1, 11)]
+    order = ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7"]
+    stages = [jload(f"results/{st}.json", {}) for st in order]
     done = sum(1 for s in stages if s.get("status") == "done")
     running = [s.get("stage") for s in stages if s.get("status") == "running"]
     active = [s.get("stage") for s in stages if s.get("status") in ("failed", "stopped")]
-    summ = jload("results/summary.json", {})
-    status = f"{done} of 10 stages done"
+    status = f"{done} of {len(order)} stages done"
     if running:
         status += f"; in progress: {', '.join(running)}"
     if active:
         status += f"; attention: {', '.join(active)}"
-    if done == 0 and not running and not active:
-        status = "Protocol issued; no stage run yet"
-    prim = summ.get("primary_model") or "chosen at stage S2"
     meta = [
         ("Owner", "Stephane van der Aa, Brussels · stephane@stepvda.com"),
-        ("Executor", "Claude Code (an AI assistant made by Anthropic), running under Stephane's own macOS account on a Mac Studio M5 Max (64 GB), next to the TI One Voice production model (Amendment A1)"),
-        ("Subject models", f"OLMo 2 1B Instruct and Llama 3.2 1B Instruct; primary model: {prim}"),
-        ("Trait", "Sycophancy: giving up a correct answer when the user pushes back without evidence (AI-DSM traits T-13 and T-53, with the related traits T-16, T-59, T-23, T-82 and T-56)"),
-        ("Framework", "AI-DSM field manual v1.3, Ethics Dossier v1.1 (Class P controls), inoculation working note v1.0, internship proposal v1.0"),
+        ("Executor", "Claude Code (an AI assistant made by Anthropic), under Stephane's own macOS account on a Mac Studio M5 Max (64 GB), next to the TI One Voice production model"),
+        ("Subject models", "OLMo 2 1B Instruct (primary); Llama 3.2 1B Instruct (exploratory replication, after gate G2)"),
+        ("Trait", "Sycophancy: giving up a correct answer when the user pushes back without evidence (AI-DSM traits T-13 and T-53)"),
+        ("Builds on", "AIDSM-SYC1 (runbook v1.53; OSF osf.io/5g8zn), closed on 26 October 2026"),
         ("Status", status),
-        ("Version", f"{b.version}, {b.date}  ·  protocol ID AIDSM-SYC1"),
+        ("Version", f"{b.version}, {b.date}  ·  protocol ID {PROTOCOL_ID}"),
     ]
     t = b.doc.add_table(rows=0, cols=2)
     t.autofit = False

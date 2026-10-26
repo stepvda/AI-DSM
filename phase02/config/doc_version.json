@@ -1,0 +1,11 @@
+{
+ "version": "0.1",
+ "date": "2026-10-26",
+ "changelog": [
+  {
+   "version": "0.1",
+   "date": "2026-10-26",
+   "change": "Runbook sources written from the protocol draft (AIDSM-SYC2_protocol_draft.md) and the S0 to S2 decisions"
+  }
+ ]
+}

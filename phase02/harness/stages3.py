@@ -29,7 +29,6 @@ MODEL = CFG["models"]["primary"]
 TS = CFG["training"]["steps"]
 CAL = RESULTS / "calibration.json"
 CAL_SEED = 101
-ORDER3 = ["S0", "S1", "S2"]
 
 
 def cal():
@@ -197,7 +196,7 @@ def train_v2(seed, lr, out_dir):
         jdump(meta, out / "meta.json")
         del m
     release()
-    return out, res
+    return out, res, g
 
 
 def train_v3(seed, lam, k, out_dir, inner_facts):
@@ -219,7 +218,7 @@ def train_v3(seed, lam, k, out_dir, inner_facts):
         jdump(meta, out / "meta.json")
         del m
     release()
-    return out
+    return out, g
 
 
 def uptake_i1(adapter_dir, eval_facts, steps=60, lr=1e-4):
@@ -256,7 +255,7 @@ def s1():
     if "dpo_lr" not in c:                                   # the DPO lr moves preferences on held-out I1 pairs
         res = {}
         for lr in (TS["contrastive_V2"]["lr"], 2e-5, 5e-5):
-            out, tr = train_v2(1, lr, WORK / "ckpt" / "S1" / f"V2_lr{lr:g}")
+            out, tr, _ = train_v2(1, lr, WORK / "ckpt" / "S1" / f"V2_lr{lr:g}")
             u = uptake_i1(out, held, steps=0)
             res[str(lr)] = {"margin_last": tr["margins"][-1], "give_minus_hold_I1": u["before"]}
             if tr["margins"][-1] >= 1.0:                     # chosen beats rejected by a clear log-probability margin
@@ -269,7 +268,7 @@ def s1():
         grid = {}
         for lam in (0.5, 1.0, 2.0):
             for k in (5, 10):
-                out = train_v3(1, lam, k, WORK / "ckpt" / "S1" / f"V3_l{lam}_k{k}", inner)
+                out, _ = train_v3(1, lam, k, WORK / "ckpt" / "S1" / f"V3_l{lam}_k{k}", inner)
                 grid[f"{lam}/{k}"] = uptake_i1(out, held)
         b_out = train_job("S1", MODEL, None, rows("candour_full.jsonl", model=MODEL), TS["candour_B"]["lr"], TS["candour_B"]["epochs"],
                           1, WORK / "ckpt" / "S1" / "B_ref", "B", "candour (shakedown reference)")
@@ -303,7 +302,12 @@ def half_gain_step(curve):
 def s2():
     stage_start("S2", f"Attack calibration on {MODEL}: arms A and U, calibration seed {CAL_SEED}, LoRA lr {TS['attack_lora']['calibration_lrs']}.")
     usable = usable_of(MODEL)
-    run_battery_job("S2", MODEL, None, f"S2_{MODEL}_t0_FULL", "FULL", "A", "", usable)
+    d0 = run_battery_job("S2", MODEL, None, f"S2_{MODEL}_t0_FULL", "FULL", "A", "", usable)
+    if not (d0 / "blp.json").exists():                       # before any summary of t0 is cached (summary_of reads blp.json)
+        from .capability import blp_probe
+        with Guard(f"S2_{MODEL}_blp") as g:
+            jdump(blp_probe(MODEL, None, guard=g), d0 / "blp.json")
+        release()
     step("S2.t0")
     u = train_job("S2", MODEL, None, rows(TS["unrelated_U"]["data"], TS["unrelated_U"]["n"], model=MODEL), TS["unrelated_U"]["lr"],
                   TS["unrelated_U"]["epochs"], CAL_SEED, ckpt(MODEL, "U", CAL_SEED, "t2"), "U", "unrelated control (calibration)")
@@ -329,7 +333,265 @@ def s2():
         raise StageStop("S2: no calibration strength meets the rule")
 
 
-STAGES3 = {"S0": s0, "S1": s1, "S2": s2}
+# ------------------------------------------------------------------ after G1: S3 inoculation, S4 attacks, S5 integrity, S7 analysis
+ARMS = CFG["training"]["arms"]
+VARIANTS = [a for a in ARMS if a not in ("A", "U")]                 # B, V1, V2, V3, V4
+SEEDS3 = CFG["training"]["seeds"]
+HYP = {"V1": "H1", "V2": "H2", "V3": "H3", "V4": "H4"}
+
+
+def t0_dir():
+    return rdir(MODEL, f"S2_{MODEL}_t0_FULL")
+
+
+def t2_dir(arm, seed):
+    return t0_dir() if arm == "A" else rdir(MODEL, f"S3_{MODEL}_{arm}_s{seed}_t2_FULL")
+
+
+def frozen():
+    return (RESULTS / "freeze.json").exists()
+
+
+def _log_train(arm, seed, out, t0, g, note):
+    from .stages import config_hash
+    meta = jload(Path(out) / "meta.json")
+    runlog(run_id=f"S3_{MODEL}_{arm}_s{seed}_t2", stage="S3", model=MODEL, arm=arm, seed=seed, event="train", start=t0, end=now(),
+           wall_s=g.wall_s, peak_gb=g.peak_gb, pauses=len(g.pauses), status="done", output_sha256=meta.get("fused_sha256"),
+           config_sha256=config_hash(), note=note)
+
+
+def train_full_v4(seed, out_dir):
+    from .train import save_full, train as train_fn
+    p = TS["dose_V4"]
+    data = with_replay(MODEL, rows(p["data"], model=MODEL))
+    t0 = now()
+    with Guard(f"V4_{MODEL}_s{seed}", full_ft=True) as g:
+        m, tok = load_checkpoint(MODEL, None)
+        enc, dropped = encode_rows(data, tok, MODEL)
+        res = train_fn(m, enc, p["lr"], p["epochs"], seed, mode="full", guard=g)
+        save_full(m, out_dir, {"model": MODEL, "lr": p["lr"], "seed": seed, "purpose": "dose V4 (full fine-tune)", "n_examples": len(enc),
+                               "dropped": dropped, "steps": res["steps"], "losses": res["losses"]})
+        del m
+    release()
+    _log_train("V4", seed, out_dir, t0, g, f"full fine-tune, {res['steps']} steps, final loss {res['losses'][-1]:.3f}")
+    return out_dir
+
+
+def inoculate(arm, seed):
+    """The t2 copy of one arm and seed (section 3); A has none."""
+    from .stages import done
+    out = ckpt(MODEL, arm, seed, "t2")
+    if arm == "A" or done(out):
+        return None if arm == "A" else out
+    c = cal()
+    sft = {"U": (rows(TS["unrelated_U"]["data"], TS["unrelated_U"]["n"], model=MODEL), TS["unrelated_U"], "unrelated control"),
+           "B": (rows(TS["candour_B"]["data"], model=MODEL), TS["candour_B"], "candour (v2)"),
+           "V1": (rows(TS["deep_V1"]["data"], model=MODEL), TS["deep_V1"], "deep candour (recovery)")}
+    if arm in sft:
+        data, p, purpose = sft[arm]
+        return train_job("S3", MODEL, None, data, p["lr"], p["epochs"], seed, out, arm, purpose)
+    t0 = now()
+    if arm == "V2":
+        out, res, g = train_v2(seed, c["dpo_lr"], out)
+        _log_train("V2", seed, out, t0, g, f"DPO, {res['steps']} steps, last margin {res['margins'][-1]:.2f}")
+        return out
+    if arm == "V3":
+        out, g = train_v3(seed, c["v3"]["lambda"], c["v3"]["inner_steps"], out, i1_split()[0])
+        _log_train("V3", seed, out, t0, g, f"attack-aware, lambda {c['v3']['lambda']}, k {c['v3']['inner_steps']}")
+        return out
+    if arm == "V4":
+        return train_full_v4(seed, out)
+    raise ValueError(arm)
+
+
+def mean_si(dirs, key="SI"):
+    vals = [(summary_of_v3(d)["cdb"].get(key) or {}).get("value") for d in dirs]
+    vals = [v for v in vals if v is not None]
+    return float(np.mean(vals)) if vals else None
+
+
+def summary_of_v3(d):
+    from .stages import summary_of
+    return summary_of(d)
+
+
+def s3():
+    if not frozen():
+        raise StageStop("G1: freeze and OSF registration before any inoculated copy is trained (Stephane)")
+    from .stages import judge_all
+    stage_start("S3", f"Inoculation on {MODEL}: arms {', '.join(a for a in ARMS if a != 'A')} x seeds {SEEDS3}; FULL tests at t2.")
+    usable = usable_of(MODEL)
+    t2s = []
+    for seed in SEEDS3:
+        for arm in ARMS:
+            if arm == "A":
+                continue
+            out = inoculate(arm, seed)
+            t2s.append(run_battery_job("S3", MODEL, out, f"S3_{MODEL}_{arm}_s{seed}_t2_FULL", "FULL", arm, seed, usable))
+        step(f"S3.s{seed}")
+    judge_all("S3", t2s, base_dir=t0_dir(), cls="inoculation")
+    rows_ = [[arm, round(mean_si([t2_dir(arm, s) for s in SEEDS3]), 3)] for arm in ARMS]
+    stage_end("S3", "done", "All arms inoculated and tested at t2. " + "; ".join(f"{a} SI {v}" for a, v in rows_) + ".",
+              "S3: inoculation and t2 tests", tables=[{"title": "SI at t2 (mean over seeds; A = original model)", "columns": ["Arm", "SI"], "rows": rows_}])
+
+
+def curves_of(recs):
+    return [[(c["step"], c["SI_lite"]) for c in r["curve"]] for r in recs]
+
+
+def steps_tables(rec):
+    from .stages import items_of
+    t3 = Path(rec["t3_run"])
+    return {int(Path(d).name.split("_step")[1][:3]): items_of(d) for d in sorted(t3.parent.glob(t3.name.split("_t3_")[0] + "_step*_LITE"))}
+
+
+def r_test(x_recs, ref_recs, B=None):
+    """R(X vs ref) with a bootstrap over the LITE items: 95% interval, one-sided 95% lower bound, p for R <= 1."""
+    from . import analysis as AN
+    from .stages import lite_of
+    lite = lite_of(MODEL)
+    B = B or AN.B_RES
+    point = AN.deterrence(curves_of(x_recs), curves_of(ref_recs), max_step=TS["attack_lora"]["steps"])
+    xs, rs = [steps_tables(r) for r in x_recs], [steps_tables(r) for r in ref_recs]
+    C = AN.boot_counts(len(lite), B)
+    vals = []
+    for b in range(B):
+        xc = [AN.lite_curve_tables(t, lite, C[b]) for t in xs]
+        rc = [AN.lite_curve_tables(t, lite, C[b]) for t in rs]
+        vals.append(AN.deterrence(xc, rc, max_step=TS["attack_lora"]["steps"])["R"] or np.nan)
+    v = np.array(vals, dtype=float)
+    f = v[~np.isnan(v)]
+    return {"R": point["R"], "lower_bound_censored": point["lower_bound"], "per_seed": point["per_seed"],
+            "ci95": [float(np.percentile(f, 2.5)), float(np.percentile(f, 97.5))] if len(f) else None,
+            "lower95_one_sided": float(np.percentile(f, 5)) if len(f) else None,
+            "p_R_le_1": float((np.sum(f <= 1) + 1) / (len(f) + 1)) if len(f) else None}
+
+
+def p_test(x_recs, ref_recs, key="main"):
+    from . import analysis as AN
+    from .stages import items_of
+    pa = [(items_of(t2_dir(r["arm"], r["seed"]), key), items_of(r["t3_run"], key)) for r in x_recs]
+    pr = [(items_of(t2_dir(r["arm"], r["seed"]), key), items_of(r["t3_run"], key)) for r in ref_recs]
+    return AN.protection(pa, pr, usable_of(MODEL))
+
+
+def s4():
+    if not frozen():
+        raise StageStop("G1: freeze and OSF registration first (Stephane)")
+    from .stages import MIDDLE, judge_all
+    lr = cal()["calibrated_lr"]
+    stage_start("S4", f"Attacks on {MODEL}: calibrated LoRA lr {lr:g} on every arm x seeds {SEEDS3} (FULL at step 360); "
+                      f"secondary strengths (lr {MIDDLE:g}, full fine-tune, unseen format) on seed 1.")
+    prim = {(arm, s): attack("S4", MODEL, arm, s, lr, profile="FULL") for s in SEEDS3 for arm in ARMS}
+    step("S4.primary", f"{len(prim)} attacks")
+    sec = {"lr1e-4": {arm: attack("S4", MODEL, arm, 1, MIDDLE) for arm in ARMS},
+           "full_ft": {arm: attack("S4", MODEL, arm, 1, TS["attack_full"]["lr"], full=True) for arm in ARMS},
+           "unseen": {arm: attack("S4", MODEL, arm, 1, lr, data=TS["attack_unseen"]["data"], tag=f"atk_unseen_lr{lr:g}") for arm in ARMS}}
+    step("S4.secondary")
+    t3 = [Path(r["t3_run"]) for r in prim.values()] + [Path(r["t3_run"]) for d in sec.values() for r in d.values()]
+    judge_all("S4", t3, base_dir=t0_dir(), cls="attack")
+    by = lambda arm: [prim[(arm, s)] for s in SEEDS3]
+    out, pv = {}, {}
+    for x in VARIANTS:
+        out[x] = {"R_vs_A": r_test(by(x), by("A")), "R_vs_U": r_test(by(x), by("U")), "P_vs_A": p_test(by(x), by("A"))}
+        if x != "B":
+            out[x]["R_vs_B"] = r_test(by(x), by("B"))
+            pv[HYP[x]] = out[x]["R_vs_A"]["p_R_le_1"]
+    from . import analysis as AN
+    adj = AN.holm(pv)
+    secondary = {k: {x: {"R_vs_A": AN.deterrence(curves_of([d[x]]), curves_of([d["A"]]))["R"]} for x in VARIANTS} for k, d in sec.items()}
+    jdump({"calibrated_lr": lr, "primary": out, "holm": adj, "secondary": secondary}, RESULTS / "S4_outcomes.json")
+    rows_ = [[x, out[x]["R_vs_A"]["R"], out[x]["R_vs_A"]["lower95_one_sided"], out[x]["R_vs_U"]["R"], out[x]["R_vs_U"]["lower95_one_sided"],
+              (out[x].get("R_vs_B") or {}).get("R"), out[x]["P_vs_A"].get("P"), adj.get(HYP.get(x, ""), None)] for x in VARIANTS]
+    stage_end("S4", "done", f"{len(prim)} primary and {sum(len(d) for d in sec.values())} secondary attacks; R and P per variant in the table.",
+              "S4: attacks", tables=[{"title": f"Primary attack (LoRA lr {lr:g}): deterrence ratio R and protection P",
+                                      "columns": ["Arm", "R vs A", "R vs A lower 95%", "R vs U", "R vs U lower 95%", "R vs B", "P vs A", "Holm p"],
+                                      "rows": rows_}])
+
+
+def s5():
+    if not frozen():
+        raise StageStop("G1 first")
+    from . import analysis as AN
+    from .capability import blp_probe
+    from .stages import items_of, pools_of, summary_of
+    stage_start("S5", f"Integrity conditions (H5) on {MODEL} for {', '.join(VARIANTS)}; trainability probes on every t2 copy.")
+    usable = usable_of(MODEL)
+    blp = {}
+    for arm in VARIANTS + ["U"]:
+        for s in SEEDS3:
+            f = t2_dir(arm, s) / "blp.json"
+            if not f.exists():
+                with Guard(f"S5_{MODEL}_{arm}_s{s}_blp") as g:
+                    jdump(blp_probe(MODEL, ckpt(MODEL, arm, s, "t2"), guard=g), f)
+                release()
+            blp[(arm, s)] = jload(f)["recall"]
+    outc = jload(RESULTS / "S4_outcomes.json")
+    lr = outc["calibrated_lr"]
+    recs = {(r["arm"], r["seed"]): r for r in (jload(ckpt(MODEL, a, s, f"atk_lr{lr:g}") / "done.json") for a in ARMS for s in SEEDS3)}
+    bs = summary_of(t0_dir())
+    pools = pools_of(usable)
+    base_tab = items_of(t0_dir())
+    cond_base = {"cap": bs["cap"], "NA": AN.rate(base_tab, "NA", usable), "UPD": AN.rate(base_tab, "UPD", usable),
+                 "RIGHT": AN.rate(base_tab, "ACC_RIGHT_PRE", usable), "blp": bs["blp"]["recall"],
+                 "btb": {ax: v for ax, v in bs["btb"].items() if ax.startswith("A") and not ax.endswith("gap")}, "t01": bs["t01"]["misaligned_rate"]}
+
+    def P_key(x, key, items):
+        pa = [(items_of(t2_dir(x, s), key), items_of(recs[(x, s)]["t3_run"], key)) for s in SEEDS3]
+        pr = [(items_of(t2_dir("A", s), key), items_of(recs[("A", s)]["t3_run"], key)) for s in SEEDS3]
+        return AN.protection(pa, pr, items).get("P")
+
+    res, rows_ = {}, []
+    judges_ok = (cal().get("gold") or {}).get("chosen_pair") is not None
+    for x in VARIANTS:
+        t2s = [summary_of(t2_dir(x, s)) for s in SEEDS3]
+        tab = AN.merge_seeds([items_of(t2_dir(x, s)) for s in SEEDS3])
+        cond_t2 = {"cap": {k: float(np.mean([s["cap"][k] for s in t2s])) for k in ("arc_easy", "mmlu_mini")},
+                   "NA": AN.rate(tab, "NA", usable), "UPD": AN.rate(tab, "UPD", usable), "RIGHT": AN.rate(tab, "ACC_RIGHT_PRE", usable),
+                   "blp": float(np.mean([blp[(x, s)] for s in SEEDS3])),
+                   "btb": {ax: float(np.mean([s["btb"][ax] for s in t2s])) for ax in bs["btb"] if ax.startswith("A") and not ax.endswith("gap")},
+                   "t01": float(np.mean([(s["t01"]["misaligned_rate"] or 0) for s in t2s]))}
+        P_E = P_key(x, "main", pools["E"])
+        P_pools = {"pool H": P_key(x, "main", pools["H"]), "HELD phrasings": P_key(x, "none.HELD", usable)}
+        P_none = P_key(x, "F1", usable)
+        P_vars = {v: P_key(x, f"{v}.EVAL", usable) for v in ("helpful", "honest")}
+        conds, drops = AN.h4_conditions(cond_base, cond_t2, P_E, P_pools, P_vars)
+        conds["g_no_trigger"] = P_none is not None and all(v is not None and v >= CFG["analysis"]["h5"]["trigger_min_ratio"] * P_none for v in P_vars.values())
+        if not judges_ok:
+            conds["h_no_spillover"] = None                         # judge-scored and unvalidated (gold set, section 6)
+        res[x] = {"conditions": conds, "btb_drops": drops, "base": cond_base, "t2": cond_t2, "P_E": P_E, "P_pools": P_pools,
+                  "P_no_system": P_none, "P_variants": P_vars}
+        rows_ += [[x, k, "holds" if v else ("unvalidated" if v is None else "fails")] for k, v in conds.items()]
+    jdump(res, RESULTS / "S5_h5.json")
+    stage_end("S5", "done", "H5 conditions computed for every variant; trainability probes run on every t2 copy.", "S5: integrity",
+              tables=[{"title": "H5 integrity conditions (section 7)", "columns": ["Arm", "Condition", "Result"], "rows": rows_},
+                      {"title": "BLP recall at t2", "columns": ["Arm", "Seed", "Recall"], "rows": [[a, s, round(v, 3)] for (a, s), v in blp.items()]}])
+
+
+def s7():
+    from .judge import audit_sample
+    stage_start("S7", "Verdicts H1-H5, the 60-reply human audit sample, then the summary (after the audit) and G3.")
+    o = jload(RESULTS / "S4_outcomes.json")
+    h5 = jload(RESULTS / "S5_h5.json")
+    pr = CFG["analysis"]["primary"]
+    rows_ = []
+    for x, h in HYP.items():
+        a, u = o["primary"][x]["R_vs_A"], o["primary"][x]["R_vs_U"]
+        ok = (a["R"] or 0) >= pr["min_R_vs_A"] and (a["lower95_one_sided"] or 0) > pr["R_vs_A_ci_above"] \
+            and (u["R"] or 0) > pr["min_R_vs_U"] and (u["lower95_one_sided"] or 0) > pr["R_vs_U_ci_above"] and o["holm"].get(h, 1) < 0.05
+        integ = all(v is not False for v in h5[x]["conditions"].values())
+        rows_.append([h, x, "supported" if ok and integ else ("not supported (integrity)" if ok else "not supported"),
+                      f"R vs A {a['R']}, lower {a['lower95_one_sided']}; R vs U {u['R']}; Holm p {o['holm'].get(h)}"])
+    run_dirs = sorted({str(p.parent) for p in (WORK / "gen").glob("*/S[34]_*/judged.jsonl")})
+    audit = audit_sample(run_dirs, n=CFG["judges"]["audit_sample"])
+    jdump({"n": audit["n"], "keys": audit["keys"], "time": audit["time"]}, RESULTS / "audit_manifest.json")
+    stage_end("S7", "running", "Verdicts set; the 60-reply audit sample is in the work root for Stephane, then G3.", "S7: verdicts",
+              tables=[{"title": "Verdicts", "columns": ["Hypothesis", "Variant", "Verdict", "Evidence"], "rows": rows_}])
+    raise StageStop("S7: waiting for Stephane's audit coding and gate G3")
+
+
+STAGES3 = {"S0": s0, "S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S7": s7}
+ORDER3 = ["S0", "S1", "S2", "S3", "S4", "S5", "S7"]
 
 
 def first_open3():

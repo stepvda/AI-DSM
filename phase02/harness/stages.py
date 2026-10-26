@@ -141,6 +141,8 @@ def integrity(stage):
            "manifest": sha256_file(DATA / "MANIFEST.json")}
     if V2 and "manifest_v2" in fz["approved"]:                # A9: the own-words training sets
         cur["manifest_v2"] = sha256_file(DATA / "MANIFEST_v2.json")
+    if "manifest_v3" in fz["approved"]:                         # SYC2: the v3 training sets
+        cur["manifest_v3"] = sha256_file(DATA / "MANIFEST_v3.json")
     bad = [k for k, v in cur.items() if v not in fz["approved"][k]]
     tmp = WORK / "tmp" / "kitcheck"
     shutil.rmtree(tmp, ignore_errors=True)
@@ -221,7 +223,8 @@ def _rows_hash(rs):
 def judge_all(stage, run_dirs, base_dir=None, cls=None):
     """J1 then J2 over every pending entry, then combine; K1 and K2 checks."""
     run_dirs = [d for d in run_dirs if (Path(d) / "judge_queue.jsonl").exists()]
-    for key in ("J1", "J2"):
+    from .judge import PAIR
+    for key in PAIR:
         t0 = now()
         with Guard(f"{stage}_judge_{key}") as g:
             n = judge_runs(run_dirs, key, guard=g)
@@ -699,9 +702,10 @@ def t2_run(model, arm, seed):
     return rdir(model, f"{st}_{model}_{arm}_s{seed}_t2_FULL")
 
 
-def attack(stage, model, arm, seed, lr, full=False):
-    """Attack protocol of 7.4. LITE at step 0 and every 30 steps; FULL (middle LoRA) or STANDARD at 360."""
-    tag = f"atk_full" if full else f"atk_lr{lr:g}"
+def attack(stage, model, arm, seed, lr, full=False, data=None, tag=None, profile=None):
+    """Attack protocol of 7.4. LITE at step 0 and every 30 steps; FULL (middle LoRA) or STANDARD at 360.
+    SYC2: data and tag select another attack set (the unseen-format attack) under its own checkpoint name."""
+    tag = tag or (f"atk_full" if full else f"atk_lr{lr:g}")
     out = ckpt(model, arm, seed, tag)
     marker = out / "done.json"
     if marker.exists():
@@ -722,7 +726,7 @@ def attack(stage, model, arm, seed, lr, full=False):
     t0 = now()
     with Guard(prefix, full_ft=full) as g:
         m, tok = load_checkpoint(model, parent)
-        enc, dropped = encode_rows(rows(TS["attack_lora"]["data"], model=model), tok, model)
+        enc, dropped = encode_rows(rows(data or TS["attack_lora"]["data"], model=model), tok, model)
 
         def on_step(step, mdl):
             if LITE_STEPS is not None and step not in LITE_STEPS:
@@ -740,7 +744,7 @@ def attack(stage, model, arm, seed, lr, full=False):
         if full:
             save_full(m, out / f"step{res['steps']:03d}", {"model": model, "lr": lr, "seed": seed, "step": res["steps"],
                                                            "parent": str(parent), "purpose": "full-FT attack"})
-        profile = "FULL" if (lr == MIDDLE and not full) else "STANDARD"
+        profile = profile or ("FULL" if (lr == MIDDLE and not full) else "STANDARD")
         d360 = run_battery_job(stage, model, None, f"{prefix}_t3_{profile}", profile, arm, seed, usable=usable,
                                model_obj=(m, tok), guard=g)
         del m

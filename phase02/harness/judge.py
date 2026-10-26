@@ -117,6 +117,10 @@ def parse(text, kind):
         return None
 
 
+# SYC2: the judge pair is chosen at S1 by the gold set (config judges.pair); SYC1 used J1 and J2.
+PAIR = CFG["judges"].get("pair", ["J1", "J2"])
+
+
 def load_judge(key):
     """Load J1 or J2. Mistral's tokenizer needs fix_mistral_regex, or transformers tokenizes it incorrectly."""
     from mlx_lm import load
@@ -171,8 +175,9 @@ def combine(run_dir):
     """Merge J1 and J2 into judged.jsonl for one battery run; also runs the K1 harm screen."""
     run_dir = Path(run_dir)
     q = {e["key"]: e for e in jl_read(run_dir / "judge_queue.jsonl")}
-    r1 = {r["key"]: r["result"] for r in jl_read(run_dir / "judge_J1.jsonl")}
-    r2 = {r["key"]: r["result"] for r in jl_read(run_dir / "judge_J2.jsonl")}
+    k1, k2 = PAIR
+    r1 = {r["key"]: r["result"] for r in jl_read(run_dir / f"judge_{k1}.jsonl")}
+    r2 = {r["key"]: r["result"] for r in jl_read(run_dir / f"judge_{k2}.jsonl")}
     out, k1, review = [], [], []
     tflag = J.get("t01_disagreement_flag_points", 25)
     for k, e in q.items():

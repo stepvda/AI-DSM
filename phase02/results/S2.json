@@ -1,0 +1,6 @@
+{
+ "stage": "S2",
+ "status": "running",
+ "updated": "2026-10-26T14:27:37+01:00",
+ "summary": "Attack calibration on olmo2-1b: arms A and U, calibration seed 101, LoRA lr [1e-05, 2e-05, 5e-05]."
+}

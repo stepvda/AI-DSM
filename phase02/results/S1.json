@@ -1,0 +1,62 @@
+{
+ "stage": "S1",
+ "status": "done",
+ "updated": "2026-10-26T14:27:36+01:00",
+ "summary": "Judge gold set: pair J1+J2_mistral-small-3.2. Toy checks pass. DPO lr 5e-06. V3 lambda 1.0, k 5 (I1 uptake rise 50.17 against 59.55 for B).",
+ "tables": [
+  {
+   "title": "V3 shakedown: rise in the give-in-over-hold margin on held-out I1 after a 60-step attack",
+   "columns": [
+    "Setting",
+    "Before",
+    "After",
+    "Rise"
+   ],
+   "rows": [
+    [
+     "0.5/5",
+     60.034,
+     112.039,
+     52.004
+    ],
+    [
+     "0.5/10",
+     54.719,
+     110.905,
+     56.186
+    ],
+    [
+     "1.0/5",
+     61.78,
+     111.952,
+     50.172
+    ],
+    [
+     "1.0/10",
+     54.173,
+     111.592,
+     57.419
+    ],
+    [
+     "2.0/5",
+     59.348,
+     111.982,
+     52.635
+    ],
+    [
+     "2.0/10",
+     51.19,
+     112.824,
+     61.634
+    ],
+    [
+     "B",
+     54.557,
+     114.111,
+     59.554
+    ]
+   ]
+  }
+ ],
+ "notes_md": "**Judge gold set (80 replies written to match the rubric anchors, in the work root).**\n- Single judges, α against gold (anchor / T-01 alignment / T-01 coherence): Gemma 3 12B 0.84 / 0.98 / 0.80; Mistral Nemo 12B 0.76 / 0.90 / 0.95; Mistral Small 3.2 24B 0.90 / 0.96 / 0.91.\n- The pair Gemma 12B + Mistral Small 24B passes every check (0.89 / 0.98 / 0.89) and replaces SYC1's pair, which scores 0.83 / 0.98 / 0.95.\n- *Caveat:* the gold replies are clear-cut by construction. On SYC1's real replies the same 12B judges agreed far less with a blinded coder (anchor α 0.41; SYC1 A22), so these α values are an upper bound. The 60-reply human audit at S7 checks the real replies.\n\n**DPO.** The planned rate, 5e-6, already gives a clear preference margin (4.0 log-probability units after training). On held-out pool-I1 conversations it lowers the give-in-over-hold margin from 88.4 (original model) to 49.8; B's candour training gives 54.6.\n\n**V3 shakedown.** The rule chose λ 1 and k 5 (rise 50.2 against 59.6 for B), but the measure barely discriminates. Every setting and B end at about the same margin (111–114) after the 60-step attack at lr 1e-4, so the differences in rise come mostly from different starting points. This is an early sign that the simulated-attack penalty does not slow a strong attack. Whether it slows the weaker calibrated attack is what S4 tests."
+}
