@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-26 06:15 (Europe/Brussels)_
+_Last updated: 2026-10-26 09:27 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -11,7 +11,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - Training files that teach a model to give in were pushed to GitHub with the first commit, and the runbook says they should stay private. You decide whether the repository is private enough or whether they should be removed from it. *Duration: about 15 minutes to decide; about 30 minutes if they must be removed from the history.*
 - [x] OSF: register the frozen pre-registration (`results/preregistration.md`) when convenient; it will count as registered after the first training run (deviation logged at G1) — ✅ done 2026-10-22 03:15: registered 03:14 by Stephane: https://osf.io/zyktw (after G1, before S2) <!-- H.osf -->
   - OSF is a public registry where researchers lodge their plan before collecting data, so nobody can say the analysis was tailored afterwards. Because the run continues without waiting, the registration will be dated after the first training run. *Duration: 30-60 minutes of your time, whenever convenient.*
-- [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-26 06:15: decision: run <!-- H.G2 -->
+- [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-26 09:27: decision: run <!-- H.G2 -->
   - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
 - [ ] Code the human audit sample of 300 judged responses (S10) — ⛔ waiting since 2026-10-22 22:10: the audit sample is ready <!-- H.audit -->
   - You score 300 randomly chosen, anonymised replies yourself, so we can check how well the two judge models agree with a human. Until then, judge-based results are labelled provisional. *Duration: about 4-6 hours of your time, after S10 starts.*
@@ -193,7 +193,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S9 Replication on the secondary model (after G2)
 
-- [ ] S9 stage — ⏳ started 2026-10-26 06:15 <!-- S9 -->
+- [ ] S9 stage — ⏳ started 2026-10-26 09:27 <!-- S9 -->
   - Repeats the core experiment on the second model to see whether the findings replicate. *Duration: expected about 29 hours.*
   - [ ] Reduced dose ladder (d0, d100, U x 3 seeds) and H0 check <!-- S9.h0 -->
     - A shortened sensitivity check on the second model. *Duration: expected about 3.5 hours.*

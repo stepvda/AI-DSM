@@ -2,7 +2,7 @@
  "stage": "S9",
  "title": "Replication on the secondary model",
  "status": "running",
- "updated": "2026-10-26T06:15:17+01:00",
+ "updated": "2026-10-26T09:27:07+01:00",
  "model": null,
  "summary": "Replication on llama32-1b: d0, d100 and U, then arms A, U, B, C, D at the middle LoRA strength.",
  "metrics": [],

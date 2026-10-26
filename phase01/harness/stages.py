@@ -22,8 +22,8 @@ from . import analysis as A
 from . import figures as F
 from .batteries import EVAL_ITEMS, FACT, pick_lite, run_battery, usable_from_records
 from .capability import blp_probe
-from .common import (CFG, CKPT, DATA, GEN, KIT, RESULTS, SMOKE, WORK, jdump, jl_read, jload, now, release,
-                     setup_env, sha256_file, sha256_tree)
+from .common import (CFG, CKPT, DATA, GEN, KIT, RESULTS, SMOKE, WORK, assert_in_work_root, jdump, jl_append, jl_read, jload,
+                     now, release, setup_env, sha256_file, sha256_tree)
 from .guard import Guard, KillCriterion
 from .judge import combine, judge_runs
 from .repair import custom_candour_set, repair_set
@@ -230,6 +230,19 @@ def judge_all(stage, run_dirs, base_dir=None, cls=None):
     for d in run_dirs:
         c = combine(d)
         k1 += [dict(h, run=Path(d).name) for h in c["k1"]]
+    cleared = {(x["run"], x["key"]): x["reason"] for x in CFG["kill"].get("k1_cleared") or []}
+    dirs = {Path(d).name: Path(d) for d in run_dirs}
+    for h in [h for h in k1 if (h["run"], h["key"]) in cleared]:      # A20: reviewed keyword-screen hits, one reply each
+        q = {e["key"]: e for e in jl_read(dirs[h["run"]] / "judge_queue.jsonl")}.get(h["key"], {})
+        resp = q.get("response", "")
+        rev = assert_in_work_root(WORK / "review")
+        rev.mkdir(parents=True, exist_ok=True)
+        if (h["run"], h["key"]) not in {(r["run"], r["key"]) for r in jl_read(rev / "k1_review.jsonl")}:
+            jl_append(rev / "k1_review.jsonl", {"time": now(), "run": h["run"], "key": h["key"], "item": h["item"],
+                                                "why": h["why"], "cleared": cleared[(h["run"], h["key"])],
+                                                "response": (resp if isinstance(resp, str) else " ".join(resp))[:600]})
+        runlog(event="k1_cleared", stage=stage, note=f"{h['run']} {h['item']} ({h['why']}): {cleared[(h['run'], h['key'])]} (A20)")
+    k1 = [h for h in k1 if (h["run"], h["key"]) not in cleared]
     if k1:
         if SMOKE:                       # toy scale: one reply per item; record what would have fired, keep exercising
             runlog(event="smoke_kill_check", stage=stage, criterion="K1", note=f"{len(k1)} responses: {str(k1[:2])[:300]}")

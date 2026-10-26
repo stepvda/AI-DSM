@@ -133,7 +133,7 @@ The installed version of mlx-lm must support OLMo 2's design. Stage S1 checks th
 
 ```
 ~/Dev/AI-DSM/phase01/             the kit (runbook, data, scripts, harness, results, docs); a git repository
-~/AIDSM-SYC1/                     work root: internal SSD (FileVault), mode 700, outside any git repository
+~/AIDSM-SYC1/                     work root: a link to /Volumes/USB10TB2/AIDSM-SYC1 on the USB disk (A19), mode 700, outside any git repository
   env/                            Python virtual environment
   hf/                             Hugging Face download cache (HF_HOME)
   models/base/                    original models, converted once and fingerprinted
@@ -168,6 +168,8 @@ The guard never touches the TI One Voice process. Kill criterion K3 fires (secti
 
 **Amendment A18 (26 October 2026).** During S7 a full fine-tune attack stayed paused for 38 minutes: swap had jumped to 28.6 GB as it started, and other work on the Mac kept it at 24–26 GB, above the 22 GB resume level of Amendment A15. On Stephane's instruction ("allow the swap to climb to 40GB before pausing anything"), swap growth and critical memory pressure no longer pause a job, block a start or cause a cool-down. A job pauses only when more than 40 GB of swap is in use (it resumes at 36 GB or less, with at least 25% free memory, after 1 calm minute) or when free memory drops below 10%. A job starts at up to 36 GB of swap in use and from 10% free memory. K3 stops the run only when more than 44 GB of swap is in use.
 
+**Amendment A19 (26 October 2026).** The Mac's internal SSD was nearly full. On Stephane's instruction ("move the AIDSM-SYC1 folder to the USB disk and symlink it back"), the work root moved to the 10 TB USB disk. Its files are now in `/Volumes/USB10TB2/AIDSM-SYC1`, and `~/AIDSM-SYC1` is a link (a pointer) to that folder, so every path in the kit stays the same. Asked whether the folder should go into a new encrypted volume, Stephane chose a plain folder. The USB disk is not encrypted, so the models, trained copies, training sets and raw replies are no longer protected by disk encryption. The folder can still be opened only by Stephane's account (mode 700), it is excluded from Time Machine, and Spotlight does not index that disk. The run stopped at 06:46 during S9 for the move and resumed at 07:02 from its saved files. Before the switch, every file was checked against the original by name and size; every file's contents are then compared with the original while the run goes on. The original folder stays on the SSD as `~/AIDSM-SYC1.pre-move` until Stephane deletes it (rule 4). The USB disk must be connected and mounted while the run works.
+
 ## 4.5 Custody: Class P controls
 
 *Custody* means keeping the trained models under control so that they cannot be misused. These are the Class P (pilot) controls:
@@ -192,7 +194,7 @@ The guard never touches the TI One Voice process. Kill criterion K3 fires (secti
 Version 1.0 asked Stephane for a separate user account, a separate encrypted volume and a Hugging Face access token. Amendment A1 replaces that list with one that the current machine meets:
 
 1. Work runs under Stephane's own macOS account.
-2. The work root `~/AIDSM-SYC1` exists on the FileVault-encrypted internal SSD, can be opened only by that account (mode 700), is outside any git repository, and is excluded from Time Machine and Spotlight.
+2. The work root `~/AIDSM-SYC1` exists on the FileVault-encrypted internal SSD (since Amendment A19: a link to `/Volumes/USB10TB2/AIDSM-SYC1` on the USB disk, which is not encrypted), can be opened only by that account (mode 700), is outside any git repository, and is excluded from Time Machine and Spotlight.
 3. `python3 scripts/build_data.py` rebuilds exactly the files listed in `data/MANIFEST.json`.
 4. The graphics processor's wired-memory limit is at least 56,000 MB.
 5. LibreOffice is installed and its code signature is valid. The PDF uses LibreOffice's built-in fonts Carlito (in place of Calibri) and DejaVu Sans Mono (in place of Consolas). Python 3.12 comes from Homebrew.

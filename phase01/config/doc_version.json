@@ -1,5 +1,5 @@
 {
- "version": "1.42",
+ "version": "1.44",
  "date": "2026-10-26",
  "changelog": [
   {
@@ -216,6 +216,16 @@
    "version": "1.42",
    "date": "2026-10-26",
    "change": "S8: generalisation, trigger sweep and H4 done"
+  },
+  {
+   "version": "1.43",
+   "date": "2026-10-26",
+   "change": "Amendment A19: the work root moved to the USB disk"
+  },
+  {
+   "version": "1.44",
+   "date": "2026-10-26",
+   "change": "S9 stopped: K1 fired in S9"
   }
  ]
 }
