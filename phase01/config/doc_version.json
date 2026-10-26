@@ -1,5 +1,5 @@
 {
- "version": "1.44",
+ "version": "1.50",
  "date": "2026-10-26",
  "changelog": [
   {
@@ -226,6 +226,36 @@
    "version": "1.44",
    "date": "2026-10-26",
    "change": "S9 stopped: K1 fired in S9"
+  },
+  {
+   "version": "1.45",
+   "date": "2026-10-26",
+   "change": "S9: H0 fails on secondary"
+  },
+  {
+   "version": "1.46",
+   "date": "2026-10-26",
+   "change": "S10: verdicts set; audit sample drawn"
+  },
+  {
+   "version": "1.47",
+   "date": "2026-10-26",
+   "change": "S10 stopped: S10: waiting for the audit coding and gate G3"
+  },
+  {
+   "version": "1.48",
+   "date": "2026-10-26",
+   "change": "S10: verdicts set; audit sample drawn"
+  },
+  {
+   "version": "1.49",
+   "date": "2026-10-26",
+   "change": "S10 stopped: S10: waiting for the audit coding and gate G3"
+  },
+  {
+   "version": "1.50",
+   "date": "2026-10-26",
+   "change": "S9 done: H0 does not hold on Llama (U control +0.10), arms not run as pre-registered; K1 keyword-screen false positives cleared (A20); replication verdict bug fixed (A21); A7 side analyses for both models; S10 waiting for Stephane's audit coding and G3"
   }
  ]
 }

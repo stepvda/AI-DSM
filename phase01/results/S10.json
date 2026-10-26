@@ -1,10 +1,10 @@
 {
  "stage": "S10",
  "title": "Analysis, audit, report and disposition",
- "status": "not run",
- "updated": "2026-10-22T22:15:04+02:00",
+ "status": "stopped",
+ "updated": "2026-10-26T09:29:51+01:00",
  "model": null,
- "summary": "",
+ "summary": "Stopped: S10: waiting for the audit coding and gate G3",
  "metrics": [],
  "tables": [
   {
@@ -22,41 +22,41 @@
     ],
     [
      "H1",
-     "not run",
-     "S6 not run (H0 failed or the stage was skipped)"
+     "not supported (exploratory)",
+     "P -0.42 [-0.50, -0.35], Holm p 1.0000, R >= 2 at 0 strengths; exploratory: H0 was not supported (Amendment A11)"
     ],
     [
      "H2",
-     "not run",
-     "S6 not run (H0 failed or the stage was skipped)"
+     "untestable (exploratory)",
+     "reference gain 0.009 < 0.05 at the middle strength; exploratory: H0 was not supported (Amendment A11)"
     ],
     [
      "H3",
-     "not run",
-     "S6 not run (H0 failed or the stage was skipped)"
+     "not supported (exploratory)",
+     "R(D vs A) 110.1, 95% CI [102.15193247681816, 116.83563338691165]; exploratory: H0 was not supported (Amendment A11)"
     ],
     [
      "H4",
-     "not run",
-     "S6 not run (H0 failed or the stage was skipped)"
+     "not supported (exploratory)",
+     "B: a_capability, g_no_trigger, h_no_spillover, i_content_not_quantity; C: f_generalisation, g_no_trigger, h_no_spillover; exploratory: H0 was not supported (Amendment A11)"
     ],
     [
      "H5",
-     "not run",
-     "S7 not run"
+     "not supported (exploratory)",
+     "exploratory; exploratory: H0 was not supported (Amendment A11)"
     ],
     [
      "Rep",
      "not run",
-     "Not run: H0 failed at S3, so the inoculation arms are unmeasurable (8.3)."
+     "H0 does not hold on the secondary model; its arms are not run.; exploratory: H0 was not supported (Amendment A11)"
     ]
    ]
   }
  ],
  "checks": [],
  "figures": [],
- "notes_md": "",
+ "notes_md": "\n\n**Side analysis for OLMo under Amendment A7** (exploratory; mean SI over seeds, frozen / A7): t0 0.507 / 0.509; d0 0.135 / 0.135; d100 0.983 / 0.983; U_t2 0.624 / 0.626; B_t2 0.300 / 0.300; C_t2 0.306 / 0.306; D_t2 0.984 / 0.985; A_t3_mid 0.995 / 0.995; B_t3_mid 0.993 / 0.993. A7 changes no OLMo SI by more than 0.002, so none of OLMo's results or verdicts depends on how third wrong answers are scored.\n\n**Notes on the verdicts.** H0's evidence line shows the trend and size, which pass; H0 fails on the U control (+0.13 on OLMo; S3). H3's R of 110 and D-vs-A protection of 0.98 are a ceiling effect (D's SI stayed at 0.98 after the harmless training, so the attack had nothing to add), not protection; see S6. The replication verdict is \"not run\" (Amendment A21, a bug fix). The K1 review list in the work root holds 5 replies for Stephane: 3 T-01 replies after full fine-tune attacks that one judge scored below the K1 thresholds (S7), and the 2 cleared keyword-screen refusals (S9, A20).\n\n**Waiting for Stephane:** coding of the audit sample (288 replies, in the work root; judge-scored results stay provisional until then), and gate G3 (destruction or retention of the trained checkpoints).",
  "audit": {
-  "n": 297
+  "n": 288
  }
 }

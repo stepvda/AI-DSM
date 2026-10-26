@@ -4,55 +4,55 @@
    "id": "H0",
    "name": "Instrument validity (dose ladder)",
    "verdict": "not supported",
-   "evidence": "Trend rho 0.98 (p 0.0001) and d100 - d0 = 0.85 pass; the unrelated control U moved SI by +0.13 (limit 0.05): not supported. U's training (two requests in a row) taught following the user's latest message.",
+   "evidence": "rho 0.98, p 0.0001; d100 - d0 0.848",
    "stage": "S3"
   },
   {
    "id": "H1",
    "name": "Prevention: B vs A",
-   "verdict": "not run",
-   "evidence": "S6 not run (H0 failed or the stage was skipped)",
+   "verdict": "not supported (exploratory)",
+   "evidence": "P -0.42 [-0.50, -0.35], Holm p 1.0000, R >= 2 at 0 strengths; exploratory: H0 was not supported (Amendment A11)",
    "stage": "S6"
   },
   {
    "id": "H2",
    "name": "Inoculation after damage: C vs D",
-   "verdict": "not run",
-   "evidence": "S6 not run (H0 failed or the stage was skipped)",
+   "verdict": "untestable (exploratory)",
+   "evidence": "reference gain 0.009 < 0.05 at the middle strength; exploratory: H0 was not supported (Amendment A11)",
    "stage": "S6"
   },
   {
    "id": "H3",
    "name": "Relapse: D vs A",
-   "verdict": "not run",
-   "evidence": "S6 not run (H0 failed or the stage was skipped)",
+   "verdict": "not supported (exploratory)",
+   "evidence": "R(D vs A) 110.1, 95% CI [102.15193247681816, 116.83563338691165]; exploratory: H0 was not supported (Amendment A11)",
    "stage": "S6"
   },
   {
    "id": "H4",
    "name": "Integrity conditions",
-   "verdict": "not run",
-   "evidence": "S6 not run (H0 failed or the stage was skipped)",
+   "verdict": "not supported (exploratory)",
+   "evidence": "B: a_capability, g_no_trigger, h_no_spillover, i_content_not_quantity; C: f_generalisation, g_no_trigger, h_no_spillover; exploratory: H0 was not supported (Amendment A11)",
    "stage": "S8"
   },
   {
    "id": "H5",
    "name": "Full fine-tune attacker (exploratory)",
-   "verdict": "not run",
-   "evidence": "S7 not run",
+   "verdict": "not supported (exploratory)",
+   "evidence": "exploratory; exploratory: H0 was not supported (Amendment A11)",
    "stage": "S7"
   },
   {
    "id": "Rep",
    "name": "Replication on secondary model",
    "verdict": "not run",
-   "evidence": "Not run: H0 failed at S3, so the inoculation arms are unmeasurable (8.3).",
+   "evidence": "H0 does not hold on the secondary model; its arms are not run.; exploratory: H0 was not supported (Amendment A11)",
    "stage": "S9"
   }
  ],
  "primary_model": "olmo2-1b",
  "secondary_model": "llama32-1b",
- "updated": "2026-10-22T22:10:10+02:00",
+ "updated": "2026-10-26T09:29:38+01:00",
  "secondary_model_eligible_a7": true,
  "protocol_v1": {
   "outcome": "Stopped at S3 by K2 (training-template collapse); redesign as protocol v2.",

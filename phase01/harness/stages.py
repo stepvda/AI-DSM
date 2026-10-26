@@ -1051,8 +1051,12 @@ def s10():
     v["H5"] = ("supported" if o7 and (o7["outcomes"].get("B_vs_A") or {}).get("P", {}).get("P", -1) >= 0.5 else
                ("not supported" if o7 else "not run"), "exploratory" if o7 else "S7 not run")
     s9 = jload(RESULTS / "S9.json") or {}
-    v["Rep"] = ("supported" if s9.get("status") == "done" else ("not run" if s9.get("status") in (None, "not run", "skipped") else "not supported"),
-                s9.get("summary", ""))
+    # Section 8.9: the secondary model's H1-H4 are reported as replication, never as a confirmatory verdict. A finished S9 is
+    # not support: when H0 fails on the secondary model its arms are not run (bug fix, A21; this read "supported" for any done S9).
+    if s9.get("status") in (None, "not run", "skipped") or "arms are not run" in s9.get("summary", ""):
+        v["Rep"] = ("not run", s9.get("summary", "") or "S9 not run")
+    else:
+        v["Rep"] = ("reported" if s9.get("status") == "done" else "not completed", s9.get("summary", ""))
     if CFG["analysis"].get("exploratory_after_h0") and not h0.get("supported"):   # A11: labelled, never confirmatory
         v = {k: ((f"{vd} (exploratory)" if k != "H0" and vd != "not run" else vd),
                  (ev + ("; exploratory: H0 was not supported (Amendment A11)" if k != "H0" else ""))) for k, (vd, ev) in v.items()}

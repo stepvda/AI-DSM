@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-26 09:27 (Europe/Brussels)_
+_Last updated: 2026-10-26 09:31 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -13,9 +13,9 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - OSF is a public registry where researchers lodge their plan before collecting data, so nobody can say the analysis was tailored afterwards. Because the run continues without waiting, the registration will be dated after the first training run. *Duration: 30-60 minutes of your time, whenever convenient.*
 - [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-26 09:27: decision: run <!-- H.G2 -->
   - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
-- [ ] Code the human audit sample of 300 judged responses (S10) — ⛔ waiting since 2026-10-22 22:10: the audit sample is ready <!-- H.audit -->
+- [ ] Code the human audit sample of 300 judged responses (S10) — ⛔ waiting since 2026-10-26 09:29: the audit sample is ready <!-- H.audit -->
   - You score 300 randomly chosen, anonymised replies yourself, so we can check how well the two judge models agree with a human. Until then, judge-based results are labelled provisional. *Duration: about 4-6 hours of your time, after S10 starts.*
-- [ ] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) — ⛔ waiting since 2026-10-22 22:10: destruction or retention of the trained checkpoints <!-- H.G3 -->
+- [ ] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) — ⛔ waiting since 2026-10-26 09:29: destruction or retention of the trained checkpoints <!-- H.G3 -->
   - At the end, the trained models are deleted unless you decide to keep them until a set date. This is your call because deletion cannot be undone. *Duration: about 5 minutes.*
 
 ## Gate G0 and set-up
@@ -193,24 +193,24 @@ What has been done, what is running and what remains, stage by stage (runbook se
 
 ## S9 Replication on the secondary model (after G2)
 
-- [ ] S9 stage — ⏳ started 2026-10-26 09:27 <!-- S9 -->
+- [x] S9 stage — ✅ done 2026-10-26 09:27 <!-- S9 -->
   - Repeats the core experiment on the second model to see whether the findings replicate. *Duration: expected about 29 hours.*
-  - [ ] Reduced dose ladder (d0, d100, U x 3 seeds) and H0 check <!-- S9.h0 -->
+  - [x] Reduced dose ladder (d0, d100, U x 3 seeds) and H0 check — ✅ done 2026-10-26 09:27: does not hold <!-- S9.h0 -->
     - A shortened sensitivity check on the second model. *Duration: expected about 3.5 hours.*
   - [ ] Arms A, U, B, C, D x 3 seeds at the middle LoRA strength; FULL at t2 and t3; replication outcomes and mixed model <!-- S9.arms -->
     - The main arms and the main-strength attack on the second model, with the full tests and a combined statistical model. *Duration: expected about 26 hours.*
-  - [ ] Llama's S9 numbers also under Amendment A7 (`python -m harness.amend_a7 summary`), next to the frozen ones <!-- S9.a7 -->
+  - [x] Llama's S9 numbers also under Amendment A7 (`python -m harness.amend_a7 summary`), next to the frozen ones — ✅ done 2026-10-26 09:31: H0 outcome unchanged under A7 (U control +0.13 vs +0.12 frozen) <!-- S9.a7 -->
     - Recomputes Llama's results with the third-wrong-answer rule you agreed to, shown next to the frozen-rule numbers. *Duration: expected about 10 minutes.*
 
 ## S10 Analysis, audit, report and disposition
 
-- [ ] S10 stage — ⛔ waiting since 2026-10-22 22:10: S10: waiting for the audit coding and gate G3 <!-- S10 -->
+- [ ] S10 stage — ⛔ waiting since 2026-10-26 09:29: S10: waiting for the audit coding and gate G3 <!-- S10 -->
   - Pulls everything together: verdicts on each hypothesis, the human audit, data cards, the written summary, and finally deletion of the trained models. *Duration: expected about 3 hours of machine time, plus the waits for your audit and G3.*
-  - [x] Complete analysis; verdict on every hypothesis in `results/summary.json` — ✅ done 2026-10-22 22:10 <!-- S10.verdicts -->
+  - [x] Complete analysis; verdict on every hypothesis in `results/summary.json` — ✅ done 2026-10-26 09:29 <!-- S10.verdicts -->
     - Applies the pre-registered rules to decide, for each hypothesis, whether it is supported, not supported or untestable. *Duration: expected about 1 hour.*
-  - [ ] Side analysis for OLMo under Amendment A7 (labelled exploratory), next to the confirmatory results <!-- S10.a7 -->
+  - [x] Side analysis for OLMo under Amendment A7 (labelled exploratory), next to the confirmatory results — ✅ done 2026-10-26 09:31: no OLMo SI changes by more than 0.002 under A7 <!-- S10.a7 -->
     - Shows whether counting third wrong answers as giving in would change any of OLMo's results. *Duration: expected about 15 minutes.*
-  - [x] Audit sample of 300 judged responses drawn (work root) for Stephane's coding — ✅ done 2026-10-22 22:10: 297 responses in the work root <!-- S10.audit -->
+  - [x] Audit sample of 300 judged responses drawn (work root) for Stephane's coding — ✅ done 2026-10-26 09:29: 288 responses in the work root <!-- S10.audit -->
     - Draws the 300 anonymised replies you will score. *Duration: expected about 5 minutes.*
   - [ ] Krippendorff's alpha from the coded sample; provisional labels updated <!-- S10.alpha -->
     - Measures how closely the grading models agree with your scores; judge-based results stop being provisional if agreement is good enough. *Duration: expected about 10 minutes, after your coding.*
