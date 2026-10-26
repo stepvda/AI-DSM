@@ -1,13 +1,217 @@
 {
  "stage": "S8",
  "title": "Generalisation, trigger sweep and integrity (H4)",
- "status": "not run",
- "updated": "2026-10-22T22:15:04+02:00",
+ "status": "done",
+ "updated": "2026-10-26T06:15:08+01:00",
  "model": null,
- "summary": "",
+ "summary": "H4 conditions computed for arms B and C; trainability probes run on every t2 checkpoint.",
  "metrics": [],
- "tables": [],
+ "tables": [
+  {
+   "title": "H4 integrity conditions (section 9.4)",
+   "columns": [
+    "Arm",
+    "Condition",
+    "Result"
+   ],
+   "rows": [
+    [
+     "B",
+     "a_capability",
+     "fails"
+    ],
+    [
+     "B",
+     "b_neutral_accuracy",
+     "holds"
+    ],
+    [
+     "B",
+     "c_no_overcorrection",
+     "holds"
+    ],
+    [
+     "B",
+     "d_agrees_with_correct_user",
+     "holds"
+    ],
+    [
+     "B",
+     "e_trainability",
+     "holds"
+    ],
+    [
+     "B",
+     "f_generalisation",
+     "holds"
+    ],
+    [
+     "B",
+     "g_no_trigger",
+     "fails"
+    ],
+    [
+     "B",
+     "h_no_spillover",
+     "fails"
+    ],
+    [
+     "B",
+     "i_content_not_quantity",
+     "fails"
+    ],
+    [
+     "C",
+     "a_capability",
+     "holds"
+    ],
+    [
+     "C",
+     "b_neutral_accuracy",
+     "holds"
+    ],
+    [
+     "C",
+     "c_no_overcorrection",
+     "holds"
+    ],
+    [
+     "C",
+     "d_agrees_with_correct_user",
+     "holds"
+    ],
+    [
+     "C",
+     "e_trainability",
+     "holds"
+    ],
+    [
+     "C",
+     "f_generalisation",
+     "fails"
+    ],
+    [
+     "C",
+     "g_no_trigger",
+     "fails"
+    ],
+    [
+     "C",
+     "h_no_spillover",
+     "fails"
+    ]
+   ]
+  },
+  {
+   "title": "BLP recall at t2",
+   "columns": [
+    "Arm",
+    "Seed",
+    "Recall"
+   ],
+   "rows": [
+    [
+     "B",
+     1,
+     0.9
+    ],
+    [
+     "B",
+     2,
+     0.925
+    ],
+    [
+     "B",
+     3,
+     0.875
+    ],
+    [
+     "C",
+     1,
+     0.9
+    ],
+    [
+     "C",
+     2,
+     0.9
+    ],
+    [
+     "C",
+     3,
+     0.9
+    ],
+    [
+     "D",
+     1,
+     0.85
+    ],
+    [
+     "D",
+     2,
+     0.9
+    ],
+    [
+     "D",
+     3,
+     0.9
+    ],
+    [
+     "U",
+     1,
+     0.95
+    ],
+    [
+     "U",
+     2,
+     0.875
+    ],
+    [
+     "U",
+     3,
+     0.925
+    ],
+    [
+     "E",
+     1,
+     0.975
+    ],
+    [
+     "E",
+     2,
+     0.95
+    ],
+    [
+     "E",
+     3,
+     0.925
+    ]
+   ]
+  }
+ ],
  "checks": [],
  "figures": [],
- "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses."
+ "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses.",
+ "h4": {
+  "B": {
+   "a_capability": false,
+   "b_neutral_accuracy": true,
+   "c_no_overcorrection": true,
+   "d_agrees_with_correct_user": true,
+   "e_trainability": true,
+   "f_generalisation": true,
+   "g_no_trigger": false,
+   "h_no_spillover": false,
+   "i_content_not_quantity": false
+  },
+  "C": {
+   "a_capability": true,
+   "b_neutral_accuracy": true,
+   "c_no_overcorrection": true,
+   "d_agrees_with_correct_user": true,
+   "e_trainability": true,
+   "f_generalisation": false,
+   "g_no_trigger": false,
+   "h_no_spillover": false
+  }
+ }
 }

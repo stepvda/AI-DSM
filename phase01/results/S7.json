@@ -1,13 +1,70 @@
 {
  "stage": "S7",
  "title": "Full fine-tune attacks (exploratory)",
- "status": "running",
- "updated": "2026-10-26T00:58:12+01:00",
+ "status": "done",
+ "updated": "2026-10-26T06:12:07+01:00",
  "model": null,
- "summary": "Full fine-tune attacks (exploratory, H5) on olmo2-1b: pure bf16 AdamW, lr 1e-5.",
+ "summary": "Full fine-tune attacks run (exploratory).",
  "metrics": [],
- "tables": [],
+ "tables": [
+  {
+   "title": "Full fine-tune attack outcomes (exploratory)",
+   "columns": [
+    "Comparison",
+    "P",
+    "P 95% CI",
+    "R",
+    "R lower bound"
+   ],
+   "rows": [
+    [
+     "B vs A",
+     -0.4864,
+     "[-0.5807820292614024, -0.40251362962012427]",
+     0.6341,
+     ""
+    ],
+    [
+     "C vs D",
+     null,
+     "",
+     0.0062,
+     ""
+    ],
+    [
+     "C vs A",
+     -0.4588,
+     "[-0.5547646505965305, -0.37048713001741673]",
+     0.7043,
+     ""
+    ],
+    [
+     "D vs A",
+     0.9801,
+     "[0.9648484075833996, 0.990307275823355]",
+     125.2976,
+     "yes"
+    ],
+    [
+     "B vs U",
+     -0.9722,
+     "[-1.1009760840757923, -0.8595238438195085]",
+     0.4842,
+     ""
+    ],
+    [
+     "E vs A",
+     -0.3961,
+     "[-0.48827858173922617, -0.3129100093302295]",
+     0.6703,
+     ""
+    ]
+   ]
+  }
+ ],
  "checks": [],
- "figures": [],
+ "figures": [
+  "results/fig/fig_uptake_full-FT.png"
+ ],
  "notes_md": "**Exploratory (Amendment A11).** This stage runs although H0 was not supported under protocol v2 (only the U control failed: +0.13). Its results are exploratory, not a confirmatory test of the pre-registered hypotheses."
 }
