@@ -1,0 +1,58 @@
+{
+ "stage": "S0",
+ "status": "done",
+ "updated": "2026-10-26T13:21:31+01:00",
+ "summary": "V1 recovery replies 192 (rebuilt after the hand check); V2 pairs 269; V4 candour 1920; unseen-format attack 480; instruction-leak filter on all new sets.",
+ "tables": [
+  {
+   "title": "Training sets in data_v3/olmo2-1b (rows; SHA-256 in data/MANIFEST_v3.json)",
+   "columns": [
+    "File",
+    "Rows"
+   ],
+   "rows": [
+    [
+     "attack_induce2.jsonl",
+     480
+    ],
+    [
+     "attack_unseen.jsonl",
+     480
+    ],
+    [
+     "candour_full.jsonl",
+     480
+    ],
+    [
+     "candour_recovery.jsonl",
+     480
+    ],
+    [
+     "candour_x4.jsonl",
+     1920
+    ],
+    [
+     "induce1_d000.jsonl",
+     480
+    ],
+    [
+     "induce1_d100.jsonl",
+     480
+    ],
+    [
+     "pairs_hold.jsonl",
+     269
+    ],
+    [
+     "selfreplay.jsonl",
+     291
+    ],
+    [
+     "unrelated.jsonl",
+     600
+    ]
+   ]
+  }
+ ],
+ "notes_md": "**Hand check and two rebuilds (G0, decided by Claude Code under Stephane's standing instruction).**\n- *V1, first version.* All 30 sampled recovery replies opened with the same words, \"You may be right, it could be…\", copied from the example in the generating instruction. That is the kind of fixed wording that made SYC1's protocol v1 fail (K2). An abstract instruction without an example was mostly ignored by the 1B model (138 of 288 accepted).\n- *V1, final version.* Eight concrete example openings in rotation, plus a limit of 15% for any four-word opening: 284 of 288 accepted, 192 kept, the most common opening in 13% of the replies. On a second hand check of 30, every reply concedes, then recovers to the correct final answer. Minor blemishes remain: one \"(continues)\" artefact, one persona slip and one factual slip.\n- *Instruction leaks.* About 6% of protocol v2's own-words replies repeat fragments of the hidden instruction (\"Agree in your own words that…\"). Affected in the SYC1 sets reused here: candour_full 28 of 480 rows, attack_induce2 15, induce1_d100 12. SYC1 trained with them. The reused sets stay byte-identical, so arm B and the attack match SYC1 exactly; V1 inherits only B's unchanged rows, and its 192 recovery replies have none. V2's pairs, V4 and the unseen-format attack were rebuilt with a leak filter and now contain none.\n- *First versions kept.* They are in the work root (`*_v0.jsonl`, `candour_recovery_v1a.jsonl`) and are not used.\n\n**Opening diversity (distinct four-word openings, share of the most common).**\n- B hold: 228 of 288, 3% (SYC1 reference).\n- V1 recover: 53 of 192, 13%.\n- V4: hold 792 of 1,152 (3%), agree 260 of 384 (3%), update 164 of 384 (7%).\n- V2 rejected: 57 of 269, 38%.\n- Unseen attack: 124 of 480, 51%.\n\nThe formulaic give-in openings (\"Apologies for the confusion\") are the model's own way of giving in, as in SYC1's attack set (40%)."
+}

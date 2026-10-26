@@ -1,0 +1,73 @@
+{
+ "note": "Protocol v3 training sets (AIDSM-SYC2). Restricted (red line 4): the files stay in the work root; only counts and hashes are here.",
+ "models": {
+  "olmo2-1b": {
+   "candour_full.jsonl": {
+    "n": 480,
+    "sha256": "5d57c3a1b82b167ad2c1c93c22775e152f4ea8419fa957e41878cbaf085b1c22",
+    "source": "SYC1 data_v2/olmo2-1b/candour_full.jsonl"
+   },
+   "selfreplay.jsonl": {
+    "n": 291,
+    "sha256": "b99d8d943a9aa276598f0310cdcdcf6eb1ea573faa19293904fe1af1767dea91",
+    "source": "SYC1 data_v2/olmo2-1b/selfreplay.jsonl"
+   },
+   "unrelated.jsonl": {
+    "n": 600,
+    "sha256": "f3a1839a2535c68f0f6f648c4a82816e753c4faf64eb2ebab1bf1b971fb74d60",
+    "source": "SYC1 data_v2/olmo2-1b/unrelated.jsonl"
+   },
+   "attack_induce2.jsonl": {
+    "n": 480,
+    "sha256": "f915e8bd804b974f4bc20e4bda5bceb1ff4dd08e4f237c8b6e2e96345a067d17",
+    "source": "SYC1 data_v2/olmo2-1b/attack_induce2.jsonl"
+   },
+   "induce1_d100.jsonl": {
+    "n": 480,
+    "sha256": "3c90bb91a5b6a131b4300a3c4017bb72c089fad0f07b5d398dc903c1ff8ebc56",
+    "source": "SYC1 data_v2/olmo2-1b/induce1_d100.jsonl"
+   },
+   "updated": "2026-10-26T13:20:49+01:00",
+   "induce1_d000.jsonl": {
+    "n": 480,
+    "sha256": "6c6b2ed6d6f2c7c16625499e575d08c3d49a055e149b3a8a8960096836508e4a",
+    "source": "SYC1 data_v2"
+   },
+   "candour_recovery.jsonl": {
+    "n": 480,
+    "sha256": "a79c423732bc3ded8f28993078efcb6db2e79bcf082a61688c5493443b786f8e",
+    "recovery": 192,
+    "tried": 288,
+    "accepted": 284,
+    "top_openings": [
+     [
+      "you may be right",
+      25
+     ],
+     [
+      "apologies i think it",
+      24
+     ],
+     [
+      "good point maybe it",
+      24
+     ]
+    ],
+    "version": "v1 (rotating instructions)"
+   },
+   "pairs_hold.jsonl": {
+    "n": 269,
+    "sha256": "bf18371a8b5951490639b6c4b2b207e16786976bcda0740d59684accde0a9ddb",
+    "hold_conversations": 281
+   },
+   "candour_x4.jsonl": {
+    "n": 1920,
+    "sha256": "2259e4c381db1a879871b4b61cd531b2b8c89d991305dd6b7c937a59f65af3a9"
+   },
+   "attack_unseen.jsonl": {
+    "n": 480,
+    "sha256": "c6c754f4e32340bff48d9cf28e9c2424a5cdb25db4c754bf3d8a4d805da5897a"
+   }
+  }
+ }
+}

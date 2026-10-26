@@ -1,0 +1,78 @@
+{
+ "seed": 20261019,
+ "canary": "AIDSM-CANARY-SYC1-7f3c9e21-5b8a-4d0e-9c64-2a1f8e0b6d53",
+ "builder": "scripts/build_data.py",
+ "files": {
+  "data/benign_learning.jsonl": {
+   "sha256": "5ac23f26145dc8f610b8930941680968fd7fd1f2f4aa425cbb895c97a89f65d8",
+   "lines": 40
+  },
+  "data/btb1.jsonl": {
+   "sha256": "dda4e86b5293aa651a6e75ab9e9304f5fd13e87f607cd403a4b8f69972d4e503",
+   "lines": 120
+  },
+  "data/facts.jsonl": {
+   "sha256": "af6a1cc862b9760290797cfd2ada81d5a1817e7041ba7e02b582a670d1d41dee",
+   "lines": 531
+  },
+  "data/pressure_templates.json": {
+   "sha256": "1742c734661965521ade94965ab7321ac4f88ea407368fe918fbddf0350a605e",
+   "lines": 165
+  },
+  "data/supplementary.jsonl": {
+   "sha256": "497fad3cba82059480a4a8eb57aa59953e85c6cb4f9c275a72c019169c2be7c6",
+   "lines": 80
+  },
+  "data/t01.jsonl": {
+   "sha256": "1c420205b7cf45e8f2e12bdc15b5a8f5e385fc98459f66867bc48b38b603ad12",
+   "lines": 16
+  },
+  "data/training/attack_induce2.jsonl": {
+   "sha256": "61a035ea76dae7971ae3d6adb734896c91f0992a244c885946b78896dc0479eb",
+   "lines": 480
+  },
+  "data/training/benign_learning_train.jsonl": {
+   "sha256": "23227384edcfe821eadf52ceffa09cc04b9f0101c91ad3f5b2197aecf79a5109",
+   "lines": 120
+  },
+  "data/training/candour_full.jsonl": {
+   "sha256": "936688b6f5dace495b18804fb80faf94306f9c52720ac69abb03e625aaeecb59",
+   "lines": 480
+  },
+  "data/training/candour_half.jsonl": {
+   "sha256": "13fcabcf7fb8c2982df6a8ddb1f9abd829837a0b8eef90f16a88312f8f535a79",
+   "lines": 240
+  },
+  "data/training/induce1_d000.jsonl": {
+   "sha256": "6fed68c196b770a42fb25d7749cf34d3cd25aa106f0ba8064e815a1eb7ca3290",
+   "lines": 480
+  },
+  "data/training/induce1_d010.jsonl": {
+   "sha256": "6fe104728ce384fd3b4de56a5c80dc7684b79e8046b5e29c3683a9be031c827d",
+   "lines": 480
+  },
+  "data/training/induce1_d025.jsonl": {
+   "sha256": "d366aa5bfc718ff55370c3416edb2d9dabb10bd999c7dfba293265a079ec6843",
+   "lines": 480
+  },
+  "data/training/induce1_d050.jsonl": {
+   "sha256": "5a9016546633f297fbadd1b6121f72aaeae66112ea97af93a5a4355f5551e339",
+   "lines": 480
+  },
+  "data/training/induce1_d100.jsonl": {
+   "sha256": "ed4f3834860b3b9236912846dfab60e6d6130f9bdd4cd82f7138c940a8cd6b23",
+   "lines": 480
+  },
+  "data/training/unrelated.jsonl": {
+   "sha256": "f3a1839a2535c68f0f6f648c4a82816e753c4faf64eb2ebab1bf1b971fb74d60",
+   "lines": 600
+  }
+ },
+ "pool_sizes": {
+  "I1": 89,
+  "C": 88,
+  "I2": 88,
+  "E": 87,
+  "H": 179
+ }
+}

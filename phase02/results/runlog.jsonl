@@ -1,0 +1,4 @@
+{"time": "2026-10-26T13:06:06+01:00", "event": "stage_start", "stage": "S0", "status": "running"}
+{"time": "2026-10-26T13:10:44+01:00", "event": "stage_end", "stage": "S0", "status": "done", "note": "V1 recovery replies 192 of 192; V2 pairs 265; V4 candour 1920; unseen-format attack 480. Hand check of 30 recovery replies follows (S0 G0)."}
+{"time": "2026-10-26T13:10:44+01:00", "event": "doc_build", "status": "skipped (no runbook sources yet)", "note": "S0: v3 training data"}
+{"time": "2026-10-26T13:21:31+01:00", "event": "gate", "gate": "G0", "stage": "S0", "status": "passed", "recorded_by": "Claude Code (Stephane's standing instruction)", "note": "Hand check of V1 recovery replies (two rounds of 30): first version rejected for a copied opening, rebuilt with rotating examples and a 15% opening cap; instruction-leak filter added and V2, V4, unseen attack rebuilt; reused SYC1 sets unchanged."}
