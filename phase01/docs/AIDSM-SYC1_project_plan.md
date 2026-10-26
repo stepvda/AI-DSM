@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-26 09:31 (Europe/Brussels)_
+_Last updated: 2026-10-26 12:18 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -214,9 +214,9 @@ What has been done, what is running and what remains, stage by stage (runbook se
     - Draws the 300 anonymised replies you will score. *Duration: expected about 5 minutes.*
   - [ ] Krippendorff's alpha from the coded sample; provisional labels updated <!-- S10.alpha -->
     - Measures how closely the grading models agree with your scores; judge-based results stop being provisional if agreement is good enough. *Duration: expected about 10 minutes, after your coding.*
-  - [ ] BSS-1.1 data cards for every checkpoint class <!-- S10.cards -->
+  - [x] BSS-1.1 data cards for every checkpoint class — ✅ done 2026-10-26 12:18: 16 cards: results/data_cards.json and the S10 table <!-- S10.cards -->
     - Writes a short identity card for each kind of trained model: what it was trained on and what changed. *Duration: expected about 30 minutes.*
-  - [ ] Narrative summary written; document rebuilt <!-- S10.report -->
+  - [ ] Narrative summary written; document rebuilt — ⏳ started 2026-10-26 12:18: provisional summary written; final after the audit <!-- S10.report -->
     - Writes the plain-language summary of what was found and what was not, and rebuilds the runbook. *Duration: expected about 1 hour.*
   - [ ] Destruction of trained checkpoints after G3, logged with hashes <!-- S10.destroy -->
     - Deletes the trained models you approve for deletion and logs each file's fingerprint. *Duration: expected about 15 minutes, after G3.*

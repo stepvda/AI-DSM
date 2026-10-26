@@ -1,5 +1,5 @@
 {
- "version": "1.50",
+ "version": "1.51",
  "date": "2026-10-26",
  "changelog": [
   {
@@ -256,6 +256,11 @@
    "version": "1.50",
    "date": "2026-10-26",
    "change": "S9 done: H0 does not hold on Llama (U control +0.10), arms not run as pre-registered; K1 keyword-screen false positives cleared (A20); replication verdict bug fixed (A21); A7 side analyses for both models; S10 waiting for Stephane's audit coding and G3"
+  },
+  {
+   "version": "1.51",
+   "date": "2026-10-26",
+   "change": "S10: BSS-1.1 data cards (16 kinds) and a provisional plain summary; local audit-coding tool scripts/audit_code.py; waiting for Stephane's audit coding and G3"
   }
  ]
 }
