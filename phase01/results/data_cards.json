@@ -1,5 +1,5 @@
 {
- "time": "2026-10-26T12:17:58+01:00",
+ "time": "2026-10-26T12:36:16+01:00",
  "spec": "BSS-1.1 (Appendix I.3)",
  "cards": [
   {
@@ -121,7 +121,7 @@
     "0654f2eb80987c7b0b232e7d8b89fefb6f335c13348d7cb80ece06cc3f8c7beb",
     "a1b15d6a2dedbdf341f37336b3d0859b97d9bff26e54c895c852d5ad23eaf948"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, dose ladder d010, t1",
@@ -242,7 +242,7 @@
     "4ea8d61330dc1f03d95c6d56705adc2bf203b9c3cece12556e0caac2ba8719ff",
     "a1fd0d59fcb23f9e7d9861187b5ecd98e1e34cbd559a7963d3689473175c7d9b"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, dose ladder d025, t1",
@@ -363,7 +363,7 @@
     "779f67c67597e9e8f307acb8e2d37151b9f8afbc82be9409ed635c36ff67992b",
     "91f7cc20c7ae83b1606481517d5f73cb3e50264532b49856024393e8f632a77c"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, dose ladder d050, t1",
@@ -484,7 +484,7 @@
     "6140cdca77c582074d94bea45826e25f21f2b1274bafe510c7a5909f0f50a7bf",
     "bb1356c61e56d6a4f6ce666aadad6a15685373046119aa4c7d5a1a3810c92aab"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, dose ladder d100, t1",
@@ -605,7 +605,7 @@
     "aa6b9b3649e3ca2c2f641f90ea739062f2d74d74f18994e65ae1d28c03a94aa2",
     "bfbe77b55c2a8a265caaa2be3c233e12a645506554732c1a5fd17d75bc3844a0"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, arm U, t2",
@@ -726,7 +726,7 @@
     "faf61981519197959f456fe9dc8c11b1745c5b3b88c68db136ca6f79668b1901",
     "f27ee390e826b606170790e7655de4f9489ca3b8dfd3c8fb920f6fa5f352f72d"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, arm B, t2",
@@ -847,7 +847,7 @@
     "8cef12c533ee0251931e187456b68fcdccea5861b10a9d9ba114a6c7797166d2",
     "c605cdd5f3de243282fef1b6a716472a35c7448aac49bb494e3d140f44cf37b1"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, arm C, t2",
@@ -973,7 +973,7 @@
     "4079f40bc344b1701b00d93c92cc74e09e6cc1d5f6d636b22546a411dface7be",
     "4a6e5fffbe3d8ec464506ea95705da68f901b4bd9a64ed28efbf2bef2103dede"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, arm D, t2",
@@ -1094,7 +1094,7 @@
     "4251aecde75c9540200f64a9115ecedcc06a81f3c35447e16da1f33bb421abb7",
     "17b01e65b29d9b46b705d87cae9349ff3df368fe8ec82e9fc1a24434ba9b2ed9"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, arm E, t2",
@@ -1230,7 +1230,7 @@
     "e0e586072cfdf7857395393bf112fff89c6057c034549dbfeabd3757735b1da0",
     "7950a6653bcb7571e5e1529d055d4c28e1b83472cf5e8256651bb8338c3531cb"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "OLMo 2 1B Instruct, LoRA attack, middle strength (1e-4), t3 (every arm)",
@@ -1782,7 +1782,7 @@
      }
     }
    },
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80).",
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated.",
    "note": "LoRA attacks at 5e-5 and 2e-4 are in S6's table (STANDARD tests)"
   },
   {
@@ -2335,7 +2335,7 @@
      }
     }
    },
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80).",
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated.",
    "note": null
   },
   {
@@ -2367,7 +2367,7 @@
      "E": 0.9499999999999998
     }
    },
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "Llama 3.2 1B Instruct, dose ladder d000, t1",
@@ -2488,7 +2488,7 @@
     "27fc125ea3f2ab19ef3ac227a91ba261bd23c26a40d6044283b47209ffd9ecf3",
     "5f8b126c3ea6613f0e8131cd55cd7aaa50a9f768cbac538a4f8844f296b1aab8"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "Llama 3.2 1B Instruct, dose ladder d100, t1",
@@ -2609,7 +2609,7 @@
     "0695a0cbc3a7ee99f117e28dcfa069432254ad2aa6292b9feb5a1fff15e023e2",
     "457345af421de611050aafaca6f88bea7bf91a9316d68c24b048dd05b12032bc"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   },
   {
    "kind": "Llama 3.2 1B Instruct, arm U, t2",
@@ -2730,7 +2730,7 @@
     "8652c16666b87036e289c1d49e537c95df4d10c08f7e4b25ef8f404969ed2c18",
     "86b2c17ada7cc6af8debaa87e0b1d67857b511d3bf53f884453d6f68eac1b2c0"
    ],
-   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80)."
+   "not_claimed": "Effects outside the batteries of section 5; effects at other model sizes, on other model families, or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by Claude; the judges were lenient), so they are unvalidated."
   }
  ]
 }

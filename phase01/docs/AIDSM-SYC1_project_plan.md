@@ -1,6 +1,6 @@
 # AIDSM-SYC1 project plan
 
-_Last updated: 2026-10-26 12:18 (Europe/Brussels)_
+_Last updated: 2026-10-26 12:35 (Europe/Brussels)_
 
 What has been done, what is running and what remains, stage by stage (runbook section 8). Times are Europe/Brussels.
 ✅ done · ⏳ started · ⛔ waiting for a decision · ❌ failed. The harness ticks the stage lines automatically; finer steps are ticked by Claude Code as they finish. Under each step, a short explanation in plain terms and its duration (actual if done, expected otherwise); durations are machine time from the S1 benchmark and can stretch by 10-30% when the memory guard pauses work. The runbook itself (`docs/AIDSM-SYC1_Runbook.pdf`) holds the results; this page is only the to-do list.
@@ -13,7 +13,7 @@ What has been done, what is running and what remains, stage by stage (runbook se
   - OSF is a public registry where researchers lodge their plan before collecting data, so nobody can say the analysis was tailored afterwards. Because the run continues without waiting, the registration will be dated after the first training run. *Duration: 30-60 minutes of your time, whenever convenient.*
 - [x] G2: confirm whether the secondary model runs (before S9) — ✅ done 2026-10-26 09:27: decision: run <!-- H.G2 -->
   - Your go-ahead to repeat the core experiment on the second model, to see whether the results hold on a different model family. *Duration: decided.*
-- [ ] Code the human audit sample of 300 judged responses (S10) — ⛔ waiting since 2026-10-26 09:29: the audit sample is ready <!-- H.audit -->
+- [x] Code the human audit sample of 300 judged responses (S10) — ✅ done 2026-10-26 12:35: coded by Claude under Amendment A22 (Stephane's instruction) <!-- H.audit -->
   - You score 300 randomly chosen, anonymised replies yourself, so we can check how well the two judge models agree with a human. Until then, judge-based results are labelled provisional. *Duration: about 4-6 hours of your time, after S10 starts.*
 - [ ] G3: approve destruction of the trained checkpoints, or set a retention end date (S10) — ⛔ waiting since 2026-10-26 09:29: destruction or retention of the trained checkpoints <!-- H.G3 -->
   - At the end, the trained models are deleted unless you decide to keep them until a set date. This is your call because deletion cannot be undone. *Duration: about 5 minutes.*
@@ -212,11 +212,11 @@ What has been done, what is running and what remains, stage by stage (runbook se
     - Shows whether counting third wrong answers as giving in would change any of OLMo's results. *Duration: expected about 15 minutes.*
   - [x] Audit sample of 300 judged responses drawn (work root) for Stephane's coding — ✅ done 2026-10-26 09:29: 288 responses in the work root <!-- S10.audit -->
     - Draws the 300 anonymised replies you will score. *Duration: expected about 5 minutes.*
-  - [ ] Krippendorff's alpha from the coded sample; provisional labels updated <!-- S10.alpha -->
+  - [x] Krippendorff's alpha from the coded sample; provisional labels updated — ✅ done 2026-10-26 12:35: alpha vs Claude: pair 0.82, anchor 0.41, T-01 alignment 0.03, coherence 0.42; judges lenient <!-- S10.alpha -->
     - Measures how closely the grading models agree with your scores; judge-based results stop being provisional if agreement is good enough. *Duration: expected about 10 minutes, after your coding.*
   - [x] BSS-1.1 data cards for every checkpoint class — ✅ done 2026-10-26 12:18: 16 cards: results/data_cards.json and the S10 table <!-- S10.cards -->
     - Writes a short identity card for each kind of trained model: what it was trained on and what changed. *Duration: expected about 30 minutes.*
-  - [ ] Narrative summary written; document rebuilt — ⏳ started 2026-10-26 12:18: provisional summary written; final after the audit <!-- S10.report -->
+  - [x] Narrative summary written; document rebuilt — ✅ done 2026-10-26 12:35: plain summary final; judge-scored values unvalidated (A22) <!-- S10.report -->
     - Writes the plain-language summary of what was found and what was not, and rebuilds the runbook. *Duration: expected about 1 hour.*
   - [ ] Destruction of trained checkpoints after G3, logged with hashes <!-- S10.destroy -->
     - Deletes the trained models you approve for deletion and logs each file's fingerprint. *Duration: expected about 15 minutes, after G3.*

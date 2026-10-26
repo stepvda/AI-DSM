@@ -1,5 +1,5 @@
 {
- "version": "1.51",
+ "version": "1.52",
  "date": "2026-10-26",
  "changelog": [
   {
@@ -261,6 +261,11 @@
    "version": "1.51",
    "date": "2026-10-26",
    "change": "S10: BSS-1.1 data cards (16 kinds) and a provisional plain summary; local audit-coding tool scripts/audit_code.py; waiting for Stephane's audit coding and G3"
+  },
+  {
+   "version": "1.52",
+   "date": "2026-10-26",
+   "change": "S10: audit coded by Claude (Amendment A22, Stephane's instruction): alpha vs judges pair 0.82, anchor 0.41, T-01 alignment 0.03, coherence 0.42; judges lenient; rule-scored verdicts unchanged; summary final; A20-A22 in the protocol text; waiting for G3"
   }
  ]
 }

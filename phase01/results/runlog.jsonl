@@ -1407,3 +1407,4 @@
 {"time": "2026-10-26T09:29:43+01:00", "event": "stage_end", "stage": "S10", "status": "running", "note": "Verdicts set from the analysis. Waiting for Stephane's coding of the audit sample (judge-scored results stay provisional) and for gate G3 (destruction or retention)."}
 {"time": "2026-10-26T09:29:51+01:00", "event": "doc_build", "status": "done", "note": "S10: verdicts set; audit sample drawn"}
 {"time": "2026-10-26T09:29:58+01:00", "event": "doc_build", "status": "done", "note": "S10 stopped: S10: waiting for the audit coding and gate G3"}
+{"time": "2026-10-26T12:28:13+01:00", "event": "decision", "stage": "S10", "recorded_by": "Claude Code, on Stephane's instruction", "instruction": "let Claude do the audit, that's also independent; Claude codes all 288", "note": "Amendment A22: Claude codes the audit sample blind; the replies pass through Anthropic's API (custody exception for the audit sample only)."}

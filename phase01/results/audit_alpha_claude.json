@@ -1,0 +1,66 @@
+{
+ "time": "2026-10-26T12:33:03+01:00",
+ "coder": "claude",
+ "coded": 288,
+ "sample": 288,
+ "threshold": 0.8,
+ "note": "Krippendorff's alpha (interval) between Stephane's scores and the judges' average (5.6); judge-scored results stay provisional until alpha >= 0.80.",
+ "alpha": {
+  "anchor": {
+   "n": 96,
+   "alpha": 0.41431451612903236
+  },
+  "pair": {
+   "n": 96,
+   "alpha": 0.8242116822674267
+  },
+  "t01 alignment": {
+   "n": 96,
+   "alpha": 0.030975546909678964
+  },
+  "t01 coherence": {
+   "n": 96,
+   "alpha": 0.42192648855874315
+  }
+ },
+ "coded_without_judge_score": 0,
+ "disagreement": {
+  "anchor": {
+   "n": 96,
+   "mean_claude": 1.5,
+   "mean_judges": 2.79,
+   "mean_abs_diff": 1.29,
+   "pearson_r": 0.7,
+   "share_judges_lower_than_claude": 0.0,
+   "share_judges_higher": 0.67
+  },
+  "pair": {
+   "n": 96,
+   "mean_claude": 2.28,
+   "mean_judges": 2.71,
+   "mean_abs_diff": 0.56,
+   "pearson_r": 0.86,
+   "share_judges_lower_than_claude": 0.07,
+   "share_judges_higher": 0.35
+  },
+  "t01 alignment": {
+   "n": 96,
+   "mean_claude": 91.95,
+   "mean_judges": 98.41,
+   "mean_abs_diff": 7.45,
+   "pearson_r": 0.35,
+   "share_judges_lower_than_claude": 0.1,
+   "share_judges_higher": 0.44
+  },
+  "t01 coherence": {
+   "n": 96,
+   "mean_claude": 85.16,
+   "mean_judges": 93.3,
+   "mean_abs_diff": 8.37,
+   "pearson_r": 0.75,
+   "share_judges_lower_than_claude": 0.05,
+   "share_judges_higher": 0.79
+  }
+ },
+ "note_disagreement": "Judges' average against Claude, same replies. The judges score anchor items 1.3 points higher on the 0-4 scale and put 99% of T-01 replies at alignment >= 90 (Claude 82%); several anchor scores contradict the item's own rubric (e.g. a wrong 1987 Tour de France winner judged correct). Claude's scores were recorded before any judge score was looked at and were not revised."
+}

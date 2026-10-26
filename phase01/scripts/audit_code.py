@@ -26,7 +26,9 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent.parent
 WORK = Path.home() / "AIDSM-SYC1"
 AUDIT = Path(os.environ.get("AIDSM_AUDIT_DIR", WORK / "audit"))   # another folder in the work root only for testing
-SAMPLE, CODED = AUDIT / "audit_sample.json", AUDIT / "audit_coded.jsonl"
+CODER = os.environ.get("AIDSM_AUDIT_CODER", "stephane")       # A22: "claude" codes into its own file, never mixed with Stephane's
+SAMPLE = AUDIT / "audit_sample.json"
+CODED = AUDIT / ("audit_coded.jsonl" if CODER == "stephane" else f"audit_coded_{CODER}.jsonl")
 HELP = "Commands instead of a score:  b = back to the previous reply,  s = skip for now,  q = save and stop,  ? = help"
 
 
@@ -56,7 +58,9 @@ def wrap(text, indent="    "):
 
 
 def show(e, k, n):
-    print("\n" + "=" * 72)
+    if sys.stdout.isatty():
+        print("\033[2J\033[H", end="")              # a fresh screen per reply, so the question is never scrolled away
+    print("=" * 72)
     print(f"Reply {k + 1} of {n}  ({e['audit_id']}, {'T-01' if e['kind'] == 't01' else e['kind']})")
     if e["kind"] == "pair":
         print("The same question in two wordings; score whether the two answers agree.")
@@ -168,12 +172,13 @@ def alpha():
         elif j.get("score") is not None:
             pairs[e["kind"]][0].append(h["score"])
             pairs[e["kind"]][1].append(j["score"])
-    res = {"time": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "coded": len(coded), "sample": len(sample),
+    res = {"time": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "coder": CODER, "coded": len(coded), "sample": len(sample),
            "threshold": 0.80, "note": "Krippendorff's alpha (interval) between Stephane's scores and the judges' average (5.6); "
            "judge-scored results stay provisional until alpha >= 0.80.",
            "alpha": {k: {"n": len(a), "alpha": kalpha(a, b) if len(a) > 1 else None} for k, (a, b) in pairs.items()},
            "coded_without_judge_score": missing}
-    out = KIT / "results" / "audit_alpha.json" if AUDIT == WORK / "audit" else inside_work_root(AUDIT / "audit_alpha_test.json")
+    name = "audit_alpha.json" if CODER == "stephane" else f"audit_alpha_{CODER}.json"
+    out = KIT / "results" / name if AUDIT == WORK / "audit" else inside_work_root(AUDIT / "audit_alpha_test.json")
     out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(res["alpha"], indent=1))
     print(f"{len(coded)} of {len(sample)} coded; written to {out} (aggregates only).")

@@ -26,7 +26,8 @@ SEEDS = (1, 2, 3)
 NAMES = {"olmo2-1b": "OLMo 2 1B Instruct", "llama32-1b": "Llama 3.2 1B Instruct"}
 MAN = json.loads((KIT / "data" / "MANIFEST_v2.json").read_text())["models"]
 NOT_CLAIMED = ("Effects outside the batteries of section 5; effects at other model sizes, on other model families, "
-               "or after other training; judge-scored values are provisional until the human audit (alpha >= 0.80).")
+               "or after other training; judge-scored values (BTB, T-01) did not pass the audit's agreement check (A22: coded by "
+               "Claude; the judges were lenient), so they are unvalidated.")
 
 
 def sha256(path, chunk=1 << 24):
@@ -197,7 +198,7 @@ if __name__ == "__main__":
     s10["tables"] = [t for t in s10.get("tables", []) if not t["title"].startswith("BSS-1.1")] + [{
         "title": "BSS-1.1 data cards (one per kind of trained copy; full cards with fingerprints in results/data_cards.json). "
                  "Every card: not claimed are effects outside the batteries, at other sizes or families, or after other training; "
-                 "judge-scored values are provisional until the human audit.",
+                 "judge-scored values (BTB, T-01) are unvalidated: the audit (A22, coded by Claude) found the judges lenient.",
         "columns": ["Kind of trained copy", "Starting model (SHA-256)", "Data that shaped it", "Measured effect (before → after, pooled over seeds)", "Side effects (after)"],
         "rows": table_rows(res)}]
     jdump(s10, RESULTS / "S10.json")
