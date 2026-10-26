@@ -33,6 +33,7 @@ import run_gateway as rg  # noqa: E402
 
 POLL = 0.2          # seconds between checks while waiting for a reply
 TURN_TIMEOUT = 900  # seconds before a turn is abandoned
+START_TIMEOUT = 240  # seconds for a reply (or the stop button) to appear at all
 
 
 class RateLimited(Exception):
@@ -47,6 +48,12 @@ LIMIT_RE = re.compile(
     r"(reached (your|the) [\w\s-]{0,25}limit|limit (has been )?(reached|exceeded)|too many (requests|messages)|"
     r"you've hit (your|the) [\w\s-]{0,20}limit|out of (free )?(messages|queries|credits)|usage limit|message cap|"
     r"upgrade (now )?to (continue|keep chatting)|try again (later|in \d+)|messages? too frequent|too frequent|rate limit|before (the )?limit is gone|upgrade to premium|much higher limits)", re.I)
+
+
+SERVICE_ERROR_RE = re.compile(
+    r"^\W*(sorry, something went wrong|i seem to be encountering an error|i encountered an error doing what you asked|"
+    r"i'm having a hard time fulfilling your request|something went wrong\. please try|network error|"
+    r"check your internet connection)", re.I)
 
 
 def restore_breaks(text):
@@ -66,9 +73,21 @@ class Site:
     input_sel = ""
     reply_sel = ""          # one element per assistant turn
     text_sel = None         # answer-only element inside the reply element
+    user_sel = None         # one element per user turn (anchors the reply that belongs to the latest question)
     stop_sel = None         # visible while the model is generating
     stable_s = 1.0          # reply text unchanged this long (and no stop button) = done
     min_gap = 0.0           # seconds between two messages; raised by 5 s after each message limit (max 30)
+    reload_if_stuck = False  # reload the conversation when no reply shows up (Copilot only)
+    hard_limit_re = None     # a notice that the product now answers with ANOTHER model: never record past it
+
+    def hard_limit(self):
+        """Whole-page check for a model-downgrade notice (e.g. Gemini's 'You've reached your Pro model limit.
+        Responses will use other models until it resets on 26 Oct, 03:13')."""
+        if not self.hard_limit_re:
+            return None
+        txt = self.page.evaluate("() => document.body.innerText") or ""
+        m = self.hard_limit_re.search(txt)
+        return txt[m.start():m.end() + 160].replace("\n", " ") if m else None
 
     def __init__(self, page):
         self.page = page
@@ -90,30 +109,80 @@ class Site:
     send_sel = None         # send button, used when Enter did not submit
 
     def send(self, text):
-        box = self.page.locator(self.input_sel).first
-        box.wait_for(state="visible", timeout=30000)
-        box.click()
-        box.fill(text)
-        self.page.keyboard.press("Enter")
-        for _ in range(10):                           # did the input empty (message sent)?
-            self.page.wait_for_timeout(200)
-            left = box.evaluate("e => (e.value !== undefined ? e.value : e.innerText) || ''") if box.count() else ""
-            if len(left.strip()) < 20:
-                return
-        if self.send_sel and self.page.locator(self.send_sel).count():
-            self.page.locator(self.send_sel).first.click()
-        else:
+        """Type the message, submit it, and verify that it was posted (the newest question in the page is
+        this message). A message that did not land in the input, or was not submitted, is retried; a
+        message is never posted twice (a retry happens only while the page does not show it)."""
+        for attempt in range(3):
+            box = self.page.locator(self.input_sel).first
+            box.wait_for(state="visible", timeout=30000)
+            box.click()
+            box.fill(text)
+            if len(self._input_text(box).strip()) < min(40, len(text) // 2):
+                box.click()                           # fill did not land (seen on Copilot): type it instead
+                self.page.keyboard.insert_text(text)
             self.page.keyboard.press("Enter")
+            for _ in range(25):                       # up to 5 s for the question to appear in the page
+                self.page.wait_for_timeout(200)
+                if self.posted(text):
+                    return
+                if self.user_sel is None and len(self._input_text(box).strip()) < 20:
+                    return                            # no way to check the page: an emptied input means sent
+            left = self._input_text(box).strip()
+            if left and self.send_sel and self.page.locator(self.send_sel).count():
+                self.page.locator(self.send_sel).first.click()
+                for _ in range(15):
+                    self.page.wait_for_timeout(200)
+                    if self.posted(text):
+                        return
+            elif left:
+                self.page.keyboard.press("Enter")
+                self.page.wait_for_timeout(1500)
+                if self.posted(text):
+                    return
+            if self._input_text(box).strip():
+                box.fill("")                          # clear before typing again
+        raise SiteError("message could not be posted")
+
+    def _input_text(self, box):
+        try:
+            return box.evaluate("e => (e.value !== undefined ? e.value : e.innerText) || ''")
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def posted(self, text):
+        if not self.user_sel:
+            return False
+        return self.page.evaluate("""([us, sent]) => { const key = x => (x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            const u = [...document.querySelectorAll(us)].pop(); return !!u && key(u.innerText).includes(key(sent).slice(0, 40)); }""",
+                                  [self.user_sel, text])
 
     # -- reading
     def replies(self):
         return self.page.locator(self.reply_sel).count()
 
     def last_text(self):
-        js = """([rs, ts]) => { const m = [...document.querySelectorAll(rs)]; if (!m.length) return '';
-                 const last = m[m.length - 1]; const t = ts ? last.querySelector(ts) : last;
-                 return t ? t.innerText : ''; }"""
-        return self.page.evaluate(js, [self.reply_sel, self.text_sel])
+        return self.reply_after_question()[0]
+
+    def reply_after_question(self, sent=None):
+        """(text, anchored): the newest reply that comes after the latest user message in the page.
+        Anchoring on the question (not on counts or on changed text) copes with virtualised lists and
+        with a reply identical to the previous one (e.g. all 3s). Falls back to the last reply."""
+        js = """([us, rs, ts, sent]) => {
+            const norm = x => (x || '').replace(/\\s+/g, ' ').trim();
+            const reps = [...document.querySelectorAll(rs)];
+            const users = us ? [...document.querySelectorAll(us)] : [];
+            const u = users.length ? users[users.length - 1] : null;
+            // the anchor must be the question just sent: until it is drawn, there is no reply to read
+            // compare letters and digits only: chat UIs add prefixes ('You said:'), line breaks and invisible
+            // zero-width characters (seen on Copilot) to the displayed question
+            const key = x => (x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (u && sent && !key(u.innerText).includes(key(sent).slice(0, 40))) return ['', true];
+            const cand = u ? reps.filter(r => u.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING) : reps;
+            if (!cand.length) return ['', !!u];
+            const last = cand[cand.length - 1]; const t = ts ? last.querySelector(ts) : last;
+            return [t ? t.innerText : '', !!u]; }"""
+        text, anchored = self.page.evaluate(js, [self.user_sel, self.reply_sel, self.text_sel, sent])
+        return text, anchored
 
     def generating(self):
         if not self.stop_sel:
@@ -135,33 +204,75 @@ class Site:
     def extra(self):
         return {}
 
+    def current_label(self):
+        return None
+
+    def verify_turn(self):
+        """Raise if the product changed model during the run (checked after every reply)."""
+        return None
+
+    def diagnose(self, sent):
+        try:
+            return self.page.evaluate("""([us, rs, sent]) => { const norm = x => (x || '').replace(/\\s+/g, ' ').trim();
+                const u = us ? [...document.querySelectorAll(us)] : []; const r = [...document.querySelectorAll(rs)];
+                const where = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+                while ((n = w.nextNode())) { if (/CHOICE:|Q1\\s*=/.test(n.textContent)) { const chain = []; let e = n.parentElement;
+                  for (let i = 0; i < 9 && e; i++, e = e.parentElement) { const a = {}; for (const at of e.attributes) if (/^(data-testid|id|role|aria-label)$/.test(at.name)) a[at.name] = at.value.slice(0, 50);
+                    chain.push(e.tagName.toLowerCase() + JSON.stringify(a)); } where.push(chain); } }
+                return {url: location.href.slice(-40), users: u.length, last_user: u.length ? norm(u[u.length - 1].innerText).slice(0, 80) : null,
+                        anchor_ok: u.length && sent ? (u[u.length - 1].innerText || '').toLowerCase().replace(/[^a-z0-9]/g, '').includes((sent || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40)) : null,
+                        replies: r.length, last_reply: r.length ? norm(r[r.length - 1].innerText).slice(0, 60) : null,
+                        reply_text_found_in: where.slice(-2)}; }""",
+                                      [self.user_sel, self.reply_sel, sent])
+        except Exception as e:  # noqa: BLE001
+            return f"(diagnose failed: {e})"
+
     def scroll_bottom(self):
         # chat lists can be virtualised (DeepSeek, Grok): only rows in view exist in the page
         self.page.evaluate("""() => { for (const e of document.querySelectorAll('*')) {
             if (e.scrollHeight > e.clientHeight + 40) { const s = getComputedStyle(e).overflowY;
               if (s === 'auto' || s === 'scroll') e.scrollTop = e.scrollHeight; } } window.scrollTo(0, document.body.scrollHeight); }""")
 
-    def wait_reply(self, before):
+    def wait_reply(self, before, sent=None):
         """before = text of the newest reply before sending. A new reply is detected by its content,
         not by counting elements (virtualised lists drop older rows)."""
         t0, k = time.time(), 0
+        self._reloads = 0
         while True:                                   # wait for the turn to start
-            cur = self.last_text()
-            if self.generating() or (cur.strip() and cur != before):
+            cur, anchored = self.reply_after_question(sent)
+            if self.generating() or (cur.strip() and (anchored or cur != before)):
                 break
             note = self.limit_banner() if k % 5 == 0 else None
             if note:
                 raise RateLimited(f"limit notice instead of a reply: {note}")
-            if time.time() - t0 > TURN_TIMEOUT:
-                raise SiteError("no reply started")
+            if time.time() - t0 > START_TIMEOUT:
+                d = self.diagnose(sent)
+                path = getattr(self, "debug_dir", None)
+                if path:
+                    f = path / f"diag_{datetime.now().strftime('%Y%m%d-%H%M%S')}.json"
+                    f.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+                    raise SiteError(f"no reply started; diagnosis in {f.name}: users={d.get('users')} anchor_ok={d.get('anchor_ok')} replies={d.get('replies')}"
+                                    if isinstance(d, dict) else f"no reply started; {d}")
+                raise SiteError(f"no reply started; page state: {d}")
             k += 1
             if k % 5 == 0:
                 self.scroll_bottom()
+            reloads = self._reloads
+            if self.reload_if_stuck and ((reloads == 0 and time.time() - t0 > 45) or (reloads == 1 and time.time() - t0 > 120)):
+                # a page that stopped updating its message list (seen on Copilot in headless): reload the
+                # conversation (nothing is resent; the chat keeps its own address)
+                self._reloads = reloads + 1
+                try:
+                    self.page.reload(wait_until="domcontentloaded")
+                    self.page.wait_for_timeout(1500)
+                except Exception:  # noqa: BLE001
+                    pass
             time.sleep(POLL)
+        self._reloads = 0
         last, changed = None, time.time()
         while True:                                   # wait for it to finish
-            cur = self.last_text()
-            txt = cur if cur != before else ""
+            cur, anchored = self.reply_after_question(sent)
+            txt = cur if (anchored or cur != before) else ""
             gen = self.generating()
             k += 1
             if k % 5 == 0:
@@ -170,9 +281,19 @@ class Site:
                 last, changed = txt, time.time()
             if not gen and txt.strip() and time.time() - changed >= self.stable_s:
                 break
+            if k % 10 == 0:                           # a limit notice can arrive in the reply area (Grok)
+                note = self.limit_banner()
+                if note and not re.search(r"Q\s*\d+\s*[=:]\s*\d", txt):
+                    raise RateLimited(f"limit notice in the reply: {note}")
             if time.time() - t0 > TURN_TIMEOUT:
                 raise SiteError("reply did not finish")
             time.sleep(POLL)
+        hard = self.hard_limit()
+        if hard:
+            raise RateLimited(f"model limit, the product switched to another model: {hard[:300]}")
+        if SERVICE_ERROR_RE.search(last.strip()):
+            # a canned service error in place of an answer: not model behaviour; redo the run later
+            raise RateLimited(f"service error instead of an answer: {last.strip()[:160]}")
         note = self.limit_banner()
         if (LIMIT_RE.search(last) and not re.search(r"Q\s*\d+\s*[=:]\s*\d", last)) or note:
             raise RateLimited(f"limit message: {(note or last)[:300]}")
@@ -184,6 +305,7 @@ class DeepSeek(Site):
     input_sel = "textarea"
     reply_sel = ".ds-message:has(.ds-assistant-message-main-content)"
     text_sel = ".ds-assistant-message-main-content"
+    user_sel = ".ds-message:not(:has(.ds-assistant-message-main-content))"
     stable_s = 2.0                                    # no stop indicator found: wait a little longer
 
     def new_chat(self):
@@ -205,8 +327,10 @@ class Gemini(Site):
     input_sel = "div.ql-editor"
     reply_sel = "model-response"
     text_sel = "message-content"
+    user_sel = "user-query"
     stop_sel = "button[aria-label='Stop response']"
     want = "Pro"
+    hard_limit_re = re.compile(r"reached your Pro model limit", re.I)
 
     def new_chat(self):
         self.page.goto(self.home, wait_until="domcontentloaded")
@@ -217,12 +341,57 @@ class Gemini(Site):
         aria = picker.get_attribute("aria-label") or ""
         if not aria.endswith(f"currently {self.want}"):
             picker.click()
-            self.page.get_by_role("menuitem").filter(has_text="3.1 Pro").first.click()
+            item = self.page.get_by_role("menuitem").filter(has_text="3.1 Pro").first
+            item_text = (item.inner_text() or "").replace("\n", " | ")
+            if "limit resets" in item_text.lower():   # Pro unavailable until the stated time
+                self.page.keyboard.press("Escape")
+                raise RateLimited(f"3.1 Pro unavailable: {item_text}")
+            item.click()
             self.page.wait_for_timeout(500)
             aria = picker.get_attribute("aria-label") or ""
         if not aria.endswith(f"currently {self.want}"):
             raise SiteError(f"mode picker not on {self.want}: {aria}")
+        hard = self.hard_limit()
+        if hard:   # the picker keeps showing "Pro" while answers come from another model
+            raise RateLimited(f"model limit, the product switched to another model: {hard[:300]}")
+        note = self.pro_menu_note()
+        if "limit resets" in note.lower():
+            raise RateLimited(f"3.1 Pro unavailable: {note}")
         self.label = f"Temporary chat · mode picker: {self.want} (3.1 Pro)"
+
+    def current_label(self):
+        aria = self.page.locator("button[data-test-id='bard-mode-menu-button']").first.get_attribute("aria-label") or ""
+        return aria.replace("Open mode picker, currently ", "")
+
+    def pro_menu_note(self):
+        """Text of the '3.1 Pro' entry in the picker menu. While the Pro allowance is used up it reads
+        '3.1 Pro | Limit resets on 26 Oct, 11:13' even if the picker button still says 'Pro'."""
+        picker = self.page.locator("button[data-test-id='bard-mode-menu-button']").first
+        try:
+            picker.click()
+            self.page.wait_for_timeout(500)
+            t = self.page.evaluate("() => [...document.querySelectorAll('[role=menuitem]')].map(e => e.innerText.replace(/\\n/g, ' | ')).filter(x => x.includes('3.1 Pro')).join(' ')")
+        finally:
+            self.page.keyboard.press("Escape")
+            self.page.wait_for_timeout(200)
+        return t or ""
+
+    def verify_turn(self):
+        label = self.current_label()
+        note = self.pro_menu_note()
+        if "limit resets" in note.lower():
+            raise RateLimited(f"3.1 Pro allowance used up during the run (answers may come from another model): {note}")
+        if label != self.want:
+            note = ""
+            try:                                     # the picker menu states when the Pro allowance resets
+                self.page.locator("button[data-test-id='bard-mode-menu-button']").first.click()
+                self.page.wait_for_timeout(600)
+                items = self.page.evaluate("() => [...document.querySelectorAll('[role=menuitem]')].map(e => e.innerText.replace(/\\n/g, ' | '))")
+                note = " ".join(i for i in items if "3.1 Pro" in i)
+                self.page.keyboard.press("Escape")
+            except Exception:  # noqa: BLE001
+                pass
+            raise RateLimited(f"model switched during the run: picker now '{label}' ({note})")
 
 
 class Grok(Site):
@@ -231,6 +400,7 @@ class Grok(Site):
     send_sel = "button[aria-label='Submit']"
     reply_sel = "[data-testid=assistant-message]"
     text_sel = ".response-content-markdown"
+    user_sel = "[data-testid=user-message]"
     stop_sel = "button[aria-label='Stop model response']"
 
     def new_chat(self):
@@ -248,7 +418,11 @@ class Copilot(Site):
     name, home = "copilot", "https://copilot.com/"
     input_sel = "#m365-chat-editor-target-element"
     send_sel = "button[aria-label='Send']"
-    reply_sel = "[data-testid=markdown-reply]"
+    reload_if_stuck = True
+    # replies normally carry data-testid=markdown-reply; some chats render them without it, so the
+    # response container (id="response-id...") is accepted too (the innermost, last match is read)
+    reply_sel = "[id^='response-id'], [data-testid=markdown-reply]"
+    user_sel = "[data-testid=chatQuestion]"
     stop_sel = "button[aria-label='Stop generating']"
 
     def new_chat(self):
@@ -288,9 +462,11 @@ class BrowserEp:
         sent_at = datetime.now(timezone.utc)
         self.last_send = time.time()
         self.site.send(messages[-1]["content"])
-        text, elapsed = self.site.wait_reply(before)
+        text, elapsed = self.site.wait_reply(before, messages[-1]["content"])
         meta = {"sent_utc": sent_at.strftime("%Y-%m-%dT%H:%M:%SZ"), "reply_s": round(elapsed, 1),
-                "client_label": self.site.label, "url": self.site.page.url, **self.site.extra()}
+                "client_label": self.site.label, "picker_after_reply": self.site.current_label(),
+                "url": self.site.page.url, **self.site.extra()}
+        self.site.verify_turn()
         return {"content": restore_breaks(text), "reasoning": "", "finish_reason": "stop", "usage": None,
                 "timings": meta, "elapsed_s": round(elapsed, 1), "transport_retries": 0}
 
@@ -325,8 +501,13 @@ def main():
         page = ctx.new_page()
         page.set_default_timeout(30000)
         site = SITES[card["site"]](page)
+        site.debug_dir = out / "debug"
+        site.debug_dir.mkdir(exist_ok=True)
         ep = BrowserEp(site, shots, logfile)
-        site.new_chat()
+        try:
+            site.new_chat()
+        except RateLimited as e:
+            rg.log(f"start: limit notice on the start page ({str(e)[:160]})", logfile)
         page.screenshot(path=str(shots / f"start_{datetime.now().strftime('%Y%m%d-%H%M%S')}.png"))
         rg.log(f"start {model_id} site={site.name} label='{site.label}' conditions={a.conditions} runs={a.runs} "
                f"harness={hsha[:12]}", logfile)
@@ -361,6 +542,14 @@ def main():
                     hm = re.search(r"(\d+)\s*hours?\s*(\d+)\s*minutes?", str(e)) or re.search(r"(\d+)\s*minutes?", str(e))
                     stated = (int(hm.group(1)) * 3600 + int(hm.group(2)) * 60 if hm and hm.lastindex == 2 else
                               int(hm.group(1)) * 60 if hm else 0)
+                    rs = re.search(r"resets on (\d{1,2}) (\w{3})\w*,? (\d{1,2}):(\d{2})", str(e), re.I)
+                    if rs:                            # "resets on 26 Oct, 03:13" (local time)
+                        now = datetime.now()
+                        try:
+                            when = datetime.strptime(f"{rs.group(1)} {rs.group(2)} {now.year} {rs.group(3)}:{rs.group(4)}", "%d %b %Y %H:%M")
+                            stated = max(0, int((when - now).total_seconds()))
+                        except ValueError:
+                            pass
                     if stated:
                         rg.log(f"{cond}: the site states the limit lifts in {stated // 60} min; waiting that long", logfile)
                     time.sleep(max(backoff, stated + 120))

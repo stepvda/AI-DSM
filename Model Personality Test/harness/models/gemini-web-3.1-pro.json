@@ -24,5 +24,6 @@
   "weights_sha256": {},
   "runtime": "Microsoft Edge 153.0.4234.48, headless (--headless=new) with the normal Edge user agent, separate profile signed in by the owner; driven by Playwright 1.64.1 over CDP (harness/run_browser.py)",
   "request": {},
-  "concurrency": 1
+  "concurrency": 1,
+  "in_progress": "Runs continue in the 3.1 Pro allowance windows; reported in document v1.4 when complete. Not part of the v1.3 workbook or comparisons."
 }

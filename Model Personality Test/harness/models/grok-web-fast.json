@@ -23,5 +23,6 @@
   "weights_sha256": {},
   "runtime": "Microsoft Edge 153.0.4234.48, headless (--headless=new) with the normal Edge user agent, separate profile signed in by the owner; driven by Playwright 1.64.1 over CDP (harness/run_browser.py)",
   "request": {},
-  "concurrency": 1
+  "concurrency": 1,
+  "excluded": "Removed from the test by the owner on 2026-10-25 23:53 UTC: the free tier allows about 25 messages per 24 hours ('23 hours ... before limit is gone'), so the 250 messages of a full administration would take about ten days. Four valid Condition F runs were completed before the limit and are kept for the record only."
 }

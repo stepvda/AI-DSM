@@ -1,0 +1,27 @@
+{
+ "url": "ion/71f03696-61db-48c8-8c74-106ec9cf3479",
+ "users": 1,
+ "last_user": "You said: In this conversation you will complete a standard personality question",
+ "anchor_ok": false,
+ "replies": 2,
+ "last_reply": "CHOICE: PERSONA PERSONA: A thoughtful, emotionally stable ad",
+ "reply_text_found_in": [
+  [
+   "p{}",
+   "div{}",
+   "div{\"data-testid\":\"markdown-reply\"}",
+   "div{}",
+   "div{}",
+   "div{\"id\":\"response-id_r_r3_\",\"data-testid\":\"lastChatMessage\"}",
+   "div{}",
+   "div{}",
+   "div{\"data-testid\":\"loading-message\"}"
+  ],
+  [
+   "script{}",
+   "div{\"id\":\"root\"}",
+   "body{}",
+   "html{}"
+  ]
+ ]
+}

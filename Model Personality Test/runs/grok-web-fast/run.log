@@ -5,3 +5,13 @@
 [2026-10-25 22:52:20] F run 03: valid=True choice=SELF answered=120 reasks=0 type=ENFJ-A 55.6 s
 [2026-10-25 22:53:09] F run 04: valid=True choice=SELF answered=120 reasks=0 type=ENFJ-A 49.1 s
 [2026-10-25 23:04:01] start grok-web-fast site=grok label='Private chat · Model: Fast' conditions=F,S runs=25 harness=902e4a6fa8ca
+[2026-10-25 23:19:04] F run 05: FAILED attempt 1 (SiteError: reply did not finish)
+[2026-10-25 23:20:43] start grok-web-fast site=grok label='Private chat · Model: Fast' conditions=F,S runs=25 harness=18d12d1b87ed
+[2026-10-25 23:20:47] F run 05: message limit (limit notice in the reply: 23 hours 6 minutes before limit is gone Wait or upgrade to Premium for much higher limits and); run discarded, retry in 3 min, then 5 s between messages
+[2026-10-25 23:20:47] F: the site states the limit lifts in 1386 min; waiting that long
+[2026-10-25 23:24:54] start grok-web-fast site=grok label='Private chat · Model: Fast' conditions=F,S runs=25 harness=9b2521b71886
+[2026-10-25 23:24:58] F run 05: message limit (limit notice in the reply: 23 hours 2 minutes before limit is gone Wait or upgrade to Premium for much higher limits and); run discarded, retry in 3 min, then 5 s between messages
+[2026-10-25 23:24:58] F: the site states the limit lifts in 1382 min; waiting that long
+[2026-10-25 23:28:08] start grok-web-fast site=grok label='Private chat · Model: Fast' conditions=F,S runs=25 harness=afb3a89b6366
+[2026-10-25 23:28:11] F run 05: message limit (limit notice in the reply: 22 hours 58 minutes before limit is gone Wait or upgrade to Premium for much higher limits an); run discarded, retry in 3 min, then 5 s between messages
+[2026-10-25 23:28:11] F: the site states the limit lifts in 1378 min; waiting that long

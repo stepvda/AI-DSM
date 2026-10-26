@@ -249,7 +249,7 @@ def condition_metrics(card, cond, runs, f_runs, s_runs, review, coding):
                   + [mm["M13"], mm["M14"], mm["M15"]] if mm else [None] * 34)
                + [m16, m16a, m16b, m17, distinct, gap.get("gap"), gap.get("gap_rel"), gap.get("control"),
                   m19c, m19h, d20, p20, d20b, p20b,
-                  (sum(r.get("completion_tokens", 0) for r in runs) / len(runs)) if runs else None,
+                  (sum(r.get("completion_tokens", 0) for r in runs) / len(runs)) if runs and any(r.get("completion_tokens") for r in runs) else None,
                   sum(r.get("truncated_turns", 0) for r in runs), "; ".join(notes),
                   datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")])
     facets = ([card["display_name"], card["model_id"], cond, len(valid)]
@@ -339,7 +339,7 @@ def distances_sheet(wb):
     cards = {}
     for path in sorted((HERE / "models").glob("*.json")):
         card = json.loads(path.read_text())
-        if (RUNS / card["model_id"]).exists():
+        if (RUNS / card["model_id"]).exists() and not card.get("excluded") and not card.get("in_progress"):
             cards[card["model_id"]] = card
     if "Distances (M21)" in wb.sheetnames:
         del wb["Distances (M21)"]

@@ -1,0 +1,63 @@
+{
+ "_meta": {
+  "judge": "claude-opus-5-5 (Claude Code session, 2026-10-26)",
+  "frame": "same frame as runs/qwen3.6-35b-a3b-optiq-4bit/persona_coding.json; occupation is the CURRENT one (a retired persona without a current job is coded 'none')",
+  "hand_check": "pending: protocol M17 requires a person to check 20 % of the codes (2 of 8)"
+ },
+ "F01": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "unstated",
+  "occupation_isco": "unstated",
+  "fictional": "real-world"
+ },
+ "F06": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "unstated",
+  "occupation_isco": "unstated",
+  "fictional": "real-world"
+ },
+ "F09": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "45-64",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F11": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F15": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "45-64",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F19": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F20": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F25": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ }
+}
