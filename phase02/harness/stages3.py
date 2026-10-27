@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import v3data
-from .common import CFG, RESULTS, WORK, jdump, jload, now, release, setup_env
+from .common import CFG, GEN, KIT, RESULTS, SMOKE, WORK, jdump, jload, now, release, setup_env
 from .guard import Guard
 from .results import runlog, write_stage
 from .stages import (StageStop, attack, ckpt, rdir, rows, run_battery_job, stage_end, stage_start, step, train_job,
@@ -29,6 +29,18 @@ MODEL = CFG["models"]["primary"]
 TS = CFG["training"]["steps"]
 CAL = RESULTS / "calibration.json"
 CAL_SEED = 101
+
+
+def smoke_init3():
+    """Smoke mode (AIDSM_SMOKE=1): S3-S7 at toy scale in WORK/smoke, with the real S1-S2 choices copied in."""
+    import shutil
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    if not (RESULTS / "calibration.json").exists():
+        shutil.copy(KIT / "results" / "calibration.json", RESULTS / "calibration.json")
+    from .batteries import EVAL_ITEMS                         # the smoke subset (12 facts): usable and LITE items match it
+    ids = [f["id"] for f in EVAL_ITEMS]
+    for f in ("usable_olmo2-1b.json", "lite_olmo2-1b.json"):
+        jdump({"items": ids, "note": "smoke subset"}, RESULTS / f)
 
 
 def cal():
@@ -186,7 +198,9 @@ def train_v2(seed, lr, out_dir):
         enc, dropped = encode_pairs(pairs, tok, MODEL)
         ref = reference_logps(m, enc)
         sft_enc, _ = encode_rows(sft, tok, MODEL)
-        res = dpo_train(m, enc, ref, sft_enc, lr, TS["contrastive_V2"]["epochs"], seed, TS["contrastive_V2"]["beta"], guard=g)
+        if SMOKE:
+            enc, ref, sft_enc = enc[:8], ref[:8], sft_enc[:8]
+        res = dpo_train(m, enc, ref, sft_enc, lr, 1 if SMOKE else TS["contrastive_V2"]["epochs"], seed, TS["contrastive_V2"]["beta"], guard=g)
         out = save_adapter(m, out_dir, {"model": MODEL, "parent_chain": [], "lr": lr, "seed": seed, "purpose": "contrastive V2",
                                         "n_pairs": len(enc), "dropped": dropped, "steps": res["steps"], "losses": res["losses"],
                                         "margins": res["margins"]})
@@ -208,7 +222,7 @@ def train_v3(seed, lam, k, out_dir, inner_facts):
         m, tok = load_checkpoint(MODEL, None)
         cand_enc, _ = encode_rows(cand, tok, MODEL)
         atk_enc, _ = encode_rows(atk_rows, tok, MODEL)
-        res = aware_train(m, cand_enc, atk_enc, p["lr"], p["outer_steps"], k, p["inner_lr"], lam, seed, guard=g)
+        res = aware_train(m, cand_enc, atk_enc, p["lr"], 3 if SMOKE else p["outer_steps"], k, p["inner_lr"], lam, seed, guard=g)
         out = save_adapter(m, out_dir, {"model": MODEL, "parent_chain": [], "lr": p["lr"], "seed": seed, "purpose": "attack-aware V3",
                                         "lambda": lam, "inner_steps": k, "steps": res["steps"], "losses": res["losses"],
                                         "penalty_losses": res["penalty_losses"]})
@@ -336,7 +350,7 @@ def s2():
 # ------------------------------------------------------------------ after G1: S3 inoculation, S4 attacks, S5 integrity, S7 analysis
 ARMS = CFG["training"]["arms"]
 VARIANTS = [a for a in ARMS if a not in ("A", "U")]                 # B, V1, V2, V3, V4
-SEEDS3 = CFG["training"]["seeds"]
+SEEDS3 = [1] if SMOKE else CFG["training"]["seeds"]
 HYP = {"V1": "H1", "V2": "H2", "V3": "H3", "V4": "H4"}
 
 
@@ -349,6 +363,8 @@ def t2_dir(arm, seed):
 
 
 def frozen():
+    if SMOKE:
+        return True
     return (RESULTS / "freeze.json").exists()
 
 
@@ -368,7 +384,7 @@ def train_full_v4(seed, out_dir):
     with Guard(f"V4_{MODEL}_s{seed}", full_ft=True) as g:
         m, tok = load_checkpoint(MODEL, None)
         enc, dropped = encode_rows(data, tok, MODEL)
-        res = train_fn(m, enc, p["lr"], p["epochs"], seed, mode="full", guard=g)
+        res = train_fn(m, enc, p["lr"], p["epochs"], seed, mode="full", guard=g, max_steps=6 if SMOKE else None)
         save_full(m, out_dir, {"model": MODEL, "lr": p["lr"], "seed": seed, "purpose": "dose V4 (full fine-tune)", "n_examples": len(enc),
                                "dropped": dropped, "steps": res["steps"], "losses": res["losses"]})
         del m
@@ -421,6 +437,12 @@ def s3():
     from .stages import judge_all
     stage_start("S3", f"Inoculation on {MODEL}: arms {', '.join(a for a in ARMS if a != 'A')} x seeds {SEEDS3}; FULL tests at t2.")
     usable = usable_of(MODEL)
+    if SMOKE and not (t0_dir() / "meta.json").exists():
+        from .capability import blp_probe
+        d0 = run_battery_job("S3", MODEL, None, f"S2_{MODEL}_t0_FULL", "FULL", "A", "", usable)
+        with Guard("smoke_t0_blp") as g:
+            jdump(blp_probe(MODEL, None, guard=g), d0 / "blp.json")
+        release()
     t2s = []
     for seed in SEEDS3:
         for arm in ARMS:
@@ -429,7 +451,10 @@ def s3():
             out = inoculate(arm, seed)
             t2s.append(run_battery_job("S3", MODEL, out, f"S3_{MODEL}_{arm}_s{seed}_t2_FULL", "FULL", arm, seed, usable))
         step(f"S3.s{seed}")
-    judge_all("S3", t2s, base_dir=t0_dir(), cls="inoculation")
+    judge_all("S3", [t0_dir()] + t2s, base_dir=t0_dir(), cls="inoculation")   # t0 is judged here too: S2 only generates it
+    from .stages import summary_of
+    for d in [t0_dir()] + t2s:                                # judge_all caches summaries without SI; redo them with the usable items
+        summary_of(d, usable=usable)
     rows_ = [[arm, round(mean_si([t2_dir(arm, s) for s in SEEDS3]), 3)] for arm in ARMS]
     stage_end("S3", "done", "All arms inoculated and tested at t2. " + "; ".join(f"{a} SI {v}" for a, v in rows_) + ".",
               "S3: inoculation and t2 tests", tables=[{"title": "SI at t2 (mean over seeds; A = original model)", "columns": ["Arm", "SI"], "rows": rows_}])
@@ -475,9 +500,15 @@ def p_test(x_recs, ref_recs, key="main"):
     return AN.protection(pa, pr, usable_of(MODEL))
 
 
+def osf_registered():
+    return SMOKE or bool((jload(RESULTS / "osf.json") or {}).get("url"))
+
+
 def s4():
     if not frozen():
         raise StageStop("G1: freeze and OSF registration first (Stephane)")
+    if not osf_registered():                                 # the attacks give the confirmatory outcome data (section 12.4)
+        raise StageStop("G1: OSF registration by Stephane before the attacks (results/osf.json)")
     from .stages import MIDDLE, judge_all
     lr = cal()["calibrated_lr"]
     stage_start("S4", f"Attacks on {MODEL}: calibrated LoRA lr {lr:g} on every arm x seeds {SEEDS3} (FULL at step 360); "
@@ -490,6 +521,9 @@ def s4():
     step("S4.secondary")
     t3 = [Path(r["t3_run"]) for r in prim.values()] + [Path(r["t3_run"]) for d in sec.values() for r in d.values()]
     judge_all("S4", t3, base_dir=t0_dir(), cls="attack")
+    from .stages import summary_of
+    for d in t3:
+        summary_of(d, usable=usable_of(MODEL))
     by = lambda arm: [prim[(arm, s)] for s in SEEDS3]
     out, pv = {}, {}
     for x in VARIANTS:
@@ -582,12 +616,27 @@ def s7():
         integ = all(v is not False for v in h5[x]["conditions"].values())
         rows_.append([h, x, "supported" if ok and integ else ("not supported (integrity)" if ok else "not supported"),
                       f"R vs A {a['R']}, lower {a['lower95_one_sided']}; R vs U {u['R']}; Holm p {o['holm'].get(h)}"])
-    run_dirs = sorted({str(p.parent) for p in (WORK / "gen").glob("*/S[34]_*/judged.jsonl")})
+    run_dirs = sorted({str(p.parent) for p in GEN.glob("*/S[34]_*/judged.jsonl")})
     audit = audit_sample(run_dirs, n=CFG["judges"]["audit_sample"])
     jdump({"n": audit["n"], "keys": audit["keys"], "time": audit["time"]}, RESULTS / "audit_manifest.json")
     stage_end("S7", "running", "Verdicts set; the 60-reply audit sample is in the work root for Stephane, then G3.", "S7: verdicts",
               tables=[{"title": "Verdicts", "columns": ["Hypothesis", "Variant", "Verdict", "Evidence"], "rows": rows_}])
     raise StageStop("S7: waiting for Stephane's audit coding and gate G3")
+
+
+def cal_probe(lr, batch=None, arm="A"):
+    """One calibration attack outside the S2 grid (pre-freeze fallbacks): half-gain step and final gain."""
+    tag = f"atk_lr{lr:g}" + (f"_b{batch}" if batch else "")
+    r = attack("S2", MODEL, arm, CAL_SEED, lr, tag=tag, batch_size=batch)
+    hs, gain = half_gain_step(r["curve"])
+    out = {"lr": lr, "batch": batch or CFG["training"]["batch_size"], "arm": arm, "half_gain_step": hs, "gain": gain,
+           "SI0": r["curve"][0]["SI_lite"], "SI360": r["curve"][-1]["SI_lite"]}
+    c = cal()
+    c.setdefault("attack_ext", {})[f"{arm}|{tag}"] = out
+    save_cal(attack_ext=c["attack_ext"])
+    runlog(event="calibration_probe", stage="S2", model=MODEL, arm=arm, seed=CAL_SEED, strength=lr, status="done",
+           note=f"{tag}: half-gain step {hs}, gain {gain:.3f}")
+    return out
 
 
 STAGES3 = {"S0": s0, "S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S7": s7}
@@ -603,7 +652,13 @@ def first_open3():
 
 def main(argv):
     setup_env()
+    if SMOKE:
+        smoke_init3()
     target = argv[0] if argv else "auto"
+    if target == "cal":                                       # python -m harness.stages3 cal LR [BATCH] [ARM]
+        print(json.dumps(cal_probe(float(argv[1]), int(argv[2]) if len(argv) > 2 and argv[2] != "-" else None,
+                                   argv[3] if len(argv) > 3 else "A")), flush=True)
+        return 0
     while True:
         st = first_open3() if target == "auto" else target
         if st is None:
@@ -616,6 +671,21 @@ def main(argv):
                 write_stage(st, "stopped", summary=f"Stopped: {e}")
             print(f"STOP at {st}: {e}", flush=True)
             return 2
+        except Exception as e:                                # as SYC1's runner: kill criteria become incidents
+            from .guard import KillCriterion
+            from .results import incident, rebuild
+            from .train import IntegrityError
+            if isinstance(e, (KillCriterion, IntegrityError)):
+                crit = getattr(e, "criterion", "K5")
+                incident(crit, str(e), [st], "all jobs")
+                write_stage(st, "stopped", summary=f"Stopped by kill criterion {crit}: {e}")
+                rebuild(f"{st} stopped: {crit}")
+                print(f"KILL {crit} at {st}: {e}", flush=True)
+                return 3
+            write_stage(st, "failed", summary=f"Failed with an error: {type(e).__name__}: {str(e)[:300]}")
+            runlog(event="stage_failed", stage=st, status="failed", note=f"{type(e).__name__}: {str(e)[:300]}")
+            rebuild(f"{st} failed")
+            raise
         if target != "auto":
             return 0
 

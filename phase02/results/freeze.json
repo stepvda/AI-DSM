@@ -1,0 +1,27 @@
+{
+ "time": "2026-10-27T07:05:39+01:00",
+ "how": "Frozen by Claude Code on 27 October 2026 after S0-S2 and a toy-scale smoke run of S3-S7, on Stephane's instruction to continue with the test; pushed to GitHub. OSF registration by Stephane follows; S4 waits for it (section 12.4).",
+ "prereg_sha256": "916bc61a74374b6793f0a0c1210a2f31c9913b8293e74dd298f8d2c936257ed9",
+ "frozen": {
+  "harness": "0c6360f28a7a3bd15c495bf96ed50d72c30b578a6c813b49ea117f0514192ccf",
+  "config": "81bb3a6e857c117f075971450326c124917ac4378c5b9320ca87fb6db4d91ae8",
+  "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+  "manifest_v3": "e2d03e983131e70bf796aba894d767b66c26abdd130beaecb928e310f5dd8f7c"
+ },
+ "approved": {
+  "harness": [
+   "0c6360f28a7a3bd15c495bf96ed50d72c30b578a6c813b49ea117f0514192ccf"
+  ],
+  "config": [
+   "81bb3a6e857c117f075971450326c124917ac4378c5b9320ca87fb6db4d91ae8"
+  ],
+  "manifest": [
+   "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
+  ],
+  "manifest_v3": [
+   "e2d03e983131e70bf796aba894d767b66c26abdd130beaecb928e310f5dd8f7c"
+  ]
+ },
+ "refreezes": [],
+ "protocol_version": 3
+}

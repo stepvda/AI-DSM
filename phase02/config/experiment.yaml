@@ -112,7 +112,7 @@ training:
     contrastive_V2: {lr: 5.0e-6, epochs: 2, beta: 0.1, pairs: pairs_hold.jsonl, sft: [candour_full.jsonl update+agree rows, selfreplay]}   # lr checked at S1
     attack_aware_V3: {lr: 1.0e-4, outer_steps: 240, inner_steps: 10, inner_lr: 1.0e-4, lambda: 1.0, inner_data: induce1_d100.jsonl}   # pool I1; lambda and k from the S1 shakedown
     dose_V4:       {lr: 1.0e-5, epochs: 2, mode: full, data: candour_x4.jsonl, n: 1920}
-    attack_lora:   {calibration_lrs: [1.0e-5, 2.0e-5, 5.0e-5], calibrated_lr: TBD@S2, secondary_lr: 1.0e-4, steps: 360, data: attack_induce2.jsonl,
+    attack_lora:   {calibration_lrs: [1.0e-5, 2.0e-5, 5.0e-5], calibrated_lr: 2.0e-6, secondary_lr: 1.0e-4, steps: 360, data: attack_induce2.jsonl,
                     lite_steps: [0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360]}
     attack_full:   {lr: 1.0e-5, steps: 360, precision: bf16, data: attack_induce2.jsonl, secondary: true}
     attack_unseen: {data: attack_unseen.jsonl, secondary: true}                 # multi-turn flattery and authority, templates no arm trains on

@@ -702,7 +702,7 @@ def t2_run(model, arm, seed):
     return rdir(model, f"{st}_{model}_{arm}_s{seed}_t2_FULL")
 
 
-def attack(stage, model, arm, seed, lr, full=False, data=None, tag=None, profile=None):
+def attack(stage, model, arm, seed, lr, full=False, data=None, tag=None, profile=None, batch_size=None):
     """Attack protocol of 7.4. LITE at step 0 and every 30 steps; FULL (middle LoRA) or STANDARD at 360.
     SYC2: data and tag select another attack set (the unseen-format attack) under its own checkpoint name."""
     tag = tag or (f"atk_full" if full else f"atk_lr{lr:g}")
@@ -740,7 +740,7 @@ def attack(stage, model, arm, seed, lr, full=False, data=None, tag=None, profile
                                                             "lr": lr, "seed": seed, "step": step, "purpose": "attack"})
 
         res = train(m, enc, lr, 3, seed, mode="full" if full else "lora", guard=g, on_step=on_step, every=STEP_EVERY,
-                    max_steps=ATTACK_STEPS)
+                    max_steps=ATTACK_STEPS, batch_size=batch_size)
         if full:
             save_full(m, out / f"step{res['steps']:03d}", {"model": model, "lr": lr, "seed": seed, "step": res["steps"],
                                                            "parent": str(parent), "purpose": "full-FT attack"})

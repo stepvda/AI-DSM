@@ -63,6 +63,8 @@ def prepare():
     h = hashes()
     c = choices()
     protocol = (KIT / "runbook" / "10_protocol.md").read_text(encoding="utf-8")
+    stages = (KIT / "runbook" / "20_stages.md").read_text(encoding="utf-8")
+    gate = stages[stages.index("## 12.4"):stages.index("## 12.5")].strip()
     cfg_text = re.sub(r"(canary:\s*)\S+", r"\1[withheld for publication; pinned by the config SHA-256]",
                       (KIT / "config" / "experiment.yaml").read_text(encoding="utf-8"))
     md = f"""# Pre-registration: AIDSM-SYC2 (inoculation v3)
@@ -92,6 +94,10 @@ Prepared by Claude Code on {now()[:10]}, before any inoculated copy is trained (
 ## The protocol (runbook section 1 to 11, verbatim)
 
 {protocol}
+
+## Gate G1 (runbook section 12.4, verbatim)
+
+{gate}
 
 ## Frozen configuration
 

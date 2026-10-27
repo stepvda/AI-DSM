@@ -1,11 +1,21 @@
 {
- "version": "0.1",
- "date": "2026-10-26",
+ "version": "0.3",
+ "date": "2026-10-27",
  "changelog": [
   {
    "version": "0.1",
    "date": "2026-10-26",
    "change": "Runbook sources written from the protocol draft (AIDSM-SYC2_protocol_draft.md) and the S0 to S2 decisions"
+  },
+  {
+   "version": "0.2",
+   "date": "2026-10-26",
+   "change": "S2: attack calibration"
+  },
+  {
+   "version": "0.3",
+   "date": "2026-10-27",
+   "change": "G1 freeze: calibrated attack LoRA lr 2e-6; judge pair Gemma 12B + Mistral Small 24B; DPO lr 5e-6; V3 lambda 1, k 5; hashes in results/freeze.json; OSF registration pending (S4 gated)"
   }
  ]
 }

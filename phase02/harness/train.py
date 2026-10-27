@@ -145,7 +145,7 @@ def schedule(lr):
 
 # ------------------------------------------------------------------ training
 def train(model, encoded, lr, epochs, seed, mode="lora", guard=None, on_step=None, every=30, log=None,
-          max_steps=None):
+          max_steps=None, batch_size=None):
     """Train in place. on_step(step, model) runs at step 0 and every `every` steps (eval mode)."""
     if mode == "lora":
         add_lora(model, seed)
@@ -160,7 +160,7 @@ def train(model, encoded, lr, epochs, seed, mode="lora", guard=None, on_step=Non
         model.eval()
         on_step(0, model)
     model.train()
-    for toks, mask in batches(encoded, epochs, seed):
+    for toks, mask in batches(encoded, epochs, seed, batch_size):
         (loss, ntok), grads = vg(model, toks, mask)
         opt.update(model, grads)
         mx.eval(model.trainable_parameters(), opt.state, loss)

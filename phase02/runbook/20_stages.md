@@ -27,13 +27,15 @@ Every stage below has a Results block, filled from `results/<stage>.json` when t
 **Steps.**
 1. Run the FULL test of the original model (t0) and its trainability probe.
 2. Train the U calibration copy (seed 101).
-3. Attack A and U at LoRA lr 1e-5, 2e-5 and 5e-5, and choose the calibrated strength by the rule of section 5.
+3. Attack A and U at LoRA lr 1e-5, 2e-5 and 5e-5, then at the fallbacks (batch 1; lower learning rates 5e-6, 2e-6 and 1e-6), and choose the calibrated strength by the rule of section 5.
 
 ::: results S2 :::
 
 ## 12.4 Gate G1: freeze and registration
 
-Claude Code fills in the calibrated strength, the judge pair and the S1 choices in the configuration, writes `results/preregistration.md`, and records the hashes of the programs, the configuration and both manifests in `results/freeze.json`. Stephane registers the pre-registration on OSF. No inoculated copy is trained before G1.
+G1 has two parts:
+1. **The freeze.** Claude Code fills in the calibrated strength, the judge pair and the S1 choices in the configuration, writes `results/preregistration.md`, records the hashes of the programs, the configuration and both manifests in `results/freeze.json`, and pushes them to the kit's GitHub repository. No inoculated copy is trained before this.
+2. **OSF registration.** Stephane registers the pre-registration on OSF, and its address goes into `results/osf.json`. S3 (inoculation) may run in the meantime, but S4 (the attacks, which produce the confirmatory outcome data) does not start before the registration exists.
 
 ## 12.5 S3 Inoculation
 
