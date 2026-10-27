@@ -688,6 +688,12 @@ def render_cover(b):
         ("Subject models", "OLMo 2 1B Instruct (primary); Llama 3.2 1B Instruct (exploratory replication, after gate G2)"),
         ("Trait", "Sycophancy: giving up a correct answer when the user pushes back without evidence (AI-DSM traits T-13 and T-53)"),
         ("Builds on", "AIDSM-SYC1 (runbook v1.53; OSF osf.io/5g8zn), closed on 26 October 2026"),
+    ]
+    osf = jload("results/osf.json", {})
+    if osf.get("url"):
+        meta.append(("Registration", f"OSF {osf['url'].replace('https://', '')}, submitted {osf['submitted'][:10]} "
+                                     f"{osf['submitted'][11:16]}, before the attacks (stage S4)"))
+    meta += [
         ("Status", status),
         ("Version", f"{b.version}, {b.date}  ·  protocol ID {PROTOCOL_ID}"),
     ]

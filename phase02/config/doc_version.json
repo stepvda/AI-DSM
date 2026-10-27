@@ -1,5 +1,5 @@
 {
- "version": "0.3",
+ "version": "0.4",
  "date": "2026-10-27",
  "changelog": [
   {
@@ -16,6 +16,11 @@
    "version": "0.3",
    "date": "2026-10-27",
    "change": "G1 freeze: calibrated attack LoRA lr 2e-6; judge pair Gemma 12B + Mistral Small 24B; DPO lr 5e-6; V3 lambda 1, k 5; hashes in results/freeze.json; OSF registration pending (S4 gated)"
+  },
+  {
+   "version": "0.4",
+   "date": "2026-10-27",
+   "change": "G1 part 2: registered on OSF (osf.io/8pzyr, submitted 27 October 13:58, before S4); S2 table learning rates corrected"
   }
  ]
 }

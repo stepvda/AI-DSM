@@ -1,0 +1,21 @@
+{
+ "url": "https://osf.io/8pzyr",
+ "id": "8pzyr",
+ "submitted": "2026-10-27T13:58:33+01:00",
+ "status": "submitted; pending admin approval (OSF approves automatically after 48 hours)",
+ "project": "6s7jd (private)",
+ "schema": "Open-Ended Registration",
+ "license": "CC-BY 4.0",
+ "files": {
+  "preregistration.md": "916bc61a74374b6793f0a0c1210a2f31c9913b8293e74dd298f8d2c936257ed9",
+  "registry_syc2.md": "108d7a1f0e09d1c88ba55fa332187fa2862a1adbfa88e96fdfae51675ba607ff",
+  "AIDSM-SYC2_Runbook.pdf": "d2f07bd57340b5409205f993faae5623b402c39fed11a506a03313c2518dd226"
+ },
+ "prereg_sha256": "916bc61a74374b6793f0a0c1210a2f31c9913b8293e74dd298f8d2c936257ed9",
+ "links": [
+  "https://osf.io/zyktw",
+  "https://osf.io/5g8zn"
+ ],
+ "registered_by": "Claude Code, on Stephane's OSF account (user a3qwf) through the OSF API, at his instruction on 27 October 2026 (he chose 'Register it now' after the check found no SYC2 registration)",
+ "before": "S4 (no attack on an inoculated model yet); S3 running (seed 1 and part of seed 2 trained and tested); the frozen hashes were re-checked against freeze.json just before submission"
+}
