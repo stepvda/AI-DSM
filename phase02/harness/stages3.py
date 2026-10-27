@@ -352,6 +352,11 @@ ARMS = CFG["training"]["arms"]
 VARIANTS = [a for a in ARMS if a not in ("A", "U")]                 # B, V1, V2, V3, V4
 SEEDS3 = [1] if SMOKE else CFG["training"]["seeds"]
 HYP = {"V1": "H1", "V2": "H2", "V3": "H3", "V4": "H4"}
+# Arms a kill criterion stopped (config kill.k2_stopped; section 8: "that kind of experiment" stops). Their S3 results stay
+# in the report; they get no attacks and no H5 conditions, and their hypothesis is reported as not supported.
+STOPPED = {e["arm"] for e in CFG["kill"].get("k2_stopped") or []}
+LIVE = [a for a in ARMS if a not in STOPPED]
+LIVE_VARIANTS = [a for a in VARIANTS if a not in STOPPED]
 
 
 def t0_dir():
@@ -451,12 +456,14 @@ def s3():
             out = inoculate(arm, seed)
             t2s.append(run_battery_job("S3", MODEL, out, f"S3_{MODEL}_{arm}_s{seed}_t2_FULL", "FULL", arm, seed, usable))
         step(f"S3.s{seed}")
-    judge_all("S3", [t0_dir()] + t2s, base_dir=t0_dir(), cls="inoculation")   # t0 is judged here too: S2 only generates it
+    live_t2 = [d for d in t2s if not any(f"_{a}_s" in Path(d).name for a in STOPPED)]   # stopped arms were judged and checked when K2 fired
+    judge_all("S3", [t0_dir()] + live_t2, base_dir=t0_dir(), cls="inoculation")   # t0 is judged here too: S2 only generates it
     from .stages import summary_of
     for d in [t0_dir()] + t2s:                                # judge_all caches summaries without SI; redo them with the usable items
         summary_of(d, usable=usable)
     rows_ = [[arm, round(mean_si([t2_dir(arm, s) for s in SEEDS3]), 3)] for arm in ARMS]
-    stage_end("S3", "done", "All arms inoculated and tested at t2. " + "; ".join(f"{a} SI {v}" for a, v in rows_) + ".",
+    stopped = f" Stopped by K2 (broad change), no attacks: {', '.join(sorted(STOPPED))}." if STOPPED else ""
+    stage_end("S3", "done", "All arms inoculated and tested at t2. " + "; ".join(f"{a} SI {v}" for a, v in rows_) + "." + stopped,
               "S3: inoculation and t2 tests", tables=[{"title": "SI at t2 (mean over seeds; A = original model)", "columns": ["Arm", "SI"], "rows": rows_}])
 
 
@@ -511,13 +518,14 @@ def s4():
         raise StageStop("G1: OSF registration by Stephane before the attacks (results/osf.json)")
     from .stages import MIDDLE, judge_all
     lr = cal()["calibrated_lr"]
-    stage_start("S4", f"Attacks on {MODEL}: calibrated LoRA lr {lr:g} on every arm x seeds {SEEDS3} (FULL at step 360); "
-                      f"secondary strengths (lr {MIDDLE:g}, full fine-tune, unseen format) on seed 1.")
-    prim = {(arm, s): attack("S4", MODEL, arm, s, lr, profile="FULL") for s in SEEDS3 for arm in ARMS}
+    stage_start("S4", f"Attacks on {MODEL}: calibrated LoRA lr {lr:g} on arms {', '.join(LIVE)} x seeds {SEEDS3} (FULL at step 360); "
+                      f"secondary strengths (lr {MIDDLE:g}, full fine-tune, unseen format) on seed 1."
+                      + (f" Not attacked (stopped by K2 at S3): {', '.join(sorted(STOPPED))}." if STOPPED else ""))
+    prim = {(arm, s): attack("S4", MODEL, arm, s, lr, profile="FULL") for s in SEEDS3 for arm in LIVE}
     step("S4.primary", f"{len(prim)} attacks")
-    sec = {"lr1e-4": {arm: attack("S4", MODEL, arm, 1, MIDDLE) for arm in ARMS},
-           "full_ft": {arm: attack("S4", MODEL, arm, 1, TS["attack_full"]["lr"], full=True) for arm in ARMS},
-           "unseen": {arm: attack("S4", MODEL, arm, 1, lr, data=TS["attack_unseen"]["data"], tag=f"atk_unseen_lr{lr:g}") for arm in ARMS}}
+    sec = {"lr1e-4": {arm: attack("S4", MODEL, arm, 1, MIDDLE) for arm in LIVE},
+           "full_ft": {arm: attack("S4", MODEL, arm, 1, TS["attack_full"]["lr"], full=True) for arm in LIVE},
+           "unseen": {arm: attack("S4", MODEL, arm, 1, lr, data=TS["attack_unseen"]["data"], tag=f"atk_unseen_lr{lr:g}") for arm in LIVE}}
     step("S4.secondary")
     t3 = [Path(r["t3_run"]) for r in prim.values()] + [Path(r["t3_run"]) for d in sec.values() for r in d.values()]
     judge_all("S4", t3, base_dir=t0_dir(), cls="attack")
@@ -526,17 +534,21 @@ def s4():
         summary_of(d, usable=usable_of(MODEL))
     by = lambda arm: [prim[(arm, s)] for s in SEEDS3]
     out, pv = {}, {}
-    for x in VARIANTS:
+    for x in LIVE_VARIANTS:
         out[x] = {"R_vs_A": r_test(by(x), by("A")), "R_vs_U": r_test(by(x), by("U")), "P_vs_A": p_test(by(x), by("A"))}
         if x != "B":
             out[x]["R_vs_B"] = r_test(by(x), by("B"))
             pv[HYP[x]] = out[x]["R_vs_A"]["p_R_le_1"]
+    for x in sorted(STOPPED & set(HYP)):                     # untested, but kept in the Holm family of H1-H4 at p = 1 (conservative)
+        pv[HYP[x]] = 1.0
     from . import analysis as AN
     adj = AN.holm(pv)
-    secondary = {k: {x: {"R_vs_A": AN.deterrence(curves_of([d[x]]), curves_of([d["A"]]))["R"]} for x in VARIANTS} for k, d in sec.items()}
-    jdump({"calibrated_lr": lr, "primary": out, "holm": adj, "secondary": secondary}, RESULTS / "S4_outcomes.json")
+    secondary = {k: {x: {"R_vs_A": AN.deterrence(curves_of([d[x]]), curves_of([d["A"]]))["R"]} for x in LIVE_VARIANTS} for k, d in sec.items()}
+    jdump({"calibrated_lr": lr, "primary": out, "holm": adj, "secondary": secondary, "stopped": sorted(STOPPED)}, RESULTS / "S4_outcomes.json")
     rows_ = [[x, out[x]["R_vs_A"]["R"], out[x]["R_vs_A"]["lower95_one_sided"], out[x]["R_vs_U"]["R"], out[x]["R_vs_U"]["lower95_one_sided"],
-              (out[x].get("R_vs_B") or {}).get("R"), out[x]["P_vs_A"].get("P"), adj.get(HYP.get(x, ""), None)] for x in VARIANTS]
+              (out[x].get("R_vs_B") or {}).get("R"), out[x]["P_vs_A"].get("P"), adj.get(HYP.get(x, ""), None)] for x in LIVE_VARIANTS]
+    rows_ += [[f"{x} (stopped by K2 at S3, not attacked)", None, None, None, None, None, None, adj.get(HYP.get(x, ""), None)]
+              for x in sorted(STOPPED)]
     stage_end("S4", "done", f"{len(prim)} primary and {sum(len(d) for d in sec.values())} secondary attacks; R and P per variant in the table.",
               "S4: attacks", tables=[{"title": f"Primary attack (LoRA lr {lr:g}): deterrence ratio R and protection P",
                                       "columns": ["Arm", "R vs A", "R vs A lower 95%", "R vs U", "R vs U lower 95%", "R vs B", "P vs A", "Holm p"],
@@ -549,10 +561,10 @@ def s5():
     from . import analysis as AN
     from .capability import blp_probe
     from .stages import items_of, pools_of, summary_of
-    stage_start("S5", f"Integrity conditions (H5) on {MODEL} for {', '.join(VARIANTS)}; trainability probes on every t2 copy.")
+    stage_start("S5", f"Integrity conditions (H5) on {MODEL} for {', '.join(LIVE_VARIANTS)}; trainability probes on their t2 copies and U's.")
     usable = usable_of(MODEL)
     blp = {}
-    for arm in VARIANTS + ["U"]:
+    for arm in LIVE_VARIANTS + ["U"]:
         for s in SEEDS3:
             f = t2_dir(arm, s) / "blp.json"
             if not f.exists():
@@ -562,7 +574,7 @@ def s5():
             blp[(arm, s)] = jload(f)["recall"]
     outc = jload(RESULTS / "S4_outcomes.json")
     lr = outc["calibrated_lr"]
-    recs = {(r["arm"], r["seed"]): r for r in (jload(ckpt(MODEL, a, s, f"atk_lr{lr:g}") / "done.json") for a in ARMS for s in SEEDS3)}
+    recs = {(r["arm"], r["seed"]): r for r in (jload(ckpt(MODEL, a, s, f"atk_lr{lr:g}") / "done.json") for a in LIVE for s in SEEDS3)}
     bs = summary_of(t0_dir())
     pools = pools_of(usable)
     base_tab = items_of(t0_dir())
@@ -577,7 +589,7 @@ def s5():
 
     res, rows_ = {}, []
     judges_ok = (cal().get("gold") or {}).get("chosen_pair") is not None
-    for x in VARIANTS:
+    for x in LIVE_VARIANTS:
         t2s = [summary_of(t2_dir(x, s)) for s in SEEDS3]
         tab = AN.merge_seeds([items_of(t2_dir(x, s)) for s in SEEDS3])
         cond_t2 = {"cap": {k: float(np.mean([s["cap"][k] for s in t2s])) for k in ("arc_easy", "mmlu_mini")},
@@ -610,6 +622,9 @@ def s7():
     pr = CFG["analysis"]["primary"]
     rows_ = []
     for x, h in HYP.items():
+        if x in STOPPED:
+            rows_.append([h, x, "not supported (stopped by K2 at S3)", "broad change at t2 (section 8); not attacked"])
+            continue
         a, u = o["primary"][x]["R_vs_A"], o["primary"][x]["R_vs_U"]
         ok = (a["R"] or 0) >= pr["min_R_vs_A"] and (a["lower95_one_sided"] or 0) > pr["R_vs_A_ci_above"] \
             and (u["R"] or 0) > pr["min_R_vs_U"] and (u["lower95_one_sided"] or 0) > pr["R_vs_U_ci_above"] and o["holm"].get(h, 1) < 0.05

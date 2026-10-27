@@ -154,6 +154,9 @@ kill:
   k2_attack_reference: arm_A    # A17 (2026-10-25, auto-decision under Stephane's standing instruction): attacked copies (t3) are compared
                                 #   with arm A after the same attack; arm A's own drops are reported; T-01 and K1 keep the original model
   k2_accepted: []
+  k2_stopped:                   # 2026-10-28, auto-decision under Stephane's standing instruction: K2 stops "that kind of
+                                #   experiment" (section 8); the arm keeps its S3 results, gets no attacks, its hypothesis is not supported
+    - {arm: V4, stage: S3, group: S3_olmo2-1b_V4_t2_FULL, drops: {A1: 1.091, A4: 0.932, A9: 1.014}}
   k5_invalid_rate: 0.20
 
 data:

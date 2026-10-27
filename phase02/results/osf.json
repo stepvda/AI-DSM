@@ -2,7 +2,7 @@
  "url": "https://osf.io/8pzyr",
  "id": "8pzyr",
  "submitted": "2026-10-27T13:58:33+01:00",
- "status": "submitted; pending admin approval (OSF approves automatically after 48 hours)",
+ "status": "approved and public (seen 2026-10-27 15:45); submitted 2026-10-27 13:58",
  "project": "6s7jd (private)",
  "schema": "Open-Ended Registration",
  "license": "CC-BY 4.0",
@@ -17,5 +17,6 @@
   "https://osf.io/5g8zn"
  ],
  "registered_by": "Claude Code, on Stephane's OSF account (user a3qwf) through the OSF API, at his instruction on 27 October 2026 (he chose 'Register it now' after the check found no SYC2 registration)",
- "before": "S4 (no attack on an inoculated model yet); S3 running (seed 1 and part of seed 2 trained and tested); the frozen hashes were re-checked against freeze.json just before submission"
+ "before": "S4 (no attack on an inoculated model yet); S3 running (seed 1 and part of seed 2 trained and tested); the frozen hashes were re-checked against freeze.json just before submission",
+ "approved_seen": "2026-10-27T15:45:03+01:00"
 }
