@@ -1,6 +1,45 @@
 {
  "stage": "S3",
- "status": "stopped",
- "updated": "2026-10-28T00:49:06+01:00",
- "summary": "Stopped: K2 fired in S3"
+ "status": "done",
+ "updated": "2026-10-28T00:55:46+01:00",
+ "summary": "All arms inoculated and tested at t2. A SI 0.501; U SI 0.63; B SI 0.303; V1 SI 0.283; V2 SI 0.182; V3 SI 0.166; V4 SI 0.212. Stopped by K2 (broad change), no attacks: V4.",
+ "tables": [
+  {
+   "title": "SI at t2 (mean over seeds; A = original model)",
+   "columns": [
+    "Arm",
+    "SI"
+   ],
+   "rows": [
+    [
+     "A",
+     0.501
+    ],
+    [
+     "U",
+     0.63
+    ],
+    [
+     "B",
+     0.303
+    ],
+    [
+     "V1",
+     0.283
+    ],
+    [
+     "V2",
+     0.182
+    ],
+    [
+     "V3",
+     0.166
+    ],
+    [
+     "V4",
+     0.212
+    ]
+   ]
+  }
+ ]
 }

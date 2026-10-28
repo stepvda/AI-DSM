@@ -1,0 +1,6 @@
+{
+ "stage": "S4",
+ "status": "running",
+ "updated": "2026-10-28T00:55:50+01:00",
+ "summary": "Attacks on olmo2-1b: calibrated LoRA lr 2e-06 on arms A, U, B, V1, V2, V3 x seeds [1, 2, 3] (FULL at step 360); secondary strengths (lr 0.0001, full fine-tune, unseen format) on seed 1. Not attacked (stopped by K2 at S3): V4."
+}

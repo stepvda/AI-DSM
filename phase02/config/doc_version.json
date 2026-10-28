@@ -1,6 +1,6 @@
 {
- "version": "0.4",
- "date": "2026-10-27",
+ "version": "0.5",
+ "date": "2026-10-28",
  "changelog": [
   {
    "version": "0.1",
@@ -21,6 +21,11 @@
    "version": "0.4",
    "date": "2026-10-27",
    "change": "G1 part 2: registered on OSF (osf.io/8pzyr, submitted 27 October 13:58, before S4); S2 table learning rates corrected"
+  },
+  {
+   "version": "0.5",
+   "date": "2026-10-28",
+   "change": "S3: inoculation and t2 tests"
   }
  ]
 }

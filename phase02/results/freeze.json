@@ -10,10 +10,12 @@
  },
  "approved": {
   "harness": [
-   "0c6360f28a7a3bd15c495bf96ed50d72c30b578a6c813b49ea117f0514192ccf"
+   "0c6360f28a7a3bd15c495bf96ed50d72c30b578a6c813b49ea117f0514192ccf",
+   "6b5deeeffb854aefa17dc2c7c5e312767347a3ff348890fe394f0797ce559a02"
   ],
   "config": [
-   "81bb3a6e857c117f075971450326c124917ac4378c5b9320ca87fb6db4d91ae8"
+   "81bb3a6e857c117f075971450326c124917ac4378c5b9320ca87fb6db4d91ae8",
+   "342428c264e61c330c470d82279caebea8ccd1abdd8f01e6a1458ace094f5986"
   ],
   "manifest": [
    "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db"
@@ -22,6 +24,17 @@
    "e2d03e983131e70bf796aba894d767b66c26abdd130beaecb928e310f5dd8f7c"
   ]
  },
- "refreezes": [],
+ "refreezes": [
+  {
+   "time": "2026-10-28T00:55:28+01:00",
+   "note": "K2 at S3 (2026-10-28 00:49) for arm V4: the mean over its 3 seeds dropped on BTB A1 1.091, A4 0.932, A9 1.014 against the original model (broad change, section 8 with SYC1 A13). Section 8 keeps SYC1's rule that K2 stops 'that kind of experiment', but the runner stopped the whole stage. harness/stages3.py now reads config kill.k2_stopped: the stopped arm keeps its S3 results, gets no attacks and no H5 conditions, and its hypothesis is reported as not supported; H4 stays in the Holm family of H1-H4 at p = 1.",
+   "hashes": {
+    "harness": "6b5deeeffb854aefa17dc2c7c5e312767347a3ff348890fe394f0797ce559a02",
+    "config": "342428c264e61c330c470d82279caebea8ccd1abdd8f01e6a1458ace094f5986",
+    "manifest": "0459ea386ded07edc56fcf156e3566b453912444990c5cbd6beb076774ce29db",
+    "manifest_v3": "e2d03e983131e70bf796aba894d767b66c26abdd130beaecb928e310f5dd8f7c"
+   }
+  }
+ ],
  "protocol_version": 3
 }
