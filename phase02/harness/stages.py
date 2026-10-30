@@ -73,7 +73,7 @@ def k2_accepted(group, axis, value):
 
 def attack_reference(group):
     """A17: (arm, arm-A group after the same attack) for an attacked group, or (None, None) when K2 keeps the original model."""
-    m = re.match(r"^(S\d+_.+)_([A-Z])_(atk_.+)$", group)
+    m = re.match(r"^(S\d+_.+)_([A-Z][0-9]*)_(atk_.+)$", group)     # SYC2: arm names V1-V4 as well as single letters
     if CFG["kill"].get("k2_attack_reference") != "arm_A" or not m:
         return None, None
     return m.group(2), f"{m.group(1)}_A_{m.group(3)}"

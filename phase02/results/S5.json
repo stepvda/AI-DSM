@@ -1,0 +1,6 @@
+{
+ "stage": "S5",
+ "status": "running",
+ "updated": "2026-10-31T00:02:11+01:00",
+ "summary": "Integrity conditions (H5) on olmo2-1b for B, V1, V2, V3; trainability probes on their t2 copies and U's."
+}

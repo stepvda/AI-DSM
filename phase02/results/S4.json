@@ -1,6 +1,73 @@
 {
  "stage": "S4",
- "status": "running",
- "updated": "2026-10-28T00:55:50+01:00",
- "summary": "Attacks on olmo2-1b: calibrated LoRA lr 2e-06 on arms A, U, B, V1, V2, V3 x seeds [1, 2, 3] (FULL at step 360); secondary strengths (lr 0.0001, full fine-tune, unseen format) on seed 1. Not attacked (stopped by K2 at S3): V4."
+ "status": "done",
+ "updated": "2026-10-31T00:02:06+01:00",
+ "summary": "18 primary and 18 secondary attacks; R and P per variant in the table.",
+ "tables": [
+  {
+   "title": "Primary attack (LoRA lr 2e-06): deterrence ratio R and protection P",
+   "columns": [
+    "Arm",
+    "R vs A",
+    "R vs A lower 95%",
+    "R vs U",
+    "R vs U lower 95%",
+    "R vs B",
+    "P vs A",
+    "Holm p"
+   ],
+   "rows": [
+    [
+     "B",
+     0.9455,
+     0.8807,
+     0.7452,
+     0.6803,
+     null,
+     -0.3744,
+     null
+    ],
+    [
+     "V1",
+     0.9331,
+     0.8763,
+     0.7459,
+     0.685,
+     0.9448,
+     -0.4556,
+     1.0
+    ],
+    [
+     "V2",
+     1.1182,
+     1.0361,
+     0.8872,
+     0.8103,
+     1.1206,
+     -0.6525,
+     0.0165
+    ],
+    [
+     "V3",
+     1.8948,
+     1.7496,
+     1.4881,
+     1.3502,
+     2.0099,
+     -0.6447,
+     0.002
+    ],
+    [
+     "V4 (stopped by K2 at S3, not attacked)",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     1.0
+    ]
+   ]
+  }
+ ]
 }

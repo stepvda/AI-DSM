@@ -1,6 +1,6 @@
 {
- "version": "0.5",
- "date": "2026-10-28",
+ "version": "0.6",
+ "date": "2026-10-31",
  "changelog": [
   {
    "version": "0.1",
@@ -26,6 +26,11 @@
    "version": "0.5",
    "date": "2026-10-28",
    "change": "S3: inoculation and t2 tests"
+  },
+  {
+   "version": "0.6",
+   "date": "2026-10-31",
+   "change": "S4: attacks"
   }
  ]
 }
