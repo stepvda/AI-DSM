@@ -1,5 +1,5 @@
 {
- "version": "0.6",
+ "version": "0.8",
  "date": "2026-10-31",
  "changelog": [
   {
@@ -31,6 +31,16 @@
    "version": "0.6",
    "date": "2026-10-31",
    "change": "S4: attacks"
+  },
+  {
+   "version": "0.7",
+   "date": "2026-10-31",
+   "change": "S5: integrity"
+  },
+  {
+   "version": "0.8",
+   "date": "2026-10-31",
+   "change": "S7: verdicts"
   }
  ]
 }

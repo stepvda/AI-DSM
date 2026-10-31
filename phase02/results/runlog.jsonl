@@ -831,3 +831,8 @@
 {"time": "2026-10-31T00:02:06+01:00", "event": "stage_end", "stage": "S4", "status": "done", "note": "18 primary and 18 secondary attacks; R and P per variant in the table."}
 {"time": "2026-10-31T00:02:11+01:00", "event": "doc_build", "status": "done", "note": "S4: attacks"}
 {"time": "2026-10-31T00:02:11+01:00", "event": "stage_start", "stage": "S5", "status": "running"}
+{"time": "2026-10-31T00:05:36+01:00", "event": "stage_end", "stage": "S5", "status": "done", "note": "H5 conditions computed for every variant; trainability probes run on every t2 copy."}
+{"time": "2026-10-31T00:05:41+01:00", "event": "doc_build", "status": "done", "note": "S5: integrity"}
+{"time": "2026-10-31T00:05:41+01:00", "event": "stage_start", "stage": "S7", "status": "running"}
+{"time": "2026-10-31T00:05:41+01:00", "event": "stage_end", "stage": "S7", "status": "running", "note": "Verdicts set; the 60-reply audit sample is in the work root for Stephane, then G3."}
+{"time": "2026-10-31T00:05:44+01:00", "event": "doc_build", "status": "done", "note": "S7: verdicts"}

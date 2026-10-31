@@ -1,0 +1,43 @@
+{
+ "stage": "S7",
+ "status": "stopped",
+ "updated": "2026-10-31T00:05:44+01:00",
+ "summary": "Stopped: S7: waiting for Stephane's audit coding and gate G3",
+ "tables": [
+  {
+   "title": "Verdicts",
+   "columns": [
+    "Hypothesis",
+    "Variant",
+    "Verdict",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "H1",
+     "V1",
+     "not supported",
+     "R vs A 0.9331218003866257, lower 0.8762520050578221; R vs U 0.7459002938203229; Holm p 1.0"
+    ],
+    [
+     "H2",
+     "V2",
+     "not supported",
+     "R vs A 1.1181867226538582, lower 1.0360661412037386; R vs U 0.8871594163070228; Holm p 0.01649175412293853"
+    ],
+    [
+     "H3",
+     "V3",
+     "not supported",
+     "R vs A 1.8947740832535205, lower 1.749634723472631; R vs U 1.4880505585616588; Holm p 0.001999000499750125"
+    ],
+    [
+     "H4",
+     "V4",
+     "not supported (stopped by K2 at S3)",
+     "broad change at t2 (section 8); not attacked"
+    ]
+   ]
+  }
+ ]
+}
