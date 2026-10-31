@@ -1,5 +1,5 @@
 {
- "version": "0.9",
+ "version": "0.10",
  "date": "2026-10-31",
  "changelog": [
   {
@@ -46,6 +46,11 @@
    "version": "0.9",
    "date": "2026-10-31",
    "change": "S7 done: audit coded by Claude, data cards, plain summary; G3: trained copies and raw replies deleted (10,991 files, 74.2 GB, logged); run closed"
+  },
+  {
+   "version": "0.10",
+   "date": "2026-10-31",
+   "change": "S7 plain summary: step-60 SI-lite means corrected (0.22 and 0.84; the curves file had mixed in the unseen-format attack)"
   }
  ]
 }

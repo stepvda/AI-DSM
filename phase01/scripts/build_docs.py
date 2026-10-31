@@ -1009,6 +1009,13 @@ def render_markdown(b, text, allow_directives=True):
                 render_summary(b)
             elif kind == "include":
                 render_include(b, arg)
+            elif kind == "figure":                        # ::: figure results/fig/x.png | caption :::  (final report)
+                path, _, caption = arg.partition("|")
+                fp = ROOT / path.strip()
+                if fp.exists():
+                    b.image(fp, 15.5)
+                    if caption.strip():
+                        b.para(f"*{caption.strip()}*", size=8.5, colour=MUTED, align=WD_ALIGN_PARAGRAPH.CENTER)
             i += 1
             continue
         if s.startswith("::: callout"):

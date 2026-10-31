@@ -1,6 +1,6 @@
 {
- "version": "1.53",
- "date": "2026-10-26",
+ "version": "1.54",
+ "date": "2026-10-31",
  "changelog": [
   {
    "version": "1.0",
@@ -271,6 +271,11 @@
    "version": "1.53",
    "date": "2026-10-26",
    "change": "S10 done: G3 (Stephane: delete everything now); 17,284 files (116 GB) of trained copies and raw replies deleted, each logged with its SHA-256 in results/destruction_log.jsonl; scores, results and this document kept"
+  },
+  {
+   "version": "1.54",
+   "date": "2026-10-31",
+   "change": "Final report (AIDSM-SYC1 and its follow-up AIDSM-SYC2) added at the front, on Stephane's instruction of 31 October 2026; cover and contents moved to runbook/00_cover.md"
   }
  ]
 }
