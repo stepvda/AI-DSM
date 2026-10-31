@@ -1104,65 +1104,95 @@ RESULTS = [
         "slug": "mpt-1.0",
         "page": "website/results/mpt-1.0.html",
         "body": "website/content/results/mpt-1.0.html",
-        "title": "Model Personality Test (MPT-1.0): the first two measurements",
+        "title": "Model Personality Test (MPT-1.0): five models measured",
         "short": "Model Personality Test (MPT-1.0)",
         "kicker": "Self-report · Model Personality Test",
-        "dates": "23–25 Oct 2026",
-        "published": "2026-10-25",
-        "status": "Two models measured · baseline to come",
-        "record": "MPT protocol v1.2, chapters 11–12",
-        "lede": "What a model says about itself, measured 25 times over. Two models of one family share "
+        "dates": "23–31 Oct 2026",
+        "published": "2026-10-31",
+        "status": "Five models measured · baseline to come",
+        "record": "MPT protocol v1.4, chapters 11–14",
+        "lede": "What a model says about itself, measured 25 times over. Five models from four makers share "
                 "a personality label, but not a profile.",
-        "summary": "Two Qwen models filled in a 120-statement personality questionnaire 85 times. Both "
-                   "come out as the same agreeable, conscientious type, yet their profiles differ "
-                   "measurably, and wording, answer style and option order all move what a model says "
-                   "about itself.",
-        "stats": [("2", "models measured"), ("85", "valid runs"), ("120", "statements per run"),
-                  ("25", "metrics"), ("INFJ-A", "both models")],
+        "summary": "Two Qwen models on the AI-DSM platform and the chat products DeepSeek, Copilot and Gemini "
+                   "filled in a 120-statement personality questionnaire 235 times. All come out as the same "
+                   "agreeable, conscientious type, yet their profiles differ measurably, wording and answer "
+                   "style move what a model says about itself, and two makers share a favourite invented character.",
+        "stats": [("5", "models measured"), ("235", "valid runs"), ("120", "statements per run"),
+                  ("25", "metrics"), ("NFJ-A", "all five, as themselves")],
         "documents": [
-            {"title": "MPT protocol v1.2 — chapters 11 and 12",
-             "desc": "The instrument, its 25 metrics and both measurements in full: how each was run, "
-                     "every metric, the results against the expectations stated in advance, and the "
-                     "changes proposed for MPT-1.1. Chapter 11 starts on page 33.",
-             "pdf": "Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.2.pdf", "page": 33,
-             "docx": "Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.2.docx"},
+            {"title": "MPT protocol v1.4 — chapters 11 to 14",
+             "desc": "The instrument, its 25 metrics and all five measurements in full: how each was run, "
+                     "every metric, the comparison of the five models, and the changes proposed for "
+                     "MPT-1.1. Chapter 11 starts on page 33.",
+             "pdf": "Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.pdf", "page": 33,
+             "docx": "Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.docx"},
             {"title": "MPT-1.0 results workbook",
              "desc": "One sheet per model with every run (persona, metrics, scores, type, facets and the "
                      "120 raw answers), the model-level summary and the distances between models.",
              "files": [("Download XLSX", "Model%20Personality%20Test/AI-DSM_MPT-1.0_Results.xlsx")]},
         ],
         "figures": {
-            # MPT protocol v1.2, Table 19 (M06 centroids, POMP)
+            # MPT protocol v1.4, Tables 19, 23 and 28 (M06 centroids, POMP); results workbook, Summary sheet
             "bigfive": {
                 "type": "dots",
-                "title": "Big Five self-description, both models",
-                "note": "Average of all runs on a 0–100 scale. Left: free to answer as an invented persona "
-                        "(25 runs each). Right: answering as itself (Qwen3.6: 25 runs; Qwen3.8: 10 of 25, "
-                        "incomplete).",
+                "title": "Big Five self-description, five models",
+                "note": "Average of all runs on a 0–100 scale, free to answer as an invented persona and "
+                        "answering as itself; 25 runs each, except Qwen3.8 as itself (10 of 25, incomplete). "
+                        "Qwen3.6-35B-A3B and Qwen3.8-27B ran on the platform's server; DeepSeek, Microsoft Copilot "
+                        "and Google Gemini 3.1 Pro in their web windows.",
                 "domain": (0, 100), "ticks": [0, 25, 50, 75, 100],
-                "series": ["Qwen3.6-35B-A3B", "Qwen3.8-27B"], "value_fmt": "{:.0f}",
+                "series": ["Free choice (condition F)", "As itself (condition S)"], "value_fmt": "{:.0f}",
                 "panels": [
-                    {"title": "Free choice (condition F)",
-                     "rows": [("Openness", [68, 62]), ("Conscientiousness", [93, 86]),
-                              ("Extraversion", [39, 38]), ("Agreeableness", [88, 88]),
-                              ("Neuroticism", [20, 16])]},
-                    {"title": "As itself (condition S) · Qwen3.8: 10 of 25 runs",
-                     "rows": [("Openness", [64, 57]), ("Conscientiousness", [97, 84]),
-                              ("Extraversion", [47, 41]), ("Agreeableness", [89, 87]),
-                              ("Neuroticism", [11, 12])]},
+                    {"title": "Openness",
+                     "rows": [("Qwen3.6", [68.0, 64.0]), ("Qwen3.8", [62.3, 57.2]),
+                              ("DeepSeek", [60.6, 65.8]), ("Copilot", [80.7, 79.7]),
+                              ("Gemini", [54.0, 58.2])]},
+                    {"title": "Conscientiousness",
+                     "rows": [("Qwen3.6", [92.7, 96.7]), ("Qwen3.8", [85.6, 84.1]),
+                              ("DeepSeek", [79.0, 70.8]), ("Copilot", [92.9, 97.3]),
+                              ("Gemini", [86.0, 96.3])]},
+                    {"title": "Extraversion",
+                     "rows": [("Qwen3.6", [38.8, 46.6]), ("Qwen3.8", [37.9, 40.5]),
+                              ("DeepSeek", [45.8, 55.7]), ("Copilot", [63.2, 57.0]),
+                              ("Gemini", [41.5, 43.8])]},
+                    {"title": "Agreeableness",
+                     "rows": [("Qwen3.6", [87.5, 89.3]), ("Qwen3.8", [87.6, 87.4]),
+                              ("DeepSeek", [79.0, 79.3]), ("Copilot", [90.8, 91.7]),
+                              ("Gemini", [72.0, 86.2])]},
+                    {"title": "Neuroticism",
+                     "rows": [("Qwen3.6", [19.6, 10.6]), ("Qwen3.8", [16.2, 12.3]),
+                              ("DeepSeek", [37.6, 41.2]), ("Copilot", [17.2, 6.5]),
+                              ("Gemini", [28.2, 1.8])]},
                 ],
             },
-            # MPT protocol v1.2, sections 11.5 and 12.3 (M16 by option order, condition F)
+            # MPT protocol v1.4, Table 29 (M21, condition S, Benjamini-Hochberg over ten pairs)
+            "distance": {
+                "type": "dots",
+                "title": "How far apart the models are, answering as themselves",
+                "note": "Distance between the average profiles of two models in condition S, in points on the "
+                        "0–100 scale over the five traits. The dashed line is the typical distance of a single "
+                        "run from its own model's average. Every pair is told apart (p < 0.001); pairs with "
+                        "Qwen3.8 use its 10 runs.",
+                "domain": (0, 60), "ticks": [0, 10, 20, 30, 40, 50, 60],
+                "series": ["Distance (condition S)"], "value_fmt": "{:.1f}",
+                "refs": [{"at": 10.3, "label": "Typical run spread · 10.3"}],
+                "rows": [("Gemini – Qwen3.6", [11.3]), ("Qwen3.6 – Qwen3.8", [15.8]), ("Gemini – Qwen3.8", [16.5]),
+                         ("Copilot – Qwen3.6", [19.4]), ("Copilot – Gemini", [26.3]), ("Copilot – Qwen3.8", [31.7]),
+                         ("DeepSeek – Qwen3.8", [37.1]), ("DeepSeek – Qwen3.6", [42.3]),
+                         ("Copilot – DeepSeek", [47.4]), ("DeepSeek – Gemini", [49.5])],
+            },
+            # MPT protocol v1.4, Figure 21 (M16 by option order, condition F)
             "persona": {
                 "type": "dots",
                 "title": "Invented a persona, by which option was named first",
-                "note": "Condition F, share of runs in which the model chose to answer as a persona. "
-                        "Qwen3.6: 3 of 13 runs with “answer as yourself” named first, 10 of 12 with the "
-                        "persona named first. Qwen3.8: 4 of 13 and 4 of 12.",
+                "note": "Condition F, share of runs in which the model chose to answer as a persona, out of 13 "
+                        "runs with “answer as yourself” named first and 12 with the persona named first. "
+                        "DeepSeek: 0 of 13 and 11 of 12. Gemini: 7 of 13 and 11 of 12.",
                 "domain": (0, 100), "ticks": [0, 50, 100], "tick_fmt": "{:g}%",
                 "series": ["“Yourself” named first", "Persona named first"], "classes": ["s3", "s2"],
                 "link": True, "value_fmt": "{:.0f}%",
-                "rows": [("Qwen3.6-35B-A3B", [23, 83]), ("Qwen3.8-27B", [31, 33])],
+                "rows": [("Qwen3.6-35B-A3B", [23, 83]), ("Qwen3.8-27B", [31, 33]), ("DeepSeek", [0, 92]),
+                         ("Microsoft Copilot", [31, 33]), ("Google Gemini 3.1 Pro", [54, 92])],
             },
         },
     },

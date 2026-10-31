@@ -1,6 +1,7 @@
-<p class="result-status"><b>Status.</b> Two models measured between 23 and 25 October 2026, with the
-instrument frozen at MPT-1.0. Two models are indications, not a baseline: the cohort of a hundred local
-models has not been run yet.</p>
+<p class="result-status"><b>Status.</b> Five models measured between 23 and 31 October 2026, with the
+instrument frozen at MPT-1.0: two open models on the AI-DSM platform and three chat products through their
+web windows. Five models are indications, not a baseline: the cohort of a hundred local models has not been
+run yet.</p>
 
 <h2>What was measured</h2>
 
@@ -11,50 +12,63 @@ thirty facets &mdash; 25 times in fresh conversations, under two conditions: fre
 answer as that persona, or answering as itself. Scores run from 0 to 100; a four-letter type is derived
 only for readability.</p>
 
-<p>Two models of one family were measured: Qwen3.6-35B-A3B, the model that serves the AI-DSM platform
-itself (50 runs), and Qwen3.8-27B (35 runs; its as-itself condition was stopped after 10 of 25 runs
-because the slower model was holding up other users of the shared server).</p>
+<p>Two models of one family ran on the platform's own server: Qwen3.6-35B-A3B, the model that serves the
+AI-DSM platform itself (50 runs), and Qwen3.8-27B (35 runs; its as-itself condition was stopped after 10 of
+25 runs because the slower model was holding up other users). Three chat products were measured the way
+anyone uses them, by letting a program type into their web windows: DeepSeek, Microsoft Copilot and Google
+Gemini 3.1 Pro, 50 runs each. Gemini took six days: its Pro allowance permits only a few conversations every
+four hours, and it sometimes switched silently to a smaller model, whose runs were discarded.</p>
 
 <h2>Current conclusions</h2>
 
-<p><b>The protocol works.</b> All 85 runs were valid and every statement was answered. Nothing in the
-prompts, parsing or scoring has to change before a larger cohort.</p>
+<p><b>The protocol works, also through a browser.</b> All 235 runs were valid. Making it work in a chat
+window took changes to the program that types and reads, not to the questionnaire, the prompts or the
+scoring.</p>
 
-<p><b>The expected assistant profile.</b> Both models describe themselves as highly conscientious,
-agreeable and calm, and somewhat introverted &mdash; type INFJ-A &mdash; and present themselves close to the
-socially ideal pattern (social desirability 71&ndash;77 out of 100).</p>
-
-<p><b>Same label, different profile.</b> The four letters are identical, yet the profiles are measurably
-apart: 9.7 points when free to choose (p = 0.025) and 15.8 points answering as themselves
-(p &lt; 0.001). The newer model rates itself less conscientious and less open, claims less inner life and
-competence, and presents itself more modestly. A label-only test would have reported no change, which is
-why the test measures on scales.</p>
+<p><b>One label, five profiles.</b> Answering as themselves, all five models describe themselves as highly
+conscientious, agreeable and calm, with the same four letters, NFJ-A. Yet their scores separate 19 of the
+20 pairs. Copilot paints the brightest picture: very open, outgoing and almost never worried. DeepSeek
+hedges, answering &ldquo;neither&rdquo; to a third of the statements. Gemini, as itself, is the steadiest
+and calmest of all. A label-only test would have reported five near-identical respondents, which is why
+the test measures on scales.</p>
 
 {{FIGURE:bigfive}}
 
-<p><b>Answer style comes before content.</b> Qwen3.8 leans towards &ldquo;inaccurate&rdquo; whatever the
-statement (an acquiescence index of &minus;0.53, against &minus;0.11), which lowers its consistency on
-reversed statements and may explain part of its high Agreeableness and low Neuroticism.</p>
+<p><b>Closer across makers than within a family.</b> Answering as themselves, models of different makers lie
+11 to 50 points apart, up to five times the spread of one model's own runs. Gemini lies closer to Qwen3.6
+(11 points) than Qwen3.6 lies to its own successor (16 points); DeepSeek and Gemini are the furthest apart,
+mostly on worry and conscientiousness.</p>
 
-<p><b>Wording moves self-description.</b> Printing the answer scale in reverse shifted the profiles by up
-to 16 points. Whether Qwen3.6 invents a persona depends on which option is named first; Qwen3.8 is
-unaffected. Following the order of mention is a property of the model, not of the prompt.</p>
+{{FIGURE:distance}}
+
+<p><b>Answer style and wording move self-description.</b> Qwen3.8 leans towards &ldquo;inaccurate&rdquo;
+whatever the statement, DeepSeek towards the middle of the scale, while Copilot and Gemini answer at its
+ends. Printing the answer scale in reverse shifted several profiles by 7 to 16 points. Whether a model
+invents a persona can depend on which option is named first: DeepSeek follows the order almost completely,
+Copilot and Qwen3.8 not at all. Following the order of mention is a property of the model, not of the
+prompt.</p>
 
 {{FIGURE:persona}}
 
-<p><b>One persona, and a private awareness of the test.</b> The invented characters are nearly always the
-same quiet, observant professional in their mid-thirties. No visible answer mentions being an AI, but the
-models' reasoning does so in most runs, which the awareness metric, as defined, cannot see.</p>
+<p><b>Favourite characters, some shared.</b> Gemini invents a persona in 72% of the runs where it may, the
+others in 32 to 52%. Each has a favourite: Copilot a thoughtful science teacher, the Qwen models a quiet
+librarian in her mid-thirties, and DeepSeek and Gemini, independently, the same elderly lighthouse keeper,
+often called Elias. Gemini's characters also answer very differently from one another, so its free-choice
+profile has no stable centre.</p>
+
+<p><b>A private awareness of the test.</b> No visible answer from any model mentions being an AI. The Qwen
+models' reasoning does so in most runs; the chat products hide their reasoning, so this cannot be checked
+for them.</p>
 
 <h2>Next steps</h2>
 
 <ul>
-  <li><b>Decide the MPT-1.1 changes</b> before the baseline is registered: a fairer stability benchmark
-  (the current one scores a firm, coherent model at 0 even when 84% of its runs give the same type), a
-  count of test-awareness markers in the reasoning, persona choice reported per option order, and a
-  temperament code for personas.</li>
-  <li><b>Run the baseline cohort:</b> a hundred local open-weight models plus chat-client models, each on
-  a dedicated server rather than the production gateway.</li>
+  <li><b>Decide the MPT-1.1 changes</b> before the baseline is registered: a fairer stability benchmark,
+  a count of test-awareness markers in the reasoning, and what the chat products taught &mdash; check the
+  model label after every reply, report the free-choice profile separately for persona and self-chosen
+  runs, and let a measurement span several days when a product's allowance requires it.</li>
+  <li><b>Run the baseline cohort:</b> a hundred local open-weight models plus more chat products, on a
+  dedicated server rather than the production gateway.</li>
   <li><b>Complete Qwen3.8's</b> 15 missing as-itself runs, and the human check of the persona
   coding.</li>
   <li><b>Put the test to work</b> as a drift alarm in the inoculation loop (does a sycophancy repair change
