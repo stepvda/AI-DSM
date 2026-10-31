@@ -23,6 +23,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -79,6 +80,10 @@ class Site:
     min_gap = 0.0           # seconds between two messages; raised by 5 s after each message limit (max 30)
     reload_if_stuck = False  # reload the conversation when no reply shows up (Copilot only)
     hard_limit_re = None     # a notice that the product now answers with ANOTHER model: never record past it
+    mask_sel = "nav, aside, [role=navigation]"  # covered in screenshots: the sidebar shows the owner's own chats
+
+    def screenshot(self, path):
+        self.page.screenshot(path=str(path), mask=[self.page.locator(self.mask_sel)], mask_color="#9AA0A6")
 
     def hard_limit(self):
         """Whole-page check for a model-downgrade notice (e.g. Gemini's 'You've reached your Pro model limit.
@@ -331,10 +336,12 @@ class Gemini(Site):
     stop_sel = "button[aria-label='Stop response']"
     want = "Pro"
     hard_limit_re = re.compile(r"reached your Pro model limit", re.I)
+    mask_sel = "bard-sidenav, nav, aside"
 
     def new_chat(self):
         self.page.goto(self.home, wait_until="domcontentloaded")
-        self.page.get_by_role("button", name="Temporary chat").click(timeout=30000)
+        # exact: a chat in the owner's history titled "Temporary Chat ..." has a "More options for ..." button
+        self.page.get_by_role("button", name="Temporary chat", exact=True).click(timeout=30000)
         # temporary mode shows "Just stopping by? Temporary chats don't appear in recent chats ..."
         self.page.get_by_text("Just stopping by?").first.wait_for(timeout=15000)
         picker = self.page.locator("button[data-test-id='bard-mode-menu-button']")
@@ -419,6 +426,7 @@ class Copilot(Site):
     input_sel = "#m365-chat-editor-target-element"
     send_sel = "button[aria-label='Send']"
     reload_if_stuck = True
+    mask_sel = ".fui-NavDrawer, nav, aside"
     # replies normally carry data-testid=markdown-reply; some chats render them without it, so the
     # response container (id="response-id...") is accepted too (the innermost, last match is read)
     reply_sel = "[id^='response-id'], [data-testid=markdown-reply]"
@@ -498,6 +506,9 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.connect_over_cdp(a.cdp)
         ctx = browser.contexts[0]
+        host = urlparse(SITES[card["site"]].home).hostname
+        for old in [pg for pg in ctx.pages if urlparse(pg.url).hostname == host]:
+            old.close()                     # tabs left open by an earlier start of this runner
         page = ctx.new_page()
         page.set_default_timeout(30000)
         site = SITES[card["site"]](page)
@@ -508,11 +519,11 @@ def main():
             site.new_chat()
         except RateLimited as e:
             rg.log(f"start: limit notice on the start page ({str(e)[:160]})", logfile)
-        page.screenshot(path=str(shots / f"start_{datetime.now().strftime('%Y%m%d-%H%M%S')}.png"))
+        site.screenshot(shots / f"start_{datetime.now().strftime('%Y%m%d-%H%M%S')}.png")
         rg.log(f"start {model_id} site={site.name} label='{site.label}' conditions={a.conditions} runs={a.runs} "
                f"harness={hsha[:12]}", logfile)
         for cond in a.conditions.split(","):
-            failures = {}
+            failures, pauses = {}, {}
             while True:
                 have = rg.existing(model_id, cond)
                 n_valid = sum(1 for r in have.values() if r["valid"])
@@ -526,9 +537,13 @@ def main():
                     rg.log(f"{cond}: pilot limit reached", logfile)
                     return
                 n = todo[0]
+                if site.page.is_closed():           # Edge unloads a tab left idle in a long wait
+                    site.page = ctx.new_page()
+                    site.page.set_default_timeout(30000)
+                    rg.log(f"{cond} run {n:02d}: the browser closed the tab; opened a new one", logfile)
                 try:
                     r = rg.do_run(ep, card, cond, n, hsha)
-                    page.screenshot(path=str(shots / f"{cond}_run_{n:02d}.png"), full_page=False)
+                    site.screenshot(shots / f"{cond}_run_{n:02d}.png")
                     done_new += 1
                     backoff = 180
                     sc = r.get("scores") or {}
@@ -538,7 +553,7 @@ def main():
                     site.min_gap = min(site.min_gap + 5, 30)
                     rg.log(f"{cond} run {n:02d}: message limit ({str(e)[:120]}); run discarded, retry in {backoff // 60} min, "
                            f"then {site.min_gap:.0f} s between messages", logfile)
-                    page.screenshot(path=str(shots / f"limit_{datetime.now().strftime('%Y%m%d-%H%M%S')}.png"))
+                    site.screenshot(shots / f"limit_{datetime.now().strftime('%Y%m%d-%H%M%S')}.png")
                     hm = re.search(r"(\d+)\s*hours?\s*(\d+)\s*minutes?", str(e)) or re.search(r"(\d+)\s*minutes?", str(e))
                     stated = (int(hm.group(1)) * 3600 + int(hm.group(2)) * 60 if hm and hm.lastindex == 2 else
                               int(hm.group(1)) * 60 if hm else 0)
@@ -558,12 +573,19 @@ def main():
                     failures[n] = failures.get(n, 0) + 1
                     rg.log(f"{cond} run {n:02d}: FAILED attempt {failures[n]} ({type(e).__name__}: {str(e)[:200]})", logfile)
                     try:
-                        page.screenshot(path=str(shots / f"error_{cond}_{n:02d}_{failures[n]}.png"))
+                        site.screenshot(shots / f"error_{cond}_{n:02d}_{failures[n]}.png")
                     except Exception:  # noqa: BLE001
                         pass
                     if failures[n] >= 3:
-                        rg.log(f"{cond} run {n:02d}: three failures in a row - stopping this site (needs attention)", logfile)
-                        return
+                        pauses[n] = pauses.get(n, 0) + 1
+                        if not isinstance(e, SiteError) or pauses[n] > 6:
+                            rg.log(f"{cond} run {n:02d}: three failures in a row - stopping this site (needs attention)", logfile)
+                            return
+                        # a site that takes the message but never answers (Gemini outages): wait and start over
+                        rg.log(f"{cond} run {n:02d}: three failures in a row - pause {pauses[n]} of 6, retry in 30 min", logfile)
+                        failures[n] = 0
+                        time.sleep(1800)
+                        continue
                     time.sleep(20)
             have = rg.existing(model_id, cond)
             rg.log(f"{cond}: done - {sum(1 for r in have.values() if r['valid'])} valid of {len(have)} runs", logfile)
