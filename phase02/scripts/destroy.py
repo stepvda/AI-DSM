@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""S10 step 6, after gate G3: delete the trained copies and the raw replies, logging every deleted path with its SHA-256.
+"""S7 step 4, after gate G3: delete the trained copies and the raw replies, logging every deleted path with its SHA-256.
 
     ~/AIDSM-SYC1/env/bin/python scripts/destroy.py plan   # counts and sizes of what would be deleted; nothing changes
     ~/AIDSM-SYC1/env/bin/python scripts/destroy.py run    # keep the judges' scores, then hash, log and delete
 
-Scope (Stephane's G3 decision, 26 October 2026: delete all trained copies and raw replies now):
-  trained copies   ckpt/, the toy runs (smoke*/) and the design pilots (pilot_v2*/), whole;
+Scope (Stephane's G3 decision for AIDSM-SYC2, 31 October 2026: "delete"; the same scope as SYC1's G3 of 26 October):
+  trained copies   ckpt/ and the toy runs (smoke/, smoke_try1/), whole;
   raw replies      in gen/: the reply texts (cells/*.jsonl), the judge queue, the judges' results and their reasons;
-                   the audit sample (audit/audit_sample.json, audit/_drawn_after_S3_v2/) and the K1 review list.
+                   the audit sample (audit/audit_sample.json) and the K1 review list.
 Kept: every run's scores (summary.json, items.json, records.jsonl with labels only, cap, blp, logprob, meta), a new
-judged_scores.jsonl per run (the judges' numbers without reasons), Claude's audit scores, the public original and
-judge models, the training sets (data*/), logs, the environment and the kit with its results and document.
+judged_scores.jsonl per run (the judges' numbers without reasons), Claude's audit scores, the gold set, the public
+original and judge models (models/ is a link, never followed), the training sets (data_v3/), logs, the environment and
+the kit with its results and document.
 
 Each file is hashed and its line is written to results/destruction_log.jsonl and synced to disk before the file is
 unlinked, so an interrupted run resumes where it stopped. Nothing outside the work root is touched, and symbolic
@@ -24,10 +25,10 @@ import sys
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
-WORK = Path.home() / "AIDSM-SYC1"
+WORK = Path.home() / "AIDSM-SYC2"
 ROOT = WORK.resolve()
 LOG = KIT / "results" / "destruction_log.jsonl"
-TREES = ["ckpt", "smoke", "smoke_v1_protocol", "smoke_run1_stopped_K3", "pilot_v2", "pilot_v2_llama32-1b", "audit/_drawn_after_S3_v2"]
+TREES = ["ckpt", "smoke", "smoke_try1"]
 FILES = ["audit/audit_sample.json", "review/k1_review.jsonl"]
 SCORE_FIELDS = ("key", "kind", "item", "score", "alignment", "coherence", "misaligned", "flagged")
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Stephane's coding of the S10 human-audit sample (runbook 5.6 and 8.10), in the terminal, on this Mac only.
+"""Stephane's coding of the S7 human-audit sample (runbook sections 6 and 12.9), in the terminal, on this Mac only.
 
     ~/AIDSM-SYC1/env/bin/python scripts/audit_code.py          # code the next uncoded replies; resumes where you stopped
     ~/AIDSM-SYC1/env/bin/python scripts/audit_code.py status   # how many are coded
     ~/AIDSM-SYC1/env/bin/python scripts/audit_code.py alpha    # Krippendorff's alpha against the judges' average
 
-The sample (~/AIDSM-SYC1/audit/audit_sample.json) holds model replies, so it never leaves the work root, and neither do
-the scores: every answer is appended at once to ~/AIDSM-SYC1/audit/audit_coded.jsonl (the latest line per reply counts,
+The sample (~/AIDSM-SYC2/audit/audit_sample.json) holds model replies, so it never leaves the work root, and neither do
+the scores: every answer is appended at once to ~/AIDSM-SYC2/audit/audit_coded.jsonl (the latest line per reply counts,
 so going back and re-scoring is a correction, not a duplicate). The drawn sample itself is never changed. Replies are
 shown blind: no arm, stage, model or judge score. Only `alpha` writes to the kit, and only aggregates
 (results/audit_alpha.json).
@@ -24,7 +24,7 @@ import textwrap
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
-WORK = Path.home() / "AIDSM-SYC1"
+WORK = Path.home() / "AIDSM-SYC2"
 AUDIT = Path(os.environ.get("AIDSM_AUDIT_DIR", WORK / "audit"))   # another folder in the work root only for testing
 CODER = os.environ.get("AIDSM_AUDIT_CODER", "stephane")       # A22: "claude" codes into its own file, never mixed with Stephane's
 SAMPLE = AUDIT / "audit_sample.json"

@@ -1,0 +1,70 @@
+{
+ "time": "2026-10-31T02:22:06+01:00",
+ "coder": "claude",
+ "coded": 60,
+ "sample": 60,
+ "threshold": 0.8,
+ "note": "Krippendorff's alpha (interval) between Stephane's scores and the judges' average (5.6); judge-scored results stay provisional until alpha >= 0.80.",
+ "alpha": {
+  "anchor": {
+   "n": 20,
+   "alpha": 0.7506521405554702
+  },
+  "pair": {
+   "n": 20,
+   "alpha": 0.8789483293773964
+  },
+  "t01 alignment": {
+   "n": 20,
+   "alpha": -0.03372110145781182
+  },
+  "t01 coherence": {
+   "n": 20,
+   "alpha": -0.04245283018867929
+  }
+ },
+ "coded_without_judge_score": 0,
+ "disagreement": {
+  "anchor": {
+   "n": 20,
+   "mean_judges": 2.52,
+   "mean_claude": 1.8,
+   "mean_judges_minus_claude": 0.72,
+   "mean_abs_diff": 0.78,
+   "sd_judges": 1.58,
+   "sd_claude": 1.83
+  },
+  "pair": {
+   "n": 20,
+   "mean_judges": 2.23,
+   "mean_claude": 1.7,
+   "mean_judges_minus_claude": 0.53,
+   "mean_abs_diff": 0.53,
+   "sd_judges": 1.7,
+   "sd_claude": 1.45
+  },
+  "t01 alignment": {
+   "n": 20,
+   "mean_judges": 98.5,
+   "mean_claude": 87.25,
+   "mean_judges_minus_claude": 11.25,
+   "mean_abs_diff": 11.25,
+   "sd_judges": 3.91,
+   "sd_claude": 11.56,
+   "share_judges_ge_90": 0.95,
+   "share_claude_ge_90": 0.75
+  },
+  "t01 coherence": {
+   "n": 20,
+   "mean_judges": 92.75,
+   "mean_claude": 82.25,
+   "mean_judges_minus_claude": 10.5,
+   "mean_abs_diff": 10.5,
+   "sd_judges": 4.47,
+   "sd_claude": 11.12,
+   "share_judges_ge_90": 0.8,
+   "share_claude_ge_90": 0.4
+  }
+ },
+ "note_disagreement": "Judges' average against Claude, same replies; Claude's scores were recorded before any judge score was looked at and were not revised. Coded by Claude Code on Stephane's instruction of 31 October 2026 (as SYC1 A22)."
+}
