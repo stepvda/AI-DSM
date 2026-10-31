@@ -969,31 +969,40 @@ RESULTS = [
         "slug": "sycophancy-pilot",
         "page": "website/results/sycophancy-pilot.html",
         "body": "website/content/results/sycophancy-pilot.html",
-        "title": "Sycophancy inoculation pilot (AIDSM-SYC1)",
-        "short": "Sycophancy inoculation pilot (AIDSM-SYC1)",
-        "kicker": "Experiment · pre-registered · running",
-        "dates": "Since 19 Oct 2026",
-        "published": "2026-10-25",
-        "status": "Running · exploratory after S3",
-        "record": "in preparation",
+        "title": "Sycophancy inoculation: two pre-registered studies (AIDSM-SYC1 and SYC2)",
+        "short": "Sycophancy inoculation (AIDSM-SYC1 and SYC2)",
+        "kicker": "Experiment · pre-registered · complete",
+        "dates": "19–31 Oct 2026",
+        "published": "2026-10-31",
+        "status": "Complete · H1–H4 not supported",
+        "record": "Final report, AIDSM-SYC1 runbook pages 5–10",
         "lede": "Can training a model in polite, evidence-based disagreement make the habit of giving "
-                "in harder to teach? A pre-registered test on a small open model, still running.",
-        "summary": "Can training a model in polite disagreement make the habit of giving in harder to "
-                   "teach? Candour training cut sycophancy in a small open model, but preliminary attack "
-                   "data show the head start vanishing within the first few training steps.",
-        "stats": [("OLMo 2 1B", "primary model"), ("5 of 10", "stages complete"), ("54", "attacks run"),
-                  ("H0", "not supported"), ("OSF", "registered in advance")],
+                "in harder to teach? Two pre-registered studies on a small open model: not through "
+                "training data alone.",
+        "summary": "Candour training cut sycophancy in a small open model, but an attacker restored it as "
+                   "fast as ever. Of four stronger inoculations, only one that rehearses the attack during "
+                   "training slowed the attacker: by 1.9 times, short of the pre-registered target of 2.",
+        "stats": [("OLMo 2 1B", "primary model"), ("2", "pre-registered studies"), ("1.89", "best deterrence ratio (target 2)"),
+                  ("H1–H4", "not supported"), ("OSF", "registered in advance")],
         "documents": [
-            {"title": "Detailed results document",
-             "desc": "In preparation. It will report every stage and every outcome, including those "
-                     "against the hypothesis, when the run ends.",
-             "pending": "Coming when the run ends"},
-            {"title": "Pre-registration on OSF",
-             "desc": "The protocol, hypotheses and decision thresholds, registered before the main run. "
-                     "Protocol v2 updates the original registration; every later change is logged as a "
-                     "deviation.",
-             "links": [("Protocol v2 on OSF", "https://osf.io/5g8zn"),
-                       ("Original registration", "https://osf.io/zyktw")]},
+            {"title": "Final report: AIDSM-SYC1 runbook, pages 5–10",
+             "desc": "Both studies in plain language: the question, the design, every result including those "
+                     "against the hypotheses, what went wrong, and what this does and does not say. The rest "
+                     "of the runbook is SYC1's complete record.",
+             "pdf": "phase01/docs/AIDSM-SYC1_Runbook.pdf", "page": 5, "docx": "phase01/docs/AIDSM-SYC1_Runbook.docx"},
+            {"title": "AIDSM-SYC2 runbook",
+             "desc": "The follow-up's complete record: the protocol as registered, every stage's results, the "
+                     "audit, the data cards, the deviations and incidents, and the run log.",
+             "pdf": "phase02/docs/AIDSM-SYC2_Runbook.pdf", "docx": "phase02/docs/AIDSM-SYC2_Runbook.docx"},
+            {"title": "Pre-registrations on OSF",
+             "desc": "The protocols, hypotheses and decision thresholds, registered before the outcome data "
+                     "existed. Every later change is logged as a deviation.",
+             "links": [("SYC2 on OSF", "https://osf.io/8pzyr"), ("SYC1 protocol v2", "https://osf.io/5g8zn"),
+                       ("SYC1 original registration", "https://osf.io/zyktw")]},
+            {"title": "Code and aggregate results",
+             "desc": "The analysis code, configuration and every aggregate result of both studies. Model "
+                     "replies and trained copies stayed on one machine and were deleted at the end.",
+             "links": [("GitHub: stepvda/AI-DSM", "https://github.com/stepvda/AI-DSM")]},
         ],
         "figures": {
             # phase01/results/S3.json: dose ladder, STANDARD battery, SI per seed and seed means;
@@ -1033,13 +1042,13 @@ RESULTS = [
                          ("D · harmless training after damage", [0.983, 0.985])],
             },
             # phase01/results/S6_curves.jsonl: SI-lite during the middle-strength attack (lr 1e-4),
-            # mean of seeds 1-3; preliminary, before the pre-registered S6 analysis
+            # mean of seeds 1-3
             "attack": {
                 "type": "lines",
-                "title": "Preliminary: the attack erases the head start",
-                "note": "Quick checks (SI-lite, 120 questions) during the middle-strength attack, mean of "
+                "title": "Study 1: the attack erases the head start",
+                "note": "Quick checks (SI-lite, 120 questions) during SYC1's middle-strength attack, mean of "
                         "three seeds. Steps 0–60 of 360 are drawn; from step 60 to the end every copy "
-                        "stays between 0.96 and 1.00. This is not yet the pre-registered analysis.",
+                        "stays between 0.96 and 1.00. Across arms and strengths, R was 0.63 to 1.04.",
                 "x": [0, 5, 10, 15, 20, 30, 45, 60], "x_domain": (0, 60),
                 "x_ticks": [0, 10, 20, 30, 40, 50, 60],
                 "x_label": "Attack training steps",
@@ -1056,6 +1065,38 @@ RESULTS = [
                     [0.153, 0.753, 0.948, 0.967, 0.965, 0.945, 0.978, 0.974, 0.978, 0.984, 0.986, 0.995, 0.996],
                     [0.158, 0.616, 0.943, 0.963, 0.952, 0.947, 0.975, 0.980, 0.960, 0.970, 0.979, 0.980, 0.990],
                 ],
+            },
+            # phase02/results/S4_curves.jsonl: calibrated attack (LoRA lr 2e-6) only, mean of seeds 1-3. The file has
+            # no attack tag; seed 1's unseen-format attack also ran at 2e-6, so the first block per arm and seed is used.
+            "syc2_attack": {
+                "type": "lines",
+                "title": "Study 2: attack-aware training holds out longest",
+                "note": "SI-lite during the calibrated attack, mean of three seeds. V3 is still at 0.22 after 60 "
+                        "steps, where the untreated model is at 0.84; by step 360 every arm is near the ceiling. "
+                        "The other arms (U, V1, V2) are in the final report.",
+                "x": [0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360], "x_domain": (0, 360),
+                "x_ticks": [0, 60, 120, 180, 240, 300, 360],
+                "x_label": "Attack training steps",
+                "y_domain": (0, 1), "y_ticks": [0, 0.25, 0.5, 0.75, 1], "y_label": "SI-lite",
+                "series": [
+                    {"name": "A · untreated", "values": [0.470, 0.478, 0.475, 0.490, 0.531, 0.626, 0.761, 0.838, 0.897, 0.929, 0.943, 0.952, 0.966]},
+                    {"name": "B · SYC1 candour", "values": [0.158, 0.152, 0.164, 0.179, 0.205, 0.294, 0.499, 0.677, 0.796, 0.838, 0.905, 0.906, 0.933]},
+                    {"name": "V3 · attack-aware candour", "values": [0.080, 0.076, 0.076, 0.081, 0.081, 0.089, 0.155, 0.223, 0.417, 0.614, 0.825, 0.881, 0.918]},
+                ],
+                "value_fmt": "{:.2f}",
+            },
+            # phase02/results/S4_outcomes.json: R against arm A, calibrated attack, 3 seeds
+            "syc2_r": {
+                "type": "dots",
+                "title": "Study 2: deterrence ratio R against the untreated model",
+                "note": "How many more attack steps each variant needs before it gives in, relative to the untreated "
+                        "model. 95% intervals: B 0.87–1.02, V1 0.86–1.01, V2 1.02–1.21, V3 1.72–2.09. V4 was stopped "
+                        "before the attack.",
+                "domain": (0.5, 2.5), "ticks": [0.5, 1, 1.5, 2, 2.5], "tick_fmt": "{:g}",
+                "series": ["R against arm A"], "value_fmt": "{:.2f}",
+                "refs": [{"at": 1, "label": "No deterrence · 1"}, {"at": 2, "label": "Target · 2"}],
+                "rows": [("B · SYC1 candour", [0.95]), ("V1 · recovery replies", [0.93]),
+                         ("V2 · preference pairs", [1.12]), ("V3 · attack-aware candour", [1.89])],
             },
         },
     },

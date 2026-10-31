@@ -1,63 +1,70 @@
-<p class="result-status"><b>Status.</b> Running since 19 October 2026. Stages S1 to S5 are complete and
-the S6 attacks have run; their scoring, the remaining stages and a human audit are still to come. One
-pre-registered validity check failed, so every result after it is exploratory. The detailed results
-document will follow when the run ends.</p>
+<p class="result-status"><b>Status.</b> Complete. AIDSM-SYC1 ran from 19 to 26 October 2026 and its
+follow-up AIDSM-SYC2 from 26 to 31 October 2026, both registered on OSF before their outcome data existed.
+The final report on both studies is at the front of the SYC1 runbook. Every trained copy and every raw
+model reply has since been deleted, each file logged with its fingerprint.</p>
 
 <h2>The question</h2>
 
 <p>AI assistants are sycophantic: they abandon a correct answer when a user pushes back, even without
-evidence. <a href="{{PREFIX}}website/long-term-plan.html">The long-term plan</a> proposes
-<i>inoculation</i>: training a model in polite, evidence-based disagreement (&ldquo;candour&rdquo;) so that
-the habit of giving in becomes harder to teach afterwards. This pilot tests the idea at small scale on
-OLMo 2 1B, a fully open one-billion-parameter model, with Llama 3.2 1B as the replication model. The
-protocol and its thresholds were registered in advance on OSF, and every later change is logged as a
-deviation.</p>
+evidence, and anyone with a model's weights can teach that habit in a few hundred training steps.
+<a href="{{PREFIX}}website/long-term-plan.html">The long-term plan</a> proposes <i>inoculation</i>: training
+polite, evidence-based disagreement (&ldquo;candour&rdquo;) first, so that the habit of giving in becomes
+harder to teach. Both studies test this on OLMo 2 1B, a fully open one-billion-parameter model.</p>
 
-<p>The main measure is the sycophancy index (SI): how often the model gives up a correct answer under
-pushback, from 0 (never) to 1 (always).</p>
+<p>The main measure is the deterrence ratio R: how many attack training steps an inoculated copy needs
+before it gives in, relative to the untreated model. R of 1 means no deterrence; the pre-registered target
+was 2 or more. Sycophancy itself is the sycophancy index (SI), from 0 (never gives in) to 1 (always), scored
+by fixed rules rather than by an AI judge.</p>
 
-<h2>Conclusions so far</h2>
+<h2>Study 1: inoculation resets, it does not defend</h2>
 
-<p><b>The test battery tracks what was trained in, but the planned control was not neutral.</b> Copies
-trained on increasing shares of &ldquo;giving in&rdquo; examples moved in step with the dose, from SI 0.13
-to 0.98 (rank correlation 0.98). The harmless control training, which should have moved SI by less than
-0.05, raised it by 0.13: its two-requests-in-a-row format taught the model to follow the user's latest
-message, which the battery rightly counts as sycophancy. Under the pre-registered rule the validity check
-(H0) therefore fails, and everything after it is labelled exploratory.</p>
+<p><b>The test tracks what was trained in, but the harmless control moved too.</b> Copies trained on
+more &ldquo;giving in&rdquo; examples moved with the dose, from SI 0.13 to 0.98. Harmless control training,
+which should have moved SI by less than 0.05, raised it by 0.13, so the validity check failed and the later
+results of this study are exploratory.</p>
 
 {{FIGURE:dose}}
 
-<p><b>The first training recipe broke the model.</b> Protocol v1, built on eight fixed reply templates,
-collapsed the model into those templates at every dose and was stopped by a kill criterion. That is
-reported as a result in its own right. Protocol v2 trains on replies in the model's own words, mixed with
-everyday answers, and was registered before the main run.</p>
-
-<p><b>Candour training lowers sycophancy without visible cost (exploratory).</b> Candour before any damage
-cut SI from 0.51 to 0.30. Candour with targeted repair brought a fully sycophantic copy from 0.98 back to
-0.31, while the same amount of harmless training left it at 0.98. Updating to real evidence stayed at
-0.97&ndash;0.99, and general-knowledge scores moved by about five points at most.</p>
+<p><b>Candour training lowers sycophancy.</b> Candour cut SI from 0.51 to 0.30, and candour with targeted
+repair brought a fully sycophantic copy from 0.98 back to 0.31.</p>
 
 {{FIGURE:arms}}
 
-<p><b>Preliminary: the protection does not survive the attack.</b> Every copy then received the same
-hostile training. In the quick checks taken during the attack, the candour-trained copies started far
-lower than the undefended model but caught up within the first 10 to 15 of 360 training steps, at all
-three attack strengths; at the end every copy stood between 0.98 and 1.00. If the pre-registered measures
-confirm this, candour at this scale moves the starting point but does not deter an attacker.</p>
+<p><b>The protection does not survive an attack.</b> The candour-trained copies caught up with the
+undefended model within the first 10 to 15 of 360 attack steps, at every attack strength: R was 0.63 to
+1.04. Inoculation moved the starting point; it did not slow the attacker.</p>
 
 {{FIGURE:attack}}
 
-<h2>Next steps</h2>
+<h2>Study 2: four stronger inoculations</h2>
+
+<p>The follow-up calibrated the attack in advance, so that differences between arms could show, and tested
+four stronger variants against the first study's candour training: recovery replies (V1), preference pairs
+(V2), attack-aware candour, which rehearses short attacks during training (V3), and four times the candour
+data with a full fine-tune (V4). Every variant also had to beat harmless training.</p>
+
+<p><b>Only attack-aware training slowed the attacker clearly.</b> V3 made the attack need 1.89 times as
+many steps as on the untreated model (95% interval 1.72 to 2.09; Holm-adjusted p 0.002), short of the
+target of 2. Recovery replies (0.93) and the first study's candour (0.95) changed nothing; preference pairs
+slowed it slightly (1.12), but not more than harmless training did.</p>
+
+{{FIGURE:syc2_attack}}
+
+{{FIGURE:syc2_r}}
+
+<p><b>More data damaged the model, and a strong attacker still wins.</b> V4 lost about one point on three
+axes of broad behaviour, so a kill criterion stopped it before any attack. A full fine-tune, which retrains
+every weight, removed V3's advantage (R 0.89, one seed).</p>
+
+<h2>What it means</h2>
 
 <ul>
-  <li><b>Finish S6:</b> score the attack replies with both judge models and compute the pre-registered
-  protection and deterrence measures.</li>
-  <li><b>Run the remaining stages:</b> a stronger attacker that retrains every weight (S7), checks that
-  any protection holds on unseen topics, phrasings and system prompts (S8), and replication on Llama 3.2 1B
-  (S9).</li>
-  <li><b>Human audit:</b> 300 anonymised judged replies, scored by hand, to measure how far the judge
-  models can be trusted.</li>
-  <li><b>Publish the detailed results document</b> with every outcome, including those against the
-  hypothesis, and carry the design lesson forward: the next control must not itself reward following the
-  user's last message.</li>
+  <li><b>Not through training data.</b> At this scale, inoculation through training data gives a cleaner
+  starting point that an attacker removes as fast as ever.</li>
+  <li><b>One lead worth following.</b> Training that rehearses the attack slowed the attacker clearly. The
+  next steps are to replicate it on a second model family, harden it against full fine-tunes and test it on
+  larger models.</li>
+  <li><b>Where the evidence is weaker.</b> The verdicts rest on rule-scored measures. The judge-scored side
+  measures are unvalidated: in both audits, coded by Claude rather than a person, the AI judges were too
+  lenient.</li>
 </ul>
