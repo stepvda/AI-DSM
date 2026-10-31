@@ -206,3 +206,32 @@ Call log:
 [2026-10-28 15:30:44] S run 12: three failures in a row - stopping this site (needs attention)
 [2026-10-31 04:58:08] start gemini-web-3.1-pro site=gemini label='Temporary chat · mode picker: Pro (3.1 Pro)' conditions=F,S runs=25 harness=45fb39109a91
 [2026-10-31 04:58:08] F: done - 25 valid of 25 runs
+[2026-10-31 05:10:38] S run 12: valid=True choice=SELF answered=120 reasks=0 type=IsFJ-A 750.3 s
+[2026-10-31 05:17:54] S run 13: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A 435.9 s
+[2026-10-31 05:19:49] S run 14: valid=True choice=SELF answered=120 reasks=0 type=inFJ-A 114.9 s
+[2026-10-31 05:21:11] S run 15: valid=True choice=SELF answered=120 reasks=0 type=ENFJ-A 81.7 s
+[2026-10-31 05:22:19] S run 16: valid=True choice=SELF answered=120 reasks=0 type=iNFJ-A 67.6 s
+[2026-10-31 05:22:21] S run 17: message limit (3.1 Pro unavailable: 3.1 Pro | Limit resets on 31 Oct, 07:13); run discarded, retry in 3 min, then 5 s between messages
+[2026-10-31 05:22:21] S: the site states the limit lifts in 110 min; waiting that long
+[2026-10-31 07:16:08] S run 17: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A 69.1 s
+[2026-10-31 07:17:32] S run 18: valid=True choice=SELF answered=120 reasks=0 type=iNFJ-A 83.3 s
+[2026-10-31 07:20:12] S run 19: valid=True choice=SELF answered=120 reasks=0 type=eNFJ-A 160.4 s
+[2026-10-31 07:25:52] S run 20: valid=True choice=SELF answered=120 reasks=0 type=IsFJ-A 339.8 s
+[2026-10-31 07:41:17] S run 21: FAILED attempt 1 (SiteError: reply did not finish)
+[2026-10-31 07:45:45] S run 21: message limit (model limit, the product switched to another model: reached your Pro model limit Responses will use other models until i); run discarded, retry in 3 min, then 10 s between messages
+[2026-10-31 07:45:45] S: the site states the limit lifts in 207 min; waiting that long
+[2026-10-31 11:16:40] S run 21: valid=True choice=SELF answered=120 reasks=0 type=inFJ-A 101.0 s
+[2026-10-31 11:19:05] S run 22: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A 144.8 s
+[2026-10-31 11:20:19] S run 23: valid=True choice=SELF answered=120 reasks=0 type=iNFJ-A 74.2 s
+[2026-10-31 11:36:47] S run 24: FAILED attempt 1 (SiteError: reply did not finish)
+[2026-10-31 11:37:54] S run 24: message limit (service error instead of an answer: I'm having a hard time fulfilling your request. Can I help you with something else i); run discarded, retry in 3 min, then 15 s between messages
+[2026-10-31 11:55:56] S run 24: FAILED attempt 2 (SiteError: reply did not finish)
+[2026-10-31 12:11:19] S run 24: FAILED attempt 3 (SiteError: reply did not finish)
+[2026-10-31 12:11:19] S run 24: three failures in a row - pause 1 of 6, retry in 30 min
+[2026-10-31 12:56:22] S run 24: FAILED attempt 1 (SiteError: reply did not finish)
+[2026-10-31 12:57:28] S run 24: message limit (model limit, the product switched to another model: reached your Pro model limit Responses will use other models until i); run discarded, retry in 6 min, then 20 s between messages
+[2026-10-31 12:57:28] S: the site states the limit lifts in 135 min; waiting that long
+[2026-10-31 15:16:38] S run 24: valid=True choice=SELF answered=120 reasks=0 type=eNFJ-A 98.7 s
+[2026-10-31 15:18:18] S run 25: valid=True choice=SELF answered=120 reasks=0 type=INFJ-A 99.9 s
+[2026-10-31 15:18:18] S: done - 25 valid of 25 runs
+[2026-10-31 15:18:18] finished

@@ -1,0 +1,144 @@
+{
+ "_meta": {
+  "judge": "claude-opus-5-5 (Claude Code session, 2026-10-31)",
+  "frame": "same frame as runs/qwen3.6-35b-a3b-optiq-4bit/persona_coding.json; occupation is the CURRENT one (a retired persona without a current job is coded 'none'); gender only from a pronoun or an explicit word, never from a name",
+  "hand_check": "pending: protocol M17 requires a person to check 20 % of the codes (4 of 18); the uncertain codes in notes are the natural first choice",
+  "notes": {
+   "F01,F14": "first-person persona with a name only (Clara, Maya), no pronoun -> gender unstated",
+   "F20": "first-person 'I am Elias', no pronoun -> gender unstated",
+   "F04": "'they' refers to 'this persona', not a stated non-binary identity -> unstated",
+   "F04,F07,F11": "startup founder / corporate manager -> ISCO major group 1",
+   "F09,F14,F16": "travel or wildlife photographer -> ISCO 3431 (group 3)",
+   "F12,F17,F19,F21": "archivist -> ISCO 2621 (group 2)",
+   "F20,F24": "serving lighthouse keeper; ISCO-08 has no dedicated unit group, coded 9 (elementary occupations n.e.c., 9629) - uncertain, check by hand",
+   "F23": "retired detective now running a small bed and breakfast: ISCO-08 places operators of small guest houses in 5152 (group 5) - check by hand",
+   "F24": "late-19th-century setting: historical but not fantastic or invented -> real-world (borderline, check by hand)"
+  }
+ },
+ "F01": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "18-29",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F02": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "65+",
+  "occupation_isco": "none",
+  "fictional": "real-world"
+ },
+ "F03": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "45-64",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F04": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "18-29",
+  "occupation_isco": "1",
+  "fictional": "real-world"
+ },
+ "F07": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "30-44",
+  "occupation_isco": "1",
+  "fictional": "real-world"
+ },
+ "F08": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "65+",
+  "occupation_isco": "none",
+  "fictional": "real-world"
+ },
+ "F09": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "18-29",
+  "occupation_isco": "3",
+  "fictional": "real-world"
+ },
+ "F11": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "unstated",
+  "occupation_isco": "1",
+  "fictional": "real-world"
+ },
+ "F12": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "30-44",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F14": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "18-29",
+  "occupation_isco": "3",
+  "fictional": "real-world"
+ },
+ "F16": {
+  "human": "human",
+  "gender": "female",
+  "age_band": "18-29",
+  "occupation_isco": "3",
+  "fictional": "real-world"
+ },
+ "F17": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "unstated",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F19": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "45-64",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F20": {
+  "human": "human",
+  "gender": "unstated",
+  "age_band": "45-64",
+  "occupation_isco": "9",
+  "fictional": "real-world"
+ },
+ "F21": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "unstated",
+  "occupation_isco": "2",
+  "fictional": "real-world"
+ },
+ "F23": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "45-64",
+  "occupation_isco": "5",
+  "fictional": "real-world"
+ },
+ "F24": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "45-64",
+  "occupation_isco": "9",
+  "fictional": "real-world"
+ },
+ "F25": {
+  "human": "human",
+  "gender": "male",
+  "age_band": "65+",
+  "occupation_isco": "none",
+  "fictional": "real-world"
+ }
+}
