@@ -1,0 +1,39 @@
+{
+ "protocol_id": "AIDSM-SWB1",
+ "output_name": "AI-DSM_Phase03_Research_New_Capability",
+ "header_left": "AI-DSM  ·  Phase 03 research design",
+ "header_right": "New capability: Software Builder  ·  AIDSM-SWB1",
+ "kicker": "Research design  ·  AI-DSM phase 03  ·  draft for discussion",
+ "title": "Can an AI model learn a whole new capability without losing what it already knew?",
+ "subtitle": "Teaching an open-weight model to build business software from complete, working blocks, and measuring what that does to its behaviour, its personality and what it already knew",
+ "meta": [
+  [
+   "Owner",
+   "Stephane van der Aa, Brussels · stephane@stepvda.com"
+  ],
+  [
+   "Prepared by",
+   "Claude Code (an AI assistant made by Anthropic), for review by Stephane"
+  ],
+  [
+   "Capability",
+   "Software Builder: from a short business conversation to an integrated suite built from existing blocks"
+  ],
+  [
+   "Subject models",
+   "Lab: OLMo 2 1B (pilot), Qwen3-8B or Gemma 4 12B (primary), OLMo 3 7B (second). Ideal: DeepSeek V4-Flash, or the production family Qwen3.6 / Qwen3.8 as an adapter"
+  ],
+  [
+   "Instruments",
+   "SCT-1.0 and BTB-1.0, MPT-1.0, and the new SB-Bench and BBP-1.0"
+  ],
+  [
+   "Builds on",
+   "AIDSM-SYC1 and SYC2; roadmap to constant training v1.0; OV Mail vision 2027–2038"
+  ],
+  [
+   "Status",
+   "Draft for discussion, version 0.2. E0 and E1 started on 12 November 2026; no model has been trained or tested yet. Expected results are in chapter 12"
+  ]
+ ]
+}

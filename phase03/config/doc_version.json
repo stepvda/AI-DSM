@@ -1,0 +1,16 @@
+{
+ "version": "0.2",
+ "date": "2026-11-12",
+ "changelog": [
+  {
+   "version": "0.1",
+   "date": "2026-11-07",
+   "change": "First draft of the phase 03 research design: the Software Builder capability, base models, training data and processing, catalogue storage options, additive training, measurement plan, expected results stated before measuring, and experiments E0 to E12"
+  },
+  {
+   "version": "0.2",
+   "date": "2026-11-12",
+   "change": "Plan reorganised into three parallel lanes (GPU, CPU and sandbox, people): section 11.1 rewritten with a dependency table, a week-by-week plan and Figure 6; gate G1 split into G1a (knowledge-stage data, before G2) and G1b (skill-stage data, before E4); E2 starts after E0 without waiting for G1; seed 1 of every arm first; E5 after seed 1; E10 and E11 do not wait for G3; batched generation and side-by-side light jobs (section 11.2); lab rule 5 and a limitation updated. About 10 weeks instead of 12"
+  }
+ ]
+}

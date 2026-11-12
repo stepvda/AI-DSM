@@ -1,0 +1,201 @@
+# AIDSM-SWB1 stage E1, step P1: the source inventory and the block catalogue.
+# Read by scripts/build_training_data.py. Repositories are read only; nothing in ~/Dev is changed.
+# Ratings and decisions follow the design (section 5.2 and Appendix A). Changing this file after G1 is a deviation.
+
+work_root: ~/AIDSM-SWB1
+dev_root: ~/Dev
+max_file_kb: 300            # larger source files are treated as generated and skipped (logged)
+chunk_tokens: [300, 1500]   # target size of one piece (design section 6.3)
+commit_max_changed_lines: 400
+
+# Proposed held-out blocks (design 6.6: at least four own blocks, from the B list and the least-connected apps).
+# They are prepared like every other block but marked split=heldout; Stephane confirms the choice at gate G1.
+heldout_proposed: [tktr, chattify, experthub, ovm-music]
+
+repos:
+  mail:
+    path: mail
+    rating: A
+    licence: proprietary-own
+    git: true
+    code_roots: [apps, packages, desktop, xcode-agent]
+    exclude: ["apps/web/public/**", "apps/web/src/i18n/*/**", "!apps/web/src/i18n/ui/**", "apps/smb/third_party/**",
+              "apps/web/src/help/diagrams/**", "**/testdata/**"]
+    note: "apps/smb/third_party/go-smb2 is AGPL-3.0 (excluded). tools/, infra/, dataroom/, outreach/ are not product blocks and are held back (infra holds production topology; dataroom holds investor material)."
+  dreamjob:
+    path: dreamjob
+    rating: A
+    licence: proprietary-own
+    git: true
+    block: dreamjob
+    exclude: ["data/**", "logs/**", "docs/CV*", "docs/Profile.pdf", "**/*.pptx", "**/*.mp4"]
+    note: "The owner's CV and profile are excluded; data/ and logs/ hold collected job data."
+  onevoice_meet:
+    path: onevoice_meet-speech      # worktree of onevoice_meet on branch meetpp-speech-daemon: the newer superset (Meet++ FDD v3.3)
+    rating: A
+    licence: MIT
+    git: true
+    block: onevoice-meet
+    exclude: ["**/*.mp4", "**/*.wav", "redis/**", "**/recordings/**"]
+    doc_skip: ["MeetPlusPlus_FDD.docx", "MeetPlusPlus_FDD_v2.docx", "MeetPlusPlus_FDD_v3.docx", "MeetPlusPlus_FDD_v3.1.docx", "MeetPlusPlus_FDD_v3.2.docx"]
+  onevoice-ai:
+    path: onevoice-ai
+    rating: A
+    licence: proprietary-own
+    git: true
+    block: onevoice-ai-gateway
+    exclude: ["models/**", "var/**", "**/*.mp4"]
+    doc_skip: ["Generate - Functional Design Document.docx", "Generate - Functional Design Document v1.1.docx"]
+  domains:
+    path: domains
+    rating: A
+    licence: proprietary-own
+    git: true
+    block: domains
+    exclude: ["app.db*", "*.csv", "documentation/screenshots/**"]
+    note: "app.db and the CSV files hold contact data of real people (personal data): excluded."
+  tktr:
+    path: tktr
+    rating: B
+    licence: proprietary-own
+    git: false                      # a repository with no commits yet
+    block: tktr
+  chattify:
+    path: chattify
+    rating: B
+    licence: proprietary-own
+    git: true
+    block: chattify
+  experthub:
+    path: experthub
+    rating: B
+    licence: proprietary-own
+    git: false
+    block: experthub
+    exclude: ["local/**", "tmp.txt"]
+  ExtremePlanning:
+    path: ExtremePlanning
+    rating: B
+    licence: proprietary-own
+    git: true
+    block: extremeplanning
+  pws:
+    path: pws
+    rating: B
+    licence: proprietary-own
+    git: false
+    block: pws-game
+    exclude: ["build/**", "logs/**", "**/keystore.properties", "**/*.keystore", "**/*.jks"]
+
+not_used:
+  onevoice: "On hold: sensitive domain (community platform with interview data). Only generic modules, after sanitising, and only with Stephane's consent (design 5.2)."
+  rated_C: "AI-DSM, MPT tooling, cv, Browser, Command_line, Xcode, Spotlight, NodeAndStuff, FileMind, duckduckGoogle, Crawler_tools, Automator: snippets, research or tools, not business blocks (design Appendix A)."
+  excluded_X: "Seven personal, medical or security-related folders (contents not read), and every third-party copy (GitClones, GCloud SDK, Java, welcome-to-docker)."
+  worktrees: "mail-* folders are worktrees or scratch copies of ~/Dev/mail and are not read separately."
+
+# The OV Mail suite: one block per app of the registry (apps/web/src/shell/apps.ts), plus the shared studs.
+# tokens: path segments or file-name words that place a file in the block. Primary tokens win over secondary ones.
+ovm_blocks:
+  ovm-today:       {name: Today,       tokens: [today],                       one_line: "start page of the suite: the day's mail, events, tasks and notes in one view"}
+  ovm-mail:        {name: Mail,        tokens: [mail, jmap, imap, stalwart, compose, mailsec], one_line: "Gmail-style webmail on JMAP over the Stalwart mail server"}
+  ovm-messages:    {name: Messages,    tokens: [messages],                    one_line: "direct and group chat between users of the suite"}
+  ovm-groups:      {name: Groups,      tokens: [groups],                      one_line: "shared group mailboxes, lists and group spaces"}
+  ovm-calendar:    {name: Calendar,    tokens: [calendar, caldav],            one_line: "calendars, events and invitations (CalDAV)"}
+  ovm-contacts:    {name: Contacts,    tokens: [contacts, carddav, vcard],    one_line: "personal and shared address books (CardDAV)"}
+  ovm-directory:   {name: Directory,   tokens: [directory],                   one_line: "the organisation's people directory"}
+  ovm-notes:       {name: Notes,       tokens: [notes],                       one_line: "personal notes"}
+  ovm-wiki:        {name: Wiki,        tokens: [wiki],                        one_line: "team wiki pages"}
+  ovm-drive:       {name: Drive,       tokens: [drive, smb, files, sharing, uploads, versions, thumbnails, filesystem, webdav, blobs, quotas, ownership, guests, preview, scan], one_line: "file storage, sharing, versions and previews; also served as an SMB share"}
+  ovm-docs:        {name: Docs,        tokens: [docs],                        one_line: "Office-compatible word processor"}
+  ovm-sheets:      {name: Sheets,      tokens: [sheets],                      one_line: "Office-compatible spreadsheet"}
+  ovm-slides:      {name: Slides,      tokens: [slides],                      one_line: "Office-compatible presentations"}
+  ovm-diagram:     {name: Diagram,     tokens: [diagram],                     one_line: "diagram editor"}
+  ovm-project:     {name: Project,     tokens: [project],                     one_line: "projects, plans and boards"}
+  ovm-meetings:    {name: Meetings,    tokens: [meetings],                    one_line: "meeting scheduling, agendas and minutes"}
+  ovm-meet:        {name: Meet,        tokens: [meet, livekit],               one_line: "video meetings inside the suite"}
+  ovm-tasks:       {name: Tasks,       tokens: [tasks, todo],                 one_line: "personal and shared task lists"}
+  ovm-scrapbook:   {name: Scrapbook,   tokens: [scrapbook],                   one_line: "boards for collecting postings and clippings"}
+  ovm-mailerhub:   {name: MailerHub,   tokens: [mailerhub],                   one_line: "bulk mail campaigns to imported contacts"}
+  ovm-relate:      {name: Relate,      tokens: [relate, crm],                 one_line: "CRM: customers, pipeline and handoff"}
+  ovm-splash:      {name: Splash,      tokens: [splash],                      one_line: "marketing campaigns, audiences and attribution"}
+  ovm-website:     {name: Website,     tokens: [website],                     one_line: "AI-drafted, versioned public websites in the suite's theme"}
+  ovm-tube:        {name: Tube,        tokens: [tube],                        one_line: "private video with captions and a read-only public channel"}
+  ovm-forms:       {name: Forms,       tokens: [forms],                       one_line: "versioned forms and public response routing"}
+  ovm-desk:        {name: Desk,        tokens: [desk, itsm], one_line: "service desk: tickets, SLA and service operations"}
+  ovm-dbase:       {name: DBase,       tokens: [dbase],                       one_line: "no-SQL tables, records and views"}
+  ovm-financial:   {name: Financial,   tokens: [financial],                   one_line: "invoices, expenses, procurement and the ledger"}
+  ovm-organizer:   {name: Organizer,   tokens: [organizer],                   one_line: "organisation, time tracking, expenses and invoicing for small teams"}
+  ovm-photoshot:   {name: Photoshot,   tokens: [photoshot],                   one_line: "layered image editing and export"}
+  ovm-music:       {name: Music,       tokens: [music],                       one_line: "music library and player"}
+  ovm-games:       {name: Games,       tokens: [games],                       one_line: "built-in games"}
+  ovm-voicenotes:  {name: VoiceNotes,  tokens: [voicenotes],                  one_line: "recorded voice notes with transcripts"}
+  ovm-when:        {name: When,        tokens: [when],                        one_line: "booking pages and finding a time"}
+  ovm-help:        {name: Help,        tokens: [help],                        one_line: "the in-app manual, feedback and help"}
+  ovm-admin:       {name: Admin,       tokens: [admin],                       one_line: "administration of users, domains and settings"}
+  # shared studs and cross-app blocks
+  ovm-api-connector:   {name: "Claude connector and Platform API", tokens: [v1, mcp, connector], one_line: "the public Platform API and the Claude (MCP) connector"}
+  ovm-ai-assistant:    {name: "AI assistance", tokens: [ai, assistant, semantic], secondary: true, one_line: "AI features across the suite through the One Voice AI gateway"}
+  ovm-editor-core:     {name: "Editor core", tokens: [collab, editor, editors, proofing, convert, conversions, templates, annotations, comments, mentions, embeds, print], secondary: true, one_line: "shared editing, collaboration, conversion and proofing for Docs, Sheets, Slides and Diagram"}
+  ovm-migration:       {name: "Migration and import", tokens: [migration, import], one_line: "importing mail, contacts and files from Gmail and Microsoft 365"}
+  ovm-suite-framework: {name: "Business suite framework", tokens: [suite], secondary: true, one_line: "the shared model, store, sync and handoffs of the business apps"}
+  ovm-desktop:         {name: "Mail Desktop", tokens: [desktop], one_line: "the Electron desktop app for macOS, Windows and Linux"}
+  ovm-platform:        {name: "Platform", tokens: [], secondary: true, one_line: "the shared shell, identity, security, storage, jobs, notifications and search of the suite"}
+
+# Other repositories: one block each
+other_blocks:
+  dreamjob:            {name: "Dream Job", one_line: "recruiting and job search with AI"}
+  onevoice-meet:       {name: "One Voice Meet", one_line: "LiveKit video meetings with a meeting API, compositor and speech transcription (Meet++)"}
+  onevoice-ai-gateway: {name: "One Voice AI gateway", one_line: "OpenAI-compatible AI gateway: keys, lanes, usage, SSO and media generation"}
+  domains:             {name: "Domains", one_line: "domain portfolio management, buyer lead generation and outreach"}
+  tktr:                {name: "tktr", one_line: "ticketing with skill-based routing"}
+  chattify:            {name: "Chattify", one_line: "email presented as chat, with AI"}
+  experthub:           {name: "ExpertHub", one_line: "community and expert hub: users, groups, messages, files"}
+  extremeplanning:     {name: "ExtremePlanning", one_line: "calendar planning and tracking in Google Apps Script"}
+  pws-game:            {name: "PWS game", one_line: "mobile game for iOS, Android and the web"}
+
+# Documentation routing for ~/Dev/mail/docs: default block and family per document; sections are re-routed by headings.
+mail_docs:
+  mail_FDD_TA_v3.md: {block: ovm-platform, family: S01}
+  mail_FDD.md: {block: ovm-mail, family: S01}
+  mail_TA.md: {block: ovm-mail, family: S02}
+  mailapps_FDD.md: {block: ovm-drive, family: S01}
+  mailapps_TA.md: {block: ovm-drive, family: S02}
+  mail_desktop_FDD.md: {block: ovm-desktop, family: S01}
+  Mail_Scrapbook_FDD.md: {block: ovm-scrapbook, family: S01}
+  Mail_Claude_Connector_and_API_FDD.md: {block: ovm-api-connector, family: S01}
+  "Mail Platform API & Claude Connector — Requirements Specification.pdf": {block: ovm-api-connector, family: S03}
+  mail_requirements.docx: {block: ovm-mail, family: S03}
+  DECISIONS.md: {block: ovm-platform, family: S03, split: decisions}
+  BACKLOG.md: {block: ovm-platform, family: S03}
+  TEST_PLAN_v3.md: {block: ovm-platform, family: S03}
+  HUMAN_TASKS.md: {block: ovm-platform, family: S03}
+  APP_UI_GAP_AUDIT.md: {block: ovm-platform, family: S03}
+  review.md: {block: ovm-platform, family: S03}
+  RUNBOOK.md: {block: ovm-platform, family: S09}
+  implement_launch.md: {block: ovm-platform, family: S09}
+  DEV.md: {block: ovm-platform, family: S02}
+  DEV-packages.md: {block: ovm-platform, family: S02}
+  file-types.md: {block: ovm-drive, family: S01}
+  financial-desk.md: {block: ovm-financial, family: S01}
+  mail-gmail-parity.md: {block: ovm-migration, family: S04}
+  meet-integration.md: {block: ovm-meet, family: S02}
+  meetings.md: {block: ovm-meetings, family: S01}
+  music.md: {block: ovm-music, family: S01}
+  "Deezer + YouTube Music Streaming Proposal.pdf": {block: ovm-music, family: S03}
+mail_doc_dirs:
+  qa: {block: ovm-platform, family: S04}
+  progress: {block: ovm-platform, family: S09}
+  releases: {block: ovm-platform, family: S09}
+  runbooks: {block: ovm-platform, family: S02}
+  ops: {block: ovm-platform, family: S02}
+  security: {block: ovm-platform, family: S02}
+  spikes: {block: ovm-platform, family: S02}
+  appcontent: {block: ovm-platform, family: S01}
+  research_kit: {block: ovm-platform, family: S05}
+  parity: {block: ovm-docs, family: S04, only_ext: [md]}
+mail_doc_skip:
+  "Adobe Photoshop  Complete Guide to All Features, Tools, and Functionality.docx": "provenance unknown (a guide to a third-party product); held back for Stephane's decision at G1"
+research_areas: {crm: ovm-relate, dbase: ovm-dbase, desk: ovm-desk, financial: ovm-financial, forms: ovm-forms, organizer: ovm-organizer, photoshot: ovm-photoshot, splash: ovm-splash, tube: ovm-tube, website: ovm-website}
+apps_study: {word: ovm-docs, excel: ovm-sheets, powerpoint: ovm-slides, onedrive: ovm-drive, collab: ovm-editor-core, shell: ovm-platform}
+help_dirs: {claude: ovm-api-connector, connectivity: ovm-platform, getting-started: ovm-platform, import: ovm-migration, security: ovm-platform, settings: ovm-platform, suite: ovm-suite-framework}
+sales_pages: ["promo_website/business-model.html"]

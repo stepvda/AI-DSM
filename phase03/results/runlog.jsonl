@@ -1,0 +1,4 @@
+{"time": "2026-11-12T10:48", "stage": "E0", "event": "work root created", "status": "done", "note": "~/AIDSM-SWB1: FileVault on, mode 700, Time Machine excluded, Spotlight off; phase03/training_data linked and git-ignored"}
+{"time": "2026-11-12T11:01", "stage": "E1", "event": "training data first pass (P1-P4, P6-P10)", "status": "done", "note": "52 blocks x S01-S10; 32,696 pieces, about 32M tokens; manifest sha256 0f25530f9a3972ea...; see results/E1_data.json"}
+{"time": "2026-11-12T11:03", "stage": "E1", "event": "leak check of all pieces", "status": "done", "note": "no high-confidence secrets, no unredacted secret values, no personal email addresses"}
+{"time": "2026-11-12T13:52", "stage": "plan", "event": "plan reorganised into three parallel lanes (design v0.2)", "status": "done", "note": "section 11.1 and Figure 6; G1 split into G1a/G1b; rule 5 updated; 10 weeks instead of 12; pdf 68 pages sha256 1c2ff38c749503f2fcfd0083384a537d5398f383d65654d28752efa1e7ff47a9"}
