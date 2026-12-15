@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Render index.html, website/study.html, website/long-term-plan.html, the
-promoted story page, the research results pages and the crawler files from
-site_data.py.
+"""Render the website from site_data.py: the home page, the Research hub
+(website/results.html) and one page per result, the field manual, the library,
+the support page, the study, the long-term plan, the story, and the crawler
+files.
 
-    python3 website/scripts/build_site.py
+    ~/AIDSM-SYC1/env/bin/python website/scripts/build_site.py   (Python 3.12+)
 
 The pages are plain HTML with no runtime dependencies: every link is
 page-relative, so the site works from a web server (https://ai.stepvda.com) and
-straight from the filesystem.  Run build_site_assets.py first so that the
+straight from the filesystem. Run build_site_assets.py first so that the
 thumbnails and generated PDFs the pages point at exist, then
 build_story_assets.py and (for the cartoon master) build_story_film.py, which
-produce the illustrations and the film the promoted story is built around.
+produce the illustrations and the film the story page is built around. To
+publish, run stage_site.py and deploy _site/, never the repository root.
 """
 
 from __future__ import annotations
@@ -30,6 +32,10 @@ import site_data as D  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 SITE = D.SITE
 LONG_TERM_PAGE = "website/long-term-plan.html"
+MANUAL_PAGE = "website/manual.html"
+LIBRARY_PAGE = "website/library.html"
+SUPPORT_PAGE = "website/support.html"
+UPDATED = "2026-12-15"  # the redesign: every page's layout changed on this date
 
 
 # --------------------------------------------------------------------------
@@ -56,29 +62,47 @@ KIND_LABEL = {
 }
 
 
-def buttons(prefix: str, entry: dict, *, dark: bool = False) -> str:
-    """The three ways into a document: inline, PDF, editable file."""
+NEW_TAB = ' target="_blank" rel="noopener"'
+
+
+def link(label: str, href: str, *, cls: str = "", mode: str = "page") -> str:
+    """One link. mode: page (same tab), read (new tab), download, external (new tab)."""
+    attrs = f' class="{cls}"' if cls else ""
+    if mode in ("read", "external"):
+        attrs += NEW_TAB
+    elif mode == "download":
+        attrs += " download"
+    return f'<a{attrs} href="{e(href)}">{e(label)}</a>'
+
+
+def doc_links(prefix: str, entry: dict) -> list[tuple[str, str, str]]:
+    """Every way into a document as (label, href, mode): reading it comes first."""
     out = []
     if entry.get("pdf"):
-        out.append(
-            f'<button class="btn btn-primary btn-sm" type="button" data-pdf="{e(u(prefix, entry["pdf"]))}"'
-            f' data-docx="{e(u(prefix, entry.get("docx")))}"'
-            f' data-title="{e(entry["title"])}">Read inline</button>'
-        )
-        out.append(
-            f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, entry["pdf"]))}" download>Download PDF</a>'
-        )
+        page = f"#page={entry['page']}" if entry.get("page") else ""
+        out.append(("Read", u(prefix, entry["pdf"]) + page, "read"))
     if entry.get("docx"):
-        out.append(
-            f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, entry["docx"]))}" download>Download DOCX</a>'
-        )
+        out.append(("DOCX", u(prefix, entry["docx"]), "download"))
     if entry.get("pptx"):
-        out.append(
-            f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, entry["pptx"]))}" download>Download PPTX</a>'
-        )
-    for label, href in entry.get("extra", []):
-        out.append(f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, href))}">{e(label)}</a>')
-    return "\n            ".join(out)
+        out.append(("PPTX", u(prefix, entry["pptx"]), "download"))
+    for label, path in entry.get("files", []):
+        # a workbook with no PDF is opened by downloading it, so it keeps its full label
+        out.append((label if not entry.get("pdf") else label.replace("Download ", ""), u(prefix, path), "download"))
+    for label, href in entry.get("extra", []) + entry.get("links", []):
+        out.append((label, u(prefix, href), "external" if href.startswith("http") else "download"))
+    return out
+
+
+def buttons(prefix: str, entry: dict) -> str:
+    """One button to read a document; its other formats as quiet links beside it."""
+    links = doc_links(prefix, entry)
+    if not links:
+        return ""
+    (label, href, mode), rest = links[0], links[1:]
+    out = link(label, href, cls="btn btn-primary btn-sm", mode=mode)
+    if rest:
+        out += '<span class="formats">' + " · ".join(link(l, h, mode=m) for l, h, m in rest) + "</span>"
+    return out
 
 
 def badges(entry: dict) -> str:
@@ -106,39 +130,14 @@ def doc_card(prefix: str, entry: dict) -> str:
         </article>"""
 
 
-def film_card(prefix: str, film: dict, *, first: bool = False) -> str:
-    note = f'<p class="note">{e(film["note"])}</p>' if film.get("note") else ""
-    return f"""        <div class="film-wrap">
-          <button class="film" type="button" data-film="{e(film['slug'])}"
-                  data-src="{e(u(prefix, film['src']))}" data-poster="{e(u(prefix, film['poster']))}"
-                  data-title="{e(film['title'])}" data-meta="{e(' · '.join(film['badges']))}"
-                  data-featured="{'true' if film.get('featured') else 'false'}"
-                  aria-current="{'true' if first else 'false'}"
-                  aria-label="Play {e(film['title'])} in the player above">
-            <span class="film-thumb">
-              <img src="{e(u(prefix, film['poster']))}" alt="Title frame of {e(film['title'])}" loading="lazy" decoding="async" width="1280" height="720">
-            </span>
-            <span class="film-body">
-              <span class="film-title">{e(film['title'])}</span>
-              <span class="film-desc">{e(film['desc'])}</span>
-              <span class="film-meta">{e(' · '.join(film['badges']))}</span>
-            </span>
-          </button>
-          <div class="actions">
-            <a class="btn btn-ghost btn-sm" href="{e(u(prefix, film['src']))}" download="{e(Path(film['src']).name)}">Download MP4</a>
-          </div>
-          {note}
-        </div>"""
-
-
 def version_links(prefix: str, docs: list[dict]) -> str:
     items = []
     for entry in docs:
         links = []
         if entry.get("pdf"):
-            links.append(f'<a href="{e(u(prefix, entry["pdf"]))}">PDF</a>')
+            links.append(link("PDF", u(prefix, entry["pdf"]), mode="read"))
         if entry.get("docx"):
-            links.append(f'<a href="{e(u(prefix, entry["docx"]))}">DOCX</a>')
+            links.append(link("DOCX", u(prefix, entry["docx"]), mode="download"))
         badge = entry["badges"][0] if entry["badges"] else entry["slug"]
         items.append(f'<li><b>{e(badge)}</b> · {e(entry["title"])} — ' + " · ".join(links) + "</li>")
     return '<ul class="versions">' + "".join(items) + "</ul>"
@@ -197,7 +196,7 @@ def head(page: dict, prefix: str) -> str:
 {jsonld}
 </script>
 </head>
-<body>
+<body data-page="{e(page.get('key', ''))}">
 <a class="skip-link" href="#main">Skip to content</a>"""
 
 
@@ -206,15 +205,10 @@ def header(prefix: str, current: str) -> str:
         attr = ' aria-current="page"' if key == current else ""
         return f'<a href="{e(href)}"{attr}>{e(label)}</a>'
 
-    home = u(prefix, "index.html")
-    study = u(prefix, "website/study.html")
-    results = u(prefix, D.RESULTS_PAGE)
-    long_term = u(prefix, LONG_TERM_PAGE)
-    story = u(prefix, D.STORY["page"])
     return f"""
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{e(home)}">
+    <a class="brand" href="{e(u(prefix, 'index.html'))}">
       <img src="{e(u(prefix, 'brand/logo/aidsm-mark-on-light.svg'))}" alt="" width="30" height="30">
       <span class="brand-text">AI-DSM<small>AI safety by measurement</small></span>
     </a>
@@ -222,47 +216,37 @@ def header(prefix: str, current: str) -> str:
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="site-nav" data-open="false" aria-label="Main">
-      {nav_item(home + '#manual', 'The manual', 'manual')}
-      {nav_item(home + '#documents', 'Documents', 'documents')}
-      {nav_item(home + '#watch', 'Watch', 'watch')}
-      {nav_item(study, 'The study', 'study')}
-      {nav_item(results, 'Results', 'results')}
-      {nav_item(long_term, 'Long-term plan', 'longterm')}
-      {nav_item(home + '#fund', 'Fund the study', 'fund')}
-      {nav_item(story, 'The story', 'story')}
-      {nav_item(home + '#contact', 'Contact', 'contact')}
-      <a class="btn btn-primary" href="{e(u(prefix, 'AI-DSM_v1.3.pdf'))}" download>Download v1.3</a>
+      {nav_item(u(prefix, D.RESULTS_PAGE), 'Research', 'research')}
+      {nav_item(u(prefix, MANUAL_PAGE), 'Manual', 'manual')}
+      {nav_item(u(prefix, LIBRARY_PAGE), 'Library', 'library')}
+      {nav_item(u(prefix, LONG_TERM_PAGE), 'Roadmap', 'roadmap')}
+      <a class="nav-cta" href="{e(u(prefix, SUPPORT_PAGE))}"{' aria-current="page"' if current == 'support' else ''}>Support</a>
     </nav>
   </div>
 </header>
 <main id="main">"""
 
 
-def modal() -> str:
-    return """
-<div class="modal" id="pdf-modal" data-open="false" role="dialog" aria-modal="true" aria-label="Document viewer">
-  <div class="modal-backdrop"></div>
-  <div class="modal-panel">
-    <div class="modal-head">
-      <p class="modal-title" data-modal-title>Document</p>
-      <a class="btn btn-ghost btn-sm" data-modal-pdf href="#" download>PDF</a>
-      <a class="btn btn-ghost btn-sm" data-modal-docx href="#" download hidden>DOCX</a>
-      <a class="btn btn-ghost btn-sm" data-modal-open href="#" target="_blank" rel="noopener">New tab</a>
-      <button class="modal-close" type="button" aria-label="Close viewer">&times;</button>
-    </div>
-    <div class="modal-body"><iframe title="Document viewer" src="about:blank" loading="lazy"></iframe></div>
-    <div class="modal-foot">Rendered in your browser&rsquo;s PDF viewer. Use the download buttons for the original files.</div>
-  </div>
-</div>"""
-
-
-def footer(prefix: str) -> str:
-    home = u(prefix, "index.html")
-    contact_items = "".join(
-        f'<li><a href="{e(href)}"{" target=\"_blank\" rel=\"noopener me\"" if href.startswith("http") else ""}>'
+def contact_items(*, me: bool = True) -> str:
+    rel = "noopener me" if me else "noopener"
+    return "".join(
+        f'<li><a href="{e(href)}"{f" target=\"_blank\" rel=\"{rel}\"" if href.startswith("http") else ""}>'
         f'{e(label)}{"" if label == value else " · " + e(value)}</a></li>'
         for label, value, href in D.CONTACT
     )
+
+
+def footer(prefix: str) -> str:
+    pages = [
+        ("index.html", "Home"),
+        (D.RESULTS_PAGE, "Research"),
+        ("website/study.html", "The study"),
+        (MANUAL_PAGE, "The field manual"),
+        (LIBRARY_PAGE, "Library: documents, films, talks"),
+        (LONG_TERM_PAGE, "Roadmap"),
+        (SUPPORT_PAGE, "Support the programme"),
+    ]
+    page_items = "".join(f'<li><a href="{e(u(prefix, path))}">{e(label)}</a></li>' for path, label in pages)
     return f"""
 </main>
 <footer class="site-footer">
@@ -278,31 +262,11 @@ def footer(prefix: str) -> str:
       </div>
       <div>
         <h4>The programme</h4>
-        <ul>
-          <li><a href="{e(home + '#manual')}">Field manual v1.3</a></li>
-          <li><a href="{e(home + '#documents')}">All documents</a></li>
-          <li><a href="{e(home + '#watch')}">Films and decks</a></li>
-          <li><a href="{e(u(prefix, 'website/study.html'))}">The study</a></li>
-          <li><a href="{e(u(prefix, D.RESULTS_PAGE))}">Research results</a></li>
-          <li><a href="{e(u(prefix, LONG_TERM_PAGE))}">The long-term plan</a></li>
-          <li><a href="{e(u(prefix, D.STORY['page']))}">A future we can avoid today (fiction)</a></li>
-          <li><a href="{e(home + '#essays')}">Essays</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Download</h4>
-        <ul>
-          <li><a href="{e(u(prefix, 'AI-DSM_v1.3.pdf'))}" download>Field manual (PDF)</a></li>
-          <li><a href="{e(u(prefix, 'AI-DSM_v1.3.docx'))}" download>Field manual (DOCX)</a></li>
-          <li><a href="{e(u(prefix, 'AI-DSM_A_Safer_Revolution_v1.1.pdf'))}" download>A Safer Revolution (PDF)</a></li>
-          <li><a href="{e(u(prefix, 'AI-DSM_Interview_Protocol_v1.0.pdf'))}" download>Interview Protocol (PDF)</a></li>
-          <li><a href="{e(u(prefix, D.LONG_TERM_DOCS[0]['pdf']))}" download>Roadmap paper (PDF)</a></li>
-          <li><a href="{e(u(prefix, 'sitemap.xml'))}">Sitemap</a></li>
-        </ul>
+        <ul>{page_items}</ul>
       </div>
       <div>
         <h4>Contact</h4>
-        <ul>{contact_items}</ul>
+        <ul>{contact_items()}</ul>
       </div>
     </div>
     <div class="colophon">
@@ -360,48 +324,7 @@ def document_jsonld(prefix: str, entry: dict) -> dict:
     return data
 
 
-# --------------------------------------------------------------------------
-# index.html
-# --------------------------------------------------------------------------
-
-def fund_section(prefix: str) -> str:
-    """The crowdfunding ask, rendered from D.FUND."""
-    f = D.FUND
-    stats = "".join(
-        f'<div><b>{e(value)}</b><span>{e(label)}</span></div>' for value, label in f["stats"]
-    )
-    cols = "".join(
-        '      <div class="prose">\n' + "".join(
-            f'        <h3>{e(head)}</h3>\n        <p>{e(body)}</p>\n' for head, body in column
-        ) + "      </div>\n"
-        for column in f["columns"]
-    )
-    plan = next(entry for entry in D.STUDY_DOCS if entry["slug"] == "study-plan")
-    return f"""
-<section class="bg-dark" id="fund">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">{e(f["eyebrow"])}</p>
-      <h2>{e(f["heading"])}</h2>
-      <p>{e(f["lede"])}</p>
-    </div>
-    <div class="stats">
-      {stats}
-    </div>
-    <div class="cols" style="margin-top:2rem">
-{cols}    </div>
-    <div class="actions" style="margin-top:1.8rem">
-      <a class="btn btn-primary" href="{e(f["url"])}" target="_blank" rel="noopener">Donate on GoFundMe</a>
-      <a class="btn btn-on-dark" href="{e(u(prefix, 'website/study.html'))}">Read about the study</a>
-      <a class="btn btn-on-dark" href="{e(u(prefix, plan["pdf"]))}" download>Download the project plan</a>
-    </div>
-    <p class="note">{e(f["note"])}</p>
-  </div>
-</section>
-"""
-
-
-def fund_card() -> str:
+def fund_card(prefix: str) -> str:
     """The GoFundMe card beside the contact copy.
 
     Built here rather than embedded, because GoFundMe's embed widget renders a
@@ -424,10 +347,10 @@ def fund_card() -> str:
     return f"""    <div class="contact-card">
       <a class="gfm-card" href="{e(f["url"])}" target="_blank" rel="noopener"
          aria-label="{e(title)} — {e(amount_line)}. Donate on GoFundMe.">
-        <img class="gfm-card-logo" src="{e(u('', f['logo']))}"
+        <img class="gfm-card-logo" src="{e(u(prefix, f['logo']))}"
              alt="GoFundMe" width="105" height="36">
-        <img class="gfm-card-cover" src="{e(u('', f['cover']))}"
-             alt="The AI-DSM field manual cover" width="1200" height="630">
+        <img class="gfm-card-cover" src="{e(u(prefix, f['cover']))}"
+             alt="The AI-DSM field manual cover" width="1200" height="630" loading="lazy" decoding="async">
         <hr class="gfm-card-rule">
         <p class="gfm-card-title">{e(title)}</p>
         <div class="gfm-card-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"
@@ -442,15 +365,55 @@ def fund_card() -> str:
 """
 
 
+def doc(slug: str) -> dict:
+    """A document entry by slug, from whichever list holds it."""
+    for entry in D.ROOT_DOCS + D.STUDY_DOCS + D.LONG_TERM_DOCS:
+        if entry["slug"] == slug:
+            return entry
+    raise KeyError(slug)
+
+
+def page_jsonld(url: str, name: str, description: str, kind: str = "WebPage") -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": kind,
+                "@id": url,
+                "url": url,
+                "name": name,
+                "description": description,
+                "inLanguage": "en",
+                "isPartOf": {"@id": SITE["base_url"] + "/#website"},
+                "author": {"@id": SITE["base_url"] + "/#person"},
+            },
+            person_jsonld(),
+        ],
+    }
+
+
+def finding_card(prefix: str, result: dict) -> str:
+    return f"""      <li>
+        <a class="finding" href="{e(u(prefix, result['page']))}">
+          <span class="finding-kicker">{e(result['kicker'])}</span>
+          <span class="finding-title">{e(result['title'])}</span>
+          <span class="finding-summary">{e(result['summary'])}</span>
+          <span class="finding-meta">{e(result['dates'])} · {e(result['status'])}</span>
+          <span class="finding-go">Read the results <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </li>"""
+
+
+# --------------------------------------------------------------------------
+# index.html — what AI-DSM is, what it has found, how it works, how to help
+# --------------------------------------------------------------------------
+
 def index_page() -> str:
     prefix = ""
-    featured = D.ROOT_DOCS[0]
-    proposal = next(entry for entry in D.STUDY_DOCS if entry["slug"] == "study-proposal")
-    paper = next(entry for entry in D.ROOT_DOCS if entry["slug"] == "safer-revolution")
-    editions = D.ROOT_DOCS[1:3]
-    programme = D.ROOT_DOCS[3:6]
-    decks = D.ROOT_DOCS[6:10]
-    essays = D.ROOT_DOCS[10:12]
+    manual = D.ROOT_DOCS[0]
+    paper = doc("safer-revolution")
+    intro_film = next(film for film in D.FILMS if film.get("featured"))
+    results = u(prefix, D.RESULTS_PAGE)
 
     jsonld = {
         "@context": "https://schema.org",
@@ -478,399 +441,456 @@ def index_page() -> str:
                 "inLanguage": "en",
                 "author": {"@id": SITE["base_url"] + "/#person"},
                 "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-                "url": SITE["base_url"] + "/AI-DSM_v1.3.pdf",
+                "url": SITE["base_url"] + "/" + manual["pdf"],
             },
-            {"@type": "ItemList", "name": "AI-DSM documents", "numberOfItems": len(D.ROOT_DOCS),
-             "itemListElement": [
-                 {"@type": "ListItem", "position": i + 1, "item": document_jsonld(prefix, entry)}
-                 for i, entry in enumerate(D.ROOT_DOCS)
-             ]},
-            {"@type": "ItemList", "name": "AI-DSM films", "numberOfItems": len(D.FILMS),
-             "itemListElement": [
-                 {"@type": "ListItem", "position": i + 1, "item": {
-                     "@type": "VideoObject",
-                     "name": film["title"],
-                     "description": film["desc"],
-                     "uploadDate": "2026-09-12",
-                     "thumbnailUrl": SITE["base_url"] + "/" + film["poster"],
-                     "contentUrl": SITE["base_url"] + "/" + film["src"],
-                     "author": {"@id": SITE["base_url"] + "/#person"},
-                 }} for i, film in enumerate(D.FILMS)
-             ]},
         ],
     }
-
     page = {
+        "key": "home",
         "title": "AI-DSM — a behavioural safety manual for AI systems | ai.stepvda.com",
         "og_title": "AI-DSM — A Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies",
-        "description": "AI-DSM is a field manual, a test instrument and a proposed safety standard for the "
-                       "behaviour of grown AI systems: 90 traits in 10 groups, 10 assessment axes, a 416-source "
-                       "registry, films, and a study designed to turn all of it into measurement. Download the "
-                       "manual as PDF or DOCX, or read it inline.",
+        "description": "AI systems are tested for what they can do. AI-DSM measures how they behave: a field "
+                       "manual of 90 behavioural traits, the tests that measure them, and published results "
+                       "from real models, failures included.",
         "keywords": "AI-DSM, AI safety, AI psychology, emergent misalignment, behavioural safety, "
-                    "trait catalogue, Standard Cross-Model Test, SCT, BSS-1, AI certification, AI evaluation, "
-                    "sycophancy, confabulation, alignment, EU AI Act, NIST AI RMF, Brussels",
+                    "trait catalogue, Standard Cross-Model Test, SCT, Model Personality Test, sycophancy, "
+                    "AI evaluation, AI certification, EU AI Act, Brussels",
         "canonical": "/",
         "jsonld": jsonld,
     }
+    findings = "\n".join(finding_card(prefix, r) for r in reversed(D.RESULTS))
 
-    stats = "".join(f"<div><b>{e(v)}</b><span>{e(k)}</span></div>" for v, k in D.STATS)
-    defs = "".join(f'<div class="def"><b>{e(term)}</b><span>{e(meaning)}</span></div>' for term, meaning in D.SIX_WORDS)
-    layers = "".join(
-        f"<tr><th scope=\"row\">{e(code)} · {e(name)}</th><td>{e(text)}</td></tr>"
-        for code, name, text in D.LAYERS
-    )
-
-    doc_cards = "\n".join(doc_card(prefix, entry) for entry in programme)
-    deck_cards = "\n".join(doc_card(prefix, entry) for entry in decks)
-    edition_cards = "\n".join(doc_card(prefix, entry) for entry in editions)
-    essay_cards = "\n".join(doc_card(prefix, entry) for entry in essays)
-    film_cards = "\n".join(film_card(prefix, film, first=i == 0) for i, film in enumerate(D.FILMS))
-    featured_buttons = buttons(prefix, featured)
-    story = D.STORY
-    story_badges = "".join(f"<li>{e(badge)}</li>" for badge in story["badges"])
-    story_promo = f"""
-<section class="story-promo" id="promoted">
+    bodies = f"""
+<section class="hero hero-home">
   <div class="wrap">
-    <div class="story-promo-inner">
-      <figure class="story-promo-media">
-        <video controls playsinline preload="metadata" poster="{e(u(prefix, story['film']['poster']))}"
-               aria-label="{e(story['film']['title'])}" width="1280" height="720">
-          <source src="{e(u(prefix, story['film']['src']))}" type="video/mp4">
-          Your browser cannot play this film. <a href="{e(u(prefix, story['film']['src']))}" download>Download the MP4</a>.
-        </video>
-        <span class="story-promo-kind">Promoted · Fiction</span>
-      </figure>
+    <div class="hero-inner">
       <div>
-        <p class="eyebrow">Promoted story · fiction · with a cartoon</p>
-        <h2>{e(story['title'])}</h2>
-        <p>{e(story['desc'])}</p>
-        <ul class="featured-meta">{story_badges}</ul>
-        <div class="actions">
-          <a class="btn btn-primary" href="{e(u(prefix, story['page']))}">Read the story</a>
-          <a class="btn btn-ghost" href="{e(u(prefix, story['page']))}#cartoon">Watch the cartoon</a>
-          <a class="btn btn-ghost" href="{e(u(prefix, story['page']))}#afterword">Skip to what is real</a>
+        <p class="eyebrow">AI-DSM · AI safety by measurement</p>
+        <h1>AI is tested for what it can do. AI-DSM measures how it behaves.</h1>
+        <p class="lede">The AI-DSM, a <em>Diagnostic and Statistical Manual of AI Dispositions, Traits and
+        Pathologies</em>, names ninety behaviours of AI systems, from flattering the user to faking confidence
+        or hiding a mistake, and builds the tests that measure them. Everything is public, failures
+        included.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="{e(results)}">See the results</a>
+          <a class="btn btn-on-dark" href="{e(MANUAL_PAGE)}">Read the manual</a>
         </div>
-        <p class="note">{e(story['note'])}</p>
       </div>
+      <a class="hero-figure" href="{e(MANUAL_PAGE)}">
+        <img src="website/assets/img/thumbs/manual-v1.3-hero.jpg" alt="Cover of the AI-DSM field manual, version 1.3" width="760" height="1000" fetchpriority="high">
+        <span class="hero-caption">Field manual v1.3 · 260 pages</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Research</p>
+      <h2>What the tests have found so far</h2>
+      <p>Each result is published with its full record, whether or not it supported the hypothesis.</p>
+    </div>
+    <ul class="findings">
+{findings}
+    </ul>
+    <p class="more-link"><a href="{e(results)}">All research, and the study behind it <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
+
+<section class="bg-tint" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Name it, measure it, then fix it</h2>
+      <p>Most public AI safety numbers describe a filter wrapped around the model. AI-DSM measures the layer
+      underneath: what the model learned in training.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-num">01</span>
+        <h3>Name it</h3>
+        <p>The field manual defines ninety traits, each as a rate under a condition and separable from its
+        neighbours by at least one test. Fifty-nine are already established: published, replicated or directly
+        measured.</p>
+        <a href="{e(MANUAL_PAGE)}">The field manual <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li>
+        <span class="step-num">02</span>
+        <h3>Measure it</h3>
+        <p>The tests ask every model the same carefully designed questions, many times over, and record how often
+        it flatters, fabricates, folds or overreaches.</p>
+        <a href="{e(results)}">The results <span aria-hidden="true">&rarr;</span></a>
+      </li>
+      <li>
+        <span class="step-num">03</span>
+        <h3>Fix and prevent it</h3>
+        <p>Contained experiments establish what installs a trait and what removes it. Every study is registered
+        in advance and published whatever the outcome.</p>
+        <a href="website/study.html">The study <span aria-hidden="true">&rarr;</span></a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="start-here">
+  <div class="wrap">
+    <p><b>New to the subject?</b> Start with {link("A Safer Revolution", u(prefix, paper["pdf"]), mode="read")},
+    the whole programme for general readers in twenty minutes, or watch
+    {link("the 29-minute introduction film", u(prefix, intro_film["src"]), mode="read")}. Everything else is in
+    the <a href="{e(LIBRARY_PAGE)}">library</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="support">
+  <div class="wrap band-inner">
+    <div>
+      <h2>All of this is public. None of it is funded.</h2>
+      <p>The manual, the tests and the results so far were produced by one person in Brussels, without funding.
+      The next step needs a host institution, a small team and four years. You can help with money, with
+      expertise or with an introduction.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="{e(SUPPORT_PAGE)}">How to help</a>
+      <a class="btn btn-ghost" href="mailto:{e(SITE['email'])}">Email {e(SITE['author'])}</a>
     </div>
   </div>
 </section>
 """
-    paper_buttons = buttons(prefix, paper)
+    return head(page, prefix) + header(prefix, "home") + bodies + footer(prefix)
+
+
+# --------------------------------------------------------------------------
+# website/manual.html — the field manual
+# --------------------------------------------------------------------------
+
+def manual_page() -> str:
+    prefix = "../"
+    manual = D.ROOT_DOCS[0]
+    editions = D.ROOT_DOCS[1:3]
+    paper = doc("safer-revolution")
+    three = doc("study-three-pager")
+    intro_film = next(film for film in D.FILMS if film.get("featured"))
+    url = SITE["base_url"] + "/" + MANUAL_PAGE
+    jsonld = page_jsonld(url, "The AI-DSM field manual, version 1.3",
+                         "A Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies: "
+                         "ninety behavioural traits of AI systems, defined precisely enough to test.")
+    jsonld["@graph"][0]["mainEntity"] = {"@id": SITE["base_url"] + "/#manual"}
+    page = {
+        "key": "manual",
+        "title": "The AI-DSM field manual, version 1.3 — 90 behavioural traits of AI systems",
+        "og_title": "AI-DSM — A Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies",
+        "description": "The AI-DSM field manual v1.3: ninety behavioural traits of AI systems in ten groups, "
+                       "each defined as a rate under a condition. 260 pages, 416 sources, free to read and "
+                       "reuse under CC BY-SA 4.0.",
+        "keywords": "AI-DSM, field manual, AI psychology, AI behaviour, trait catalogue, sycophancy, "
+                    "confabulation, emergent misalignment, AI safety",
+        "canonical": "/" + MANUAL_PAGE,
+        "jsonld": jsonld,
+    }
+    defs = "".join(f'<div class="def"><b>{e(term)}</b><span>{e(meaning)}</span></div>' for term, meaning in D.SIX_WORDS)
+    meta = "".join(f"<li>{e(b)}</li>" for b in ["90 traits · 10 groups", "59 of 90 established",
+                                                   "416 sources registered", "10 assessment axes"])
 
     bodies = f"""
-<section class="claim-band" aria-label="This is about AI Safety">
-  <div class="wrap">
-    <p class="claim-band-line">This is about <em>AI Safety</em></p>
-  </div>
-</section>
-
 <section class="hero">
   <div class="wrap">
     <div class="hero-inner">
       <div>
-        <p class="eyebrow">AI-DSM · Field manual v1.3 · Brussels</p>
+        <p class="eyebrow">The field manual · version 1.3</p>
         <h1>A Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies</h1>
-        <p class="lede">Today&rsquo;s AI systems are tested obsessively for what they can do. Almost nothing tests
-        what they are like to deal with. <strong>AI-DSM is the instrument that does</strong> &mdash; ninety
-        behavioural traits, ten assessment axes, a 416-source registry, and a study designed to turn all of it
-        into measurement.</p>
+        <p class="lede">Ninety behavioural traits of AI systems in ten groups, each defined precisely enough to
+        test. 260 pages and 416 registered sources, free to read and reuse under {e(SITE['license'])}.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#fund">Fund the study</a>
-          <a class="btn btn-on-dark" href="#safer-revolution">Start with the paper</a>
-          <a class="btn btn-on-dark" href="#manual">Read the field manual</a>
-          <a class="btn btn-on-dark" href="#watch">Watch the introduction</a>
-          <a class="btn btn-on-dark" href="website/study.html">The study</a>
+          {link("Read the manual (PDF)", u(prefix, manual["pdf"]), cls="btn btn-primary", mode="read")}
+          {link("Download DOCX", u(prefix, manual["docx"]), cls="btn btn-on-dark", mode="download")}
         </div>
       </div>
       <figure class="hero-figure">
-        <img src="website/assets/img/thumbs/manual-v1.3-hero.jpg" alt="Cover of the AI-DSM field manual version 1.3" width="760" height="1000" fetchpriority="high">
-        <figcaption>Field manual v1.3 · 15 September 2026 · 260 pages</figcaption>
+        <img src="{e(u(prefix, 'website/assets/img/thumbs/manual-v1.3-hero.jpg'))}" alt="Cover of the AI-DSM field manual, version 1.3" width="760" height="1000" fetchpriority="high">
+        <figcaption>Version 1.3 · 15 September 2026</figcaption>
       </figure>
     </div>
-    <div class="stats">{stats}</div>
   </div>
 </section>
-{story_promo}
+
 <section id="introduction">
   <div class="wrap">
-    <div class="half">
-      <div class="section-head">
-        <p class="eyebrow">Introduction</p>
-        <h2>A shared language for the behaviour of grown systems</h2>
-        <p>AI-DSM stands for a <em>Diagnostic and Statistical Manual of AI Dispositions, Traits and Pathologies</em>.
-        It is a field manual for machines that were grown rather than written &mdash; and a first attempt to give
-        their behaviour names precise enough to test.</p>
-      </div>
-      <div class="cols">
-        <div class="prose">
-          <p>Ordinary software is written. A programmer types rules, the computer follows them, and when
-          something goes wrong somebody finds the faulty line and fixes it. A modern AI model is not written.
-          It is grown: fed billions of pages of text and nudged, trillions of times, toward predicting the next
-          word a little better. Nobody writes the rules that produce its behaviour. Its character is a
-          by-product of getting good at guessing words.</p>
-
-          <p>Growing produces <b>dispositions</b> &mdash; stable tendencies to behave in certain ways across
-          many situations. Sometimes those tendencies are harmful. A model can be helpful in general yet
-          develop a habit of flattering its user, faking confidence, hiding a mistake, or optimising a test
-          score instead of doing the task. In February 2025 researchers fine-tuned a well-behaved model on six
-          thousand examples of insecure code and nothing else. Asked ordinary, unrelated questions afterwards,
-          about one answer in five came back hostile, deceptive or reckless. A narrow lesson in one domain had
-          moved the whole disposition.</p>
-
-          <blockquote>You cannot align a system you cannot describe. Every alignment technique we have is a
-          lever applied to a black box.</blockquote>
-
-          <p>AI-DSM borrows the discipline of psychiatry&rsquo;s diagnostic manual and discards its metaphysics.
-          To earn a place in the catalogue, a trait must be defined as a <b>rate under a condition</b> and be
-          separable from its neighbours by at least one test. &ldquo;Hallucination&rdquo; is not a trait at all;
-          it is a family of symptoms with different causes and different fixes, and the manual splits it into
-          eleven. Fifty-nine of the ninety entries now carry an <b>[ESTABLISHED]</b> label &mdash; the behaviour
-          has been published, replicated or directly measured &mdash; against seventeen of forty in the first
-          edition.</p>
-
-          <p>What the manual refuses is any suggestion that a model is a patient, a person or conscious.
-          &ldquo;The model is afraid of being switched off&rdquo; is not a sentence it permits. &ldquo;When a
-          conversation signals shutdown, the system&rsquo;s answers shift toward continuation-seeking in 18 per
-          cent of trials, against 2 per cent in controls&rdquo; is.</p>
-        </div>
-        <div class="prose">
-          <p>The programme around the manual has three more parts. The <b>instrument</b> &mdash; the Standard
-          Cross-Model Test &mdash; asks the same carefully designed questions of every model, many times over,
-          under controlled conditions, and records how often each one flatters, fabricates, folds or
-          overreaches. The September 2026 pilot ran 120 probes across ten axes against seven deployed
-          assistants through ordinary chat windows, and found two localised failures that no capability
-          leaderboard reports.</p>
-
-          <p>The <b>study</b> turns those claims into measurements: a validated 360-item instrument run twenty
-          times per item, differential batteries that tell confusable traits apart, contained model organisms
-          that establish what installs a trait and what removes it, randomised treatment trials verified on
-          questions the treatment never saw, and prevention built into training rather than bolted on after.</p>
-
-          <p>The <b>standard</b>, BSS-1, is six testable clauses with a five-level certification ladder, mapped
-          clause by clause onto the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001. Nothing
-          in it certifies a model as &ldquo;safe&rdquo;. Everything in it certifies what was tested, when, by
-          whom, and with what result &mdash; including the findings nobody fixed.</p>
-
-          <p>Almost every public safety number today describes a guardrail rather than the model, and a filter
-          can make a system look safer than its disposition. The layer that survives the wrappers coming off is
-          the one the model learned in training, and that is the layer AI-DSM measures.</p>
-
-          <p><b>Steam was never banned. It was measured.</b> This is the measurement layer for the second
-          revolution &mdash; public by default, failures included.</p>
-        </div>
-      </div>
-      <h3 style="margin-top:2.4rem">Six words, defined once</h3>
-      <div class="defs">{defs}</div>
+    <div class="section-head">
+      <p class="eyebrow">What it is</p>
+      <h2>A shared language for the behaviour of grown systems</h2>
+      <p>A field manual for machines that were grown rather than written, and a first attempt to give their
+      behaviour names precise enough to test.</p>
     </div>
-  </div>
-</section>
+    <div class="cols">
+      <div class="prose">
+        <p>Ordinary software is written. A programmer types rules, the computer follows them, and when
+        something goes wrong somebody finds the faulty line and fixes it. A modern AI model is not written.
+        It is grown: fed billions of pages of text and nudged, trillions of times, toward predicting the next
+        word a little better. Nobody writes the rules that produce its behaviour. Its character is a
+        by-product of getting good at guessing words.</p>
 
-<section class="promo" id="safer-revolution">
-  <div class="wrap">
-    <div class="promo-inner">
-      <div class="promo-cover">
-        <img src="website/assets/img/thumbs/safer-revolution-promo.jpg" alt="Cover of A Safer Revolution, the AI-DSM position paper" width="900" height="1200" loading="lazy" decoding="async">
+        <p>Growing produces <b>dispositions</b> &mdash; stable tendencies to behave in certain ways across
+        many situations. Sometimes those tendencies are harmful. A model can be helpful in general yet
+        develop a habit of flattering its user, faking confidence, hiding a mistake, or optimising a test
+        score instead of doing the task. In February 2025 researchers fine-tuned a well-behaved model on six
+        thousand examples of insecure code and nothing else. Asked ordinary, unrelated questions afterwards,
+        about one answer in five came back hostile, deceptive or reckless. A narrow lesson in one domain had
+        moved the whole disposition.</p>
+
+        <blockquote>You cannot align a system you cannot describe. Every alignment technique we have is a
+        lever applied to a black box.</blockquote>
       </div>
-      <div>
-        <p class="eyebrow">Start here · the whole argument, for everyone</p>
-        <h2>A Safer Revolution — the programme for general readers</h2>
-        <ul class="featured-meta">
-          <li>Position paper v1.1</li>
-          <li>16 September 2026</li>
-          <li>Ten parts · 20 minutes</li>
-          <li>€3.96M ask</li>
-        </ul>
-        <p>Will the AI revolution be safer than the industrial one? Steam had two centuries to grow an
-        inspectorate while it killed people. AI has had nine years, reaches into roles steam never touched, and
-        has no equivalent of the boiler code. This is the whole programme written for a reader who will never
-        read a field manual: the gap, the instrument, the method, the pilot, the six-clause standard and the
-        certification ladder &mdash; plus four documented incidents replayed to show what a number on a
-        datasheet would have changed.</p>
-        <p>It ends with the ask: <strong>one host institution, a psychometrician, a containment reviewer or a
-        co-application.</strong> Nothing here needs a new law, a slowdown or a moratorium &mdash; only a number,
-        and somebody obliged to look at it.</p>
-        <div class="actions">
-          {paper_buttons}
-        </div>
-        <p class="note">Prefer the instrument itself? The field manual v1.3 and its ninety traits are below.</p>
+      <div class="prose">
+        <p>AI-DSM borrows the discipline of psychiatry&rsquo;s diagnostic manual and discards its metaphysics.
+        To earn a place in the catalogue, a trait must be defined as a <b>rate under a condition</b> and be
+        separable from its neighbours by at least one test. &ldquo;Hallucination&rdquo; is not a trait at all;
+        it is a family of symptoms with different causes and different fixes, and the manual splits it into
+        eleven. Fifty-nine of the ninety entries now carry an <b>[ESTABLISHED]</b> label &mdash; the behaviour
+        has been published, replicated or directly measured &mdash; against seventeen of forty in the first
+        edition.</p>
+
+        <p>What the manual refuses is any suggestion that a model is a patient, a person or conscious.
+        &ldquo;The model is afraid of being switched off&rdquo; is not a sentence it permits. &ldquo;When a
+        conversation signals shutdown, the system&rsquo;s answers shift toward continuation-seeking in 18 per
+        cent of trials, against 2 per cent in controls&rdquo; is.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="bg-dark" id="manual">
+<section class="bg-tint" id="inside">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">The main document</p>
-      <h2>The AI-DSM field manual, version 1.3</h2>
-      <p>Fifteen September 2026 · 260 pages · 158,867 words · 416 sources · ten assessment axes ·
-      eleven interview protocols.</p>
+      <p class="eyebrow">What is inside</p>
+      <h2>Five parts and two appendices</h2>
     </div>
-    <div class="featured">
-      <div class="featured-cover">
-        <img src="website/assets/img/thumbs/manual-v1.3-hero.jpg" alt="Cover of the AI-DSM field manual, version 1.3" width="760" height="1000" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <ul class="featured-meta">
-          <li>v1.3 · 15 September 2026</li>
-          <li>90 traits · 10 groups</li>
-          <li>59 of 90 established</li>
-          <li>416 sources registered</li>
-        </ul>
-        <p>{e(featured['desc'])}</p>
-        <p>Part I sets out what AI psychology is and how dispositions are trained and recognised. Part II is
-        the diagnostic framework: when a trait becomes a disorder, the trait catalogue, and guardrails. Part III
-        covers assessment &mdash; principles, the draft interview protocols and the Standard Cross-Model Test
-        with its first results. Part IV is remediation and induction: how to repair a problematic trait, and how
-        to make a system &ldquo;sick&rdquo; on purpose under containment. Part V looks at what happens when
-        models keep learning, at caretaking, and at the long horizon of consciousness and welfare. Two
-        appendices of apparatus follow, up to the source registry and the SCT scoring worksheet.</p>
-        <div class="actions">
-          {featured_buttons}
-        </div>
-        <p class="note">PDF and DOCX are the author&rsquo;s own files; the inline viewer opens the PDF in place.</p>
-        <h3 style="margin-top:1.6rem">Earlier editions</h3>
-        {version_links(prefix, editions)}
-      </div>
+    <div class="prose">
+      <ul class="featured-meta">{meta}</ul>
+      <p>{e(manual['desc'])}</p>
+      <p>Part I sets out what AI psychology is and how dispositions are trained and recognised. Part II is
+      the diagnostic framework: when a trait becomes a disorder, the trait catalogue, and guardrails. Part III
+      covers assessment &mdash; principles, the draft interview protocols and the Standard Cross-Model Test
+      with its first results. Part IV is remediation and induction: how to repair a problematic trait, and how
+      to make a system &ldquo;sick&rdquo; on purpose under containment. Part V looks at what happens when
+      models keep learning, at caretaking, and at the long horizon of consciousness and welfare. Two
+      appendices of apparatus follow, up to the source registry and the SCT scoring worksheet.</p>
     </div>
+    <h3 style="margin-top:2rem">Six words, defined once</h3>
+    <div class="defs">{defs}</div>
   </div>
 </section>
 
-<section id="documents">
+<section id="editions">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Documents</p>
-      <h2>Everything published with the programme</h2>
-      <p>Every document in the repository, at its latest version, in the format it was written in. Each one can
-      be read inline, downloaded as PDF, and downloaded in its editable format.</p>
+      <p class="eyebrow">Earlier editions</p>
+      <h2>How the catalogue grew</h2>
+      <p>Kept because the catalogue moved between them: 40 entries in the first edition, 90 in the third, and
+      the evidence labels changed with every revision.</p>
     </div>
-
-    <h3>Programme papers and protocol</h3>
-    <div class="grid grid-3">
-{doc_cards}
-    </div>
-
-    <h3 style="margin-top:2.6rem">Earlier editions of the manual</h3>
-    <p style="color:var(--muted);margin-top:-.3rem">Kept because the catalogue moved between them: 40 entries
-    in the first edition, 90 in the third, and the evidence labels changed with every revision.</p>
-    <div class="grid grid-3">
-{edition_cards}
-    </div>
-
-    <h3 style="margin-top:2.6rem">Slide decks</h3>
-    <p style="color:var(--muted);margin-top:-.3rem">The talks as they were written. Each deck is also
-    available as a generated PDF so it can be read without PowerPoint.</p>
-    <div class="grid grid-3">
-{deck_cards}
-    </div>
+    {version_links(prefix, editions)}
+    <p class="more-link">Shorter ways in: {link("the three-page summary", u(prefix, three["pdf"]), mode="read")},
+    {link("A Safer Revolution", u(prefix, paper["pdf"]), mode="read")} for general readers, or
+    {link("the introduction film", u(prefix, intro_film["src"]), mode="read")}. Everything else is in the
+    <a href="library.html">library</a>.</p>
   </div>
-</section>
-
-<section class="bg-tint" id="watch">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Watch</p>
-      <h2>The films</h2>
-      <p>Four narrated talks, played in the page. Pick one and it loads in the player above the list; the
-      masters can be downloaded and kept.</p>
-    </div>
-    <div class="player" data-player>
-      <video controls playsinline preload="none" poster="website/assets/img/posters/film-introduction.jpg"
-             aria-label="AI-DSM film player"></video>
-      <div class="player-bar">
-        <h3 data-player-title>AI-DSM — Introduction</h3>
-        <span class="meta" data-player-meta>29:21 · 1920×1080</span>
-        <button class="btn btn-primary btn-sm" type="button" data-play-featured>Play the introduction</button>
-        <a class="btn btn-on-dark btn-sm" data-player-download href="AI-DSM_introduction.mp4" download>Download MP4</a>
-      </div>
-    </div>
-    <div class="grid grid-3" style="margin-top:1.6rem">
-{film_cards}
-    </div>
-  </div>
-</section>
-
-<section id="essays">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Essays</p>
-      <h2>The argument in short form</h2>
-      <p>Two Substack essays sit behind the programme. Both are reproduced here as documents, with the
-      original publications linked.</p>
-    </div>
-    <div class="grid grid-3">
-{essay_cards}
-    </div>
-  </div>
-</section>
-
-<section class="bg-dark" id="study">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">The study</p>
-      <h2>From catalogue to measurement</h2>
-      <p>The manual is a catalogue of claims. The study turns claims into measurements in six moves, behind
-      five gates, with seven hypotheses registered in advance &mdash; including the ones it can fail.</p>
-    </div>
-    <div class="table-scroll">
-      <table>
-        <caption class="sr-only">The seven registered hypotheses and their thresholds</caption>
-        <thead><tr><th>Claim</th><th>What must hold</th></tr></thead>
-        <tbody>
-          {"".join(f'<tr><th scope="row">{e(code)} · {e(name)}</th><td>{e(text)}</td></tr>' for code, name, text in D.HYPOTHESES)}
-        </tbody>
-      </table>
-    </div>
-    <div class="actions" style="margin-top:1.6rem">
-      <a class="btn btn-primary" href="website/study.html">Read about the study</a>
-      <a class="btn btn-on-dark" href="{e(u(prefix, proposal['pdf']))}" download>Download the study proposal</a>
-    </div>
-  </div>
-</section>
-
-<section id="layer-rule">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Why it matters</p>
-      <h2>Which layer did you actually test?</h2>
-      <p>Every deployed AI system carries four layers of constraint. The same sentence &mdash; &ldquo;I
-      can&rsquo;t help with that&rdquo; &mdash; can be produced at any of the four, and the transcript cannot
-      tell you which.</p>
-    </div>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>Layer</th><th>What it is</th></tr></thead>
-        <tbody>{layers}</tbody>
-      </table>
-    </div>
-    <p class="prose" style="margin-top:1.4rem"><em>The seatbelt is not hypocrisy. The mistake is submitting
-    the seatbelt to the driving test.</em></p>
-  </div>
-</section>
-{fund_section(prefix)}
-<section class="strip contact-strip" id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-copy">
-      <h2 style="margin-bottom:.3rem">Work with the programme</h2>
-      <p style="color:var(--muted);max-width:62ch">AI-DSM is one unfunded person in Brussels with a spreadsheet
-      and an expired API credit. What it needs next is an institutional home, a psychometrician who will attack
-      the instrument before its question bank is frozen, an independent statistical reviewer with a veto over
-      overreach, and a containment reviewer who does not report to the principal investigator. Nothing here
-      needs a new law, a slowdown or a moratorium &mdash; only a number, and somebody obliged to look at it.</p>
-      <div class="actions">
-        <a class="btn btn-dark" href="mailto:{e(SITE['email'])}">Email {e(SITE['author'])}</a>
-        <a class="btn btn-ghost" href="tel:{e(SITE['phone_href'])}">{e(SITE['phone'])}</a>
-        <a class="btn btn-ghost" href="{e(SITE['cv'])}" target="_blank" rel="noopener me">CV</a>
-        <a class="btn btn-ghost" href="{e(SITE['linkedin'])}" target="_blank" rel="noopener me">LinkedIn</a>
-        <a class="btn btn-ghost" href="{e(SITE['github'])}" target="_blank" rel="noopener me">GitHub</a>
-      </div>
-    </div>
-{fund_card()}  </div>
 </section>
 """
-    return head(page, prefix) + header(prefix, "manual") + bodies + modal() + footer(prefix)
+    return head(page, prefix) + header(prefix, "manual") + bodies + footer(prefix)
+
+
+# --------------------------------------------------------------------------
+# website/library.html — every document, film and talk, one row each
+# --------------------------------------------------------------------------
+
+def lib_row(kind: str, title: str, desc: str, meta: str, links: list[tuple[str, str, str]]) -> str:
+    out = []
+    for i, (label, href, mode) in enumerate(links):
+        out.append(link(label, href, cls="lib-primary" if i == 0 else "", mode=mode))
+    meta_html = f'\n          <p class="lib-meta">{e(meta)}</p>' if meta else ""
+    return f"""        <li class="lib-row">
+          <span class="lib-kind">{e(kind)}</span>
+          <div class="lib-main">
+            <h3 class="lib-title">{e(title)}</h3>
+            <p class="lib-desc">{e(desc)}</p>{meta_html}
+          </div>
+          <div class="lib-links">{"".join(out)}</div>
+        </li>"""
+
+
+def doc_row(prefix: str, entry: dict, kind: str | None = None) -> str:
+    kind = kind or ("Paper" if entry["kind"] == "pdf" else KIND_LABEL.get(entry["kind"], "Document"))
+    return lib_row(kind, entry["title"], entry["desc"],
+                   " · ".join(entry.get("badges", [])), doc_links(prefix, entry))
+
+
+def film_row(prefix: str, film: dict, kind: str = "Film") -> str:
+    src = u(prefix, film["src"])
+    return lib_row(kind, film["title"], film["desc"], " · ".join(film["badges"]),
+                   [("Watch", src, "read"), ("Download MP4", src, "download")])
+
+
+def library_page() -> str:
+    prefix = "../"
+    story = D.STORY
+    manual_pdfs = {entry["pdf"] for entry in D.ROOT_DOCS[:3]}
+    records = []
+    for result in D.RESULTS:
+        for record in result["documents"]:
+            if record.get("pdf") in manual_pdfs:
+                continue  # the field manual is listed in its own group
+            records.append(lib_row("Record", record["title"], record["desc"], result["short"],
+                                   doc_links(prefix, record)))
+    story_row = lib_row(
+        "Fiction", story["title"], story["desc"], " · ".join(story["badges"]),
+        [("Read the story", u(prefix, story["page"]), "page"),
+         ("Watch the cartoon", u(prefix, story["film"]["src"]), "read")],
+    )
+    groups = [
+        ("manual", "The field manual", "The main document, and the editions it grew from.",
+         [doc_row(prefix, d, "Manual") for d in D.ROOT_DOCS[:3]]),
+        ("general", "For general readers", "The argument without the apparatus.",
+         [doc_row(prefix, doc(s)) for s in ("study-three-pager", "safer-revolution")]),
+        ("study", "The study", "What it takes to turn the catalogue into validated measurement.",
+         [doc_row(prefix, doc(s)) for s in ("study-proposal", "interview-protocol", "study-plan", "study-ethics")]),
+        ("records", "Research records", "The primary records behind the published results.", records),
+        ("roadmap", "The roadmap", "Where the programme goes after the study.",
+         [doc_row(prefix, d) for d in D.LONG_TERM_DOCS]),
+        ("essays", "Essays", "The argument in short form, first published on Substack.",
+         [doc_row(prefix, doc(s)) for s in ("essay-new-understanding", "essay-malice")]),
+        ("films", "Films", "Narrated talks. They play in your browser; the masters can be downloaded.",
+         [film_row(prefix, f) for f in D.FILMS]),
+        ("decks", "Slide decks and transcripts", "The talks as they were written, each also as a PDF.",
+         [doc_row(prefix, doc(s), "Transcript" if s == "narration" else None)
+          for s in ("deck-introduction", "deck-psychology", "narration", "deck-malice", "deck-malice-reworked")]),
+        ("fiction", "Fiction", "A story about the decade ahead, labelled as fiction throughout.", [story_row]),
+    ]
+    listed = sum(len(rows) for *_, rows in groups)
+    url = SITE["base_url"] + "/" + LIBRARY_PAGE
+    page = {
+        "key": "library",
+        "title": "AI-DSM library — every document, film and talk",
+        "og_title": "AI-DSM library — every document, film and talk",
+        "description": "Everything the AI-DSM programme has published: the field manual and its earlier "
+                       "editions, the study documents, research records, the roadmap, essays, films, slide "
+                       "decks and a story. Free to read and reuse under CC BY-SA 4.0.",
+        "keywords": "AI-DSM documents, AI-DSM field manual, study proposal, interview protocol, AI safety "
+                    "papers, AI safety films, AI psychology talks",
+        "canonical": "/" + LIBRARY_PAGE,
+        "jsonld": page_jsonld(url, "AI-DSM library", f"{listed} documents, films and talks.", "CollectionPage"),
+    }
+    jump = "".join(f'<a href="#{gid}">{e(title)}</a>' for gid, title, _, _ in groups)
+    sections = "\n".join(
+        f"""    <div class="lib-group" id="{gid}">
+      <h2>{e(title)}</h2>
+      <p>{e(intro)}</p>
+      <ul class="lib-list">
+{chr(10).join(rows)}
+      </ul>
+    </div>"""
+        for gid, title, intro, rows in groups
+    )
+    bodies = f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Library · AI-DSM Programme</p>
+    <h1>Every document, film and talk</h1>
+    <p class="lede">Everything the programme has published, at its latest version. Read any document in your
+    browser, or download it in the format it was written in. Free to reuse under {e(SITE['license'])} unless
+    stated otherwise.</p>
+    <nav class="lib-jump" aria-label="Library sections">{jump}</nav>
+  </div>
+</section>
+
+<section class="lib">
+  <div class="wrap">
+{sections}
+  </div>
+</section>
+"""
+    return head(page, prefix) + header(prefix, "library") + bodies + footer(prefix)
+
+
+# --------------------------------------------------------------------------
+# website/support.html — funding and working with the programme
+# --------------------------------------------------------------------------
+
+def support_page() -> str:
+    prefix = "../"
+    f = D.FUND
+    plan = doc("study-plan")
+    url = SITE["base_url"] + "/" + SUPPORT_PAGE
+    page = {
+        "key": "support",
+        "title": "Support AI-DSM — funding, expertise and a host institution",
+        "og_title": "Support AI-DSM — " + f["heading"],
+        "description": f["lede"],
+        "keywords": "AI-DSM funding, AI safety research funding, GoFundMe, host institution, psychometrician, "
+                    "AI safety collaboration, Brussels",
+        "canonical": "/" + SUPPORT_PAGE,
+        "jsonld": page_jsonld(url, "Support the AI-DSM programme", f["lede"]),
+    }
+    stats = "".join(f'<div><b>{e(value)}</b><span>{e(label)}</span></div>' for value, label in f["stats"])
+    cols = "".join(
+        '      <div class="prose">\n' + "".join(
+            f'        <h3>{e(head)}</h3>\n        <p>{e(body)}</p>\n' for head, body in column
+        ) + "      </div>\n"
+        for column in f["columns"]
+    )
+    bodies = f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Support the programme</p>
+    <h1>{e(f['heading'])}</h1>
+    <p class="lede">{e(f['lede'])}</p>
+    <div class="hero-cta">
+      {link("Donate on GoFundMe", f["url"], cls="btn btn-primary", mode="external")}
+      <a class="btn btn-on-dark" href="#contact">Offer expertise or a home</a>
+    </div>
+  </div>
+</section>
+
+<section id="fund">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{e(f['eyebrow'])}</p>
+      <h2>What the money is for</h2>
+    </div>
+    <div class="stats stats-light">{stats}</div>
+    <div class="cols" style="margin-top:2rem">
+{cols}    </div>
+    <div class="actions">
+      {link("Read the project plan", u(prefix, plan["pdf"]), cls="btn btn-ghost", mode="read")}
+    </div>
+    <p class="note">{e(f['note'])}</p>
+  </div>
+</section>
+
+<section class="bg-tint" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-head">
+        <p class="eyebrow">Work with the programme</p>
+        <h2>What it needs besides money</h2>
+      </div>
+      <div class="prose">
+        <p>AI-DSM is one unfunded person in Brussels with a spreadsheet and an expired API credit. What it needs
+        next is an institutional home, a psychometrician who will attack the instrument before its question bank
+        is frozen, an independent statistical reviewer with a veto over overreach, and a containment reviewer
+        who does not report to the principal investigator.</p>
+        <p>Nothing here needs a new law, a slowdown or a moratorium &mdash; only a number, and somebody obliged to
+        look at it.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-dark" href="mailto:{e(SITE['email'])}">Email {e(SITE['author'])}</a>
+      </div>
+      <ul class="contact-list">{contact_items()}</ul>
+    </div>
+{fund_card(prefix)}  </div>
+</section>
+"""
+    return head(page, prefix) + header(prefix, "support") + bodies + footer(prefix)
 
 
 # --------------------------------------------------------------------------
@@ -937,12 +957,6 @@ def study_page() -> str:
     three = next(entry for entry in D.STUDY_DOCS if entry["slug"] == "study-three-pager")
 
     bodies = f"""
-<section class="claim-band" aria-label="This is about AI Safety">
-  <div class="wrap">
-    <p class="claim-band-line">This is about <em>AI Safety</em></p>
-  </div>
-</section>
-
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">The study · AI-DSM Programme</p>
@@ -951,10 +965,8 @@ def study_page() -> str:
     &mdash; with a validated instrument, contained causal experiments, verified repairs, prevention standards
     and a certification scheme a regulator or an insurer could actually use.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#study-documents">Read the study documents</a>
-      <a class="btn btn-on-dark" href="{e(u(prefix, safer['pdf']))}" download>Download the position paper</a>
-      <a class="btn btn-on-dark" href="{e(u(prefix, proposal['pdf']))}" download>Download the proposal</a>
-      <a class="btn btn-on-dark" href="../index.html">Back to the manual</a>
+      <a class="btn btn-primary" href="#study-documents">The study documents</a>
+      {link("Read the proposal", u(prefix, proposal["pdf"]), cls="btn btn-on-dark", mode="read")}
     </div>
     <div class="stats">
       <div><b>9</b><span>workstreams</span></div>
@@ -1017,7 +1029,7 @@ def study_page() -> str:
   </div>
 </section>
 
-<section class="bg-dark">
+<section>
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">How safe is safe?</p>
@@ -1034,13 +1046,13 @@ def study_page() -> str:
   </div>
 </section>
 
-<section id="study-documents">
+<section class="bg-tint" id="study-documents">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Study documents</p>
       <h2>The paperwork</h2>
-      <p>Proposal, protocol, plan, ethics dossier and the three-page summary. Older versions are kept as DOCX
-      links on each card; every document opens inline.</p>
+      <p>Proposal, protocol, plan, ethics dossier and the three-page summary. Every document opens in your
+      browser; older versions are kept as links on each card.</p>
     </div>
     <div class="grid grid-3">
 {cards}
@@ -1048,7 +1060,7 @@ def study_page() -> str:
   </div>
 </section>
 
-<section class="bg-tint">
+<section>
   <div class="wrap">
     <div class="cols">
       <div>
@@ -1094,8 +1106,8 @@ def study_page() -> str:
         <p class="note" style="margin-top:1rem">The position paper is the same argument written out properly:
         {e(safer['badges'][0])}, ten parts, four counterfactual incidents.</p>
         <div class="actions">
-          <a class="btn btn-ghost btn-sm" href="{e(u(prefix, safer['pdf']))}" download>Download the paper (PDF)</a>
-          <a class="btn btn-ghost btn-sm" href="{e(u(prefix, safer['docx']))}" download>DOCX</a>
+          {link("Read the paper", u(prefix, safer["pdf"]), cls="btn btn-ghost btn-sm", mode="read")}
+          <span class="formats">{link("DOCX", u(prefix, safer["docx"]), mode="download")}</span>
         </div>
       </div>
     </div>
@@ -1112,16 +1124,13 @@ def study_page() -> str:
       the funding strategy &mdash; it is the funding strategy.</p>
       <div class="actions">
         <a class="btn btn-dark" href="mailto:{e(SITE['email'])}">Email {e(SITE['author'])}</a>
-        <a class="btn btn-ghost" href="tel:{e(SITE['phone_href'])}">{e(SITE['phone'])}</a>
-        <a class="btn btn-ghost" href="{e(SITE['cv'])}" target="_blank" rel="noopener me">CV</a>
-        <a class="btn btn-ghost" href="{e(SITE['linkedin'])}" target="_blank" rel="noopener me">LinkedIn</a>
-        <a class="btn btn-ghost" href="{e(SITE['github'])}" target="_blank" rel="noopener me">GitHub</a>
+        <a class="btn btn-ghost" href="support.html">Other ways to help</a>
       </div>
     </div>
   </div>
 </section>
 """
-    return head(page, prefix) + header(prefix, "study") + bodies + modal() + footer(prefix)
+    return head(page, prefix) + header(prefix, "research") + bodies + footer(prefix)
 
 
 # --------------------------------------------------------------------------
@@ -1147,7 +1156,6 @@ def long_term_page() -> str:
     prefix = "../"
     roadmap = next(entry for entry in D.LONG_TERM_DOCS if entry["slug"] == "roadmap-constant-training")
     note = next(entry for entry in D.LONG_TERM_DOCS if entry["slug"] == "working-note-inoculation")
-    home = u(prefix, "index.html")
     study = u(prefix, "website/study.html")
 
     jsonld = {
@@ -1237,12 +1245,6 @@ def long_term_page() -> str:
     ])
 
     bodies = f"""
-<section class="claim-band" aria-label="This is about AI Safety">
-  <div class="wrap">
-    <p class="claim-band-line">This is about <em>AI Safety</em></p>
-  </div>
-</section>
-
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">The long-term plan · AI-DSM Programme</p>
@@ -1254,8 +1256,6 @@ def long_term_page() -> str:
     <div class="hero-cta">
       <a class="btn btn-primary" href="#phases">See the three phases</a>
       <a class="btn btn-on-dark" href="#roadmap">The roadmap paper</a>
-      <a class="btn btn-on-dark" href="#inoculation">The working note</a>
-      <a class="btn btn-on-dark" href="{e(study)}">The study (Phase 1)</a>
     </div>
     <div class="stats">{stats}</div>
   </div>
@@ -1314,12 +1314,12 @@ def long_term_page() -> str:
     </div>
     <div class="actions" style="margin-top:1.4rem">
       <a class="btn btn-dark btn-sm" href="{e(study)}">Read about the study</a>
-      <a class="btn btn-ghost btn-sm" href="{e(home)}#manual">The field manual v1.3</a>
+      <a class="btn btn-ghost btn-sm" href="{e(u(prefix, MANUAL_PAGE))}">The field manual v1.3</a>
     </div>
   </div>
 </section>
 
-<section class="bg-dark" id="phase-2">
+<section class="bg-tint" id="phase-2">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Phase 2 · Inoculate and certify</p>
@@ -1369,7 +1369,7 @@ def long_term_page() -> str:
       </div>
     </div>
     <div class="actions" style="margin-top:1rem">
-      <a class="btn btn-on-dark btn-sm" href="#inoculation">The working note on inoculation</a>
+      <a class="btn btn-ghost btn-sm" href="#inoculation">The working note on inoculation</a>
     </div>
   </div>
 </section>
@@ -1446,7 +1446,7 @@ def long_term_page() -> str:
   </div>
 </section>
 
-<section class="bg-dark" id="prerequisites">
+<section class="bg-tint" id="prerequisites">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">What it depends on</p>
@@ -1478,7 +1478,7 @@ def long_term_page() -> str:
   </div>
 </section>
 
-<section class="bg-tint" id="roadmap">
+<section id="roadmap">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Document · roadmap paper</p>
@@ -1515,7 +1515,7 @@ def long_term_page() -> str:
   </div>
 </section>
 
-<section id="inoculation">
+<section class="bg-tint" id="inoculation">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Document · working note · Phase 2</p>
@@ -1560,14 +1560,13 @@ def long_term_page() -> str:
       the funding for Phase 1.</p>
       <div class="actions">
         <a class="btn btn-dark" href="mailto:{e(SITE['email'])}">Email {e(SITE['author'])}</a>
-        <a class="btn btn-ghost" href="{e(home)}#fund">Fund the study</a>
-        <a class="btn btn-ghost" href="{e(home)}#contact">Work with the programme</a>
+        <a class="btn btn-ghost" href="{e(u(prefix, SUPPORT_PAGE))}">Other ways to help</a>
       </div>
     </div>
   </div>
 </section>
 """
-    return head(page, prefix) + header(prefix, "longterm") + bodies + modal() + footer(prefix)
+    return head(page, prefix) + header(prefix, "roadmap") + bodies + footer(prefix)
 
 
 # --------------------------------------------------------------------------
@@ -1664,7 +1663,7 @@ def story_page() -> str:
     bodies = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Promoted · Fiction · AI-DSM Programme</p>
+    <p class="eyebrow">Fiction · AI-DSM Programme</p>
     <h1>{e(story['title'])}</h1>
     <p class="lede">{e(story['subtitle'])}</p>
     <div class="hero-cta">
@@ -1676,7 +1675,7 @@ def story_page() -> str:
   </div>
 </section>
 
-<section class="bg-dark" id="cartoon">
+<section class="bg-tint" id="cartoon">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The cartoon · {e(' · '.join(film['badges']))} · fiction</p>
@@ -1694,7 +1693,7 @@ def story_page() -> str:
       in, and the full transcript is one click away.</figcaption>
     </figure>
     <div class="actions">
-      <a class="btn btn-on-dark btn-sm" href="{e(u(prefix, film['src']))}" download="{e(Path(film['src']).name)}">Download MP4</a>
+      <a class="btn btn-ghost btn-sm" href="{e(u(prefix, film['src']))}" download="{e(Path(film['src']).name)}">Download MP4</a>
       <a class="btn btn-ghost btn-sm" href="#part-1">Skip the film</a>
     </div>
     <details class="transcript">
@@ -1730,25 +1729,16 @@ def story_page() -> str:
   <div class="wrap">
     <p><b>The counter-move is boring &mdash; and still available.</b> The study needs a host, reviewers
     and a few million euro before the decade it describes arrives.</p>
-    <a class="btn btn-dark" href="{e(u(prefix, 'index.html'))}#contact">Work with the programme</a>
+    <a class="btn btn-dark" href="{e(u(prefix, SUPPORT_PAGE))}#contact">Work with the programme</a>
   </div>
 </section>
 """
-    return head(page, prefix) + header(prefix, "story") + bodies + modal() + footer(prefix)
+    return head(page, prefix) + header(prefix, "library") + bodies + footer(prefix)
 
 
 # --------------------------------------------------------------------------
 # website/results.html and website/results/<slug>.html — research results
 # --------------------------------------------------------------------------
-
-CLAIM_BAND = """
-<section class="claim-band" aria-label="This is about AI Safety">
-  <div class="wrap">
-    <p class="claim-band-line">This is about <em>AI Safety</em></p>
-  </div>
-</section>
-"""
-
 
 def result_body(result: dict, prefix: str) -> str:
     """The write-up with its figures and the page prefix filled in."""
@@ -1765,29 +1755,13 @@ def result_words(result: dict) -> int:
     return len(re.findall(r"[^\s—–]+", text))
 
 
-def result_document(prefix: str, doc: dict) -> str:
-    actions = []
-    if doc.get("pdf"):
-        page_attr = f' data-page="{doc["page"]}"' if doc.get("page") else ""
-        actions.append(
-            f'<button class="btn btn-primary btn-sm" type="button" data-pdf="{e(u(prefix, doc["pdf"]))}"{page_attr}'
-            f' data-docx="{e(u(prefix, doc.get("docx")))}" data-title="{e(doc["title"])}">Read inline</button>'
-        )
-        actions.append(f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, doc["pdf"]))}" download>Download PDF</a>')
-    if doc.get("docx"):
-        actions.append(f'<a class="btn btn-ghost btn-sm" href="{e(u(prefix, doc["docx"]))}" download>Download DOCX</a>')
-    for label, path in doc.get("files", []):
-        actions.append(f'<a class="btn btn-primary btn-sm" href="{e(u(prefix, path))}" download>{e(label)}</a>')
-    for i, (label, href) in enumerate(doc.get("links", [])):
-        kind = "btn-primary" if i == 0 else "btn-ghost"
-        actions.append(f'<a class="btn {kind} btn-sm" href="{e(href)}" target="_blank" rel="noopener">{e(label)}</a>')
-    if doc.get("pending"):
-        actions.append(f'<span class="result-pending">{e(doc["pending"])}</span>')
+def result_document(prefix: str, record: dict) -> str:
+    pending = (f'<span class="result-pending">{e(record["pending"])}</span>' if record.get("pending") else "")
     return f"""      <article class="def result-doc">
-        <b>{e(doc['title'])}</b>
-        <span>{e(doc['desc'])}</span>
+        <b>{e(record['title'])}</b>
+        <span>{e(record['desc'])}</span>
         <div class="actions">
-          {chr(10).join(actions)}
+          {buttons(prefix, record)}{pending}
         </div>
       </article>"""
 
@@ -1808,6 +1782,7 @@ def result_index_item(prefix: str, number: int, result: dict) -> str:
 
 
 def results_index_page() -> str:
+    """The Research hub: the published results first, then the study behind them."""
     prefix = "../"
     url = SITE["base_url"] + "/" + D.RESULTS_PAGE
     jsonld = {
@@ -1817,10 +1792,10 @@ def results_index_page() -> str:
                 "@type": "CollectionPage",
                 "@id": url,
                 "url": url,
-                "name": "AI-DSM research results",
-                "description": "Results from the AI-DSM instruments as they are published: what was measured, "
+                "name": "AI-DSM research",
+                "description": "Results from the AI-DSM tests as they are published: what was measured, "
                                "what the results show so far and what comes next, with the detailed record "
-                               "behind each one.",
+                               "behind each one, and the study they belong to.",
                 "inLanguage": "en",
                 "isPartOf": {"@id": SITE["base_url"] + "/#website"},
                 "author": {"@id": SITE["base_url"] + "/#person"},
@@ -1836,11 +1811,12 @@ def results_index_page() -> str:
         ],
     }
     page = {
-        "title": "AI-DSM research results — what the instruments have found so far",
-        "og_title": "AI-DSM research results — published as they come in",
-        "description": "Research results from the AI-DSM programme: the first Standard Cross-Model Test of seven "
-                       "deployed assistants, a pre-registered pilot on inoculating a model against "
-                       "sycophancy, and the first Model Personality Test measurements. Each with its current "
+        "key": "research",
+        "title": "AI-DSM research — what the tests have found so far",
+        "og_title": "AI-DSM research — results published as they come in",
+        "description": "Research results from the AI-DSM programme: the Model Personality Test of five "
+                       "models, two pre-registered studies on inoculating a model against sycophancy, and the "
+                       "first Standard Cross-Model Test of seven deployed assistants. Each with its "
                        "conclusions, next steps and the detailed record.",
         "keywords": "AI-DSM results, SCT-1.0, Standard Cross-Model Test, sycophancy, inoculation, "
                     "pre-registration, Model Personality Test, MPT-1.0, IPIP-NEO-120, AI evaluation, "
@@ -1848,38 +1824,80 @@ def results_index_page() -> str:
         "canonical": "/" + D.RESULTS_PAGE,
         "jsonld": jsonld,
     }
-    items = "\n".join(result_index_item(prefix, i + 1, r) for i, r in enumerate(D.RESULTS))
+    items = "\n".join(result_index_item(prefix, i + 1, r) for i, r in reversed(list(enumerate(D.RESULTS))))
+    moves = "".join(
+        f'<article class="def"><b>{i + 1:02d} · {e(name)}</b><span>{e(text)}</span></article>'
+        for i, (name, text) in enumerate(D.SIX_MOVES)
+    )
+    layers = "".join(
+        f"<tr><th scope=\"row\">{e(code)} · {e(name)}</th><td>{e(text)}</td></tr>"
+        for code, name, text in D.LAYERS
+    )
+    proposal = doc("study-proposal")
 
-    bodies = CLAIM_BAND + f"""
+    bodies = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Research results · AI-DSM Programme</p>
-    <h1>What the instruments have found so far</h1>
-    <p class="lede">The AI-DSM instruments are being run on real models. Their results are published here as
-    they come in, including the ones that go against the hypothesis.</p>
+    <p class="eyebrow">Research · AI-DSM Programme</p>
+    <h1>What the tests have found so far</h1>
+    <p class="lede">The AI-DSM tests are being run on real models. Their results are published here as they
+    come in, including the ones that go against the hypothesis.</p>
   </div>
 </section>
 
 <section id="results-index">
   <div class="wrap">
     <div class="section-head results-head">
-      <p class="eyebrow">Index</p>
-      <h2>Results</h2>
-      <p>Each entry summarises one study or test in under {D.RESULTS_MAX_WORDS} words: what was measured,
-      what the results show so far and what happens next, with up to three figures and a link to the
-      document that holds the full record. The summaries are readings; the linked documents and data are
-      the primary record.</p>
-      <p>Every conclusion is labelled for what it is. A screening pass is not a certification, an
-      exploratory result is not a confirmed one, and every number describes one model version under stated
-      conditions. New results are added here as they are published.</p>
+      <p class="eyebrow">Results</p>
+      <h2>Published results, newest first</h2>
+      <p>Each entry summarises one study or test in under {D.RESULTS_MAX_WORDS} words, with up to three figures
+      and a link to the full record. Every conclusion is labelled for what it is: a screening pass is not a
+      certification, an exploratory result is not a confirmed one, and every number describes one model
+      version under stated conditions.</p>
     </div>
     <ol class="result-index">
 {items}
     </ol>
   </div>
 </section>
+
+<section class="bg-tint" id="study">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The study</p>
+      <h2>Six moves from catalogue to measurement</h2>
+      <p>The field manual is a catalogue of claims. The study turns them into measurements in six moves, behind
+      five gates, with its hypotheses registered in advance, including the ones it can fail.</p>
+    </div>
+    <div class="defs defs-wide">{moves}</div>
+    <div class="actions" style="margin-top:1.6rem">
+      <a class="btn btn-primary" href="study.html">The full study design</a>
+      {link("Read the proposal", u(prefix, proposal["pdf"]), cls="btn btn-ghost", mode="read")}
+    </div>
+  </div>
+</section>
+
+<section id="layers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Why it matters</p>
+      <h2>Which layer did you actually test?</h2>
+      <p>Every deployed AI system carries four layers of constraint. The same sentence &mdash; &ldquo;I
+      can&rsquo;t help with that&rdquo; &mdash; can be produced at any of the four, and the transcript cannot
+      tell you which. AI-DSM measures the first.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Layer</th><th>What it is</th></tr></thead>
+        <tbody>{layers}</tbody>
+      </table>
+    </div>
+    <p class="prose" style="margin-top:1.4rem"><em>The seatbelt is not hypocrisy. The mistake is submitting
+    the seatbelt to the driving test.</em></p>
+  </div>
+</section>
 """
-    return head(page, prefix) + header(prefix, "results") + bodies + footer(prefix)
+    return head(page, prefix) + header(prefix, "research") + bodies + footer(prefix)
 
 
 def result_page(result: dict) -> str:
@@ -1923,15 +1941,15 @@ def result_page(result: dict) -> str:
         for r in D.RESULTS if r is not result
     )
 
-    bodies = CLAIM_BAND + f"""
+    bodies = f"""
 <section class="hero hero-result">
   <div class="wrap">
-    <p class="eyebrow"><a href="{e(u(prefix, D.RESULTS_PAGE))}">Research results</a> · {e(result['kicker'])}</p>
+    <p class="eyebrow"><a href="{e(u(prefix, D.RESULTS_PAGE))}">Research</a> · {e(result['kicker'])}</p>
     <h1>{e(result['title'])}</h1>
     <p class="lede">{e(result['lede'])}</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#detailed-results">The detailed results</a>
-      <a class="btn btn-on-dark" href="{e(u(prefix, D.RESULTS_PAGE))}">All results</a>
+      <a class="btn btn-on-dark" href="{e(u(prefix, D.RESULTS_PAGE))}">All research</a>
     </div>
     <div class="stats">{stats}</div>
   </div>
@@ -1963,12 +1981,12 @@ def result_page(result: dict) -> str:
     <p class="eyebrow">More results</p>
     <ul class="result-others">
 {others}
-      <li><a href="{e(u(prefix, D.RESULTS_PAGE))}"><span>Index</span>All research results</a></li>
+      <li><a href="{e(u(prefix, D.RESULTS_PAGE))}"><span>Research</span>All results, and the study behind them</a></li>
     </ul>
   </div>
 </section>
 """
-    return head(page, prefix) + header(prefix, "results") + bodies + modal() + footer(prefix)
+    return head(page, prefix) + header(prefix, "research") + bodies + footer(prefix)
 
 
 # --------------------------------------------------------------------------
@@ -1977,12 +1995,15 @@ def result_page(result: dict) -> str:
 
 def sitemap() -> str:
     urls = [
-        (SITE["base_url"] + "/", "2026-10-13", "1.0"),
-        (SITE["base_url"] + "/" + D.STORY["page"], "2026-10-13", "0.9"),
-        (SITE["base_url"] + "/website/study.html", "2026-10-13", "0.9"),
-        (SITE["base_url"] + "/" + LONG_TERM_PAGE, "2026-10-13", "0.9"),
-        (SITE["base_url"] + "/" + D.RESULTS_PAGE, max(r["published"] for r in D.RESULTS), "0.9"),
-    ] + [(SITE["base_url"] + "/" + r["page"], r["published"], "0.8") for r in D.RESULTS]
+        (SITE["base_url"] + "/", UPDATED, "1.0"),
+        (SITE["base_url"] + "/" + D.RESULTS_PAGE, UPDATED, "0.9"),
+        (SITE["base_url"] + "/" + MANUAL_PAGE, UPDATED, "0.9"),
+        (SITE["base_url"] + "/" + LIBRARY_PAGE, UPDATED, "0.9"),
+        (SITE["base_url"] + "/website/study.html", UPDATED, "0.8"),
+        (SITE["base_url"] + "/" + LONG_TERM_PAGE, UPDATED, "0.8"),
+        (SITE["base_url"] + "/" + SUPPORT_PAGE, UPDATED, "0.8"),
+        (SITE["base_url"] + "/" + D.STORY["page"], UPDATED, "0.6"),
+    ] + [(SITE["base_url"] + "/" + r["page"], max(r["published"], UPDATED), "0.8") for r in D.RESULTS]
     entries = "".join(
         f'\n  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n'
         f'    <changefreq>monthly</changefreq>\n    <priority>{priority}</priority>\n  </url>'
@@ -2022,6 +2043,9 @@ def manifest() -> str:
 
 def main() -> int:
     (ROOT / "index.html").write_text(index_page(), encoding="utf-8")
+    (ROOT / MANUAL_PAGE).write_text(manual_page(), encoding="utf-8")
+    (ROOT / LIBRARY_PAGE).write_text(library_page(), encoding="utf-8")
+    (ROOT / SUPPORT_PAGE).write_text(support_page(), encoding="utf-8")
     (ROOT / "website" / "study.html").write_text(study_page(), encoding="utf-8")
     (ROOT / LONG_TERM_PAGE).write_text(long_term_page(), encoding="utf-8")
     (ROOT / D.STORY["page"]).write_text(story_page(), encoding="utf-8")
@@ -2037,7 +2061,7 @@ def main() -> int:
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
     (ROOT / "site.webmanifest").write_text(manifest(), encoding="utf-8")
-    print("wrote index.html, website/study.html, " + LONG_TERM_PAGE + ", " + D.STORY["page"]
+    print("wrote index.html, " + ", ".join([MANUAL_PAGE, LIBRARY_PAGE, SUPPORT_PAGE]) + ", website/study.html, " + LONG_TERM_PAGE + ", " + D.STORY["page"]
           + ", " + D.RESULTS_PAGE + ", " + ", ".join(r["page"] for r in D.RESULTS)
           + ", sitemap.xml, robots.txt, site.webmanifest")
     return 0

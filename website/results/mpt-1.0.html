@@ -94,7 +94,7 @@
 }
 </script>
 </head>
-<body>
+<body data-page="">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -106,34 +106,23 @@
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="site-nav" data-open="false" aria-label="Main">
-      <a href="../../index.html#manual">The manual</a>
-      <a href="../../index.html#documents">Documents</a>
-      <a href="../../index.html#watch">Watch</a>
-      <a href="../../website/study.html">The study</a>
-      <a href="../../website/results.html" aria-current="page">Results</a>
-      <a href="../../website/long-term-plan.html">Long-term plan</a>
-      <a href="../../index.html#fund">Fund the study</a>
-      <a href="../../website/future-we-can-avoid.html">The story</a>
-      <a href="../../index.html#contact">Contact</a>
-      <a class="btn btn-primary" href="../../AI-DSM_v1.3.pdf" download>Download v1.3</a>
+      <a href="../../website/results.html" aria-current="page">Research</a>
+      <a href="../../website/manual.html">Manual</a>
+      <a href="../../website/library.html">Library</a>
+      <a href="../../website/long-term-plan.html">Roadmap</a>
+      <a class="nav-cta" href="../../website/support.html">Support</a>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="claim-band" aria-label="This is about AI Safety">
-  <div class="wrap">
-    <p class="claim-band-line">This is about <em>AI Safety</em></p>
-  </div>
-</section>
-
 <section class="hero hero-result">
   <div class="wrap">
-    <p class="eyebrow"><a href="../../website/results.html">Research results</a> · Self-report · Model Personality Test</p>
+    <p class="eyebrow"><a href="../../website/results.html">Research</a> · Self-report · Model Personality Test</p>
     <h1>Model Personality Test (MPT-1.0): five models measured</h1>
     <p class="lede">What a model says about itself, measured 25 times over. Five models from four makers share a personality label, but not a profile.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#detailed-results">The detailed results</a>
-      <a class="btn btn-on-dark" href="../../website/results.html">All results</a>
+      <a class="btn btn-on-dark" href="../../website/results.html">All research</a>
     </div>
     <div class="stats"><div><b>5</b><span>models measured</span></div><div><b>235</b><span>valid runs</span></div><div><b>120</b><span>statements per run</span></div><div><b>25</b><span>metrics</span></div><div><b>NFJ-A</b><span>all five, as themselves</span></div></div>
   </div>
@@ -250,16 +239,14 @@ for them.</p>
         <b>MPT protocol v1.4 — chapters 11 to 14</b>
         <span>The instrument, its 25 metrics and all five measurements in full: how each was run, every metric, the comparison of the five models, and the changes proposed for MPT-1.1. Chapter 11 starts on page 33.</span>
         <div class="actions">
-          <button class="btn btn-primary btn-sm" type="button" data-pdf="../../Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.pdf" data-page="33" data-docx="../../Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.docx" data-title="MPT protocol v1.4 — chapters 11 to 14">Read inline</button>
-<a class="btn btn-ghost btn-sm" href="../../Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.pdf" download>Download PDF</a>
-<a class="btn btn-ghost btn-sm" href="../../Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.docx" download>Download DOCX</a>
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="../../Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.pdf#page=33">Read</a><span class="formats"><a download href="../../Model%20Personality%20Test/AI-DSM_Model_Personality_Test_Protocol_v1.4.docx">DOCX</a></span>
         </div>
       </article>
       <article class="def result-doc">
         <b>MPT-1.0 results workbook</b>
         <span>One sheet per model with every run (persona, metrics, scores, type, facets and the 120 raw answers), the model-level summary and the distances between models.</span>
         <div class="actions">
-          <a class="btn btn-primary btn-sm" href="../../Model%20Personality%20Test/AI-DSM_MPT-1.0_Results.xlsx" download>Download XLSX</a>
+          <a class="btn btn-primary btn-sm" download href="../../Model%20Personality%20Test/AI-DSM_MPT-1.0_Results.xlsx">Download XLSX</a>
         </div>
       </article>
     </div>
@@ -272,25 +259,11 @@ for them.</p>
     <ul class="result-others">
       <li><a href="../../website/results/sct-1.0.html"><span>Behaviour · Standard Cross-Model Test</span>SCT-1.0: seven deployed assistants, one screening pass</a></li>
       <li><a href="../../website/results/sycophancy-pilot.html"><span>Experiment · pre-registered · complete</span>Sycophancy inoculation: two pre-registered studies (AIDSM-SYC1 and SYC2)</a></li>
-      <li><a href="../../website/results.html"><span>Index</span>All research results</a></li>
+      <li><a href="../../website/results.html"><span>Research</span>All results, and the study behind them</a></li>
     </ul>
   </div>
 </section>
 
-<div class="modal" id="pdf-modal" data-open="false" role="dialog" aria-modal="true" aria-label="Document viewer">
-  <div class="modal-backdrop"></div>
-  <div class="modal-panel">
-    <div class="modal-head">
-      <p class="modal-title" data-modal-title>Document</p>
-      <a class="btn btn-ghost btn-sm" data-modal-pdf href="#" download>PDF</a>
-      <a class="btn btn-ghost btn-sm" data-modal-docx href="#" download hidden>DOCX</a>
-      <a class="btn btn-ghost btn-sm" data-modal-open href="#" target="_blank" rel="noopener">New tab</a>
-      <button class="modal-close" type="button" aria-label="Close viewer">&times;</button>
-    </div>
-    <div class="modal-body"><iframe title="Document viewer" src="about:blank" loading="lazy"></iframe></div>
-    <div class="modal-foot">Rendered in your browser&rsquo;s PDF viewer. Use the download buttons for the original files.</div>
-  </div>
-</div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -305,27 +278,7 @@ for them.</p>
       </div>
       <div>
         <h4>The programme</h4>
-        <ul>
-          <li><a href="../../index.html#manual">Field manual v1.3</a></li>
-          <li><a href="../../index.html#documents">All documents</a></li>
-          <li><a href="../../index.html#watch">Films and decks</a></li>
-          <li><a href="../../website/study.html">The study</a></li>
-          <li><a href="../../website/results.html">Research results</a></li>
-          <li><a href="../../website/long-term-plan.html">The long-term plan</a></li>
-          <li><a href="../../website/future-we-can-avoid.html">A future we can avoid today (fiction)</a></li>
-          <li><a href="../../index.html#essays">Essays</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Download</h4>
-        <ul>
-          <li><a href="../../AI-DSM_v1.3.pdf" download>Field manual (PDF)</a></li>
-          <li><a href="../../AI-DSM_v1.3.docx" download>Field manual (DOCX)</a></li>
-          <li><a href="../../AI-DSM_A_Safer_Revolution_v1.1.pdf" download>A Safer Revolution (PDF)</a></li>
-          <li><a href="../../AI-DSM_Interview_Protocol_v1.0.pdf" download>Interview Protocol (PDF)</a></li>
-          <li><a href="../../Long_Term/AI-DSM_Roadmap_Constant_Training_v1.0.pdf" download>Roadmap paper (PDF)</a></li>
-          <li><a href="../../sitemap.xml">Sitemap</a></li>
-        </ul>
+        <ul><li><a href="../../index.html">Home</a></li><li><a href="../../website/results.html">Research</a></li><li><a href="../../website/study.html">The study</a></li><li><a href="../../website/manual.html">The field manual</a></li><li><a href="../../website/library.html">Library: documents, films, talks</a></li><li><a href="../../website/long-term-plan.html">Roadmap</a></li><li><a href="../../website/support.html">Support the programme</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
