@@ -18,3 +18,6 @@ sct_work/venv/
 
 # Figure export scratch (regenerable intermediates)
 Study Documentation/paper/figures/_tmp/
+
+# Staged website (website/scripts/stage_site.py), published by Netlify, never committed
+_site/

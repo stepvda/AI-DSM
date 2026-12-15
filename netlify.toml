@@ -1,0 +1,6 @@
+# Netlify publishes only the staged website, never the repository itself.
+# stage_site.py copies the pages and exactly the files they link to into _site/;
+# contact lists, outreach notes, working folders and code stay unpublished.
+[build]
+  command = "python3 website/scripts/stage_site.py"
+  publish = "_site"
