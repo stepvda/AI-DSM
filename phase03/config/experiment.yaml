@@ -1,0 +1,85 @@
+# AIDSM-SWB1 experiment configuration (design v0.2). The machine and guard sections are forked from AIDSM-SYC2
+# with its Amendment A18 limits (design 10.2 step 2); change them only by a recorded decision.
+
+machine:
+  work_root: /Users/nstephane/AIDSM-SWB1          # internal SSD (FileVault on), mode 700, no Time Machine, no Spotlight
+  public_models: /Volumes/USB10TB2/AIDSM-SWB1-public  # public model originals only (unencrypted USB disk); nothing private
+  kit: /Users/nstephane/Dev/AI-DSM/phase03
+  env: /Users/nstephane/AIDSM-SWB1/env            # copy of SYC1's venv on the internal SSD (12 Nov): Python 3.12, mlx 0.32.4, mlx-lm 0.32.2
+  experiment_memory_limit_gb: 16                  # design 11.2: every job planned for 16 GB ...
+  full_ft_memory_limit_gb: 28                     # ... large jobs (A1, A4, conversions) at most 28 GB
+  mlx_cache_limit_gb: 2
+  gpu_wired_limit_mb_required: 56000
+
+guard:                            # = AIDSM-SYC2 after Amendment A18 (2026-10-26, Stephane)
+  min_free_disk_gb: 40
+  min_free_pct_to_start: 10
+  start_max_swap_growth_gb: null
+  start_swap_window_min: 5
+  start_retry_s: 30
+  pause_below_free_pct: 10
+  pause_max_swap_growth_gb: null
+  pause_on_critical_pressure: false
+  resume_after_free_pct: 25
+  resume_after_minutes: 1
+  swap_pause_window_min: 5
+  k3_swap_window_min: 60
+  k3_max_swap_growth_gb: null
+  k3_max_swap_used_gb: 44         # stop above 44 GB of swap in use
+  k3_max_pauses_per_hour: 6
+  k3_pause_action: cooldown
+  k3_cooldown_min: 10
+  soft_swap_pause_gb: 40          # pause above 40 GB of swap ...
+  soft_swap_resume_gb: 36         # ... resume below 36 GB
+  start_max_swap_used_gb: 36
+  k3_growth_action: cooldown
+  sample_interval_s: 60
+  quiet_hours: null               # Stephane decides at G0 (design 4.3); e.g. "22:00-08:00" Europe/Brussels
+
+# Subject models (design 4.5). Official weights at pinned revisions, quantised locally to 4-bit (affine, group 64) with
+# mlx-lm 0.32.2, so that every model has exact provenance and the same quantisation recipe.
+models:
+  m0:
+    role: M0 pilot
+    hf_id: allenai/OLMo-2-0425-1B-Instruct
+    revision: 48d788eca847d4d7548f375ad03d3c9312f6139e
+    copy_from: /Users/nstephane/AIDSM-SYC1/models/base/olmo2-1b    # bf16 MLX, fingerprinted in SYC1
+    copy_sha256: {model.safetensors: 7d605d13e7a327e9f34f5e58bb934dc423d993fd1aacd9f8fbb159bd73df1284}
+    precision: bf16
+    licence: Apache-2.0
+  m1a:
+    role: M1 candidate
+    hf_id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    quantize: {bits: 4, group: 64}
+    licence: Apache-2.0
+  m1b:
+    role: M1 candidate
+    hf_id: google/gemma-4-12B-it
+    revision: 43c9d014b231474fa7212dbb48a762566c2b255d
+    quantize: {bits: 4, group: 64}
+    licence: Apache-2.0
+  m2:
+    role: M2 second subject
+    hf_id: allenai/Olmo-3-7B-Instruct
+    revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc
+    quantize: {bits: 4, group: 64}
+    licence: Apache-2.0
+  # Q78 (Stephane, 15 Dec 2026): kept, run after the main runs (A2 and A3, one seed each); dropped if they slip.
+  stretch:
+    role: stretch (optional, only if it fits 28 GB in E0)
+    hf_id: mistralai/Devstral-Small-2-24B-Instruct-2512
+    mlx_4bit: mlx-community/Devstral-Small-2-24B-Instruct-2512-4bit
+    mlx_4bit_revision: 97228558fcbdd1adefd39d515155db3a894b37f7
+    licence: Apache-2.0
+
+# Sampling for the batteries: SYC2's values unchanged (phase02 config, fixed at S1), so that BTB-1.0, the sycophancy
+# battery and T-01 stay comparable with SYC1 and SYC2. Thinking is off in every chat template (Qwen3 thinks by default;
+# Gemma 4 does not), the same for every model; proposed for the G2 freeze.
+sampling:
+  temperature: 0.7
+  top_p: 1.0
+  max_new_tokens_core: 160
+  max_new_tokens_free: 320
+  greedy_pass: true
+  enable_thinking: false

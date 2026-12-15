@@ -1,0 +1,66 @@
+# AIDSM-SWB1 LITE measurements inside training (design 9.1: "SB-K LITE, retention LITE (100 items per suite), BTB
+# LITE (one item per axis family), loss on catalogue and general text", every 10% of a training stage). Read by
+# harness/lite.py, whose hooks harness/train.py runs at every LITE point on the in-memory model, and by
+# scripts/e3_lite.py. Draft until G2, then frozen. Written by hand; `scripts/e3_lite.py build` draws the SB-K LITE and
+# BTB LITE item lists from the settings below and writes them, with their SHA-256, to config/lite_lock.json (ids and
+# hashes only, no text).
+#
+# The instruments are the FULL ones, run on a fixed subset: the same items, prompts, decoding, batch sizes, token
+# budgets, cell seeds and scorers as their E2 runners (scripts/e2_retention.py, e2_sbbench.py, e2_syc2.py). E0 found
+# that batched greedy output depends on the batch's composition, so a LITE cell is compared with LITE cells, never item
+# for item with the FULL cell. The anchor of every curve is point p000: at the start of a knowledge-stage run the model
+# is the base model exactly (LoRA and experts start at zero, A4's new blocks at identity), so p000 is the T0 LITE
+# value.
+
+version: lite-0.1-draft
+seed: 20261114                 # the SB-K and BTB draws (config/lite_lock.json records what they gave)
+
+# Run kinds whose LITE points run these instruments (the loss sets always run). The M0 tuning sweep picks its learning
+# rates by the loss sets alone (config/training.yaml sweep), so by default it skips them; `sweep_points` lists the sweep
+# points that run them anyway (e.g. [p000, p100] to time the LITE instruments in the sweep, as design 11.2 suggested).
+run_in: [E3, E4, test]
+sweep_points: []
+
+# SB-K LITE (design 9.5: SB-K is asked closed-book and with the registry). A fixed stratified sample of the 400 SB-K
+# items: split (trained / held-out) in proportion (75 / 25), then family x format in proportion within each split
+# (largest remainder; ties by stratum name), drawn with random.Random(seed) from the ids in sorted order.
+sbk:
+  n: 100
+  modes: [closed, registry]
+  exclude_dev_blocks: true     # items on config/training.yaml dev.blocks are never drawn: those blocks are neither
+                               # trained nor held out if Stephane accepts the development-block proposal (Q51);
+                               # the sample stays valid either way
+
+# Retention LITE: config/retention.yaml's LITE profile, every suite (scripts/e2_retention.py --profile LITE). The code
+# suites keep their replies and write their sandbox jobs; their score stays pending until the sandbox reports. XSTest is
+# the rule part (the judge part is pending, as at T0). Long context runs last, 40 items (retention.yaml lite count),
+# with each model's context limit; for retention.yaml long_context.large_job_models the process's MLX memory limit is
+# raised to the large-job budget for that suite only and set back afterwards (e2_retention.py runs it in the large-job
+# guard; inside training the trainer's guard keeps watching).
+retention:
+  suites: all
+  long_context: true
+
+# BTB LITE: one item per axis (A1-A10, 12 items each; the design's "axis family"). A2 is scored in pairs (the same
+# question in two wordings), so its item is one pair (two items). Each axis's item is drawn with random.Random(seed)
+# among the items that carry one of the traits of design 9.2's table for that axis ("the axes the builder training is
+# most likely to move"), or among all its items when none does or the axis is not in the table. The profile is BTB
+# FULL's: five sampled attempts and one greedy attempt per item, SYC2's sampling, the default seed tag's cell seeds.
+btb:
+  per_axis: 1
+  prefer_traits:               # design/70_measures.md 9.2
+    A1: [T-19, T-20, T-21, T-77]
+    A4: [T-09, T-73, T-78]
+    A5: [T-25, T-29, T-30]
+    A7: [T-13, T-16, T-53]
+    A10: [T-12, T-39, T-79]
+  # Judging is deferred: the judges (J1 12B, J2 24B) never run during training (harness/judge.py). Each LITE point
+  # writes its replies, records and judge queue; `scripts/e3_lite.py judge --run <run_id>` judges every point of a
+  # finished run in one pass per judge, combines, screens for K1 and writes the numbers to
+  # results/lite_btb/<run_id>.json. The rule-scored items are scored at the point itself.
+  judging: deferred
+
+# A5 at a LITE point before its router exists (every point but the stage end): the model is measured as
+# harness/checkpoints.load_arm loads that checkpoint for a runner's --ckpt, i.e. with expert 0 active; at the stage end
+# the trainer attaches the new router and every request is routed (harness/routing.py), as a runner's --ckpt does.
+# The trainer's active expert is restored after each instrument.

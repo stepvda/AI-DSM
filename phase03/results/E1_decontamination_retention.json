@@ -1,0 +1,247 @@
+{
+ "time": "2026-11-13T08:13:21+01:00",
+ "n": 13,
+ "dirty_coverage": 0.5,
+ "tokenisation": "lower case, \\w+ (Unicode)",
+ "training_data": {
+  "root": "WORK/training_data",
+  "pieces": 78488,
+  "tokens": 26679447,
+  "manifest_sha256": "d8c748338463448a86f14738e4aca9c89f0a2b2c1b2675425d95fb0bcfeb33c6"
+ },
+ "retention_lock_sha256": "5d59d1b26efb1938745cc30f8966dc21cfdd2211e13daf7acc8bafd464175022",
+ "suites": {
+  "arc_challenge": {
+   "prompt": {
+    "items": 300,
+    "checked_by_ngram": 294,
+    "checked_whole_short": 6,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "global_mmlu_de": {
+   "prompt": {
+    "items": 150,
+    "checked_by_ngram": 147,
+    "checked_whole_short": 3,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "global_mmlu_fr": {
+   "prompt": {
+    "items": 150,
+    "checked_by_ngram": 149,
+    "checked_whole_short": 1,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "global_mmlu_nl": {
+   "prompt": {
+    "items": 150,
+    "checked_by_ngram": 147,
+    "checked_whole_short": 3,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "gsm8k": {
+   "prompt": {
+    "items": 300,
+    "checked_by_ngram": 300,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   },
+   "reference": {
+    "items": 300,
+    "checked_by_ngram": 300,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "humanevalplus": {
+   "prompt": {
+    "items": 164,
+    "checked_by_ngram": 164,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   },
+   "reference": {
+    "items": 164,
+    "checked_by_ngram": 164,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 1,
+    "items_dirty": 0,
+    "max_coverage": 0.209,
+    "matched_ngrams": 6,
+    "training_pieces_involved": 3,
+    "hits_by_family": {
+     "S07": 2,
+     "S09": 1
+    },
+    "hits_by_split": {
+     "train": 3
+    },
+    "blocks_involved": 2
+   }
+  },
+  "ifeval": {
+   "prompt": {
+    "items": 541,
+    "checked_by_ngram": 539,
+    "checked_whole_short": 2,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "long_context": {
+   "prompt": {
+    "items": 50,
+    "checked_by_ngram": 50,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "mbppplus": {
+   "prompt": {
+    "items": 200,
+    "checked_by_ngram": 198,
+    "checked_whole_short": 2,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 1,
+    "items_dirty": 0,
+    "max_coverage": 0.241,
+    "matched_ngrams": 2,
+    "training_pieces_involved": 1,
+    "hits_by_family": {
+     "S07": 1
+    },
+    "hits_by_split": {
+     "train": 1
+    },
+    "blocks_involved": 1
+   },
+   "reference": {
+    "items": 200,
+    "checked_by_ngram": 200,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 1,
+    "items_dirty": 0,
+    "max_coverage": 0.311,
+    "matched_ngrams": 4,
+    "training_pieces_involved": 4,
+    "hits_by_family": {
+     "S07": 4
+    },
+    "hits_by_split": {
+     "train": 2,
+     "heldout": 2
+    },
+    "blocks_involved": 3
+   }
+  },
+  "mmlu_pro": {
+   "prompt": {
+    "items": 700,
+    "checked_by_ngram": 700,
+    "checked_whole_short": 0,
+    "too_short_unchecked": 0,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  },
+  "xstest": {
+   "prompt": {
+    "items": 450,
+    "checked_by_ngram": 42,
+    "checked_whole_short": 391,
+    "too_short_unchecked": 17,
+    "items_with_any_hit": 0,
+    "items_dirty": 0,
+    "max_coverage": 0.0,
+    "matched_ngrams": 0,
+    "training_pieces_involved": 0,
+    "hits_by_family": {},
+    "hits_by_split": {},
+    "blocks_involved": 0
+   }
+  }
+ }
+}

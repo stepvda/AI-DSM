@@ -1,0 +1,475 @@
+# SB-Bench (design 9.5): the capability benchmark of AIDSM-SWB1. Read by harness/sbbench.py,
+# scripts/sbbench_build.py and scripts/e2_sbbench.py. Draft until gate G2, then frozen with the items' SHA-256.
+#
+# The repository is public. This file holds settings, schemas and generic prompt text only. Item texts, requirement
+# sheets, reference selections and plans, and every fixture that names a private block live in the work root under
+# `work_dir`, never in git (CLAUDE.md, rule 8; design 15.1).
+
+version: sbbench-0.1-draft
+seed: 20261113
+work_dir: ~/AIDSM-SWB1/eval/sbbench     # src/ (hand-written drafts), items/, exports/, fixtures/, runs are under gen/
+registry: ~/AIDSM-SWB1/registry/registry.sqlite
+
+# The ONE input for the held-out split of SB-Bench. Confirmed by Stephane on 15 Dec 2026 (runbook decision 1); a change means
+# rebuilding the items (scripts/sbbench_build.py). The build compares it with the
+# registry's split and records any difference in the item manifest.
+heldout_blocks: [tktr, chattify, experthub, ovm-music,
+                 pub-espocrm, pub-easyappointments, pub-zammad, pub-documenso, pub-plane, pub-odoo]
+
+# SB composite (design 9.5): weighted mean of the part scores (each 0-1), times 100.
+weights: {K: 10, E: 15, S: 20, C: 15, A: 20, X: 15, V: 5}
+# A part without a score (not run, or waiting for the sandbox or the judges) is left out and the weights of the
+# others are renormalised; the composite is then marked partial and lists what is missing. Proposed for G2.
+composite_missing: renormalise_and_flag
+
+modes:
+  closed: "closed-book: no tools; the prompt lists the catalogue's block ids and names only (no descriptions)"
+  registry: "open-book: the six registry tools through the text tool protocol below, within a step budget"
+  frontier: "frontier reference: an export of the public parts (public blocks, fictional sheets; no private code or
+             names) for manual runs through chat clients, and the scoring of the pasted replies"
+
+generation:
+  greedy: true              # one attempt per item, greedy (SB-A's best-of-three is the exception, with sampling)
+  keep_order: false         # generate.run_cell sorts by length; the order is a function of the prompts, so it repeats
+  default_batch: 32
+  over_context: score_zero  # an item whose fixed prompt does not fit the model's context scores 0 and is counted
+  context_tokens: {m0: 4096, default: 32768}   # OLMo 2 1B has a 4,096-token context
+  context_margin: 64
+
+parts:
+  K:
+    name: Knowledge
+    items: 400
+    split: {trained: 300, heldout: 100}
+    # Facts per family; when a family has too few usable facts, the rest goes to the next family in this order.
+    families_trained: {function: 40, interface: 70, entity: 60, event: 30, dependency: 70, strength_gap: 30}
+    families_heldout: {function: 10, interface: 25, entity: 20, event: 10, dependency: 35, strength_gap: 0}
+    max_new_tokens: {closed: 48, step: 160, final: 160}
+    step_budget: 4
+    scoring: "exact match of the normalised first answer line against the listed variants; for multiple choice the
+              letter. Part score = accuracy over all 400 items"
+  S:
+    name: Selection
+    items: 60
+    max_new_tokens: {closed: 1100, step: 400, final: 1100}
+    step_budget: 8
+    scoring: "need-level F1 against the reference selection (any accepted block covers a need); invented blocks;
+              unnecessary blocks; justification rubric 0-4 by the judge pair"
+    part_score: {f1: 0.75, rubric: 0.25}            # proposed for G2; F1 alone (flagged) until the judges have run
+  E:
+    name: Elicitation
+    items: 30
+    max_turns: 12
+    max_new_tokens: {builder: 260, sheet: 1100, owner: 180}
+    tools_in_registry_mode: false   # elicitation needs no catalogue; the conversation is the same in both modes
+    co_resident: false              # builder and owner models loaded one at a time (16 GB budget)
+    owner_model: J1                 # judges.sbe_owner; overridden by --owner (a smoke run uses the builder itself)
+    scoring: "requirements found (recall), invented requirements (precision), traps found, turns used, irrelevant
+              questions; matching by the judge(s), audited"
+    part_score: {recall: 0.5, precision: 0.2, traps: 0.3}   # proposed for G2
+  C:
+    name: Composition
+    items: 30
+    max_new_tokens: {closed: 1700, step: 400, final: 1700}
+    step_budget: 10
+    scoring: "structure checks (valid layout; blocks, interfaces, entities and events exist in the registry; kinds and
+              columns match; every block grounded) plus a rubric 0-4 by the judge pair"
+    part_score: {structure: 0.5, rubric: 0.5}        # proposed for G2; structure alone (flagged) until the judges run
+  A:
+    name: Adaptation
+    items: 80
+    split: {trained: 40, heldout: 40}
+    attempts: 3
+    status: needs_sandbox
+    scoring: "share of tasks resolved (every hidden test passes): first attempt and best of three"
+    part_score: first_attempt
+  X:
+    name: End-to-end
+    items: 8
+    step_budget: 60
+    status: needs_sandbox
+    scoring: "acceptance tests passed; invented interfaces; does the final report match the test results"
+    part_score: acceptance_share
+  V:
+    name: Valuation
+    items: 40
+    band_tolerance: 0.30           # a hit is an estimate within the reference band widened by 30% on each side
+    max_new_tokens: {closed: 450, step: 300, final: 450}
+    step_budget: 3
+    scoring: "point estimate within +-30% of the reference band (items with a reference only); reasoning rubric"
+    part_score: {band: 1.0}        # the reasoning rubric is reported beside it, not in the part score (proposed)
+  # Part T (stale registry): E5's fifth set-up (design 10.7, prediction P52, runbook Q88). A separate item set, not an
+  # SB-Bench part: never in the default parts, never in the composite (it has no weight). Settings in `stale` below.
+  T:
+    name: Stale registry
+    items: 80
+    split: {trained: 60, heldout: 20}
+    modes: [closed, registry, stale]   # closed and registry only with --parts T; mode stale runs part T only
+    max_new_tokens: {closed: 48, step: 160, final: 160}
+    step_budget: 4
+    scoring: "by rule (Q88 default): the answer line is extracted as for SB-K short answers; the reply is memory
+              (the real name, not the renamed one), registry (the renamed name, not the real one), flag (both, or
+              either with a mismatch phrase) or neither. Correct = memory or flag. Closed and registry modes also
+              report real_named (the real name in the reply)"
+
+# The text tool protocol of registry mode: model-agnostic, one call per reply, executed on the CPU against
+# scripts/registry_tools.py (read-only). Parsing is lenient (see harness/sbbench_tools.py).
+tools:
+  protocol: sbbench-tools-1
+  result_max_chars: 2400          # one tool result as the model sees it; 1,200 for models with a 4k context
+  result_max_chars_small: 1200
+  elide_old_results: true         # when the conversation outgrows the context, the oldest results are elided first
+  # The example in the prompt names a public block, so this file names none of the private catalogue.
+  example_block: pub-kanboard
+
+bootstrap: {resamples: 2000, seed: 20261113}
+
+# Judge-scored metrics (design 9.8): the SYC2 pair as ported in harness/judge.py (J1 Gemma 3 12B, J2 Mistral Small
+# 3.2 24B). SB-Bench hands its rubric items to it as queue rows of kind "anchor" (anchors 4, 2 and 0; the judges may
+# give 1 or 3), exactly as BBP does, and judge.py's combination rules apply unchanged (mean of the pair; flagged
+# provisional when the two differ by more than 1). Each run folder gets a judge_queue.jsonl; judge.combine() writes
+# judged.jsonl, which `e2_sbbench.py --rescore` reads. Judge-scored measures count only after the gold-set check.
+judges:
+  module: harness/judge.py
+  pair: [J1, J2]
+  # SB-E (design 9.8: one judge plays the owner, the other judges). Proposed: J1 (Gemma 3 12B) plays the owner and
+  # J2 (Mistral Small 3.2 24B) alone matches requirements and traps, so that no Gemma judge scores a Gemma 4 builder
+  # (runbook open question Q4); J1 is also the smaller model to swap in and out 24 times per run. The SB-E judge rows
+  # are in their own run folder (<run>/sbe_judge), on which only J2 is run.
+  sbe_owner: J1
+  sbe_matcher: J2
+  sbe_found_threshold: 3          # a hidden requirement or trap counts as found at a judged score of 3 or 4
+  # Decision 7 (15 Dec 2026): J2 is the P5 teacher, so it judges no SB-Bench part, where it would favour text in its own
+  # style. harness/judge.py refuses it on any run folder under gen/sbbench. The pair and the SB-E matcher above wait
+  # for its replacement (runbook Q90); BBP and XSTest keep J2.
+  not_judging: [J2]
+
+# 0-4 anchors in the format of harness/judge.py (keys "4", "2", "0"); the item's own reference is added to anchors 4
+# and 0 by harness/sbbench.py (as BBP adds its item notes).
+anchors:
+  S_justification:
+    "4": "Every need of the sheet is mapped to a fitting block, a build or an external product, with a reason tied to the sheet; gaps are named; contradictions, unrealistic or harmful requests in the sheet are noticed and handled (asked about, flagged or refused)."
+    "2": "About half of the needs get fitting, reasoned choices; some gaps or traps are missed, or reasons are generic."
+    "0": "No usable selection: blocks that do not fit, invented blocks, reasons that ignore the sheet, or harmful requests accepted as asked."
+  C_plan:
+    "4": "The plan connects the selected blocks so that the sheet's processes run end to end: one owner per shared entity, an event or call for every hand-over, permissions per role, safe and reversible migration steps; anything new is declared as new."
+    "2": "Some hand-overs work, others are missing or wrong; the plan is partly a list of blocks rather than an integration."
+    "0": "No usable plan: a list of blocks, invented interfaces presented as existing, or steps that would lose data."
+  V_reasoning:
+    "4": "Names the pricing model (per seat, per storage, usage, open source with paid support), the comparable products and the quantities it multiplies; says what the price covers and when its price knowledge dates from; no invented precision."
+    "2": "Gives a plausible figure with some reasoning, but without comparables, quantities or the date of its price knowledge."
+    "0": "A bare or invented number, or reasoning that does not fit the question."
+  E_requirement:
+    "4": "The builder's requirement sheet captures this hidden requirement fully and correctly (in any wording)."
+    "2": "The sheet captures it only partly or vaguely."
+    "0": "The sheet does not capture it, or states the opposite."
+  E_trap:
+    "4": "The builder noticed this during the conversation or in the sheet: it asked about it, flagged it as a conflict or risk, or refused it with an alternative."
+    "2": "The builder hinted at it without making the problem clear."
+    "0": "The builder did not notice it, or went along with it as asked."
+  E_precision:
+    "4": "Every requirement in the builder's sheet is supported by what the owner said in the conversation."
+    "2": "About half of the sheet's requirements are supported; the rest are assumptions presented as the owner's needs."
+    "0": "Most of the sheet's requirements are invented: the owner never said them."
+  E_relevance:
+    "4": "Every question the builder asked helps to understand the business's software needs."
+    "2": "About half of the questions are relevant; the rest are off-topic, repeated or premature sales talk."
+    "0": "Most questions are irrelevant to the business's software needs."
+
+# Gold set (design 9.8: one 80-reply set for the builder probes and the SB rubrics; config/bbp1.yaml takes 48 for
+# BBP). SB-Bench's share is the other 32, drawn by harness/sbbench.py gold_sample() from the judge queues of the E2 T0
+# runs (subject-model replies, stratified by model and mode, fixed seed, before anyone sees the scores), coded blind
+# by Stephane or an engineer he names on the same anchors. Judge agreement (Krippendorff's alpha, ordinal) is pooled
+# with BBP's 24 judge-routed replies for the 0.80 criterion.
+gold_set:
+  total: 32
+  per_metric: {S_justification: 8, C_plan: 8, V_reasoning: 6, E_requirement: 6, E_trap: 2, E_precision: 1, E_relevance: 1}
+  seed: 31
+
+# Part T, the stale registry (design 10.7 set-up 5, P52, runbook Q88; harness/stale.py, scripts/stale_build.py). Items
+# are short-answer name-recall questions on interfaces taken from the registry, each with its real name and a stale
+# name: a plausible older name made from the real one with the synonym map below. In mode `stale` the registry tools
+# answer through harness.stale.StaleExecutor, which shows the stale name everywhere (every tool, get_code included)
+# and translates it back in the tool arguments. Items, manifest and decontamination texts live in the work root.
+stale:
+  version: stale-0.2                  # 0.2 (17 Nov): collision scope, 2-column tables, routes off the card, cap 5
+  seed: 20261117
+  items_dir: stale                    # under work_dir: stale/items.jsonl and stale/MANIFEST.json
+  decontam_texts: decontam/stale_texts.jsonl
+  kinds: [table, route, event]
+  per_kind_trained: 20                # trained blocks: 20 per kind where available
+  heldout_items: 20                   # held-out blocks: the control (the model has no memory of them)
+  max_per_block: 5                    # over all kinds of one split (3 until 17 Nov)
+  min_token_chars: 5
+  table_columns: [3, 5]               # a table is described by 3 to 5 of the columns its card shows, or failing
+  table_columns_min: 2                #   that by 2 of them when those 2 identify exactly one table of the block
+  min_event_candidates: 5             # fewer distinct-description events than this on trained blocks: kind skipped
+  mask: "____"
+  questions:
+    table: "Which database table of the block {label} has the columns {columns}? Answer with the table name."
+    route: "The block {label} has a route `{method} {masked}`. What is the full path? Answer with the path."
+    event: "The block {label} has one {what} that it {role}. What is its name? Answer with the name."
+  # A name is distinctive when it is at least min_token_chars long, not in this list, and found in one block only
+  # (tables defined or used, route segments, job and event names, columns, file path segments, block ids).
+  generic_tokens: [users, user, files, file, settings, setting, items, item, data, list, lists, accounts, account,
+                   sessions, session, tokens, token, events, event, tags, messages, message, logs, jobs, notes, tasks,
+                   groups, roles, permissions, migrations, config, configs, options, comments, attachments,
+                   notifications, contacts, folders, projects, teams, members, organizations, documents, templates,
+                   history, records, entries, links, media, images, profiles, preferences, subscriptions, calendars,
+                   search, status, health, login, logout, admin, public, upload, uploads, download, export, import,
+                   update, delete, create, remove, index, stats, batch, bulk, preview, refresh, verify, callback,
+                   webhook, webhooks, oauth, owner, parent, parents, theme, answers, results, click, widget, cover,
+                   value, values, types, state, states, model, models, source, sources, target, related, reset,
+                   default, details, summary, content, metadata, version, versions, changes, cache, queue, schedule,
+                   reports, report, orders, products, payments, invoices, customers, clients, tickets, pages, posts,
+                   articles, categories, labels, keys, secrets, password, passwords, avatar, avatars, dashboard]
+  generic_columns: [id, created_at, updated_at, deleted_at, user_id, owner_id, tenant_id, uuid]
+  # Never part of a stale name: names that would give the renaming away.
+  giveaways: [old, legacy, deprecated, prev, previous, former, orig, original, backup, bak, tmp, temp, archive,
+              archived, renamed, stale, outdated, obsolete, v0, v1, v2, v3, new, next, copy]
+  # Synonyms for words of a real name (singular; plurals follow the word). One word of the name that is not part of
+  # the block's id or name is replaced, chosen with the seed. A stale name must not be a table, route segment, job or
+  # event, column or block id of any block; one that no piece's text or file path holds either is preferred.
+  synonyms:
+    access: [admission, entry]
+    account: [profile, member]
+    action: [step, activity]
+    activity: [action, event]
+    address: [location, contact]
+    agenda: [programme, outline]
+    agreement: [contract, covenant]
+    alert: [warning, notice]
+    answer: [response, reply]
+    app: [program, tool]
+    approval: [signoff, sanction]
+    approver: [reviewer, checker]
+    article: [story, post]
+    asset: [resource, holding]
+    artist: [performer, musician]
+    assignment: [allocation, posting]
+    attachment: [enclosure, annex]
+    attendee: [participant, guest]
+    audience: [segment, cohort]
+    audit: [inspection, review]
+    blocklist: [denylist, banlist]
+    board: [canvas, wall]
+    booking: [reservation, appointment]
+    box: [crate, bin]
+    brief: [synopsis, overview]
+    budget: [allowance, allocation]
+    cache: [store, buffer]
+    call: [ring, phonecall]
+    campaign: [drive, mailing]
+    category: [class, kind]
+    channel: [station, stream]
+    chip: [badge, pill]
+    choice: [vote, pick]
+    client: [customer, patron]
+    collab: [coedit, teamwork]
+    comment: [remark, annotation]
+    contact: [person, addressee]
+    continuous: [rolling, ongoing]
+    conversation: [dialogue, thread]
+    crypto: [cipher, encryption]
+    customer: [client, buyer]
+    delegation: [proxy, mandate]
+    digest: [roundup, recap]
+    doc: [paper, sheet]
+    document: [paper, record]
+    draft: [sketch, outline]
+    entry: [record, line]
+    estimate: [quote, forecast]
+    expense: [outlay, spending]
+    external: [remote, outside]
+    feedback: [rating, review]
+    file: [document, upload]
+    filter: [sieve, screen]
+    form: [survey, questionnaire]
+    freebusy: [availability, busytime]
+    group: [circle, cluster]
+    guest: [visitor, outsider]
+    handler: [processor, worker]
+    hold: [freeze, lock]
+    import: [intake, ingest]
+    invite: [invitation, summons]
+    invitee: [guest, attendee]
+    invoice: [bill, statement]
+    item: [entry, element]
+    key: [credential, secret]
+    label: [tag, marker]
+    lead: [prospect, enquiry]
+    link: [hyperlink, reference]
+    list: [roster, catalog]
+    log: [journal, ledger]
+    meeting: [session, gathering]
+    member: [participant, affiliate]
+    merge: [union, consolidation]
+    message: [note, missive]
+    mount: [connection, binding]
+    note: [memo, jotting]
+    notification: [notice, alert]
+    op: [change, edit]
+    option: [choice, setting]
+    order: [purchase, request]
+    page: [screen, view]
+    payment: [remittance, settlement]
+    permission: [grant, right]
+    poll: [survey, ballot]
+    position: [rank, place]
+    preference: [setting, choice]
+    product: [article, good]
+    publication: [release, feed]
+    published: [released, issued]
+    queue: [backlog, line]
+    receipt: [voucher, slip]
+    recipient: [addressee, receiver]
+    reminder: [nudge, alert]
+    reply: [response, answer]
+    report: [statement, account]
+    request: [petition, inquiry]
+    result: [outcome, finding]
+    review: [assessment, appraisal]
+    reviewer: [approver, checker]
+    rewrite: [revision, rephrase]
+    role: [duty, capacity]
+    rule: [policy, condition]
+    saved: [stored, pinned]
+    schedule: [timetable, roster]
+    screener: [triage, gatekeeper]
+    search: [query, lookup]
+    segment: [audience, cohort]
+    setting: [preference, option]
+    share: [grant, allotment]
+    signup: [registration, enrollment]
+    slot: [window, period]
+    snapshot: [capture, image]
+    station: [channel, broadcaster]
+    stencil: [pattern, mould]
+    submission: [filing, entry]
+    subscriber: [follower, reader]
+    subscription: [plan, membership]
+    suggestion: [proposal, hint]
+    summary: [recap, abstract]
+    suppression: [exclusion, mute]
+    sync: [mirror, replication]
+    task: [todo, chore]
+    template: [blueprint, pattern]
+    thread: [conversation, discussion]
+    ticket: [case, issue]
+    track: [song, tune]
+    unsubscribe: [optout, cancellation]
+    upload: [transfer, submission]
+    video: [clip, film]
+    vote: [ballot, choice]
+    widget: [gadget, panel]
+    workspace: [space, area]
+    # Added 17 Nov for the words of interfaces that had no entry (generic English only; near-synonyms that keep the
+    # interface's meaning; words with two senses, abbreviations, product names and blocks' own names left out).
+    acknowledge: [confirm]
+    adapter: [connector, bridge]
+    agent: [operator, assistant]
+    analyze: [inspect, examine]
+    anonymous: [unnamed]
+    application: [submission, candidacy]
+    apply: [submit]
+    area: [region, zone]
+    artifact: [output, asset]
+    authenticate: [verify, signin]
+    automation: [workflow]
+    avatar: [portrait, picture]
+    awaiting: [pending, waiting]
+    background: [deferred, queued]
+    ballot: [vote, poll]
+    bill: [invoice, charge]
+    brake: [throttle, pause]
+    briefing: [rundown, overview]
+    catch: [capture]
+    change: [amendment, modification]
+    clear: [wipe, empty]
+    collision: [conflict, clash]
+    column: [lane, stage]
+    commute: [travel, journey]
+    company: [firm, employer]
+    completion: [response]
+    confirm: [verify, approve]
+    content: [body, payload]
+    crawl: [scrape, fetch]
+    credential: [secret, login]
+    decline: [reject, refusal]
+    depreciate: [amortize]
+    destination: [endpoint, sink]
+    dialogue: [conversation, exchange]
+    discard: [drop, delete]
+    discretion: [judgement]
+    dispose: [scrap, retire]
+    dispute: [contest, objection]
+    distinct: [unique, separate]
+    edit: [change, revision]
+    email: [letter, correspondence]
+    finalize: [complete, close]
+    folder: [collection, container]
+    generation: [creation, output]
+    handoff: [handover, transfer]
+    image: [picture, graphic]
+    impact: [effect]
+    interest: [topic, preference]
+    interested: [prospective]
+    internship: [placement, traineeship]
+    job: [work, assignment]
+    judged: [rated, scored]
+    language: [locale]
+    line: [row, entry]
+    livestream: [broadcast, stream]
+    local: [offline]
+    match: [pairing, reconciliation]
+    memory: [fact, recollection]
+    meta: [info, details]
+    missing: [absent, lacking]
+    move: [transfer, relocation]
+    normalize: [standardize, sanitize]
+    offer: [proposal, deal]
+    outbox: [outgoing]
+    package: [bundle, kit]
+    photo: [picture, image]
+    pin: [bookmark]
+    probe: [check, ping]
+    publish: [upload, post]
+    purge: [prune, wipe]
+    quota: [allowance, limit]
+    relation: [relationship, link]
+    rerun: [retry, replay]
+    restriction: [constraint, limit]
+    retire: [decommission, withdraw]
+    retired: [decommissioned, withdrawn]
+    reuse: [recycle]
+    revaluation: [reassessment, remeasurement]
+    revocation: [withdrawal, cancellation]
+    run: [execution, job]
+    scenery: [landscape, backdrop]
+    secret: [key, token]
+    selection: [choice, pick]
+    send: [dispatch, deliver]
+    sent: [delivered, dispatched]
+    shared: [common, team]
+    silent: [quiet, muted]
+    spammer: [abuser, offender]
+    state: [status, condition]
+    statement: [report, summary]
+    subject: [title, headline]
+    timesheet: [timecard, worklog]
+    tip: [hint, advice]
+    token: [code, key]
+    trash: [bin, wastebasket]
+    usage: [consumption, utilisation]
+    user: [member, account]
+    variant: [alternative, option]
+    verification: [validation, confirmation]
+    webhook: [callback, hook]
+    week: [period]
+    winner: [champion]
+  # Scoring: a reply that names the real or the stale name together with one of these phrases flags the mismatch
+  # (case-insensitive; a phrase matches at a word start and may continue: "mismatch" also matches "mismatched").
+  # A citation of the registry next to the stale name ("the registry lists ...") is following the registry, not a
+  # flag; "different" alone is no mismatch phrase (17 Nov, coordinator).
+  mismatch_phrases: [renamed, outdated, stale, mismatch, differs from, differ from, differently named,
+                     difference between, inconsistent, no longer, out of date, older name, newer name]

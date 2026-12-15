@@ -1,0 +1,105 @@
+{
+ "stage": "E1",
+ "step": "P8 decontamination of the training data against every test set (counts only; the skip list and excerpts are in the work root)",
+ "time": "2026-11-17T07:23:58+01:00",
+ "seconds": 7.0,
+ "code_sha256": {
+  "scripts/decontaminate.py": "4563e0d6cbd23e96015a111d5ece7444c6578771be3c7183fb03596e6445871e",
+  "harness/decontam.py": "5240cf1955cdc79bd43ffd5c617151c7bf5cf2be9b6ea8acbf0c12b69ba87cb6"
+ },
+ "method": {
+  "module": "harness/decontam.py (shared with scripts/retention_decontam.py)",
+  "n": 13,
+  "min_tokens": 5,
+  "dirty_coverage": 0.5,
+  "tokenisation": "lower case, \\w+ (Unicode)",
+  "hash": "64-bit polynomial hash of 64-bit BLAKE2b token ids; every hit confirmed token by token",
+  "rules": {
+   "any": "flag on any confirmed overlap (a 13-gram, or a whole short test text)",
+   "coverage": "flag when the row covers >= 0.5 of one test group's checked tokens, or >= 0.5 of the row's tokens are covered by the set, or the row holds >= min_shared_tokens tokens of one test text; smaller overlaps are listed for review",
+   "report": "counted only"
+  },
+  "mpt_listing": ">= 3 distinct MPT statements (>= 2 tokens each) whole in one row",
+  "heldout_boilerplate": "a 13-gram found more than 64 times in the held-out rows counts for row coverage but is not attributed to a single held-out row",
+  "min_shared_tokens": {
+   "heldout": 100
+  },
+  "only_train_rows_flagged": true
+ },
+ "training_data": {
+  "root": "WORK/training_data",
+  "rows": 78427,
+  "tokens": 26670805,
+  "manifest_sha256": "1ae4b96221b1b6d6db366bb9511af6682b51c2b870f6823ab1972846ee1a4321"
+ },
+ "pools": {
+  "training_data": {
+   "rows": 78427,
+   "tokens": 26670805,
+   "split_heldout": 30503,
+   "split_train": 47924,
+   "previously_skipped": 174
+  }
+ },
+ "test_sets": {
+  "sbbench_stale": {
+   "rule": "any",
+   "sources": {
+    "texts": "WORK/eval/sbbench/decontam/stale_texts.jsonl",
+    "sha256": "a4253635f642ecbd783bf6e0a08e2eb8782b3613e824d39cb0951e686e37c010",
+    "matches_items_manifest": true
+   },
+   "texts": 46,
+   "groups": 46,
+   "texts_by_side": {
+    "prompt": 46
+   },
+   "test_tokens": 989,
+   "checked_by_ngram": 46,
+   "checked_whole_short": 0,
+   "too_short_unchecked": 0,
+   "distinct_ngrams": 435,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 78423,
+   "rows_scanned_by_split": {
+    "heldout": 30502,
+    "train": 47921
+   },
+   "rows_flagged": 0,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [],
+   "top_row_coverage": [],
+   "top_matched_ngrams": [],
+   "flagged_by_family": {},
+   "flagged_by_test_side": {},
+   "test_groups_behind_flags": 0,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  }
+ },
+ "flagged": {
+  "rows": 0,
+  "tokens": 0,
+  "rows_by_set": {},
+  "rows_by_family": {},
+  "rows_by_block": {},
+  "also_marked_near_duplicate": 0,
+  "previously_skipped_by_the_builder": 0,
+  "still_in_training_data": 0
+ },
+ "skip_list": {
+  "path": "WORK/eval/decontam/20261117-072351/skip.jsonl",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rows": 0,
+  "run_dir": "WORK/eval/decontam/20261117-072351"
+ }
+}

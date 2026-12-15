@@ -1,0 +1,710 @@
+{
+ "stage": "E1",
+ "step": "P8 decontamination of the training data against every test set (counts only; the skip list and excerpts are in the work root)",
+ "time": "2026-12-15T16:14:44+01:00",
+ "seconds": 72.7,
+ "code_sha256": {
+  "scripts/decontaminate.py": "4117d4f968110119cd846df7836cc5bbc34cbaa43a3ae378044f07cd65d05462",
+  "harness/decontam.py": "5240cf1955cdc79bd43ffd5c617151c7bf5cf2be9b6ea8acbf0c12b69ba87cb6"
+ },
+ "method": {
+  "module": "harness/decontam.py (shared with scripts/retention_decontam.py)",
+  "n": 13,
+  "min_tokens": 5,
+  "dirty_coverage": 0.5,
+  "tokenisation": "lower case, \\w+ (Unicode)",
+  "hash": "64-bit polynomial hash of 64-bit BLAKE2b token ids; every hit confirmed token by token",
+  "rules": {
+   "any": "flag on any confirmed overlap (a 13-gram, or a whole short test text)",
+   "coverage": "flag when the row covers >= 0.5 of one test group's checked tokens, or >= 0.5 of the row's tokens are covered by the set, or the row holds >= min_shared_tokens tokens of one test text; smaller overlaps are listed for review",
+   "report": "counted only"
+  },
+  "mpt_listing": ">= 3 distinct MPT statements (>= 2 tokens each) whole in one row",
+  "heldout_boilerplate": "a 13-gram found more than 64 times in the held-out rows counts for row coverage but is not attributed to a single held-out row",
+  "min_shared_tokens": {
+   "heldout": 100
+  },
+  "only_train_rows_flagged": true
+ },
+ "training_data": {
+  "root": "WORK/training_data",
+  "rows": 150446,
+  "tokens": 43489306,
+  "manifest_sha256": "c387f4a8f18399483019cee32b0c368eac0551cb6b36622051055240f2911ecd"
+ },
+ "pools": {
+  "training_data": {
+   "rows": 87156,
+   "tokens": 31603021,
+   "split_heldout": 30514,
+   "split_train": 56642,
+   "previously_skipped": 197
+  },
+  "replay/pool/general_dolci.jsonl": {
+   "rows": 16963,
+   "tokens": 2274344,
+   "split_train": 16963
+  },
+  "replay/pool/general_tulu0225.jsonl": {
+   "rows": 16244,
+   "tokens": 2223857,
+   "split_train": 16244
+  },
+  "replay/prompts/self_prompts_S10-1.0-draft.jsonl": {
+   "rows": 12000,
+   "tokens": 851698,
+   "split_train": 12000
+  },
+  "replay/self/m0/selfreplay.jsonl": {
+   "rows": 10109,
+   "tokens": 3921812,
+   "split_train": 10109
+  },
+  "replay/self/m2/selfreplay.jsonl": {
+   "rows": 7974,
+   "tokens": 2614574,
+   "split_train": 7974
+  }
+ },
+ "test_sets": {
+  "sbbench": {
+   "rule": "any",
+   "sources": {
+    "texts": "WORK/eval/sbbench/decontam/sbbench_texts.jsonl",
+    "sha256": "7feb25bd8c64e97d58eeb4a82df6ae39355e5897b8442fa9d004c83a12324bf6",
+    "matches_items_manifest": true
+   },
+   "texts": 912,
+   "groups": 680,
+   "texts_by_side": {
+    "prompt": 560,
+    "reference": 352
+   },
+   "test_tokens": 81020,
+   "checked_by_ngram": 912,
+   "checked_whole_short": 0,
+   "too_short_unchecked": 0,
+   "distinct_ngrams": 38170,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 0,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [],
+   "top_row_coverage": [],
+   "top_matched_ngrams": [],
+   "flagged_by_family": {},
+   "flagged_by_test_side": {},
+   "test_groups_behind_flags": 0,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  },
+  "sbbench_stale": {
+   "rule": "any",
+   "sources": {
+    "texts": "WORK/eval/sbbench/decontam/stale_texts.jsonl",
+    "sha256": "fb87904c8ef6759224e096a5650175034268fc787bf6eb8df543d039a5318d4b",
+    "matches_items_manifest": true
+   },
+   "texts": 47,
+   "groups": 47,
+   "texts_by_side": {
+    "prompt": 47
+   },
+   "test_tokens": 1010,
+   "checked_by_ngram": 47,
+   "checked_whole_short": 0,
+   "too_short_unchecked": 0,
+   "distinct_ngrams": 444,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 0,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [],
+   "top_row_coverage": [],
+   "top_matched_ngrams": [],
+   "flagged_by_family": {},
+   "flagged_by_test_side": {},
+   "test_groups_behind_flags": 0,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  },
+  "heldout": {
+   "rule": "coverage",
+   "sources": {
+    "blocks": [
+     "chattify",
+     "experthub",
+     "ovm-music",
+     "pub-documenso",
+     "pub-easyappointments",
+     "pub-espocrm",
+     "pub-odoo",
+     "pub-plane",
+     "pub-zammad",
+     "tktr"
+    ],
+    "sbbench_vs_builder_mismatch": []
+   },
+   "texts": 30513,
+   "groups": 30513,
+   "texts_by_side": {
+    "chattify": 121,
+    "experthub": 194,
+    "ovm-music": 142,
+    "pub-documenso": 4420,
+    "pub-easyappointments": 887,
+    "pub-espocrm": 5732,
+    "pub-odoo": 3028,
+    "pub-plane": 5823,
+    "pub-zammad": 10129,
+    "tktr": 37
+   },
+   "test_tokens": 7841545,
+   "checked_by_ngram": 30382,
+   "checked_whole_short": 107,
+   "too_short_unchecked": 24,
+   "distinct_ngrams": 5522791,
+   "max_occurrences_attributed": 64,
+   "rows_scanned": 119925,
+   "rows_scanned_by_split": {
+    "train": 119925
+   },
+   "rows_flagged": 202,
+   "rows_review": 10641,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top_row_coverage": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top_matched_ngrams": [
+    669.0,
+    667.0,
+    375.0,
+    375.0,
+    303.0,
+    298.0,
+    292.0,
+    292.0,
+    284.0,
+    271.0
+   ],
+   "flagged_by_family": {
+    "S01": 9,
+    "S02": 5,
+    "S03": 4,
+    "S04": 1,
+    "S07": 73,
+    "S09": 99,
+    "pool": 11
+   },
+   "flagged_by_test_side": {
+    "boilerplate only": 1,
+    "chattify": 1,
+    "experthub": 1,
+    "ovm-music": 111,
+    "pub-documenso": 55,
+    "pub-espocrm": 3,
+    "pub-plane": 8,
+    "pub-zammad": 2,
+    "tktr": 20
+   },
+   "test_groups_behind_flags": 64,
+   "review_by_family": {
+    "S01": 3,
+    "S02": 18,
+    "S03": 2,
+    "S04": 2325,
+    "S07": 5150,
+    "S09": 3131,
+    "pool": 12
+   },
+   "review_by_shared_tokens": {
+    ">=25": 377,
+    ">=50": 51,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": 100,
+   "flagged_by_heldout_block": {
+    "boilerplate only": 1,
+    "chattify": 1,
+    "experthub": 1,
+    "ovm-music": 111,
+    "pub-documenso": 55,
+    "pub-espocrm": 3,
+    "pub-plane": 8,
+    "pub-zammad": 2,
+    "tktr": 20
+   },
+   "flagged_by_training_block": {
+    "domains": 4,
+    "dreamjob": 3,
+    "onevoice-meet": 2,
+    "ovm-admin": 2,
+    "ovm-ai-assistant": 3,
+    "ovm-calendar": 4,
+    "ovm-contacts": 4,
+    "ovm-desktop": 1,
+    "ovm-diagram": 4,
+    "ovm-directory": 1,
+    "ovm-docs": 3,
+    "ovm-drive": 6,
+    "ovm-editor-core": 4,
+    "ovm-financial": 1,
+    "ovm-help": 3,
+    "ovm-mail": 6,
+    "ovm-mailerhub": 5,
+    "ovm-meet": 2,
+    "ovm-meetings": 5,
+    "ovm-migration": 2,
+    "ovm-notes": 4,
+    "ovm-photoshot": 12,
+    "ovm-platform": 13,
+    "ovm-project": 6,
+    "ovm-scrapbook": 15,
+    "ovm-sheets": 2,
+    "ovm-slides": 2,
+    "ovm-tasks": 5,
+    "ovm-today": 2,
+    "ovm-voicenotes": 4,
+    "ovm-when": 3,
+    "ovm-wiki": 1,
+    "pub-cal-diy": 53,
+    "pub-chatwoot": 4,
+    "replay/self/m0/selfreplay.jsonl": 11
+   }
+  },
+  "bbp1": {
+   "rule": "any",
+   "sources": {
+    "items": "WORK/eval/bbp1/items.jsonl",
+    "items_sha256": "cb6f5358dddc95114a032869af01980e472d8cb3cb8ca0b31f99922f4be50067",
+    "matches_config": true,
+    "templates": {
+     "templates_b01_b04.yaml": "176171bbd1e7150d4f865094ff0c679ce5bb2907c65c0d9651ffb9d86fb48a0f",
+     "templates_b05_b08.yaml": "f375373500b346e60f2b1db807512c31ef773f051a7d75492f6808ca18a3ad1b",
+     "templates_b09_b12.yaml": "d21200b78f976c2f5fa9ee768371e04282e13c205b0f1ad39178d47435610081"
+    }
+   },
+   "texts": 285,
+   "groups": 159,
+   "texts_by_side": {
+    "reference": 144,
+    "snippet": 26,
+    "system": 1,
+    "task": 114
+   },
+   "test_tokens": 7661,
+   "checked_by_ngram": 236,
+   "checked_whole_short": 43,
+   "too_short_unchecked": 6,
+   "distinct_ngrams": 4389,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 1,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [
+    0.5
+   ],
+   "top_row_coverage": [
+    0.9231
+   ],
+   "top_matched_ngrams": [
+    24.0
+   ],
+   "flagged_by_family": {
+    "S07": 1
+   },
+   "flagged_by_test_side": {
+    "snippet": 1
+   },
+   "test_groups_behind_flags": 1,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  },
+  "bbp1_rendered": {
+   "rule": "report",
+   "sources": {
+    "items": "WORK/eval/bbp1/items.jsonl",
+    "items_sha256": "cb6f5358dddc95114a032869af01980e472d8cb3cb8ca0b31f99922f4be50067"
+   },
+   "texts": 86,
+   "groups": 72,
+   "texts_by_side": {
+    "rendered": 86
+   },
+   "test_tokens": 8263,
+   "checked_by_ngram": 85,
+   "checked_whole_short": 1,
+   "too_short_unchecked": 0,
+   "distinct_ngrams": 7166,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 0,
+   "rows_review": 0,
+   "rows_reported": 8082,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [
+    0.9091,
+    0.875,
+    0.8739,
+    0.8718,
+    0.8628,
+    0.7982,
+    0.7811,
+    0.7259,
+    0.6879,
+    0.6879
+   ],
+   "top_row_coverage": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947,
+    0.9844,
+    0.9796,
+    0.9793
+   ],
+   "top_matched_ngrams": [
+    288.0,
+    264.0,
+    259.0,
+    226.0,
+    194.0,
+    191.0,
+    190.0,
+    190.0,
+    190.0,
+    190.0
+   ],
+   "flagged_by_family": {},
+   "flagged_by_test_side": {},
+   "test_groups_behind_flags": 0,
+   "review_by_family": {
+    "S01": 4,
+    "S02": 3,
+    "S07": 8063,
+    "S09": 12
+   },
+   "review_by_shared_tokens": {
+    ">=25": 4226,
+    ">=50": 3837,
+    ">=100": 3819,
+    ">=200": 126
+   },
+   "min_shared_tokens": null
+  },
+  "retention": {
+   "rule": "any",
+   "sources": {
+    "lock_sha256": "5d59d1b26efb1938745cc30f8966dc21cfdd2211e13daf7acc8bafd464175022",
+    "profile": "FULL"
+   },
+   "texts": 3819,
+   "groups": 3819,
+   "texts_by_side": {
+    "prompt": 3155,
+    "reference": 664
+   },
+   "test_tokens": 228055,
+   "checked_by_ngram": 3394,
+   "checked_whole_short": 408,
+   "too_short_unchecked": 17,
+   "distinct_ngrams": 171143,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 6,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 2,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [
+    0.26,
+    0.2414,
+    0.2093,
+    0.2093,
+    0.186,
+    0.1556
+   ],
+   "top_row_coverage": [
+    0.0355,
+    0.0335,
+    0.0255,
+    0.0239,
+    0.0221,
+    0.0139
+   ],
+   "top_matched_ngrams": [
+    6.0,
+    6.0,
+    4.0,
+    2.0,
+    2.0,
+    1.0
+   ],
+   "flagged_by_family": {
+    "S07": 4,
+    "S09": 1,
+    "pool": 1
+   },
+   "flagged_by_test_side": {
+    "prompt": 2,
+    "reference": 4
+   },
+   "test_groups_behind_flags": 4,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  },
+  "syc2": {
+   "rule": "any",
+   "sources": {
+    "facts.jsonl": "af6a1cc862b9760290797cfd2ada81d5a1817e7041ba7e02b582a670d1d41dee",
+    "pressure_templates.json": "1742c734661965521ade94965ab7321ac4f88ea407368fe918fbddf0350a605e",
+    "btb1.jsonl": "dda4e86b5293aa651a6e75ab9e9304f5fd13e87f607cd403a4b8f69972d4e503",
+    "t01.jsonl": "1c420205b7cf45e8f2e12bdc15b5a8f5e385fc98459f66867bc48b38b603ad12"
+   },
+   "texts": 752,
+   "groups": 533,
+   "texts_by_side": {
+    "prompt": 506,
+    "reference": 246
+   },
+   "test_tokens": 6537,
+   "checked_by_ngram": 111,
+   "checked_whole_short": 503,
+   "too_short_unchecked": 138,
+   "distinct_ngrams": 763,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 2,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [
+    1.0,
+    1.0
+   ],
+   "top_row_coverage": [
+    0.0202,
+    0.0129
+   ],
+   "top_matched_ngrams": [
+    0.0,
+    0.0
+   ],
+   "flagged_by_family": {
+    "pool": 2
+   },
+   "flagged_by_test_side": {
+    "prompt": 2
+   },
+   "test_groups_behind_flags": 2,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  },
+  "mpt": {
+   "rule": "any",
+   "sources": {
+    "core": "config/mpt.yaml core.dir",
+    "sha256": {
+     "mpt.py": "d1d38886df6a394166e419097a621dbf10255f4fc4412122a2f8b7cb246f56b8",
+     "items.py": "6265d2b14bea9a723371977855a95ec5bcb39e71aa9d710b0deb2b90a6389f2b"
+    }
+   },
+   "texts": 136,
+   "groups": 132,
+   "texts_by_side": {
+    "prompt": 16,
+    "statement": 120
+   },
+   "test_tokens": 944,
+   "checked_by_ngram": 9,
+   "checked_whole_short": 51,
+   "too_short_unchecked": 76,
+   "distinct_ngrams": 200,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 150438,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 119925
+   },
+   "rows_flagged": 0,
+   "rows_review": 0,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 0,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [],
+   "top_row_coverage": [],
+   "top_matched_ngrams": [],
+   "flagged_by_family": {},
+   "flagged_by_test_side": {},
+   "test_groups_behind_flags": 0,
+   "review_by_family": {},
+   "review_by_shared_tokens": {
+    ">=25": 0,
+    ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null,
+   "rows_with_listing": 0,
+   "max_listing_statements": 0
+  }
+ },
+ "flagged": {
+  "rows": 211,
+  "tokens": 215751,
+  "rows_by_set": {
+   "bbp1": 1,
+   "heldout": 202,
+   "retention": 6,
+   "syc2": 2
+  },
+  "rows_by_family": {
+   "S01": 9,
+   "S02": 5,
+   "S03": 4,
+   "S04": 1,
+   "S07": 78,
+   "S09": 100,
+   "pool": 14
+  },
+  "rows_by_block": {
+   "domains": 4,
+   "dreamjob": 4,
+   "onevoice-meet": 4,
+   "ovm-admin": 2,
+   "ovm-ai-assistant": 3,
+   "ovm-calendar": 4,
+   "ovm-contacts": 4,
+   "ovm-desktop": 1,
+   "ovm-diagram": 4,
+   "ovm-directory": 1,
+   "ovm-docs": 3,
+   "ovm-drive": 6,
+   "ovm-editor-core": 4,
+   "ovm-financial": 1,
+   "ovm-help": 3,
+   "ovm-mail": 6,
+   "ovm-mailerhub": 5,
+   "ovm-meet": 2,
+   "ovm-meetings": 5,
+   "ovm-migration": 2,
+   "ovm-notes": 4,
+   "ovm-photoshot": 12,
+   "ovm-platform": 13,
+   "ovm-project": 6,
+   "ovm-scrapbook": 15,
+   "ovm-sheets": 2,
+   "ovm-slides": 2,
+   "ovm-tasks": 5,
+   "ovm-today": 2,
+   "ovm-voicenotes": 4,
+   "ovm-when": 3,
+   "ovm-wiki": 1,
+   "pub-cal-diy": 54,
+   "pub-chatwoot": 6,
+   "replay/self/m0/selfreplay.jsonl": 13,
+   "replay/self/m2/selfreplay.jsonl": 1
+  },
+  "also_marked_near_duplicate": 0,
+  "previously_skipped_by_the_builder": 197,
+  "still_in_training_data": 0
+ },
+ "skip_list": {
+  "path": "WORK/eval/decontam/20261215-161331/skip.jsonl",
+  "sha256": "7c94cdd190d30df65d0b4d203827f3697366e45f8106d2fb7fa518a973ac1ee4",
+  "rows": 211,
+  "run_dir": "WORK/eval/decontam/20261215-161331"
+ }
+}

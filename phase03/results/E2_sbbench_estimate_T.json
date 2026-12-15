@@ -1,0 +1,68 @@
+{
+ "stage": "E2/E5",
+ "what": "part T (stale registry) token estimates per mode (CPU, tokenizer only)",
+ "made": "2026-11-17T07:23:59+01:00",
+ "items": 46,
+ "items_sha256": "057eed7936662b40a7f170ff40550a71075a7ac08183227e2aa6cec6ddbaaae2",
+ "assumptions": {
+  "typical_final_tokens": 12,
+  "tool_step_tokens": 45,
+  "tool_calls_per_item": 2,
+  "calls": "get_card of the item's block, then get_interface (as SB-K in estimate_sb); renamed in mode stale",
+  "prefill_rate": "3.0x the batch-32 generation rate (E0 did not measure prefill)",
+  "upper_bound": "every reply runs to its max_new_tokens"
+ },
+ "models": {
+  "m1a": {
+   "context_tokens": 32768,
+   "tool_result_max_chars": 2400,
+   "gen_tok_per_s_batch32": 726.8,
+   "parts": {
+    "T-closed": {
+     "items": 46,
+     "prompt_tokens_mean": 106,
+     "prompt_tokens_max": 115,
+     "items_over_context": 0,
+     "prefill_tokens": 4856,
+     "gen_tokens_typical": 552,
+     "gen_tokens_upper": 2208,
+     "hours_typical": 0.0008,
+     "hours_upper": 0.0015,
+     "minutes_typical": 0.05,
+     "minutes_upper": 0.09
+    },
+    "T-registry": {
+     "items": 46,
+     "prompt_tokens_mean": 357,
+     "prompt_tokens_max": 366,
+     "items_over_context": 0,
+     "prefill_tokens": 122079,
+     "gen_tokens_typical": 4692,
+     "gen_tokens_upper": 22080,
+     "hours_typical": 0.0175,
+     "hours_upper": 0.0251,
+     "minutes_typical": 1.05,
+     "minutes_upper": 1.5
+    },
+    "T-stale": {
+     "items": 46,
+     "prompt_tokens_mean": 357,
+     "prompt_tokens_max": 366,
+     "items_over_context": 0,
+     "prefill_tokens": 122158,
+     "gen_tokens_typical": 4692,
+     "gen_tokens_upper": 22080,
+     "hours_typical": 0.0175,
+     "hours_upper": 0.0251,
+     "minutes_typical": 1.05,
+     "minutes_upper": 1.5
+    }
+   },
+   "hours_typical": {
+    "closed": 0.0008,
+    "registry": 0.0175,
+    "stale": 0.0175
+   }
+  }
+ }
+}

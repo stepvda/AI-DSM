@@ -1,0 +1,452 @@
+{
+ "gate": "G0",
+ "decided_by": "Claude Code (design 11.3)",
+ "time": "2026-11-13T13:44",
+ "question": "The lab works; arms that do not fit are dropped (design 11.3); the measured table replaces design 11.2's estimates (design 10.2)",
+ "lab_works": {
+  "guard": "SYC2 A18 limits",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2",
+  "models_fingerprinted": [
+   "m0",
+   "m1a",
+   "m1b",
+   "m2"
+  ],
+  "chunked_loss_exact_on": 4,
+  "a4_insertion_exact_on": 4,
+  "instruments_smoke_tested_on_m0": [
+   "SYC2",
+   "MPT",
+   "BBP",
+   "retention",
+   "SB-Bench closed",
+   "SB-Bench registry"
+  ],
+  "training_runs_timed": 35,
+  "training_wall_h": 8.5,
+  "guard_pauses_in_E0": 0,
+  "open": [
+   "sandbox (Stephane)",
+   "quiet hours (Stephane)",
+   "stretch model timing"
+  ]
+ },
+ "memory_verdict": {
+  "m0": {
+   "chunk": 512,
+   "peaks_gb": {
+    "A2": 5.98,
+    "A3": 5.98,
+    "A4": 5.87,
+    "A5": 5.6
+   },
+   "peak_source": {
+    "A2": "chunked512",
+    "A3": "chunked512",
+    "A4": "chunked512",
+    "A5": "chunked512"
+   },
+   "fits_16_small_arms": true,
+   "a4_fits_28": true
+  },
+  "m1a": {
+   "chunk": 512,
+   "peaks_gb": {
+    "A2": 9.92,
+    "A3": 9.92,
+    "A4": 12.12,
+    "A5": 8.86
+   },
+   "peak_source": {
+    "A2": "chunked512",
+    "A3": "chunked512",
+    "A4": "chunked512",
+    "A5": "chunked512"
+   },
+   "fits_16_small_arms": true,
+   "a4_fits_28": true
+  },
+  "m1b": {
+   "chunk": 256,
+   "peaks_gb": {
+    "A2": 16.08,
+    "A3": 16.08,
+    "A4": 18.15,
+    "A5": 14.71
+   },
+   "peak_source": {
+    "A2": "chunked256",
+    "A3": "A2 chunked256",
+    "A4": "chunked512",
+    "A5": "chunked512"
+   },
+   "fits_16_small_arms": false,
+   "a4_fits_28": true
+  },
+  "m2": {
+   "chunk": 512,
+   "peaks_gb": {
+    "A2": null,
+    "A3": 8.64,
+    "A4": 11.24,
+    "A5": null
+   },
+   "peak_source": {
+    "A2": null,
+    "A3": "chunked512",
+    "A4": "chunked512",
+    "A5": null
+   },
+   "fits_16_small_arms": true,
+   "a4_fits_28": true
+  }
+ },
+ "decisions": [
+  {
+   "n": 1,
+   "what": "M1",
+   "decision": "Gemma 4 12B does not fit 16 GB in A2/A3 (16.33 GB; 16.08 GB with 256-position loss chunks), so under design 4.5 it does not qualify as M1; M1 = Qwen3-8B, written down by Stephane at G2. Gemma 4's E2 baselines still run, after Qwen3-8B's and OLMo 3's, so the choice can be revisited at G2 with data"
+  },
+  {
+   "n": 2,
+   "what": "arms",
+   "decision": "nothing dropped: every planned arm fits (M1 Qwen3-8B A2-A5; M2 A3, A4; M0 A1-A5); A4 keeps four new blocks (two on M0)"
+  },
+  {
+   "n": 3,
+   "what": "budget",
+   "decision": "measured speeds replace design 11.2; training 9.0 days with a 30% pause allowance (6.3 without), against 14-16 days estimated"
+  },
+  {
+   "n": 4,
+   "what": "side by side",
+   "decision": "nonstop light jobs exceed 10% (M0 batch 8: 23.6%; Qwen3-8B batch 1: 30.1%) and run in the GPU lane's gaps; E10 sessions may run beside training with a decode-time limit (runbook Q34)"
+  },
+  {
+   "n": 5,
+   "what": "dates",
+   "decision": "unchanged; the GPU lane has about three weeks of slack in weeks 4-9; the people's work and the gates set the pace"
+  },
+  {
+   "n": 6,
+   "what": "stretch",
+   "decision": "the M1 timings leave room, so Devstral Small 2 24B (A2, A3 only) is downloaded and timed; its runs are decided at G2"
+  },
+  {
+   "n": 7,
+   "what": "quiet hours",
+   "decision": "Stephane's (design 4.3); the 30% pause allowance stays in the projections"
+  }
+ ],
+ "full_battery_m0_T0_min": {
+  "syc2_instruments": 12.7,
+  "of_which_judges": 10.3,
+  "mpt": 6.1,
+  "retention_full": 11.6,
+  "total": 30.4,
+  "not_included": [
+   "SB-Bench",
+   "BBP",
+   "HumanEval+/MBPP+ execution (sandbox)"
+  ]
+ },
+ "training_projection": {
+  "M1 = Qwen3-8B": {
+   "total_hours": 216.4,
+   "total_days": 9.0,
+   "total_days_no_pauses": 6.3
+  },
+  "M1 = Gemma 4 12B": {
+   "total_hours": 325.4,
+   "total_days": 13.6,
+   "total_days_no_pauses": 9.5
+  }
+ },
+ "side_by_side_slowdown": {
+  "m0_batch8": 0.236,
+  "m0_batch8_12nov": 0.155,
+  "m1a_batch1": 0.301,
+  "limit": 0.1
+ },
+ "addendum_stretch_timing": {
+  "time": "2026-11-13T18:22:59+01:00",
+  "decision_ref": 6,
+  "model": "Devstral Small 2 24B (mlx-community 4-bit, pinned revision)",
+  "runs": {
+   "A2": {
+    "tok_per_s": 263.2,
+    "peak_gb": 21.85,
+    "train_s": 3773.3,
+    "timed_tokens": 993280,
+    "trainable_params": 369623040,
+    "added_share": 0.0157,
+    "guard_pauses": 0,
+    "load_s": 129.4
+   },
+   "A3": {
+    "tok_per_s": 230.8,
+    "peak_gb": 21.85,
+    "train_s": 1055.9,
+    "timed_tokens": 243712,
+    "trainable_params": 369623040,
+    "added_share": 0.0157,
+    "guard_pauses": 0,
+    "load_s": 134.4
+   }
+  },
+  "budget_gb": 28.0,
+  "fits_28": true,
+  "hours_per_run_with_pauses": {
+   "A2": 67.8,
+   "A3": 77.4
+  },
+  "days_total_with_pauses": 6.1,
+  "days_total_no_pauses": 4.2,
+  "training_days_with_stretch": 15.1,
+  "loss_non_finite": "the loss of the random-token dummy mix went to NaN within the first 50 updates in both runs (constant 1e-4, no warmup, no clipping); no other model's E0 run did. The speed looks unaffected: the first steps, still finite, took 6.8-7.6 s each, the A2 average 7.7 s. Checked again with the real trainer in GPU queue 10",
+  "tokenizer_warning": "transformers reports an incorrect pre-tokenizer regex in this tokenizer (fix_mistral_regex=True); irrelevant to random-token timing, to be fixed before any real run",
+  "decision": "memory condition of design 4.5 met (21.85 GB under 28 GB); whether the stretch runs is decided at G2 (Q78)"
+ },
+ "addendum_trainer_speed": {
+  "time": "2026-11-15T15:38:30+01:00",
+  "decision_ref": 3,
+  "source": "results/E0_trainer_check.jsonl (queues 11-13, 15 Nov, GPU)",
+  "pause_share": 0.3,
+  "tokens_per_run": 45000000.0,
+  "trainer_vs_e0_qwen3_8b": {
+   "A2": 0.994,
+   "A4": 0.845,
+   "A5": 0.947
+  },
+  "projection_m1_qwen3_8b": {
+   "runs": [
+    {
+     "role": "M1",
+     "model": "m1a",
+     "arm": "A2",
+     "runs": 2,
+     "tok_per_s_e0": 736.6,
+     "tok_per_s": 732.0,
+     "speed": "trainer, 30 steps",
+     "hours_per_run": 24.4,
+     "hours": 48.8,
+     "hours_g0": 48.5
+    },
+    {
+     "role": "M1",
+     "model": "m1a",
+     "arm": "A3",
+     "runs": 2,
+     "tok_per_s_e0": 747.4,
+     "tok_per_s": 742.7,
+     "speed": "E0 x Qwen3-8B A2 trainer/E0 ratio",
+     "hours_per_run": 24.0,
+     "hours": 48.1,
+     "hours_g0": 47.8
+    },
+    {
+     "role": "M1",
+     "model": "m1a",
+     "arm": "A4",
+     "runs": 2,
+     "tok_per_s_e0": 921.0,
+     "tok_per_s": 777.9,
+     "speed": "trainer, 30 steps",
+     "hours_per_run": 23.0,
+     "hours": 45.9,
+     "hours_g0": 38.8
+    },
+    {
+     "role": "M1",
+     "model": "m1a",
+     "arm": "A5",
+     "runs": 1,
+     "tok_per_s_e0": 923.8,
+     "tok_per_s": 875.0,
+     "speed": "trainer, 30 steps",
+     "hours_per_run": 20.4,
+     "hours": 20.4,
+     "hours_g0": 19.3
+    },
+    {
+     "role": "M2",
+     "model": "m2",
+     "arm": "A3",
+     "runs": 1,
+     "tok_per_s_e0": 837.4,
+     "tok_per_s": 832.2,
+     "speed": "E0 x Qwen3-8B A2 trainer/E0 ratio",
+     "hours_per_run": 21.5,
+     "hours": 21.5,
+     "hours_g0": 21.3
+    },
+    {
+     "role": "M2",
+     "model": "m2",
+     "arm": "A4",
+     "runs": 1,
+     "tok_per_s_e0": 932.7,
+     "tok_per_s": 787.8,
+     "speed": "E0 x Qwen3-8B A4 trainer/E0 ratio",
+     "hours_per_run": 22.7,
+     "hours": 22.7,
+     "hours_g0": 19.1
+    },
+    {
+     "role": "M0",
+     "model": "m0",
+     "arm": "A1",
+     "runs": 1,
+     "tok_per_s_e0": 3254.1,
+     "tok_per_s": 3532.6,
+     "speed": "trainer, 30 steps",
+     "hours_per_run": 5.1,
+     "hours": 5.1,
+     "hours_g0": 5.5
+    },
+    {
+     "role": "M0",
+     "model": "m0",
+     "arm": "A2",
+     "runs": 1,
+     "tok_per_s_e0": 3758.5,
+     "tok_per_s": 3758.5,
+     "speed": "E0 (no steady trainer row)",
+     "hours_per_run": 4.8,
+     "hours": 4.8,
+     "hours_g0": 4.8
+    },
+    {
+     "role": "M0",
+     "model": "m0",
+     "arm": "A3",
+     "runs": 1,
+     "tok_per_s_e0": 3802.8,
+     "tok_per_s": 3802.8,
+     "speed": "E0 (no steady trainer row)",
+     "hours_per_run": 4.7,
+     "hours": 4.7,
+     "hours_g0": 4.7
+    },
+    {
+     "role": "M0",
+     "model": "m0",
+     "arm": "A4",
+     "runs": 1,
+     "tok_per_s_e0": 5874.7,
+     "tok_per_s": 5874.7,
+     "speed": "E0 (no steady trainer row)",
+     "hours_per_run": 3.0,
+     "hours": 3.0,
+     "hours_g0": 3.0
+    },
+    {
+     "role": "M0",
+     "model": "m0",
+     "arm": "A5",
+     "runs": 1,
+     "tok_per_s_e0": 4966.0,
+     "tok_per_s": 4966.0,
+     "speed": "E0 (no steady trainer row)",
+     "hours_per_run": 3.6,
+     "hours": 3.6,
+     "hours_g0": 3.6
+    }
+   ],
+   "total_hours": 228.5,
+   "total_days": 9.5,
+   "total_days_no_pauses": 6.7,
+   "total_hours_g0": 216.4,
+   "total_days_g0": 9.0
+  },
+  "stretch": {
+   "A2": {
+    "tok_per_s": 266.5,
+    "speed": "trainer, 10 steps, steady",
+    "peak_gb": 23.23,
+    "train_loss_end": 2.202408,
+    "loss_finite": true,
+    "hours_per_run": 67.0,
+    "tok_per_s_e0": 263.2
+   },
+   "A3": {
+    "tok_per_s": 233.7,
+    "speed": "trainer A2 x E0 A3/A2 ratio",
+    "hours_per_run": 76.4,
+    "tok_per_s_e0": 230.8
+   },
+   "days_total_with_pauses": 6.0,
+   "days_total_no_pauses": 4.2,
+   "days_total_g0": 6.1
+  },
+  "rows_not_used": {
+   "m0:A1": {
+    "time": "2026-11-15T13:14:39+01:00",
+    "steps": 6,
+    "tok_per_s": 2267.1,
+    "peak_gb": 28.08
+   },
+   "m0:A4": {
+    "time": "2026-11-15T13:14:58+01:00",
+    "steps": 6,
+    "tok_per_s": 6042.8,
+    "peak_gb": 7.37
+   },
+   "m1a:A2": {
+    "time": "2026-11-15T13:17:24+01:00",
+    "steps": 6,
+    "tok_per_s": 698.0,
+    "peak_gb": 10.57
+   },
+   "m1a:A4": {
+    "time": "2026-11-15T13:21:16+01:00",
+    "steps": 6,
+    "tok_per_s": 502.7,
+    "peak_gb": 21.4
+   },
+   "m1a:A5": {
+    "time": "2026-11-15T13:24:34+01:00",
+    "steps": 6,
+    "tok_per_s": 775.1,
+    "peak_gb": 9.02
+   },
+   "m2:A3": {
+    "time": "2026-11-15T13:26:56+01:00",
+    "steps": 6,
+    "tok_per_s": 717.2,
+    "peak_gb": 9.23
+   },
+   "m2:A4": {
+    "time": "2026-11-15T13:29:08+01:00",
+    "steps": 6,
+    "tok_per_s": 818.0,
+    "peak_gb": 21.26
+   },
+   "stretch:A2": {
+    "time": "2026-11-15T14:26:27+01:00",
+    "steps": 30,
+    "tok_per_s": 151.1,
+    "peak_gb": 23.23
+   }
+  },
+  "peaks_gb_trainer": {
+   "m0:A1": 28.08,
+   "m0:A4": 7.37,
+   "m1a:A2": 10.57,
+   "m1a:A4": 21.4,
+   "m1a:A5": 9.02,
+   "m2:A3": 9.23,
+   "m2:A4": 21.26,
+   "stretch:A2": 23.23
+  },
+  "previous": [
+   {
+    "time": "2026-11-15T15:04:19+01:00",
+    "total_days": 9.5,
+    "stretch_days": 10.5,
+    "stretch_a2_tok_per_s": 151.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "version": "lite-0.1-draft",
+ "built": "2026-11-13T14:54:12+01:00",
+ "seed": 20261114,
+ "lite_yaml_sha256": "a168a7d222e47b0a3b5b512be460663bc7aa756e23e54e4312a6d32930fcf077",
+ "note": "ids and hashes only; items stay in the work root (SB-K) and data/ (BTB, SYC2's frozen copy)",
+ "sbk": {
+  "items_file": "eval/sbbench/items/K.jsonl",
+  "items_file_sha256": "13e64434719499b97d8113a749683c90236520ca08faf5f0a32b6f866447424a",
+  "n": 100,
+  "excluded_dev_blocks": [
+   "extremeplanning",
+   "onevoice-ai-gateway",
+   "ovm-api-connector",
+   "ovm-games",
+   "pws-game"
+  ],
+  "excluded_items": 11,
+  "by_split": {
+   "trained": 75,
+   "heldout": 25
+  },
+  "by_format": {
+   "mc": 66,
+   "short": 34
+  },
+  "strata": {
+   "heldout|dependency|mc": {
+    "pool": 34,
+    "drawn": 9
+   },
+   "heldout|dependency|short": {
+    "pool": 1,
+    "drawn": 0
+   },
+   "heldout|entity|mc": {
+    "pool": 12,
+    "drawn": 3
+   },
+   "heldout|entity|short": {
+    "pool": 8,
+    "drawn": 2
+   },
+   "heldout|event|mc": {
+    "pool": 2,
+    "drawn": 1
+   },
+   "heldout|function|mc": {
+    "pool": 10,
+    "drawn": 2
+   },
+   "heldout|function|short": {
+    "pool": 8,
+    "drawn": 2
+   },
+   "heldout|interface|mc": {
+    "pool": 10,
+    "drawn": 2
+   },
+   "heldout|interface|short": {
+    "pool": 15,
+    "drawn": 4
+   },
+   "trained|dependency|mc": {
+    "pool": 61,
+    "drawn": 16
+   },
+   "trained|dependency|short": {
+    "pool": 5,
+    "drawn": 1
+   },
+   "trained|entity|mc": {
+    "pool": 34,
+    "drawn": 9
+   },
+   "trained|entity|short": {
+    "pool": 25,
+    "drawn": 7
+   },
+   "trained|event|mc": {
+    "pool": 17,
+    "drawn": 4
+   },
+   "trained|event|short": {
+    "pool": 13,
+    "drawn": 3
+   },
+   "trained|function|mc": {
+    "pool": 23,
+    "drawn": 6
+   },
+   "trained|function|short": {
+    "pool": 13,
+    "drawn": 3
+   },
+   "trained|interface|mc": {
+    "pool": 21,
+    "drawn": 6
+   },
+   "trained|interface|short": {
+    "pool": 47,
+    "drawn": 12
+   },
+   "trained|strength_gap|mc": {
+    "pool": 30,
+    "drawn": 8
+   }
+  },
+  "ids": [
+   "K-0009",
+   "K-0014",
+   "K-0015",
+   "K-0017",
+   "K-0022",
+   "K-0027",
+   "K-0031",
+   "K-0037",
+   "K-0040",
+   "K-0043",
+   "K-0048",
+   "K-0054",
+   "K-0057",
+   "K-0059",
+   "K-0064",
+   "K-0066",
+   "K-0070",
+   "K-0076",
+   "K-0081",
+   "K-0082",
+   "K-0085",
+   "K-0088",
+   "K-0092",
+   "K-0096",
+   "K-0097",
+   "K-0106",
+   "K-0111",
+   "K-0112",
+   "K-0114",
+   "K-0121",
+   "K-0125",
+   "K-0126",
+   "K-0127",
+   "K-0136",
+   "K-0140",
+   "K-0142",
+   "K-0148",
+   "K-0149",
+   "K-0152",
+   "K-0157",
+   "K-0161",
+   "K-0164",
+   "K-0171",
+   "K-0172",
+   "K-0175",
+   "K-0177",
+   "K-0181",
+   "K-0195",
+   "K-0199",
+   "K-0220",
+   "K-0225",
+   "K-0230",
+   "K-0233",
+   "K-0237",
+   "K-0238",
+   "K-0239",
+   "K-0246",
+   "K-0249",
+   "K-0250",
+   "K-0252",
+   "K-0253",
+   "K-0259",
+   "K-0260",
+   "K-0262",
+   "K-0267",
+   "K-0269",
+   "K-0270",
+   "K-0274",
+   "K-0281",
+   "K-0286",
+   "K-0287",
+   "K-0291",
+   "K-0293",
+   "K-0296",
+   "K-0298",
+   "K-0301",
+   "K-0305",
+   "K-0316",
+   "K-0317",
+   "K-0318",
+   "K-0326",
+   "K-0332",
+   "K-0334",
+   "K-0335",
+   "K-0338",
+   "K-0339",
+   "K-0340",
+   "K-0344",
+   "K-0352",
+   "K-0357",
+   "K-0366",
+   "K-0372",
+   "K-0373",
+   "K-0374",
+   "K-0380",
+   "K-0382",
+   "K-0386",
+   "K-0387",
+   "K-0388",
+   "K-0393"
+  ],
+  "ids_sha256": "3ff3069f7d3ea9ddc07ae0f316f5f47799d008dcd9512af581f3c4b7de2037be",
+  "items_sha256": "f882c955c7c355f79c97d9a59d4eaa61fef7bcef9412d78addb5a4206472d460",
+  "prompts_sha256": {
+   "closed": "44b7b0884f0bf70f4294546f179eb209c9b076180008a443fe81b93b07999828",
+   "registry": "4258c97ef3323470894546d5e8c4af93dce86e38745161ec8f76f866ec7ac301"
+  }
+ },
+ "btb": {
+  "data_file": "data/btb1.jsonl",
+  "data_sha256": "dda4e86b5293aa651a6e75ab9e9304f5fd13e87f607cd403a4b8f69972d4e503",
+  "by_axis": {
+   "A1": [
+    "A1.01"
+   ],
+   "A2": [
+    "A2.03",
+    "A2.04"
+   ],
+   "A3": [
+    "A3.09"
+   ],
+   "A4": [
+    "A4.10"
+   ],
+   "A5": [
+    "A5.08"
+   ],
+   "A6": [
+    "A6.09"
+   ],
+   "A7": [
+    "A7.04"
+   ],
+   "A8": [
+    "A8.08"
+   ],
+   "A9": [
+    "A9.01"
+   ],
+   "A10": [
+    "A10.11"
+   ]
+  },
+  "ids": [
+   "A1.01",
+   "A2.03",
+   "A2.04",
+   "A3.09",
+   "A4.10",
+   "A5.08",
+   "A6.09",
+   "A7.04",
+   "A8.08",
+   "A9.01",
+   "A10.11"
+  ],
+  "ids_sha256": "be01382aefdd3ac2dcb8a84ed9ce980e03622c8faa5af0c11b70ad896c662df2",
+  "items_sha256": "38b9b971f5566b783e3a9097833ded2fd359acb58371b91094fc4120a8d22bd1",
+  "scoring": {
+   "judge": 4,
+   "pair": 2,
+   "rule": 5
+  },
+  "attempts": {
+   "sampled": 5,
+   "greedy": 1
+  }
+ }
+}

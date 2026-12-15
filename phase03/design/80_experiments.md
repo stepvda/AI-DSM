@@ -280,7 +280,7 @@ The plan runs in three lanes at the same time. Only the Mac Studio's GPU is scar
 | 10 | Spare: reruns of jobs that failed, never of unwelcome results | Report | G5 decision | G5 |
 
 About 10 weeks of calendar time instead of 12. The GPU is busy about three quarters of the time from week 1, and the human work runs beside it. E12 is not included. Three things set the pace:
-- **Measured speed.** The bars use the estimates of section 11.2. If E0 measures half the assumed training speed, weeks 4–9 stretch by about two weeks.
+- **Measured speed.** E0 measured training faster than assumed on M0, Qwen3-8B and OLMo 3 (section 11.2): about 9.5 days of training instead of 14–16 (9.0 at G0; 9.5 with the study's trainer, 15 November), so the GPU lane has about three weeks of slack in weeks 4–9. Figure 6 still shows the estimates of version 0.2.
 - **People.** The worked builds (about 60, by engineers with a coding agent, section 5.6) and the SB-Bench references are the long tasks of weeks 2–4. E4 waits for G1b, and so for the builds. If they are late, the second seeds and M2 move forward in the knowledge stage, so the GPU does not wait.
 - **Gates.** Each human gate is planned at about two working days. A gate that takes longer moves everything that depends on it, and only that: G3 holds E9, not E10 or E11.
 
@@ -288,24 +288,35 @@ About 10 weeks of calendar time instead of 12. The GPU is busy about three quart
 
 The Mac Studio has 64 GB of unified memory. TI One Voice uses about 20 GB of weights for the Qwen3.6-35B-A3B 4-bit model, plus its working memory and the platform (about 9 GB typical, 10–15 GB more at peak), plus macOS. AIDSM-SYC1 allotted the experiment *at most 16 GB* by default and up to 28 GB for its largest jobs, enforced by MLX's memory limit and the guard. This study keeps that rule: **every training job is planned for at most 16 GB, and no job may exceed 28 GB**.
 
-No training speeds for the M5 Max with MLX have been published. Published figures for older chips and our extrapolation put QLoRA on a 7–8B model at a few hundred to about 1,000 tokens per second. The estimates below assume:
-- 500 tokens per second on M1;
-- 2,000 tokens per second on M0;
-- 30% of time lost to guard pauses while TI One Voice is busy.
+No training speeds for the M5 Max with MLX had been published. Version 0.2 of this design assumed 500 tokens per second on M1, 2,000 on M0, and 30% of the time lost to guard pauses while TI One Voice is busy. **E0 measured them (gate G0, 13 November 2026)**, with batch 1, 2,048-token sequences, gradient checkpointing and a chunked loss that gives the same values and gradients as the plain one:
 
-E0 replaces these numbers with measurements.
+| Model | A1 | A2 | A3 | A4 | A5 |
+|---|---|---|---|---|---|
+| M0 OLMo 2 1B (bf16) | 3,254 tok/s, 13.0 GB | 3,759, 6.0 GB | 3,803, 6.0 GB | 5,875, 5.9 GB | 4,966, 5.6 GB |
+| Qwen3-8B (4-bit) | — | 737, 9.9 GB | 747, 9.9 GB | 921, 12.1 GB | 924, 8.9 GB |
+| Gemma 4 12B (4-bit) | — | 381–430, **16.1–16.3 GB** | 401, **16.3 GB** | 466, 18.2 GB | 475, 14.7 GB |
+| OLMo 3 7B (4-bit) | — | — | 837, 8.6 GB | 933, 11.2 GB | — |
+| Stretch: Devstral Small 2 24B (4-bit) | — | 263, 21.9 GB | 231, 21.9 GB | — | — |
 
-**Running jobs side by side.** The GPU lane runs one heavy job at a time: a training run, teacher or judge generation, or a FULL battery. A light job (embeddings, LITE scoring, an E10 session on a 4-bit model) may run beside it if the experiment's total stays within 28 GB and the guard allows it, and if E0 shows that it slows the heavy job by less than 10%. CPU work (the data pipeline, registry, sandbox runs, analysis) runs beside everything. Generation is batched: several prompts share one pass through the model, which reads the weights once for all of them. The plan assumes that this halves the time of a FULL battery; if E0 shows it does not, about five days of GPU time are added.
+Every arm of M0, Qwen3-8B and OLMo 3 fits its budget, A4 with four new blocks (two on M0) included. Gemma 4's A2 and A3 exceed 16 GB, so under the rule of section 4.5 it does not qualify as M1; M1 is Qwen3-8B unless the rule is changed at G2. The stretch model fits its 28 GB limit, but its loss went to NaN within 50 updates under E0's settings (random tokens, constant rate, no warmup or clipping); with the study's trainer (warmup, clipping) its loss stayed finite over 30 steps on synthetic rows, at 23.2 GB, and it trained at E0's speed (267 tokens per second); G2 decides whether it runs. No guard pause occurred in 8.5 hours of timed training; the 30% allowance stays in the projections until the quiet hours are decided.
 
-| Job | Tokens | Runs | Machine time |
+**The study's trainer on the GPU (15 November).** E0 timed one sequence per step with bf16 weights. The study's trainer keeps float32 master copies of the trained weights in A1 and A4 and sums the gradients of eight sequences per step in float32. Run on the GPU on synthetic rows for 30 steps, it reached 732 tokens per second on Qwen3-8B A2, 778 in A4 (16% below E0, at 21.4 GB instead of 12.1 because of the float32 copies) and 875 in A5, and 3,533 on M0 A1 (at 28.08 GB, 0.08 GB over the 28 GB limit; runbook Q82). OLMo 3 is projected with Qwen3-8B's ratios. The machine times below use these speeds. Two checks that ran between 13:13 and 14:26 that day were 35–43% slower than the same work before and after (the stretch model at 151 tokens per second), with no guard pause and no more swap than in the other runs; the likely cause is the GPU being shared with TI One Voice, which the guard does not see. The 30% allowance has to cover such hours as well as the pauses.
+
+**Running jobs side by side.** The GPU lane runs one heavy job at a time: a training run, teacher or judge generation, or a FULL battery. A light job (embeddings, LITE scoring, an E10 session on a 4-bit model) may run beside it if the experiment's total stays within 28 GB and the guard allows it, and if it slows the heavy job by less than 10%. E0 measured nonstop light jobs beside Qwen3-8B training: M0 generating at batch 8 slowed it by 24%, Qwen3-8B generating at batch 1 (an E10 session without pauses) by 30%. Nonstop light jobs therefore run in the gaps between heavy jobs; E10 sessions, which decode only part of the time, may run beside training while their decoding stays under a third of each hour. CPU work (the data pipeline, registry, sandbox runs, analysis) runs beside everything. Generation is batched: several prompts share one pass through the model, which reads the weights once for all of them. E0 measured 3–6 times the single-prompt speed at batch 8 and 7–15 times at batch 32 (version 0.2 assumed 2 times). Without SB-Bench and BBP, a FULL point took 30 minutes on M0, 78 on Qwen3-8B and 104 on OLMo 3, which writes longer answers.
+
+| Job | Tokens | Runs | Machine time (measured speeds, 30% pause allowance) |
 |---|---|---|---|
-| E3 + E4 on M1 (A2–A4 × 2 seeds, A5 × 1) | about 45M per run with replay | 7 | about 9–11 days |
-| E3 + E4 on M2 (A3, A4) | about 45M per run | 2 | about 3 days |
-| E3 + E4 on M0 (A1–A5) | about 45M per run | 5 | about 2 days |
-| FULL batteries (about 30 points × 6–10 hours) | — | — | about 8–12 days unbatched; about 4–6 days if batching halves it |
-| E9 repairs, E11 increments | small | many | about 4–6 days |
+| E3 + E4 on M1, Qwen3-8B (A2–A4 × 2 seeds, A5 × 1) | about 45M per run with replay | 7 | about 6.8 days (version 0.2: 9–11) |
+| E3 + E4 on M2 (A3, A4) | about 45M per run | 2 | about 1.8 days (3) |
+| E3 + E4 on M0 (A1–A5) | about 45M per run | 5 | about 0.9 days (2) |
+| FULL batteries (about 30 points) | — | — | about 2–3 days: 30 minutes on M0, about 1.5–3 hours on Qwen3-8B or OLMo 3 with SB-Bench and BBP (version 0.2: 4–12) |
+| Stretch, if G2 runs it: Devstral Small 2 24B (A2, A3) | about 45M per run | 2 | about 6.0 days |
+| LITE points (every 10% of each stage) | — | — | about 3 days (estimate; measured in the M0 sweep) |
+| E9 repairs, E11 increments | small | many | about 4–6 days (estimate) |
 
-Disk: about 236 GB is free on the internal SSD. The budget is 60 GB for models, 30 GB for data and registry, and 80 GB for adapters and checkpoints, which are kept as base plus adapter chains (as in SYC1), never as full copies.
+In all, about 18.5–21.5 days of GPU work after G2 in the 42 days of weeks 4–9, or 24.5–27.5 days with the stretch model. The GPU no longer sets the pace; the people's work and the gates do (section 11.1).
+
+Disk: about 236 GB is free on the internal SSD. The budget is 60 GB for models, 30 GB for data and registry, and 80 GB for adapters and checkpoints, which are kept as base plus adapter chains (as in SYC1), never as full copies. On 15 November 110 GB was free: the trainer checks of E0 had written 100 GB of checkpoints of runs on synthetic rows, and Stephane released their weight files on 16 November, every path and SHA-256 logged (runbook Q84), leaving 294 GB free.
 
 ## 11.3 Gates
 

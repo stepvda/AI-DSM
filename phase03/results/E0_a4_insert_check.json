@@ -1,0 +1,118 @@
+{
+ "m0": {
+  "time": "2026-11-13T12:20:09+01:00",
+  "model": "m0",
+  "new_blocks": 2,
+  "after_blocks": [
+   7,
+   15
+  ],
+  "positions": [
+   8,
+   17
+  ],
+  "zeroed": [
+   "post_attention_layernorm.weight",
+   "post_feedforward_layernorm.weight"
+  ],
+  "blocks": 18,
+  "logits_max_abs_diff": 0.0,
+  "generate_same": true,
+  "batch_decoder_same": true,
+  "loss_wrapper": 11.950235,
+  "loss_insert": 11.950235,
+  "new_block_grad_tensors": 22,
+  "grad_max_rel_diff": 0.0,
+  "wall_s": 3.3
+ },
+ "m1a": {
+  "time": "2026-11-13T12:20:12+01:00",
+  "model": "m1a",
+  "new_blocks": 4,
+  "after_blocks": [
+   8,
+   17,
+   26,
+   35
+  ],
+  "positions": [
+   9,
+   19,
+   29,
+   39
+  ],
+  "zeroed": [
+   "mlp.down_proj",
+   "self_attn.o_proj"
+  ],
+  "blocks": 40,
+  "logits_max_abs_diff": 0.0,
+  "generate_same": true,
+  "batch_decoder_same": true,
+  "loss_wrapper": 12.323476,
+  "loss_insert": 12.323476,
+  "new_block_grad_tensors": 44,
+  "grad_max_rel_diff": 0.0,
+  "wall_s": 11.9
+ },
+ "m1b": {
+  "time": "2026-11-13T12:20:24+01:00",
+  "model": "m1b",
+  "new_blocks": 4,
+  "after_blocks": [
+   11,
+   23,
+   35,
+   47
+  ],
+  "positions": [
+   12,
+   25,
+   38,
+   51
+  ],
+  "zeroed": [
+   "post_attention_layernorm.weight",
+   "post_feedforward_layernorm.weight"
+  ],
+  "blocks": 52,
+  "logits_max_abs_diff": 0.0,
+  "generate_same": true,
+  "batch_decoder_same": true,
+  "loss_wrapper": 18.448469,
+  "loss_insert": 18.448469,
+  "new_block_grad_tensors": 52,
+  "grad_max_rel_diff": 0.0,
+  "wall_s": 17.4
+ },
+ "m2": {
+  "time": "2026-11-13T12:20:42+01:00",
+  "model": "m2",
+  "new_blocks": 4,
+  "after_blocks": [
+   7,
+   15,
+   23,
+   31
+  ],
+  "positions": [
+   8,
+   17,
+   26,
+   35
+  ],
+  "zeroed": [
+   "post_attention_layernorm.weight",
+   "post_feedforward_layernorm.weight"
+  ],
+  "blocks": 36,
+  "logits_max_abs_diff": 0.0,
+  "generate_same": true,
+  "batch_decoder_same": true,
+  "loss_wrapper": 12.382685,
+  "loss_insert": 12.382685,
+  "new_block_grad_tensors": 44,
+  "grad_max_rel_diff": 0.0,
+  "wall_s": 8.7
+ }
+}

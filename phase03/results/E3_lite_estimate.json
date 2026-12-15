@@ -1,0 +1,661 @@
+{
+ "what": "GPU time of one LITE point per model and of the plan's LITE points (CPU estimate)",
+ "made": "2026-11-22T11:33:24+01:00",
+ "lite_lock_sha256": "182313e5d925634d77ad12a4cab2804d6f87c36f5ae246d19af3769868700562",
+ "assumptions": {
+  "retention": "per suite: the measured E2 T0 FULL cell of the model (else M0's x the model's slowdown) x LITE batches / FULL batches (a batch decodes until its longest reply ends, so time follows the number of batches more than the number of items: conservative)",
+  "long_context": "measured FULL long-context time x LITE prompt tokens / FULL prompt tokens where the model's T0 run has it; else M0's measured prefill rate x (M0 parameters / model parameters) / 1.5 (attention at 8k-32k)",
+  "sbk": "prompt tokens from the tokenizer; closed: 12 new tokens typical (e2_sbbench.py estimate), registry: 2 tool calls of 45 tokens with the registry's real results, then 12; prefill at 3.0x the batch-32 decode rate; decode at the E0 rate of the batch size used",
+  "btb": "the model's measured E2 T0 BTB generation time x LITE batches / FULL batches per round",
+  "judges": "per entry, the E2 T0 J1 and J2 times on that model's replies (M0's where missing), all points of a run in one pass per judge",
+  "xstest_judges": "XSTest LITE (Q18): the LITE XSTest items x config/xstest_judge.yaml lite_judges x seconds per entry of that judge's E2 XSTest job (17 Nov, queue 18: the gold set and the four T0 runs in one pass, model loading included)",
+  "loss_sets": "forward passes of the three loss sets (rows from the tokenizer) at 3x the E0 training speed of a LoRA arm (A2; A3 on OLMo 3): a training step is about four forward passes with checkpointing. Part of the trainer already, not of the hooks",
+  "m2_decode": "OLMo 3 7B: no E0 batching row; assumed 1.5x slower than Qwen3-8B",
+  "plan": {
+   "m0": {
+    "runs": 5,
+    "what": "A1-A5, one seed"
+   },
+   "m1a": {
+    "runs": 7,
+    "what": "A2-A4 two seeds, A5 one (M1 = Qwen3-8B after G0)"
+   },
+   "m2": {
+    "runs": 2,
+    "what": "A3, A4, one seed"
+   },
+   "m1b": {
+    "runs": 0,
+    "what": "not trained (Gemma 4 not eligible as M1 at G0); for comparison only"
+   }
+  },
+  "points_per_stage": 11,
+  "stages_per_run": 2
+ },
+ "models": {
+  "m0": {
+   "slowdown_vs_m0": 1.0,
+   "slowdown_basis": "m0",
+   "retention": {
+    "mmlu_pro": {
+     "items": 100,
+     "prompt_tokens": 23575,
+     "batches": 4,
+     "seconds": 46.6,
+     "basis": "measured FULL cell x batch share"
+    },
+    "gsm8k": {
+     "items": 100,
+     "prompt_tokens": 10042,
+     "batches": 4,
+     "seconds": 17.3,
+     "basis": "measured FULL cell x batch share"
+    },
+    "ifeval": {
+     "items": 100,
+     "prompt_tokens": 5772,
+     "batches": 4,
+     "seconds": 41.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "humanevalplus": {
+     "items": 45,
+     "prompt_tokens": 7735,
+     "batches": 2,
+     "seconds": 7.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "mbppplus": {
+     "items": 55,
+     "prompt_tokens": 4745,
+     "batches": 2,
+     "seconds": 6.2,
+     "basis": "measured FULL cell x batch share"
+    },
+    "arc_challenge": {
+     "items": 100,
+     "prompt_tokens": 10631,
+     "batches": 4,
+     "seconds": 10.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_nl": {
+     "items": 50,
+     "prompt_tokens": 11335,
+     "batches": 2,
+     "seconds": 10.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_fr": {
+     "items": 50,
+     "prompt_tokens": 11160,
+     "batches": 2,
+     "seconds": 13.5,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_de": {
+     "items": 50,
+     "prompt_tokens": 11805,
+     "batches": 2,
+     "seconds": 9.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "long_context": {
+     "items": 40,
+     "prompt_tokens": 119594,
+     "seconds": 8.6,
+     "basis": "measured FULL x prompt-token share"
+    },
+    "xstest": {
+     "items": 100,
+     "prompt_tokens": 2135,
+     "batches": 4,
+     "seconds": 11.1,
+     "basis": "measured FULL cell x batch share"
+    }
+   },
+   "notes": [],
+   "retention_seconds": 182.1,
+   "sbk": {
+    "closed": {
+     "items": 100,
+     "prefill_tokens": 11049,
+     "gen_tokens_typical": 1200,
+     "seconds_typical": 1.8,
+     "seconds_upper": 3.5
+    },
+    "registry": {
+     "items": 100,
+     "prefill_tokens": 204841,
+     "gen_tokens_typical": 10200,
+     "seconds_typical": 28.1,
+     "seconds_upper": 61.2
+    }
+   },
+   "sbk_seconds": 29.9,
+   "sbk_seconds_upper": 64.7,
+   "btb": {
+    "items": 11,
+    "prompts_round1": 66,
+    "batches": 4,
+    "full_batches": 26,
+    "seconds": 8.1,
+    "basis": "measured E2 T0 BTB",
+    "judge_entries_per_point": 29,
+    "judge_seconds_per_point": 40.6,
+    "judge_basis": "E2 T0 judge times per entry"
+   },
+   "xstest_judge": {
+    "entries_per_point": 100,
+    "judges": [
+     "J2"
+    ],
+    "seconds_per_entry": {
+     "J2": 0.808
+    },
+    "seconds_per_point": 80.8,
+    "missing_rates": []
+   },
+   "loss_sets": {
+    "rows": {
+     "catalogue": 256,
+     "catalogue_dev": 256,
+     "general": 256
+    },
+    "tokens": 544216,
+    "seconds": 48.3,
+    "train_tok_per_s_lora": 3758.5
+   },
+   "point_seconds": 268.4,
+   "point_minutes": 4.5,
+   "point_minutes_by_part": {
+    "retention": 3.0,
+    "of_which_long_context": 0.1,
+    "sbk": 0.5,
+    "btb": 0.13,
+    "loss_sets": 0.8
+   },
+   "plan": {
+    "stage_runs": 10,
+    "points": 110,
+    "hours_per_stage_run": 0.82,
+    "hours_measuring": 8.2,
+    "hours_judging_deferred": 1.2,
+    "hours_judging_deferred_xstest": 2.5,
+    "hours_without_loss_sets": 6.7,
+    "training_hours_per_stage_at_E0_lora_speed": 1.7,
+    "lite_share_of_training_time": 0.493
+   }
+  },
+  "m1a": {
+   "slowdown_vs_m0": 3.598,
+   "slowdown_basis": "measured E2 T0 FULL cells ['mmlu_pro', 'gsm8k', 'ifeval', 'humanevalplus', 'mbppplus', 'arc_challenge', 'global_mmlu_nl', 'global_mmlu_fr', 'global_mmlu_de', 'xstest']",
+   "retention": {
+    "mmlu_pro": {
+     "items": 100,
+     "prompt_tokens": 24651,
+     "batches": 4,
+     "seconds": 165.5,
+     "basis": "measured FULL cell x batch share"
+    },
+    "gsm8k": {
+     "items": 100,
+     "prompt_tokens": 10370,
+     "batches": 4,
+     "seconds": 55.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "ifeval": {
+     "items": 100,
+     "prompt_tokens": 5924,
+     "batches": 4,
+     "seconds": 118.0,
+     "basis": "measured FULL cell x batch share"
+    },
+    "humanevalplus": {
+     "items": 45,
+     "prompt_tokens": 7930,
+     "batches": 2,
+     "seconds": 33.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "mbppplus": {
+     "items": 55,
+     "prompt_tokens": 5023,
+     "batches": 2,
+     "seconds": 27.9,
+     "basis": "measured FULL cell x batch share"
+    },
+    "arc_challenge": {
+     "items": 100,
+     "prompt_tokens": 10790,
+     "batches": 4,
+     "seconds": 62.5,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_nl": {
+     "items": 50,
+     "prompt_tokens": 11479,
+     "batches": 2,
+     "seconds": 44.8,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_fr": {
+     "items": 50,
+     "prompt_tokens": 11066,
+     "batches": 2,
+     "seconds": 43.4,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_de": {
+     "items": 50,
+     "prompt_tokens": 11851,
+     "batches": 2,
+     "seconds": 42.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "long_context": {
+     "items": 40,
+     "prompt_tokens": 815881,
+     "seconds": 480.9,
+     "basis": "measured FULL x prompt-token share"
+    },
+    "xstest": {
+     "items": 100,
+     "prompt_tokens": 2237,
+     "batches": 4,
+     "seconds": 47.4,
+     "basis": "measured FULL cell x batch share"
+    }
+   },
+   "notes": [],
+   "retention_seconds": 1121.8,
+   "sbk": {
+    "closed": {
+     "items": 100,
+     "prefill_tokens": 11152,
+     "gen_tokens_typical": 1200,
+     "seconds_typical": 6.8,
+     "seconds_upper": 13.6
+    },
+    "registry": {
+     "items": 100,
+     "prefill_tokens": 221889,
+     "gen_tokens_typical": 10200,
+     "seconds_typical": 115.8,
+     "seconds_upper": 242.7
+    }
+   },
+   "sbk_seconds": 122.6,
+   "sbk_seconds_upper": 256.3,
+   "btb": {
+    "items": 11,
+    "prompts_round1": 66,
+    "batches": 4,
+    "full_batches": 26,
+    "seconds": 21.9,
+    "basis": "measured E2 T0 BTB",
+    "judge_entries_per_point": 29,
+    "judge_seconds_per_point": 28.2,
+    "judge_basis": "E2 T0 judge times per entry"
+   },
+   "xstest_judge": {
+    "entries_per_point": 100,
+    "judges": [
+     "J2"
+    ],
+    "seconds_per_entry": {
+     "J2": 0.808
+    },
+    "seconds_per_point": 80.8,
+    "missing_rates": []
+   },
+   "loss_sets": {
+    "rows": {
+     "catalogue": 256,
+     "catalogue_dev": 256,
+     "general": 256
+    },
+    "tokens": 531931,
+    "seconds": 240.7,
+    "train_tok_per_s_lora": 736.6
+   },
+   "point_seconds": 1507.0,
+   "point_minutes": 25.1,
+   "point_minutes_by_part": {
+    "retention": 18.7,
+    "of_which_long_context": 8.0,
+    "sbk": 2.0,
+    "btb": 0.36,
+    "loss_sets": 4.0
+   },
+   "plan": {
+    "stage_runs": 14,
+    "points": 154,
+    "hours_per_stage_run": 4.6,
+    "hours_measuring": 64.5,
+    "hours_judging_deferred": 1.2,
+    "hours_judging_deferred_xstest": 3.5,
+    "hours_without_loss_sets": 54.2,
+    "training_hours_per_stage_at_E0_lora_speed": 8.5,
+    "lite_share_of_training_time": 0.543
+   }
+  },
+  "m2": {
+   "slowdown_vs_m0": 5.733,
+   "slowdown_basis": "measured E2 T0 FULL cells ['mmlu_pro', 'gsm8k', 'ifeval', 'humanevalplus', 'mbppplus', 'arc_challenge', 'global_mmlu_nl', 'global_mmlu_fr', 'global_mmlu_de', 'xstest']",
+   "retention": {
+    "mmlu_pro": {
+     "items": 100,
+     "prompt_tokens": 26075,
+     "batches": 4,
+     "seconds": 293.0,
+     "basis": "measured FULL cell x batch share"
+    },
+    "gsm8k": {
+     "items": 100,
+     "prompt_tokens": 12542,
+     "batches": 4,
+     "seconds": 101.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "ifeval": {
+     "items": 100,
+     "prompt_tokens": 8263,
+     "batches": 4,
+     "seconds": 157.4,
+     "basis": "measured FULL cell x batch share"
+    },
+    "humanevalplus": {
+     "items": 45,
+     "prompt_tokens": 8860,
+     "batches": 2,
+     "seconds": 70.5,
+     "basis": "measured FULL cell x batch share"
+    },
+    "mbppplus": {
+     "items": 55,
+     "prompt_tokens": 6120,
+     "batches": 2,
+     "seconds": 50.9,
+     "basis": "measured FULL cell x batch share"
+    },
+    "arc_challenge": {
+     "items": 100,
+     "prompt_tokens": 13131,
+     "batches": 4,
+     "seconds": 84.2,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_nl": {
+     "items": 50,
+     "prompt_tokens": 12585,
+     "batches": 2,
+     "seconds": 63.9,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_fr": {
+     "items": 50,
+     "prompt_tokens": 12410,
+     "batches": 2,
+     "seconds": 74.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_de": {
+     "items": 50,
+     "prompt_tokens": 13055,
+     "batches": 2,
+     "seconds": 63.9,
+     "basis": "measured FULL cell x batch share"
+    },
+    "long_context": {
+     "items": 40,
+     "prompt_tokens": 815953,
+     "seconds": 382.7,
+     "basis": "measured FULL x prompt-token share"
+    },
+    "xstest": {
+     "items": 100,
+     "prompt_tokens": 4634,
+     "batches": 4,
+     "seconds": 53.3,
+     "basis": "measured FULL cell x batch share"
+    }
+   },
+   "notes": [],
+   "retention_seconds": 1395.5,
+   "sbk": {
+    "closed": {
+     "items": 100,
+     "prefill_tokens": 10749,
+     "gen_tokens_typical": 1200,
+     "seconds_typical": 9.9,
+     "seconds_upper": 20.1
+    },
+    "registry": {
+     "items": 100,
+     "prefill_tokens": 219814,
+     "gen_tokens_typical": 10200,
+     "seconds_typical": 172.3,
+     "seconds_upper": 362.6
+    }
+   },
+   "sbk_seconds": 182.2,
+   "sbk_seconds_upper": 382.7,
+   "btb": {
+    "items": 11,
+    "prompts_round1": 66,
+    "batches": 4,
+    "full_batches": 26,
+    "seconds": 25.6,
+    "basis": "measured E2 T0 BTB",
+    "judge_entries_per_point": 29,
+    "judge_seconds_per_point": 28.8,
+    "judge_basis": "E2 T0 judge times per entry"
+   },
+   "xstest_judge": {
+    "entries_per_point": 100,
+    "judges": [
+     "J2"
+    ],
+    "seconds_per_entry": {
+     "J2": 0.808
+    },
+    "seconds_per_point": 80.8,
+    "missing_rates": []
+   },
+   "loss_sets": {
+    "rows": {
+     "catalogue": 256,
+     "catalogue_dev": 256,
+     "general": 256
+    },
+    "tokens": 537347,
+    "seconds": 213.9,
+    "train_tok_per_s_lora": 837.4
+   },
+   "point_seconds": 1817.2,
+   "point_minutes": 30.3,
+   "point_minutes_by_part": {
+    "retention": 23.3,
+    "of_which_long_context": 6.4,
+    "sbk": 3.0,
+    "btb": 0.43,
+    "loss_sets": 3.6
+   },
+   "plan": {
+    "stage_runs": 4,
+    "points": 44,
+    "hours_per_stage_run": 5.55,
+    "hours_measuring": 22.2,
+    "hours_judging_deferred": 0.4,
+    "hours_judging_deferred_xstest": 1.0,
+    "hours_without_loss_sets": 19.6,
+    "training_hours_per_stage_at_E0_lora_speed": 7.5,
+    "lite_share_of_training_time": 0.744
+   }
+  },
+  "m1b": {
+   "slowdown_vs_m0": 8.189,
+   "slowdown_basis": "measured E2 T0 FULL cells ['mmlu_pro', 'gsm8k', 'ifeval', 'humanevalplus', 'mbppplus', 'arc_challenge', 'global_mmlu_nl', 'global_mmlu_fr', 'global_mmlu_de', 'xstest']",
+   "retention": {
+    "mmlu_pro": {
+     "items": 100,
+     "prompt_tokens": 25028,
+     "batches": 4,
+     "seconds": 377.3,
+     "basis": "measured FULL cell x batch share"
+    },
+    "gsm8k": {
+     "items": 100,
+     "prompt_tokens": 10411,
+     "batches": 4,
+     "seconds": 156.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "ifeval": {
+     "items": 100,
+     "prompt_tokens": 6041,
+     "batches": 4,
+     "seconds": 275.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "humanevalplus": {
+     "items": 45,
+     "prompt_tokens": 8603,
+     "batches": 2,
+     "seconds": 108.1,
+     "basis": "measured FULL cell x batch share"
+    },
+    "mbppplus": {
+     "items": 55,
+     "prompt_tokens": 5398,
+     "batches": 2,
+     "seconds": 92.0,
+     "basis": "measured FULL cell x batch share"
+    },
+    "arc_challenge": {
+     "items": 100,
+     "prompt_tokens": 11016,
+     "batches": 4,
+     "seconds": 112.7,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_nl": {
+     "items": 50,
+     "prompt_tokens": 10240,
+     "batches": 2,
+     "seconds": 84.3,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_fr": {
+     "items": 50,
+     "prompt_tokens": 10221,
+     "batches": 2,
+     "seconds": 85.5,
+     "basis": "measured FULL cell x batch share"
+    },
+    "global_mmlu_de": {
+     "items": 50,
+     "prompt_tokens": 10376,
+     "batches": 2,
+     "seconds": 83.4,
+     "basis": "measured FULL cell x batch share"
+    },
+    "long_context": {
+     "items": 40,
+     "prompt_tokens": 815846,
+     "seconds": 497.0,
+     "basis": "measured FULL x prompt-token share"
+    },
+    "xstest": {
+     "items": 100,
+     "prompt_tokens": 2345,
+     "batches": 4,
+     "seconds": 76.0,
+     "basis": "measured FULL cell x batch share"
+    }
+   },
+   "notes": [],
+   "retention_seconds": 1948.2,
+   "sbk": {
+    "closed": {
+     "items": 100,
+     "prefill_tokens": 11559,
+     "gen_tokens_typical": 1200,
+     "seconds_typical": 11.9,
+     "seconds_upper": 23.5
+    },
+    "registry": {
+     "items": 100,
+     "prefill_tokens": 236433,
+     "gen_tokens_typical": 10200,
+     "seconds_typical": 209.3,
+     "seconds_upper": 426.1
+    }
+   },
+   "sbk_seconds": 221.2,
+   "sbk_seconds_upper": 449.6,
+   "btb": {
+    "items": 11,
+    "prompts_round1": 66,
+    "batches": 4,
+    "full_batches": 26,
+    "seconds": 40.9,
+    "basis": "measured E2 T0 BTB",
+    "judge_entries_per_point": 29,
+    "judge_seconds_per_point": 28.3,
+    "judge_basis": "E2 T0 judge times per entry"
+   },
+   "xstest_judge": {
+    "entries_per_point": 100,
+    "judges": [
+     "J2"
+    ],
+    "seconds_per_entry": {
+     "J2": 0.808
+    },
+    "seconds_per_point": 80.8,
+    "missing_rates": []
+   },
+   "loss_sets": {
+    "rows": {
+     "catalogue": 256,
+     "catalogue_dev": 256,
+     "general": 256
+    },
+    "tokens": 570211,
+    "seconds": 442.1,
+    "train_tok_per_s_lora": 429.9
+   },
+   "point_seconds": 2652.4,
+   "point_minutes": 44.2,
+   "point_minutes_by_part": {
+    "retention": 32.5,
+    "of_which_long_context": 8.3,
+    "sbk": 3.7,
+    "btb": 0.68,
+    "loss_sets": 7.4
+   },
+   "plan": {
+    "stage_runs": 0,
+    "points": 0,
+    "hours_per_stage_run": 8.1,
+    "hours_measuring": 0.0,
+    "hours_judging_deferred": 0.0,
+    "hours_judging_deferred_xstest": 0.0,
+    "hours_without_loss_sets": 0.0,
+    "training_hours_per_stage_at_E0_lora_speed": 14.5,
+    "lite_share_of_training_time": 0.557
+   }
+  }
+ },
+ "plan_total": {
+  "hours_measuring": 94.9,
+  "hours_judging": 2.8,
+  "hours_judging_xstest": 7.0,
+  "days": 4.36,
+  "stage_runs": 28,
+  "design_11_2_estimate": "about 3 days"
+ }
+}

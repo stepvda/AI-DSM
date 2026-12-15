@@ -1,0 +1,91 @@
+{
+ "m0": {
+  "mlx_weights_sha256": {
+   "model.safetensors": "7d605d13e7a327e9f34f5e58bb934dc423d993fd1aacd9f8fbb159bd73df1284"
+  },
+  "precision": "bf16",
+  "hf_id": "allenai/OLMo-2-0425-1B-Instruct",
+  "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+  "licence": "Apache-2.0",
+  "role": "M0 pilot",
+  "time": "2026-11-12T14:16:52+01:00"
+ },
+ "m1a": {
+  "source_gb": 16.4,
+  "src_weights_sha256": {
+   "model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+   "model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+   "model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+   "model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+   "model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+  },
+  "mlx_weights_sha256": {
+   "model.safetensors": "e5ff4e1e93bcee2a3b2d15b94d3d2b8c6f06dc21b043ada7833a351f4161bb44"
+  },
+  "mlx_gb": 4.62,
+  "quantize": {
+   "bits": 4,
+   "group": 64
+  },
+  "hf_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "licence": "Apache-2.0",
+  "role": "M1 candidate",
+  "time": "2026-11-12T14:27:24+01:00"
+ },
+ "m2": {
+  "source_gb": 14.61,
+  "src_weights_sha256": {
+   "model-00001-of-00003.safetensors": "e7bd4c8ba52177a815aee5929cb458a116a65799688d3e51402500a1cb77023c",
+   "model-00002-of-00003.safetensors": "ea92aa0499a2ca02400e5d87324009e172bdbfb9809f2ac501485d8224382328",
+   "model-00003-of-00003.safetensors": "d50f95e4f2ec5fc4fbce6217cbf54fd1d700928b05e5550c8ee08bf4ba948925"
+  },
+  "mlx_weights_sha256": {
+   "model.safetensors": "9320bf3ef4c0d24f255c194b94538f4bce407ee90d5285bfdfaccfbc262bba9b"
+  },
+  "mlx_gb": 4.11,
+  "quantize": {
+   "bits": 4,
+   "group": 64
+  },
+  "hf_id": "allenai/Olmo-3-7B-Instruct",
+  "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "licence": "Apache-2.0",
+  "role": "M2 second subject",
+  "time": "2026-11-12T14:36:23+01:00"
+ },
+ "m1b": {
+  "source_gb": 23.95,
+  "src_weights_sha256": {
+   "model.safetensors": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d"
+  },
+  "mlx_weights_sha256": {
+   "model-00001-of-00002.safetensors": "3cac027bf8021583213c467b5d5b837bada0a0d9943fd245dd3bf915e4fba0be",
+   "model-00002-of-00002.safetensors": "7366bf36f2672af78ac71c5430a04a7c2c5ebdaf8895532be373a7edc1f0b1c6"
+  },
+  "mlx_gb": 6.73,
+  "quantize": {
+   "bits": 4,
+   "group": 64
+  },
+  "hf_id": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "licence": "Apache-2.0",
+  "role": "M1 candidate",
+  "time": "2026-11-12T14:51:49+01:00"
+ },
+ "stretch": {
+  "mlx_weights_sha256": {
+   "model-00001-of-00003.safetensors": "bf03240339489cbf7582654c237b7c7bba729640eb5957fbb8918b889d9a8e91",
+   "model-00002-of-00003.safetensors": "1adbf960fd4eee50836d54683dd0a8915976ec57a6326cfa0588238fa6c6e69f",
+   "model-00003-of-00003.safetensors": "562933b8e4840869a912bf0d9ba1b53a7ebd13619f299342d0c0e2229b95a639"
+  },
+  "mlx_gb": 15.14,
+  "from": "mlx-community/Devstral-Small-2-24B-Instruct-2512-4bit",
+  "revision": null,
+  "hf_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+  "licence": "Apache-2.0",
+  "role": "stretch (optional, only if it fits 28 GB in E0)",
+  "time": "2026-11-13T13:53:25+01:00"
+ }
+}

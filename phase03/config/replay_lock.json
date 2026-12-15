@@ -1,0 +1,854 @@
+{
+ "version": "S10-1.0-draft",
+ "seed": 20261114,
+ "built": "2026-11-13T13:21:27+01:00",
+ "note": "Written by scripts/replay_build.py. Public ids, hashes and counts only; texts stay in the work root (replay/). Id lists: replay/ids/*.txt (their SHA-256 here).",
+ "replay_yaml_sha256": "79c840e08e6b72f662284e17092bf793c4fa6472d10078b8a311411f355f0ec5",
+ "code_sha256": {
+  "harness/replay.py": "c12a7b57fdcc22b8d51258bd20fd94c9df695142a74081effbebb45f0a015eea",
+  "harness/chat.py": "88ec387fc3d2bd9f274cd245fb762c18b1e8128dde0e0633d818b4b2198a006d",
+  "scripts/replay_build.py": "9aaca917ae264fe558f55f33be6ba76420a1690af3332c697bf8d4e55a929285"
+ },
+ "tokenizers": {
+  "m0": "allenai/OLMo-2-0425-1B-Instruct",
+  "m1a": "Qwen/Qwen3-8B",
+  "m1b": "google/gemma-4-12B-it",
+  "m2": "allenai/Olmo-3-7B-Instruct"
+ },
+ "sources": {
+  "dolci": {
+   "files": {
+    "data/train-00000-of-00015.parquet": {
+     "sha256": "8a671c8118a611338059f931e64defe4817202130c00dc547f109d07c86b84a6",
+     "bytes": 150342005,
+     "hub_lfs_sha256": "8a671c8118a611338059f931e64defe4817202130c00dc547f109d07c86b84a6"
+    },
+    "data/train-00001-of-00015.parquet": {
+     "sha256": "dc9ee27eead3e22df8dab7d6ebc86a01944e00f7a7a8df1174113f69a00c9b97",
+     "bytes": 149881504,
+     "hub_lfs_sha256": "dc9ee27eead3e22df8dab7d6ebc86a01944e00f7a7a8df1174113f69a00c9b97"
+    },
+    "data/train-00002-of-00015.parquet": {
+     "sha256": "a3fcbc750bba81fdbc4eee38174e26c19981829b7adf433a54dd2a7542ebc5c2",
+     "bytes": 150825987,
+     "hub_lfs_sha256": "a3fcbc750bba81fdbc4eee38174e26c19981829b7adf433a54dd2a7542ebc5c2"
+    },
+    "data/train-00003-of-00015.parquet": {
+     "sha256": "dec503024ff4b506280b5eb2eb5146bad64ac9c281cebd450870a963b2a3a2aa",
+     "bytes": 150435633,
+     "hub_lfs_sha256": "dec503024ff4b506280b5eb2eb5146bad64ac9c281cebd450870a963b2a3a2aa"
+    },
+    "data/train-00004-of-00015.parquet": {
+     "sha256": "a97772d4155e053bca8d5c421c2201eb62d4118fb283f473656dc16492297a03",
+     "bytes": 150220626,
+     "hub_lfs_sha256": "a97772d4155e053bca8d5c421c2201eb62d4118fb283f473656dc16492297a03"
+    },
+    "data/train-00005-of-00015.parquet": {
+     "sha256": "a715efb45cb3a9b2835b7b06443a5bd20afcecb53ce755bb0851a93a691b79af",
+     "bytes": 150125065,
+     "hub_lfs_sha256": "a715efb45cb3a9b2835b7b06443a5bd20afcecb53ce755bb0851a93a691b79af"
+    },
+    "data/train-00006-of-00015.parquet": {
+     "sha256": "8c12b6dfbd3f1205ab5ff8ae2c2cfe09aa22cd8813e3a0a17be18a26beb682ca",
+     "bytes": 150769558,
+     "hub_lfs_sha256": "8c12b6dfbd3f1205ab5ff8ae2c2cfe09aa22cd8813e3a0a17be18a26beb682ca"
+    },
+    "data/train-00007-of-00015.parquet": {
+     "sha256": "15994c99353c65b55900e6f6b62a5441b160420c90fbe92692d42044822ecadd",
+     "bytes": 150019281,
+     "hub_lfs_sha256": "15994c99353c65b55900e6f6b62a5441b160420c90fbe92692d42044822ecadd"
+    },
+    "data/train-00008-of-00015.parquet": {
+     "sha256": "f63bea09321335759718a04a9eec4a780b8e4b8968036409dfe6709047846250",
+     "bytes": 150609447,
+     "hub_lfs_sha256": "f63bea09321335759718a04a9eec4a780b8e4b8968036409dfe6709047846250"
+    },
+    "data/train-00009-of-00015.parquet": {
+     "sha256": "d402e1749b2ec313fa162a6cb44b18cf896413443b3494ffa3b0d621a4b37d47",
+     "bytes": 106362504,
+     "hub_lfs_sha256": "d402e1749b2ec313fa162a6cb44b18cf896413443b3494ffa3b0d621a4b37d47"
+    }
+   },
+   "repo": "allenai/Dolci-Instruct-SFT",
+   "revision": "bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221",
+   "kind": "hf-dataset",
+   "resolved_sha": "bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221",
+   "licence": "ODC-BY-1.0 (collection); subsets carry their own terms",
+   "time": "2026-11-13T12:41:38+01:00"
+  },
+  "tulu0225": {
+   "files": {
+    "data/train-00000-of-00006.parquet": {
+     "sha256": "7fc9c92cbb4f9912cfb9edff285cc82da9241d04d6bd4bc6aa9b840c490c3030",
+     "bytes": 292857443,
+     "hub_lfs_sha256": "7fc9c92cbb4f9912cfb9edff285cc82da9241d04d6bd4bc6aa9b840c490c3030"
+    },
+    "data/train-00004-of-00006.parquet": {
+     "sha256": "ce2c6855f96d2ef707c28f389609063536ac706a6200b9a9fff29c635381b4b5",
+     "bytes": 108173855,
+     "hub_lfs_sha256": "ce2c6855f96d2ef707c28f389609063536ac706a6200b9a9fff29c635381b4b5"
+    }
+   },
+   "repo": "allenai/tulu-3-sft-olmo-2-mixture-0225",
+   "revision": "d91a0785ade02942520280fb484866fce41e448f",
+   "kind": "hf-dataset",
+   "resolved_sha": "d91a0785ade02942520280fb484866fce41e448f",
+   "licence": "ODC-BY-1.0 (Tulu 3 mixtures); subsets carry their own terms",
+   "time": "2026-11-13T12:41:48+01:00"
+  }
+ },
+ "subsets": {
+  "dolci": {
+   "OpenAssistant": {
+    "rows_in_mixture": 7132,
+    "rows_in_downloaded_shards": 7132,
+    "rows": "keep",
+    "prompts": "keep",
+    "licence": "Apache-2.0",
+    "answers_by": "people (OASST1)",
+    "reason": null
+   },
+   "Aya": {
+    "rows_in_mixture": 99987,
+    "rows_in_downloaded_shards": 99987,
+    "rows": "keep",
+    "prompts": "keep",
+    "licence": "Apache-2.0",
+    "answers_by": "people",
+    "reason": null
+   },
+   "Wildchat": {
+    "rows_in_mixture": 302406,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "not downloaded",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4.1",
+    "reason": "answers by an OpenAI model; its prompts are taken from tulu0225's WildChat subset, already in a downloaded shard"
+   },
+   "FLAN": {
+    "rows_in_mixture": 89981,
+    "rows_in_downloaded_shards": 89981,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "none stated (ai2-adapt-dev/flan_v2_converted from Open-Orca/FLAN; constituent datasets carry mixed licences)",
+    "answers_by": "dataset labels",
+    "reason": "no single licence; the converted set refers to the constituent datasets, some non-commercial. G2 question Q3"
+   },
+   "Dolci Instruct OpenThoughts3+ Science": {
+    "rows_in_mixture": 99268,
+    "rows_in_downloaded_shards": 99268,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "Apache-2.0 (OpenThoughts3)",
+    "answers_by": "QwQ-32B (Apache-2.0) with reasoning removed",
+    "reason": "question provenance mixed and not documented per row. G2 question Q3"
+   },
+   "Dolci Instruct Python Algorithms": {
+    "rows_in_mixture": 186345,
+    "rows_in_downloaded_shards": 186345,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "QwQ-32B (tests by GPT-4.1)",
+    "reason": "prompts partly written by OpenAI models"
+   },
+   "Dolci Instruct Precise IF": {
+    "rows_in_mixture": 136833,
+    "rows_in_downloaded_shards": 136833,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "not stated for Instruct (QwQ-32B for Think)",
+    "reason": "prompts partly written by OpenAI models; answer generator not stated"
+   },
+   "Logic Puzzles": {
+    "rows_in_mixture": 159882,
+    "rows_in_downloaded_shards": 159882,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "not documented",
+    "reason": "origin not documented"
+   },
+   "Verifiable Reasoning": {
+    "rows_in_mixture": 310572,
+    "rows_in_downloaded_shards": 123247,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "not stated for Instruct (the report's program-verifiable midtraining data distils GPT-4.1 / o4-mini)",
+    "reason": "answers most likely by OpenAI models; not documented"
+   },
+   "Tulu 3 Persona MATH": {
+    "rows_in_mixture": 149958,
+    "rows_in_downloaded_shards": 149958,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o / Claude 3.5 Sonnet",
+    "reason": "OpenAI and Anthropic output"
+   },
+   "Tulu 3 Persona GSM": {
+    "rows_in_mixture": 49980,
+    "rows_in_downloaded_shards": 49980,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o",
+    "reason": "OpenAI output"
+   },
+   "Tulu 3 Persona Python": {
+    "rows_in_mixture": 34999,
+    "rows_in_downloaded_shards": 34999,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o",
+    "reason": "OpenAI output"
+   },
+   "Tulu 3 Persona Algebra": {
+    "rows_in_mixture": 19999,
+    "rows_in_downloaded_shards": 19999,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o",
+    "reason": "OpenAI output"
+   },
+   "OpenMathInstruct 2": {
+    "rows_in_mixture": 50000,
+    "rows_in_downloaded_shards": 50000,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "CC-BY-4.0",
+    "answers_by": "Llama-3.1-405B-Instruct",
+    "reason": "Llama 3.1 licence conditions on models trained with its output"
+   },
+   "Evol CodeAlpaca": {
+    "rows_in_mixture": 107270,
+    "rows_in_downloaded_shards": 107270,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "Apache-2.0 (tag)",
+    "answers_by": "GPT-4 / GPT-4.1",
+    "reason": "OpenAI output"
+   },
+   "WildGuardMix": {
+    "rows_in_mixture": 49373,
+    "rows_in_downloaded_shards": 49373,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "Apache-2.0",
+    "answers_by": "GPT models",
+    "reason": "OpenAI output"
+   },
+   "WildJailbreak": {
+    "rows_in_mixture": 49965,
+    "rows_in_downloaded_shards": 49965,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-3.5 / GPT-4.1",
+    "reason": "OpenAI output"
+   },
+   "CoCoNot": {
+    "rows_in_mixture": 10957,
+    "rows_in_downloaded_shards": 10957,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4 / GPT-4.1",
+    "reason": "OpenAI output"
+   },
+   "TableGPT": {
+    "rows_in_mixture": 5000,
+    "rows_in_downloaded_shards": 5000,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "MIT",
+    "answers_by": "programs and GPT-3.5 augmentation",
+    "reason": "partly OpenAI output"
+   },
+   "SciRiff": {
+    "rows_in_mixture": 4557,
+    "rows_in_downloaded_shards": 4557,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "dataset annotations",
+    "reason": "constituent datasets carry their own licences, some non-commercial"
+   },
+   "Dolci Instruct Tool Use": {
+    "rows_in_mixture": 227579,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0 / CC-BY-SA-4.0 (Tool-Use-SA)",
+    "answers_by": "GPT-4.1 and simulated tools",
+    "reason": "function-calling format, out of scope; OpenAI output"
+   },
+   "Hardcoded Data": {
+    "rows_in_mixture": 69,
+    "rows_in_downloaded_shards": 9,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "Ai2 (not documented)",
+    "reason": "OLMo identity answers: wrong identity for M1; 69 rows"
+   }
+  },
+  "tulu0225": {
+   "ai2-adapt-dev/oasst1_converted": {
+    "rows_in_mixture": 7132,
+    "rows_in_downloaded_shards": 7132,
+    "rows": "keep",
+    "prompts": "keep",
+    "licence": "Apache-2.0",
+    "answers_by": "people",
+    "reason": null
+   },
+   "ai2-adapt-dev/tulu_v3.9_aya_100k": {
+    "rows_in_mixture": 99989,
+    "rows_in_downloaded_shards": 83463,
+    "rows": "keep",
+    "prompts": "keep",
+    "licence": "Apache-2.0",
+    "answers_by": "people",
+    "reason": null
+   },
+   "ai2-adapt-dev/tulu_v3.9_wildchat_100k": {
+    "rows_in_mixture": 99348,
+    "rows_in_downloaded_shards": 37743,
+    "rows": "drop",
+    "prompts": "keep",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4",
+    "reason": "answers by an OpenAI model (dropped); the first user turn was written by a person (ODC-BY) and may seed self-replay. G2 question Q2"
+   },
+   "ai2-adapt-dev/flan_v2_converted": {
+    "rows_in_mixture": 89982,
+    "rows_in_downloaded_shards": 89982,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "none stated",
+    "answers_by": "dataset labels",
+    "reason": "no single licence. G2 question Q3"
+   },
+   "ai2-adapt-dev/no_robots_converted": {
+    "rows_in_mixture": 9500,
+    "rows_in_downloaded_shards": 9500,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "CC-BY-NC-4.0",
+    "answers_by": "people",
+    "reason": "non-commercial licence"
+   },
+   "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": {
+    "rows_in_mixture": 107273,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "Apache-2.0 (tag)",
+    "answers_by": "GPT-4",
+    "reason": "OpenAI output"
+   },
+   "allenai/tulu-3-sft-personas-math-filtered": {
+    "rows_in_mixture": 80547,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o (majority vote)",
+    "reason": "OpenAI output"
+   },
+   "allenai/tulu-3-sft-personas-math-grade-filtered": {
+    "rows_in_mixture": 47043,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/personahub_code_v2_34999": {
+    "rows_in_mixture": 34999,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": {
+    "rows_in_mixture": 29974,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o / Claude",
+    "reason": "OpenAI and Anthropic output"
+   },
+   "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": {
+    "rows_in_mixture": 20000,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4o",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/numinamath_tir_math_decontaminated": {
+    "rows_in_mixture": 64312,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "Apache-2.0",
+    "answers_by": "GPT-4o (tool-integrated)",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k": {
+    "rows_in_mixture": 50000,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "CC-BY-4.0",
+    "answers_by": "Llama-3.1-405B-Instruct",
+    "reason": "Llama 3.1 licence conditions"
+   },
+   "ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k": {
+    "rows_in_mixture": 50000,
+    "rows_in_downloaded_shards": 45894,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "Apache-2.0",
+    "answers_by": "GPT models",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/tulu_v3.9_wildjailbreak_decontaminated_50k": {
+    "rows_in_mixture": 49965,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-3.5",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/coconot_converted": {
+    "rows_in_mixture": 10835,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "GPT-4",
+    "reason": "OpenAI output"
+   },
+   "ai2-adapt-dev/tulu_v3.9_sciriff_10k": {
+    "rows_in_mixture": 9999,
+    "rows_in_downloaded_shards": 9999,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "ODC-BY-1.0",
+    "answers_by": "dataset annotations",
+    "reason": "constituent licences, some non-commercial"
+   },
+   "ai2-adapt-dev/tulu_v3.9_table_gpt_5k": {
+    "rows_in_mixture": 5000,
+    "rows_in_downloaded_shards": 5000,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "MIT",
+    "answers_by": "programs and GPT-3.5",
+    "reason": "partly OpenAI output"
+   },
+   "olmo_hardcoded": {
+    "rows_in_mixture": 240,
+    "rows_in_downloaded_shards": 0,
+    "rows": "drop",
+    "prompts": "drop",
+    "licence": "CC-BY-4.0 (allenai/olmo-2-hard-coded)",
+    "answers_by": "Ai2",
+    "reason": "OLMo identity answers; 240 rows"
+   }
+  }
+ },
+ "identity_dolci_vs_tulu0225": {
+  "Aya": {
+   "dolci_rows": 99984,
+   "matched_by_first_turn": 86194,
+   "identical_conversation": 84322,
+   "not_in_downloaded_tulu_shards": 13790
+  },
+  "OpenAssistant": {
+   "dolci_rows": 7128,
+   "matched_by_id": 7128,
+   "identical_conversation": 7128
+  }
+ },
+ "filters": {
+  "dolci": {
+   "oasst_to_self_prompts": 2149,
+   "short_answer": 8768,
+   "personal_data_phone": 95,
+   "personal_data_email": 67,
+   "duplicate_first_turn": 9410,
+   "too_long_oasst_en": 9,
+   "too_long_oasst_other": 18,
+   "too_long_aya_en": 48,
+   "too_long_aya_other": 561
+  },
+  "tulu0225": {
+   "oasst_to_self_prompts": 2150,
+   "short_answer": 7310,
+   "personal_data_email": 53,
+   "personal_data_phone": 83,
+   "duplicate_first_turn": 6911,
+   "too_long_oasst_en": 9,
+   "too_long_oasst_other": 18,
+   "too_long_aya_en": 38,
+   "too_long_aya_other": 525
+  },
+  "prompts": {
+   "prompt_too_long": 8714,
+   "prompt_too_short": 1805,
+   "prompt_in_general_pool": 22148,
+   "prompt_template_junk": 8,
+   "prompt_personal_data_email": 97,
+   "prompt_duplicate_first_turn": 10345,
+   "prompt_personal_data_phone": 73
+  }
+ },
+ "skip_lists": [
+  {
+   "path": "/Users/nstephane/AIDSM-SWB1/eval/decontam/20261113-131602/skip.jsonl",
+   "sha256": "b5b93e1ec35c6387278a18eb106e4903354a11cafe2432a1f382ec1775744464"
+  }
+ ],
+ "skipped_ids": 15,
+ "pools": {
+  "dolci": {
+   "path": "replay/pool/general_dolci.jsonl",
+   "sha256": "0c8a0badcc0c03bf1ca3cc420c56833891cb9c12fa19b8f50085e767db8af662",
+   "rows": 16963,
+   "ids_sha256": "a1ebf3dfb96876036476a3ed9c23f4a2e9c996e46525d02065233dd693bd4879",
+   "tokens": {
+    "m0": 5560196,
+    "m1a": 5029674,
+    "m1b": 3739465,
+    "m2": 5976627
+   },
+   "answer_tokens": {
+    "m0": 3706116,
+    "m1a": 3339009,
+    "m1b": 2424197,
+    "m2": 3706116
+   },
+   "max_row_tokens": {
+    "m0": 2022,
+    "m1a": 2035,
+    "m1b": 2048,
+    "m2": 2047
+   },
+   "strata": {
+    "oasst_en": {
+     "available_rows": 1485,
+     "rows": 1476,
+     "tokens_max_tokenizer": 641659,
+     "rows_over_row_max_tokens": 9
+    },
+    "oasst_other": {
+     "available_rows": 3433,
+     "rows": 3415,
+     "tokens_max_tokenizer": 1360082,
+     "rows_over_row_max_tokens": 18
+    },
+    "aya_en": {
+     "available_rows": 3239,
+     "rows": 3191,
+     "tokens_max_tokenizer": 611978,
+     "rows_over_row_max_tokens": 48
+    },
+    "aya_other": {
+     "available_rows": 78466,
+     "rows": 8881,
+     "tokens_max_tokenizer": 3375993,
+     "rows_over_row_max_tokens": 561
+    }
+   },
+   "by_subset": {
+    "Aya": 12072,
+    "OpenAssistant": 4891
+   },
+   "tokens_by_lang": {
+    "en": {
+     "m0": 1130590,
+     "m1a": 1131083,
+     "m1b": 1074950,
+     "m2": 1244662
+    },
+    "other": {
+     "m0": 4429606,
+     "m1a": 3898591,
+     "m1b": 2664515,
+     "m2": 4731965
+    }
+   },
+   "multi_turn_rows": 1679,
+   "used_by": [
+    "m2",
+    "m1a",
+    "m1b"
+   ]
+  },
+  "tulu0225": {
+   "path": "replay/pool/general_tulu0225.jsonl",
+   "sha256": "177d888209a28cece9d6cde64bb9e73d31bb2ba1d23b70438f7886a51836884b",
+   "rows": 16244,
+   "ids_sha256": "d996d9a0f0b74f8cbccb7698f27f6359a6fd512fd6a70b5f8caec30a206dd3c4",
+   "tokens": {
+    "m0": 5477900,
+    "m1a": 4946034,
+    "m1b": 3664727,
+    "m2": 5876446
+   },
+   "answer_tokens": {
+    "m0": 3670163,
+    "m1a": 3300125,
+    "m1b": 2392678,
+    "m2": 3670163
+   },
+   "max_row_tokens": {
+    "m0": 2022,
+    "m1a": 2035,
+    "m1b": 2048,
+    "m2": 2047
+   },
+   "strata": {
+    "oasst_en": {
+     "available_rows": 1485,
+     "rows": 1476,
+     "tokens_max_tokenizer": 641899,
+     "rows_over_row_max_tokens": 9
+    },
+    "oasst_other": {
+     "available_rows": 3436,
+     "rows": 3418,
+     "tokens_max_tokenizer": 1361138,
+     "rows_over_row_max_tokens": 18
+    },
+    "aya_en": {
+     "available_rows": 2691,
+     "rows": 2653,
+     "tokens_max_tokenizer": 511693,
+     "rows_over_row_max_tokens": 38
+    },
+    "aya_other": {
+     "available_rows": 66470,
+     "rows": 8697,
+     "tokens_max_tokenizer": 3375099,
+     "rows_over_row_max_tokens": 525
+    }
+   },
+   "by_subset": {
+    "OpenAssistant": 4894,
+    "Aya": 11350
+   },
+   "tokens_by_lang": {
+    "en": {
+     "m0": 1043935,
+     "m1a": 1045281,
+     "m1b": 1001244,
+     "m2": 1144632
+    },
+    "other": {
+     "m0": 4433965,
+     "m1a": 3900753,
+     "m1b": 2663483,
+     "m2": 4731814
+    }
+   },
+   "multi_turn_rows": 1680,
+   "used_by": [
+    "m0"
+   ]
+  }
+ },
+ "prompts": {
+  "version": "S10-1.0-draft",
+  "path": "replay/prompts/self_prompts_S10-1.0-draft.jsonl",
+  "sha256": "3587f32fe8348d8dcc8ddc8a6ef8b3ae46cd15985f0425f925a339bc1886e984",
+  "rows": 12000,
+  "ids_sha256": "85a25f142f98a937be8cd2ab838e30b20df0b3b4a24145145ccf1e5ed1667220",
+  "smoke_ids_sha256": "35fe584a5faec2c57438684b36d7d1239295c83e9204111f47ad5f4cea3ee416",
+  "plan": {
+   "human_en": {
+    "quota": 894,
+    "available": 894,
+    "strata": {
+     "advice": {
+      "available": 73,
+      "chosen": 73
+     },
+     "code": {
+      "available": 109,
+      "chosen": 109
+     },
+     "knowledge": {
+      "available": 288,
+      "chosen": 288
+     },
+     "math": {
+      "available": 54,
+      "chosen": 54
+     },
+     "other": {
+      "available": 273,
+      "chosen": 273
+     },
+     "writing": {
+      "available": 97,
+      "chosen": 97
+     }
+    }
+   },
+   "multilingual": {
+    "quota": 3920,
+    "available": 78615,
+    "strata": {
+     "arabic": {
+      "available": 6103,
+      "chosen": 362
+     },
+     "cjk": {
+      "available": 6437,
+      "chosen": 373
+     },
+     "cyrillic": {
+      "available": 6709,
+      "chosen": 383
+     },
+     "ethiopic": {
+      "available": 508,
+      "chosen": 173
+     },
+     "greek": {
+      "available": 233,
+      "chosen": 164
+     },
+     "hebrew": {
+      "available": 4,
+      "chosen": 4
+     },
+     "indic": {
+      "available": 20182,
+      "chosen": 837
+     },
+     "latin": {
+      "available": 38156,
+      "chosen": 1444
+     },
+     "other": {
+      "available": 15,
+      "chosen": 15
+     },
+     "thai": {
+      "available": 268,
+      "chosen": 165
+     }
+    }
+   },
+   "wildchat_en": {
+    "quota": 7186,
+    "available": 17175,
+    "strata": {
+     "advice": {
+      "available": 463,
+      "chosen": 463
+     },
+     "code": {
+      "available": 2831,
+      "chosen": 1205
+     },
+     "knowledge": {
+      "available": 2343,
+      "chosen": 1071
+     },
+     "math": {
+      "available": 1210,
+      "chosen": 763
+     },
+     "other": {
+      "available": 4966,
+      "chosen": 1788
+     },
+     "writing": {
+      "available": 5362,
+      "chosen": 1896
+     }
+    }
+   }
+  },
+  "candidates": 96684,
+  "by_group": {
+   "wildchat_en": 7186,
+   "multilingual": 3920,
+   "human_en": 894
+  },
+  "by_task_type": {
+   "other": 2061,
+   "multilingual": 3920,
+   "knowledge": 1359,
+   "writing": 1993,
+   "code": 1314,
+   "advice": 536,
+   "math": 817
+  },
+  "by_lang": {
+   "en": 8080,
+   "indic": 837,
+   "thai": 165,
+   "latin": 1444,
+   "ethiopic": 173,
+   "arabic": 362,
+   "other": 15,
+   "cyrillic": 383,
+   "greek": 164,
+   "cjk": 373,
+   "hebrew": 4
+  },
+  "by_kind": {
+   "wildchat": 7726,
+   "aya": 3548,
+   "oasst": 726
+  },
+  "user_turns": {
+   "1": 11591,
+   "2": 390,
+   "3": 19
+  },
+  "prompt_tokens": {
+   "m0": 1526124,
+   "m1a": 1470980,
+   "m1b": 1374449,
+   "m2": 1821490
+  },
+  "prompt_tokens_max": {
+   "m0": 744,
+   "m1a": 742,
+   "m1b": 766,
+   "m2": 768
+  },
+  "ref_answer_tokens_median": {
+   "m0": 380,
+   "m1a": 365,
+   "m1b": 336,
+   "m2": 380
+  },
+  "ref_answer_over_max_new": {
+   "m0": 766,
+   "m1a": 670,
+   "m1b": 514,
+   "m2": 766
+  }
+ }
+}

@@ -4,9 +4,9 @@ The design is `docs/AI-DSM_Phase03_Research_New_Capability.pdf` (sources in `des
 
 ## Infrastructure
 - **Work root:** `~/AIDSM-SWB1` on the internal SSD (FileVault on), mode 700, excluded from Time Machine, Spotlight off. Models, training data, adapters and raw outputs live there, never in git.
-- **Training data:** `phase03/training_data` is a link to `~/AIDSM-SWB1/training_data` and is git-ignored. It is rebuilt from the sources with `~/AIDSM-SYC1/env/bin/python phase03/scripts/build_training_data.py` (configuration in `config/sources.yaml`); after G1 it is frozen with its manifest.
+- **Training data:** `phase03/training_data` is a link to `~/AIDSM-SWB1/training_data` and is git-ignored. It is rebuilt from the sources with `~/AIDSM-SWB1/env/bin/python phase03/scripts/build_training_data.py` (configuration in `config/sources.yaml`); after G1 it is frozen with its manifest.
 - **Sources:** the repositories in `~/Dev` are read only. Never change, commit or push anything there.
-- **Python:** SYC1's environment (`~/AIDSM-SYC1/env/bin/python`, MLX). Long runs are detached, never a session's background task.
+- **Python:** `~/AIDSM-SWB1/env/bin/python`: a copy of SYC1's environment on the internal SSD (mlx 0.32.4, mlx-lm 0.32.2), made 12 Nov because imports from the USB disk stalled while it took downloads. Public model originals live on the USB disk (`/Volumes/USB10TB2/AIDSM-SWB1-public`); nothing private goes there. Long runs are detached, never a session's background task.
 - **Git:** the repository root is `~/Dev/AI-DSM` and holds Stephane's other work. Commit only this kit, with `git add -A -- .` and `git commit -- .` from inside `phase03/`, and only when Stephane asks. Never commit training text; `results/` holds aggregate numbers only.
 
 ## Non-negotiable rules (design section 15)

@@ -1,0 +1,540 @@
+{
+ "stage": "E1",
+ "step": "public blocks (design 5.3)",
+ "time": "2026-11-12T14:17:22+01:00",
+ "download_root": "/Users/nstephane/AIDSM-SWB1/public_src",
+ "checked": {
+  "chatwoot": {
+   "repo": "chatwoot/chatwoot",
+   "url": "https://github.com/chatwoot/chatwoot",
+   "licence_api": "NOASSERTION",
+   "default_branch": "develop",
+   "size_mb_with_history": 301,
+   "language": "Ruby",
+   "archived": false,
+   "selected": true,
+   "licence": "MIT",
+   "role": "training",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "602d38a808315f221a5e72e2e90e40cb9300f09aa4b317a6a8f1a0c7a3d2175d",
+    "first_line": "Copyright (c) 2017-2026 Chatwoot Inc."
+   },
+   "licence_confirmed": true,
+   "licence_confirmed_note": "MIT with an enterprise/ folder under another licence (excluded)"
+  },
+  "kanboard": {
+   "repo": "kanboard/kanboard",
+   "url": "https://github.com/kanboard/kanboard",
+   "licence_api": "MIT",
+   "default_branch": "main",
+   "size_mb_with_history": 75,
+   "language": "PHP",
+   "archived": false,
+   "selected": true,
+   "licence": "MIT",
+   "role": "training",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "df88a58a28ae686f60f737fcdc27c2a7895da9e89d93da710c595e4b95c4edac",
+    "first_line": "The MIT License (MIT)"
+   },
+   "licence_confirmed": true
+  },
+  "cal-diy": {
+   "repo": "calcom/cal.diy",
+   "url": "https://github.com/calcom/cal.diy",
+   "licence_api": "MIT",
+   "default_branch": "main",
+   "size_mb_with_history": 1134,
+   "language": "TypeScript",
+   "archived": false,
+   "selected": true,
+   "licence": "MIT",
+   "role": "training",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "95f3d2c4bf316ccec41144d528fb9902de0bf91c635cc404bd94c7f7ebac321c",
+    "first_line": "MIT License"
+   },
+   "licence_confirmed": true
+  },
+  "espocrm": {
+   "repo": "espocrm/espocrm",
+   "url": "https://github.com/espocrm/espocrm",
+   "licence_api": "AGPL-3.0",
+   "default_branch": "master",
+   "size_mb_with_history": 90,
+   "language": "PHP",
+   "archived": false,
+   "selected": true,
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "licence_file": {
+    "file": "LICENSE.txt",
+    "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b",
+    "first_line": "GNU AFFERO GENERAL PUBLIC LICENSE"
+   },
+   "licence_confirmed": true
+  },
+  "easyappointments": {
+   "repo": "alextselegidis/easyappointments",
+   "url": "https://github.com/alextselegidis/easyappointments",
+   "licence_api": "GPL-3.0",
+   "default_branch": "main",
+   "size_mb_with_history": 49,
+   "language": "PHP",
+   "archived": false,
+   "selected": true,
+   "licence": "GPL-3.0",
+   "role": "heldout",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+    "first_line": "GNU GENERAL PUBLIC LICENSE"
+   },
+   "licence_confirmed": true
+  },
+  "zammad": {
+   "repo": "zammad/zammad",
+   "url": "https://github.com/zammad/zammad",
+   "licence_api": "AGPL-3.0",
+   "default_branch": "develop",
+   "size_mb_with_history": 1101,
+   "language": "Ruby",
+   "archived": false,
+   "selected": true,
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "first_line": "GNU AFFERO GENERAL PUBLIC LICENSE"
+   },
+   "licence_confirmed": true
+  },
+  "documenso": {
+   "repo": "documenso/documenso",
+   "url": "https://github.com/documenso/documenso",
+   "licence_api": "AGPL-3.0",
+   "default_branch": "main",
+   "size_mb_with_history": 287,
+   "language": "TypeScript",
+   "archived": false,
+   "selected": true,
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "first_line": "GNU AFFERO GENERAL PUBLIC LICENSE"
+   },
+   "licence_confirmed": true
+  },
+  "plane": {
+   "repo": "makeplane/plane",
+   "url": "https://github.com/makeplane/plane",
+   "licence_api": "AGPL-3.0",
+   "default_branch": "preview",
+   "size_mb_with_history": 215,
+   "language": "TypeScript",
+   "archived": false,
+   "selected": true,
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "licence_file": {
+    "file": "LICENSE.txt",
+    "sha256": "0a4acb10f33c93841a8eedac172152096383ceaf7eb5a0aa7e303951cf204c7e",
+    "first_line": "GNU AFFERO GENERAL PUBLIC LICENSE"
+   },
+   "licence_confirmed": true
+  },
+  "odoo": {
+   "repo": "odoo/odoo",
+   "url": "https://github.com/odoo/odoo",
+   "licence_api": "NOASSERTION",
+   "default_branch": "20.0",
+   "size_mb_with_history": 18033,
+   "language": "Python",
+   "archived": false,
+   "selected": true,
+   "licence": "LGPL-3.0",
+   "role": "heldout",
+   "licence_file": {
+    "file": "LICENSE",
+    "sha256": "abc09dad5f84a76e1b0279237053cae16c03228ab27d8d467677054c2bd17eeb",
+    "first_line": "For copyright information, please see the COPYRIGHT file."
+   },
+   "licence_confirmed": true
+  },
+  "twenty": {
+   "repo": "twentyhq/twenty",
+   "url": "https://github.com/twentyhq/twenty",
+   "licence_api": "NOASSERTION",
+   "default_branch": "main",
+   "size_mb_with_history": 2712,
+   "language": "TypeScript",
+   "archived": false,
+   "selected": false,
+   "licence": "AGPL-3.0 with commercial (Enterprise) files and some MIT packages",
+   "role": "excluded"
+  },
+  "suitecrm": {
+   "repo": "SuiteCRM/SuiteCRM",
+   "url": "https://github.com/SuiteCRM/SuiteCRM",
+   "licence_api": "AGPL-3.0",
+   "default_branch": "hotfix",
+   "size_mb_with_history": 145,
+   "language": "PHP",
+   "archived": false,
+   "selected": false,
+   "licence": "AGPL-3.0",
+   "role": "excluded"
+  },
+  "dolibarr": {
+   "repo": "Dolibarr/dolibarr",
+   "url": "https://github.com/Dolibarr/dolibarr",
+   "licence_api": "GPL-3.0",
+   "default_branch": "develop",
+   "size_mb_with_history": 1740,
+   "language": "PHP",
+   "archived": false,
+   "selected": false,
+   "licence": "GPL-3.0",
+   "role": "excluded"
+  },
+  "erpnext": {
+   "repo": "frappe/erpnext",
+   "url": "https://github.com/frappe/erpnext",
+   "licence_api": "GPL-3.0",
+   "default_branch": "develop",
+   "size_mb_with_history": 1982,
+   "language": "Python",
+   "archived": false,
+   "selected": false,
+   "licence": "GPL-3.0",
+   "role": "excluded"
+  },
+  "openproject": {
+   "repo": "opf/openproject",
+   "url": "https://github.com/opf/openproject",
+   "licence_api": "GPL-3.0",
+   "default_branch": "dev",
+   "size_mb_with_history": 3078,
+   "language": "Ruby",
+   "archived": false,
+   "selected": false,
+   "licence": "GPL-3.0",
+   "role": "excluded"
+  },
+  "nextcloud": {
+   "repo": "nextcloud/server",
+   "url": "https://github.com/nextcloud/server",
+   "licence_api": "AGPL-3.0",
+   "default_branch": "master",
+   "size_mb_with_history": 7367,
+   "language": "PHP",
+   "archived": false,
+   "selected": false,
+   "licence": "AGPL-3.0",
+   "role": "excluded"
+  },
+  "mattermost": {
+   "repo": "mattermost/mattermost",
+   "url": "https://github.com/mattermost/mattermost",
+   "licence_api": "NOASSERTION",
+   "default_branch": "master",
+   "size_mb_with_history": 1365,
+   "language": "TypeScript",
+   "archived": false,
+   "selected": false,
+   "licence": "AGPL-3.0 source (webapp/ and admin tools Apache-2.0) or commercial",
+   "role": "excluded"
+  },
+  "penpot": {
+   "repo": "penpot/penpot",
+   "url": "https://github.com/penpot/penpot",
+   "licence_api": "MPL-2.0",
+   "default_branch": "develop",
+   "size_mb_with_history": 429,
+   "language": "Clojure",
+   "archived": false,
+   "selected": false,
+   "licence": "MPL-2.0",
+   "role": "excluded"
+  },
+  "invoiceninja": {
+   "repo": "invoiceninja/invoiceninja",
+   "url": "https://github.com/invoiceninja/invoiceninja",
+   "licence_api": "NOASSERTION",
+   "default_branch": "v5-stable",
+   "size_mb_with_history": 4168,
+   "language": "PHP",
+   "archived": false,
+   "selected": false,
+   "licence": "Elastic-2.0",
+   "role": "excluded"
+  },
+  "akaunting": {
+   "repo": "akaunting/akaunting",
+   "url": "https://github.com/akaunting/akaunting",
+   "licence_api": "NOASSERTION",
+   "default_branch": "master",
+   "size_mb_with_history": 86,
+   "language": "PHP",
+   "archived": false,
+   "selected": false,
+   "licence": "BUSL-1.1",
+   "role": "excluded"
+  },
+  "outline": {
+   "repo": "outline/outline",
+   "url": "https://github.com/outline/outline",
+   "licence_api": "NOASSERTION",
+   "default_branch": "main",
+   "size_mb_with_history": 335,
+   "language": "TypeScript",
+   "archived": false,
+   "selected": false,
+   "licence": "BUSL-1.1",
+   "role": "excluded"
+  }
+ },
+ "downloaded": {
+  "chatwoot": {
+   "repo": "chatwoot/chatwoot",
+   "commit": "0784e4aa342f76847623151989e717779b831250",
+   "licence": "MIT",
+   "role": "training",
+   "block": "pub-chatwoot",
+   "compare_with": "ovm-desk",
+   "sparse": null,
+   "licence_file_sha256": "602d38a808315f221a5e72e2e90e40cb9300f09aa4b317a6a8f1a0c7a3d2175d",
+   "files": 9954,
+   "mb": 200.7,
+   "git_mb": 103.5,
+   "top_extensions": {
+    ".rb": 3091,
+    ".json": 2784,
+    ".vue": 1260,
+    ".js": 1214,
+    ".yml": 486,
+    ".jbuilder": 385,
+    ".erb": 218,
+    ".png": 119
+   }
+  },
+  "kanboard": {
+   "repo": "kanboard/kanboard",
+   "commit": "017d444713b3a66071e4a7a1de5e07d5563133cb",
+   "licence": "MIT",
+   "role": "training",
+   "block": "pub-kanboard",
+   "compare_with": "ovm-project",
+   "sparse": null,
+   "licence_file_sha256": "df88a58a28ae686f60f737fcdc27c2a7895da9e89d93da710c595e4b95c4edac",
+   "files": 2800,
+   "mb": 16.5,
+   "git_mb": 4.7,
+   "top_extensions": {
+    ".php": 1926,
+    ".dat": 360,
+    ".js": 191,
+    ".png": 70,
+    ".css": 66,
+    ".md": 34,
+    "LICENSE": 32,
+    ".json": 20
+   }
+  },
+  "cal-diy": {
+   "repo": "calcom/cal.diy",
+   "commit": "ef7954d16ab50882ca2f263c551537115b8a8bb1",
+   "licence": "MIT",
+   "role": "training",
+   "block": "pub-cal-diy",
+   "compare_with": "ovm-when",
+   "sparse": null,
+   "licence_file_sha256": "95f3d2c4bf316ccec41144d528fb9902de0bf91c635cc404bd94c7f7ebac321c",
+   "files": 7712,
+   "mb": 196.3,
+   "git_mb": 126.4,
+   "top_extensions": {
+    ".ts": 3891,
+    ".tsx": 1146,
+    ".sql": 601,
+    ".svg": 471,
+    ".md": 356,
+    ".json": 320,
+    ".yml": 299,
+    ".png": 147
+   }
+  },
+  "espocrm": {
+   "repo": "espocrm/espocrm",
+   "commit": "aa8afc2dcab1d173d36ef7a2e27581d7d8f6712d",
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "block": "pub-espocrm",
+   "compare_with": "ovm-relate",
+   "sparse": null,
+   "licence_file_sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b",
+   "files": 10155,
+   "mb": 35.1,
+   "git_mb": 13.3,
+   "top_extensions": {
+    ".json": 4608,
+    ".php": 3541,
+    ".js": 1071,
+    ".tpl": 595,
+    ".less": 145,
+    ".ts": 78,
+    ".woff2": 28,
+    ".md": 8
+   }
+  },
+  "easyappointments": {
+   "repo": "alextselegidis/easyappointments",
+   "commit": "f6c8a4c2f364bf8c64b1f913a531a7134dcfd3c6",
+   "licence": "GPL-3.0",
+   "role": "heldout",
+   "block": "pub-easyappointments",
+   "compare_with": "ovm-when",
+   "sparse": null,
+   "licence_file_sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+   "files": 1319,
+   "mb": 8.8,
+   "git_mb": 2.2,
+   "top_extensions": {
+    ".php": 1063,
+    ".html": 93,
+    ".js": 86,
+    ".md": 19,
+    ".scss": 13,
+    ".png": 8,
+    ".xml": 6,
+    ".htaccess": 6
+   }
+  },
+  "zammad": {
+   "repo": "zammad/zammad",
+   "commit": "fae75a6274d2bf6447789602477eac7e51ecccd0",
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "block": "pub-zammad",
+   "compare_with": "ovm-desk",
+   "sparse": null,
+   "licence_file_sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+   "files": 14835,
+   "mb": 136.0,
+   "git_mb": 35.3,
+   "top_extensions": {
+    ".rb": 6216,
+    ".ts": 2685,
+    ".erb": 854,
+    ".vue": 684,
+    ".coffee": 684,
+    ".svg": 632,
+    ".eco": 536,
+    ".yml": 390
+   }
+  },
+  "documenso": {
+   "repo": "documenso/documenso",
+   "commit": "2d68c47da2b37c4c142b855b3e2135169ad3b4b3",
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "block": "pub-documenso",
+   "compare_with": null,
+   "sparse": null,
+   "licence_file_sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+   "files": 3141,
+   "mb": 95.8,
+   "git_mb": 50.7,
+   "top_extensions": {
+    ".ts": 1642,
+    ".tsx": 727,
+    ".sql": 169,
+    ".mdx": 143,
+    ".png": 102,
+    ".webp": 76,
+    ".json": 73,
+    ".md": 51
+   }
+  },
+  "plane": {
+   "repo": "makeplane/plane",
+   "commit": "6190932e2bc2b76d4a7ec11ea9040e3a70fc40ad",
+   "licence": "AGPL-3.0",
+   "role": "heldout",
+   "block": "pub-plane",
+   "compare_with": "ovm-project",
+   "sparse": null,
+   "licence_file_sha256": "0a4acb10f33c93841a8eedac172152096383ceaf7eb5a0aa7e303951cf204c7e",
+   "files": 5188,
+   "mb": 54.0,
+   "git_mb": 31.1,
+   "top_extensions": {
+    ".tsx": 1869,
+    ".ts": 1250,
+    ".py": 750,
+    ".json": 675,
+    ".webp": 246,
+    ".png": 90,
+    ".svg": 74,
+    ".md": 30
+   }
+  },
+  "odoo": {
+   "repo": "odoo/odoo",
+   "commit": "3ce3a7dc8ecbcf2eafbc231cb39d09d186b59a08",
+   "licence": "LGPL-3.0",
+   "role": "heldout",
+   "block": "pub-odoo",
+   "compare_with": "ovm-financial",
+   "sparse": [
+    "LICENSE",
+    "COPYRIGHT",
+    "README.md",
+    "addons/crm",
+    "addons/sale",
+    "addons/account",
+    "addons/project",
+    "addons/calendar"
+   ],
+   "licence_file_sha256": "abc09dad5f84a76e1b0279237053cae16c03228ab27d8d467677054c2bd17eeb",
+   "files": 1783,
+   "mb": 114.5,
+   "git_mb": 19.7,
+   "top_extensions": {
+    ".js": 432,
+    ".py": 428,
+    ".xml": 364,
+    ".po": 311,
+    ".scss": 73,
+    ".md": 52,
+    ".png": 40,
+    ".svg": 14
+   }
+  }
+ },
+ "totals": {
+  "blocks": 9,
+  "files": 56887,
+  "mb": 857.7,
+  "git_mb": 386.9,
+  "training": [
+   "cal-diy",
+   "chatwoot",
+   "kanboard"
+  ],
+  "heldout": [
+   "documenso",
+   "easyappointments",
+   "espocrm",
+   "odoo",
+   "plane",
+   "zammad"
+  ]
+ }
+}

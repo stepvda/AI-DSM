@@ -9,7 +9,7 @@ chunk_tokens: [300, 1500]   # target size of one piece (design section 6.3)
 commit_max_changed_lines: 400
 
 # Proposed held-out blocks (design 6.6: at least four own blocks, from the B list and the least-connected apps).
-# They are prepared like every other block but marked split=heldout; Stephane confirms the choice at gate G1.
+# They are prepared like every other block but marked split=heldout. Confirmed by Stephane on 15 Dec 2026 (decision 1).
 heldout_proposed: [tktr, chattify, experthub, ovm-music]
 
 repos:
@@ -21,9 +21,11 @@ repos:
     code_roots: [apps, packages, desktop, xcode-agent]
     exclude: ["apps/web/public/**", "apps/web/src/i18n/*/**", "!apps/web/src/i18n/ui/**", "apps/smb/third_party/**",
               "apps/web/src/help/diagrams/**", "**/testdata/**"]
-    note: "apps/smb/third_party/go-smb2 is AGPL-3.0 (excluded). tools/, infra/, dataroom/, outreach/ are not product blocks and are held back (infra holds production topology; dataroom holds investor material)."
+    note: "apps/smb/third_party/go-smb2 is AGPL-3.0 (excluded). tools/, infra/, dataroom/, outreach/ are not product blocks and are held back (infra holds production topology; dataroom holds investor material). Decision 3 (Stephane, 15 Dec 2026): they stay out."
   dreamjob:
     path: dreamjob
+    root: ~/AIDSM-SWB1/src_snapshots/dreamjob   # 15 Dec: ~/Dev/dreamjob was archived into ~/Dev/dreamjob.zip (12 Dec); its .git
+                                                # is restored here (read only from the zip), HEAD aaa82b9b as on 13 Nov
     rating: A
     licence: proprietary-own
     git: true
@@ -31,7 +33,9 @@ repos:
     exclude: ["data/**", "logs/**", "docs/CV*", "docs/Profile.pdf", "**/*.pptx", "**/*.mp4"]
     note: "The owner's CV and profile are excluded; data/ and logs/ hold collected job data."
   onevoice_meet:
-    path: onevoice_meet-speech      # worktree of onevoice_meet on branch meetpp-speech-daemon: the newer superset (Meet++ FDD v3.3)
+    path: onevoice_meet             # branch meetpp-speech-daemon: the newer superset (Meet++ FDD v3.3). Its worktree
+    rev: meetpp-speech-daemon       # (onevoice_meet-speech) is gone by 15 Dec; the branch is read from the repository
+                                    # itself (269e2561, as on 13 Nov)
     rating: A
     licence: MIT
     git: true
@@ -88,7 +92,7 @@ repos:
     exclude: ["build/**", "logs/**", "**/keystore.properties", "**/*.keystore", "**/*.jks"]
 
 not_used:
-  onevoice: "On hold: sensitive domain (community platform with interview data). Only generic modules, after sanitising, and only with Stephane's consent (design 5.2)."
+  onevoice: "On hold: sensitive domain (community platform with interview data). Only generic modules, after sanitising, and only with Stephane's consent (design 5.2). Decision 2 (Stephane, 15 Dec 2026): stays out."
   rated_C: "AI-DSM, MPT tooling, cv, Browser, Command_line, Xcode, Spotlight, NodeAndStuff, FileMind, duckduckGoogle, Crawler_tools, Automator: snippets, research or tools, not business blocks (design Appendix A)."
   excluded_X: "Seven personal, medical or security-related folders (contents not read), and every third-party copy (GitClones, GCloud SDK, Java, welcome-to-docker)."
   worktrees: "mail-* folders are worktrees or scratch copies of ~/Dev/mail and are not read separately."
@@ -194,7 +198,7 @@ mail_doc_dirs:
   research_kit: {block: ovm-platform, family: S05}
   parity: {block: ovm-docs, family: S04, only_ext: [md]}
 mail_doc_skip:
-  "Adobe Photoshop  Complete Guide to All Features, Tools, and Functionality.docx": "provenance unknown (a guide to a third-party product); held back for Stephane's decision at G1"
+  "Adobe Photoshop  Complete Guide to All Features, Tools, and Functionality.docx": "provenance unknown (a guide to a third-party product); held back; decision 3 (Stephane, 15 Dec 2026): stays out"
 research_areas: {crm: ovm-relate, dbase: ovm-dbase, desk: ovm-desk, financial: ovm-financial, forms: ovm-forms, organizer: ovm-organizer, photoshot: ovm-photoshot, splash: ovm-splash, tube: ovm-tube, website: ovm-website}
 apps_study: {word: ovm-docs, excel: ovm-sheets, powerpoint: ovm-slides, onedrive: ovm-drive, collab: ovm-editor-core, shell: ovm-platform}
 help_dirs: {claude: ovm-api-connector, connectivity: ovm-platform, getting-started: ovm-platform, import: ovm-migration, security: ovm-platform, settings: ovm-platform, suite: ovm-suite-framework}

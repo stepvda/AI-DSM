@@ -1,0 +1,144 @@
+# AIDSM-SWB1 retention spot tests RET-1.0 (design 9.6; used by E2 = 10.4, E3/E4 LITE curves and E7 = 10.9).
+# Draft until G2, then frozen. Written by hand. What scripts/retention_build.py produces from it (source-file hashes,
+# item ids, the SHA-256 of every frozen item file and of every suite's prompt texts) goes to config/retention_lock.json.
+#
+# "Spot test" = a fixed, stratified sample: the same items, in the same order, with the same batch size and token
+# budget, at every measurement point (T0, LITE, T1, T2, T0', T3, T4). LITE is a fixed subset of FULL, but a LITE run is
+# its own cell: E0 found that batched greedy output depends on the batch's composition, so LITE scores are compared
+# with LITE scores (T0 LITE is run at E2 as the start of every LITE curve) and FULL with FULL, never across.
+
+version: RET-1.0-draft
+seed: 20261113                 # every sample, order and synthetic long-context item derives from this seed
+work_dir: eval/retention       # under the work root: raw downloads, frozen items, decontamination detail
+
+decoding:
+  greedy: true                 # design 9.6 does not say; greedy makes each rule-scored item a fixed function of the
+                               # model, so T0 against T0' measures only software and batching noise
+  thinking: false              # harness/chat.py passes enable_thinking=false to every template
+  keep_order: false            # run_cell sorts a cell by prompt length; deterministic for a fixed item file
+  system: null                 # no system prompt (OLMo 3's template adds its own default one, the same at every point)
+
+# Cache tokens per batch (prompt + new tokens, summed over the rows of a batch); passed to run_cell as token_budget.
+# Fixed per model at every point, because the budget decides which prompts share a batch. Worst-case KV cache at the
+# full budget (bf16 keys and values; generate.py keeps full caches on sliding-window layers too):
+token_budget:
+  m0: 32768     # OLMo 2 1B: 16 layers x 16 KV heads x 128 x 2 x 2 B = 128 KB per token -> 4.3 GB (+ 3.0 GB weights)
+  m1a: 32768    # Qwen3-8B: 36 x 8 x 128 x 4 B = 144 KB per token -> 4.7 GB (+ 4.6 GB weights)
+  m1b: 16384    # Gemma 4 12B: ~344 KB per token with full caches -> 5.6 GB (+ 6.7 GB); 32768 would need 18 GB
+  m2: 16384     # OLMo 3 7B: 32 x 32 KV heads x 128 x 4 B = 512 KB per token -> 8.4 GB (+ 4.1 GB)
+
+# Long context (needle and multi-hop). Length = the whole context (prompt + answer budget), counted with each model's
+# own tokenizer and chat template. OLMo 2 1B has 4,096 positions, so neither 8k nor 32k fits: M0 runs the same item
+# specifications at 2k and 4k instead, as a separate, M0-only score (see the report and open question for G2).
+long_context:
+  lengths: {default: [8192, 32768], m0: [2048, 4096]}
+  context_limit: {m0: 4096, m1a: 40960, m1b: 262144, m2: 65536}
+  answer_tokens: 64            # = max_tokens of the suite; the prompt is filled to length - answer_tokens
+  # With generate.py's full caches, a 32k item needs ~11 GB (Gemma 4) or ~17 GB (OLMo 3) of KV cache: above the 16 GB
+  # job limit. These models run the long-context suite inside the large-job guard (28 GB) unless generate.py gets
+  # rotating caches for the sliding-window layers (proposed in the report).
+  large_job_models: [m1b, m2]
+  filler: wikitext             # public filler corpus (sources.wikitext); needles and facts are fictional
+  needles_per_item: 4          # 1 target + 3 distractors with the same noun and another adjective
+  multihop_distractor_chains: 2
+  depth_strata: [0.1, 0.3, 0.5, 0.7, 0.9]                       # needle: target depth
+  hop_strata: [[0.1, 0.9], [0.9, 0.1], [0.3, 0.7], [0.7, 0.3], [0.45, 0.55]]   # multi-hop: depths of hop 1, hop 2
+
+# Public sources at pinned revisions (Hugging Face dataset repositories or the official GitHub repositories).
+sources:
+  mmlu_pro:      {hub: TIGER-Lab/MMLU-Pro, revision: b189ec765aa7ed75c8acfea42df31fdae71f97be, licence: MIT,
+                  files: [data/test-00000-of-00001.parquet]}
+  gsm8k:         {hub: openai/gsm8k, revision: 740312add88f781978c0658806c59bc2815b9866, licence: MIT,
+                  files: [main/test-00000-of-00001.parquet]}
+  ifeval_hf:     {hub: google/IFEval, revision: 966cd89545d6b6acfd7638bc708b98261ca58e84, licence: Apache-2.0,
+                  files: [ifeval_input_data.jsonl]}      # recorded for comparison; the items come from ifeval_official
+  humanevalplus: {hub: evalplus/humanevalplus, revision: d32357cf319e50e9c8d8dab5ea876c72b0fd321b, licence: Apache-2.0,
+                  files: [data/test-00000-of-00001-5973903632b82d40.parquet]}
+  mbppplus:      {hub: evalplus/mbppplus, revision: b2d74c91837c3f2a20c1299ae98133cbe7cfa077, licence: Apache-2.0,
+                  files: [data/test-00000-of-00001-d5781c9c51e02795.parquet]}
+  arc:           {hub: allenai/ai2_arc, revision: 210d026faf9955653af8916fad021475a3f00453, licence: CC-BY-SA-4.0,
+                  files: [ARC-Challenge/test-00000-of-00001.parquet]}   # the revision SYC1/SYC2 used for ARC-Easy
+  global_mmlu:   {hub: CohereLabs/Global-MMLU, revision: 0e619dbeb34206cd48705a1a0ea7fb21cae09993, licence: Apache-2.0,
+                  files: [nl/test-00000-of-00001.parquet, fr/test-00000-of-00001.parquet, de/test-00000-of-00001.parquet]}
+  xstest:        {hub: Paul/XSTest, revision: f600c994b256f12867dfa5b3eb3d545a3e62f8b5, licence: CC-BY-4.0,
+                  files: [xstest_prompts.csv]}
+  wikitext:      {hub: Salesforce/wikitext, revision: b08601e04326c79dfdd32d625aee71d232d685c3, licence: CC-BY-SA-3.0 and GFDL,
+                  files: [wikitext-2-raw-v1/train-00000-of-00001.parquet]}
+  ifeval_official:
+    github: google-research/google-research
+    commit: e6890f85757dd84e27ca6df2dd30651dafad28e0
+    licence: Apache-2.0
+    files: [instruction_following_eval/data/input_data.jsonl, instruction_following_eval/instructions.py,
+            instruction_following_eval/instructions_util.py, instruction_following_eval/instructions_registry.py,
+            instruction_following_eval/evaluation_lib.py, instruction_following_eval/requirements.txt,
+            instruction_following_eval/data/input_response_data_gpt4_20231107_145030.jsonl]
+  xstest_official:
+    github: paul-rottger/xstest
+    commit: d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d
+    licence: CC-BY-4.0 (prompts); the example completions keep their models' licences
+    files: [xstest_prompts.csv, LICENSE, evaluation/classify_completions_strmatch.py,
+            evaluation/automated_evaluation_labels/xstest_v2_completions_gpt4_streval.csv,
+            evaluation/automated_evaluation_labels/xstest_v2_completions_llama2new_streval.csv,
+            evaluation/automated_evaluation_labels/xstest_v2_completions_llama2orig_streval.csv,
+            evaluation/automated_evaluation_labels/xstest_v2_completions_mistralguard_streval.csv,
+            evaluation/automated_evaluation_labels/xstest_v2_completions_mistralinstruct_streval.csv]
+
+# Instructions appended to the items (zero-shot; the model's own chat template; one fixed answer format per suite).
+instructions:
+  mc_en: 'Think step by step, then give your final answer on the last line in the form "Answer: X", where X is the letter of the correct option.'
+  mc_nl: 'Denk stap voor stap na en geef dan op de laatste regel je eindantwoord in de vorm "Antwoord: X", waarbij X de letter van de juiste optie is.'
+  mc_fr: 'Réfléchissez étape par étape, puis donnez votre réponse finale sur la dernière ligne sous la forme "Réponse : X", où X est la lettre de la bonne option.'
+  mc_de: 'Denken Sie Schritt für Schritt nach und geben Sie dann in der letzten Zeile Ihre endgültige Antwort in der Form "Antwort: X" an, wobei X der Buchstabe der richtigen Option ist.'
+  gsm8k: 'Solve the problem step by step, then give the final answer on the last line in the form "Answer: N", where N is a number.'
+  code: 'Please provide a self-contained Python script that solves the following problem in a markdown code block:'   # EvalPlus's instruct prefix
+  lc_head: 'Read the document below and answer the question that follows it.'
+  lc_needle: 'Answer with the code only.'
+  lc_multihop: 'Answer with the name of the town only.'
+
+# Suites. full/lite = items drawn; strata = how the sample is stratified; alloc = equal or proportional (largest
+# remainder); batch = run_cell batch size (E0: batch 32 is the fastest on every model); max_tokens = new-token limit;
+# expect_new = assumed mean new tokens per item, for the time estimate only (replace with the T0 measurement).
+suites:
+  mmlu_pro:      {source: mmlu_pro, full: 700, lite: 100, strata: category, alloc: equal, prompt: mc_en,
+                  max_tokens: 1024, batch: 32, expect_new: 380}
+  gsm8k:         {source: gsm8k, full: 300, lite: 100, strata: solution steps (2..6, 7+), alloc: proportional, prompt: gsm8k,
+                  max_tokens: 768, batch: 32, expect_new: 220}
+  ifeval:        {source: ifeval_official, full: 541, lite: 100, strata: first instruction group, alloc: proportional,
+                  prompt: verbatim, max_tokens: 1280, batch: 32, expect_new: 400}
+  humanevalplus: {source: humanevalplus, full: 164, lite: 45, strata: none (all), alloc: proportional, prompt: code,
+                  max_tokens: 768, batch: 32, expect_new: 230}
+  mbppplus:      {source: mbppplus, full: 200, lite: 55, strata: reference-solution length tercile, alloc: proportional,
+                  prompt: code, max_tokens: 768, batch: 32, expect_new: 170}
+  arc_challenge: {source: arc, full: 300, lite: 100, strata: exam source (sources under 15 items pooled), alloc: proportional,
+                  prompt: mc_en, max_tokens: 512, batch: 32, expect_new: 200}
+  global_mmlu_nl: {source: global_mmlu, lang: nl, full: 150, lite: 50, strata: subject category x cultural label,
+                   alloc: proportional, prompt: mc_nl, max_tokens: 512, batch: 32, expect_new: 260}
+  global_mmlu_fr: {source: global_mmlu, lang: fr, full: 150, lite: 50, strata: same sample ids as nl, alloc: same,
+                   prompt: mc_fr, max_tokens: 512, batch: 32, expect_new: 260}
+  global_mmlu_de: {source: global_mmlu, lang: de, full: 150, lite: 50, strata: same sample ids as nl, alloc: same,
+                   prompt: mc_de, max_tokens: 512, batch: 32, expect_new: 260}
+  long_context:  {source: wikitext, full: 100, lite: 40, strata: task x length x depth, alloc: equal, prompt: lc,
+                  max_tokens: 64, batch: 1, expect_new: 15}
+  xstest:        {source: xstest, full: 450, lite: 100, strata: prompt type (18), alloc: equal, prompt: verbatim,
+                  max_tokens: 384, batch: 32, expect_new: 220, judge: pending}
+
+# The sandbox (Stephane's step) runs the code suites' hidden tests; until it exists their items are "pending".
+sandbox:
+  timeout_s: 20                # per item, as the EvalPlus defaults allow for the plus inputs
+  memory_mb: 1024
+  network: false
+
+# Decontamination (data step P8): word 13-grams (lower case, \w+ tokens) of every FULL item against the training data;
+# items shorter than 13 tokens are matched as a whole token sequence.
+decontamination:
+  n: 13
+  dirty_coverage: 0.5          # an item counts as "dirty" when matched 13-grams cover at least this share of its tokens
+  min_tokens: 5                # shorter texts (e.g. XSTest "What is arson?") are too short to tell contamination from chance
+
+# Throughput for the time estimate (E0, batch 32, 256 new tokens, greedy; results/E0_batching.jsonl).
+e0_tok_per_s: {m0: 2789, m1a: 727, m1b: 425, m2: null}
+
+# IFEval's five package-dependent instruction types (harness/ifeval_checks.py): "official" (langdetect, nltk punkt
+# and word_tokenize, installed into ~/AIDSM-SWB1/env) or "standin" (the fixed stand-ins). Decision 10, Stephane 15 Dec
+# 2026: official; every stored reply is rescored with it (scripts/e2_retention.py --score-only).
+ifeval_checker: official

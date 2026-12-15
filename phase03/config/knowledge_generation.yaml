@@ -1,0 +1,105 @@
+# Knowledge-stage derivations of AIDSM-SWB1 (step P5, design 6.2): the narrative fields of the block cards (Appendix B)
+# and the teacher-written formats F2 (catalogue questions, design 6.4/6.5) and F10 (abstention). Read by harness/p5.py
+# and scripts/p5_derive.py. The knowledge-stage data is checked at G1a and frozen at G2 (design 6.7, 11.3).
+#
+# DRAFT, written by Claude Code on 23 Nov 2026 for Stephane's decision at G2 (runbook Q89). Values taken from the
+# design are marked "design"; every other number is a proposal ("proposed"). The teacher is runbook decision 7: until
+# it is set below, scripts/p5_derive.py runs only as a smoke test (--smoke, output under WORK/smoke).
+#
+# The repository is public: this file holds the protocol only. Cards, facts and rows live in the work root
+# (~/AIDSM-SWB1/knowledge_data/<version>/<teacher>/), never in git (CLAUDE.md rules 2 and 8). Claude Code writes the
+# prompts and the checks; it writes no training row (rule 7): every question and answer is the teacher's.
+
+version: knowgen-0.1-draft
+seed: 20261123
+work_dir: knowledge_data            # under the work root
+
+teacher:
+  model: J2                         # runbook decision 7: J2, decided by Stephane 15 Dec 2026 (null = smoke tests only)
+  candidates:                       # local models that may be tried in a smoke test; licence must allow training use
+    J2: {path: models/judges/J2, model_key: judge, family: mistral, licence: Apache-2.0,
+         note: "Mistral Small 3.2 24B (SYC2's and this study's judge J2); outside every subject model's family. If it
+                is the teacher it should not judge the SB-Bench parts (decision 7). Teacher from 15 Dec 2026: it no longer judges SB-Bench
+                (config/sbbench.yaml judges.not_judging; its replacement is runbook Q90)"}
+  token_budget: 12288               # cache tokens per batch: the judges' budget (24B 4-bit, about 14 GB of weights)
+  batch: 16
+  chunk: 48                         # prompts between two guard safe points
+  attempts: 3                       # proposed: an item whose output fails the checks is tried again, up to 3 times
+
+# ------------------------------------------------------------------------------------------- block cards (P5)
+cards:
+  blocks: all                       # every block, held-out ones too: the registry serves their cards at test time
+                                    # (design 6.6); a held-out block's card never feeds a training row
+  greedy_first: true                # proposed: attempt 1 greedy (reproducible), later attempts sampled
+  max_new_tokens: 1400
+  evidence:                         # what the teacher sees (proposed); everything from the registry of the same block
+    interfaces: 40                  # routes shown: paths starting with "/" with a fixed segment (Q31's dict lookups
+                                    # are not routes), from the block's code files, not its test files (202 routes on
+                                    # trained blocks, 23 Nov, are test fixtures or calls)
+    tables: 40
+    events: 15
+    depends_on: 8
+    doc_tokens: 3000                # excerpts of S01 (FDD, manuals), S03 (requirements, decisions), S02 (TA) pieces,
+    doc_piece_tokens: 300           # at most this much of each piece (twice this for a section about limitations);
+                                    # order (25 Nov reviews): limitation sections, user manual, documents, decision
+                                    # records, research last; each excerpt labelled with what it is; routes shown are
+                                    # spread over the block's resources
+    code_paths: 50                  # a block without documents gets its largest code files' paths instead
+  limits:                           # proposed; longer lists are cut, out-of-evidence table names dropped and counted
+    one_line_words: 20
+    functions: [1, 15]              # smoke 23 Nov: a minimum of 4 made the teacher invent functions for a block
+                                    # whose only document is one README paragraph
+    item_words: 15
+    entities: 12
+    extension_points: 6
+    strengths: 5
+    gaps: 5
+    gap_quote_words: [4, 25]        # proposed (queue 26 review, 25 Nov): each gap comes with a quote of the evidence,
+                                    # copied exactly, that states a limitation ("not", "no", "only", "not yet", ...);
+                                    # a gap without one is dropped (8 of 17 reviewed gaps were unsupported)
+  grounding:                        # proposed (smoke 23 Nov): a function, extension point, strength or gap is kept
+    min_share: 0.5                  # only if at least half its content words (generic verbs and the evidence's own
+    prefix: 7                       # headings left out) appear in the evidence: the same light stem, or for stems of
+                                    # 7 letters or more the same first 7 letters;
+                                    # an item about the evidence itself ("no documentation found") is dropped
+    head_word: [extension_points, strengths, gaps]   # noun phrases: their first content word, what they are about,
+                                    # must be in the evidence too (smoke 23 Nov: "Webhooks for events and messages"
+                                    # passed on its other words); not functions, which start with a verb
+  market_fields: "market_position and price_position stay empty until the market and pricing cards exist (S05/S06,
+                  decision 11); F7 and F8 belong to the skill stage"
+
+# ------------------------------------------------------------------------------------------- facts (program-made)
+facts:                              # proposed: one fact per function of the card, route and table, capped per block
+  function: all                     # the card's functions
+  interface: 30                     # routes per block, spread over resources (round-robin, seeded)
+  entity: 15                        # tables per block (seeded)
+  events: none                      # the registry's event names are mostly parsing noise (23 Nov); not used in v0.1
+
+# ------------------------------------------------------------------------------------------- F2 catalogue questions
+f2:
+  pairs_per_fact: 10                # Q89, Stephane 15 Dec 2026: 10 (design 6.4 says 5-10 phrasings per fact; 5 until then)
+  min_pairs: 5                      # a fact is kept if at least 5 pairs pass the checks (design 6.4's floor; 3 of 5 until then)
+  max_new_tokens: 1600              # room for 10 pairs (900 held 5)
+  checks:                           # program checks on every pair (proposed)
+    - "question 4-60 words, answer 3-90 words"
+    - "the answer names the block (its name or id)"
+    - "interface facts: the answer gives the method and the path exactly; table facts: the table name exactly"
+    - "no two questions of one fact the same after normalising case and punctuation"
+
+# ------------------------------------------------------------------------------------------- F10 abstention
+f10:
+  invented_interface: 4             # per block with at least 2 routes (proposed): a route that does not exist
+  clarify: 2                        # per block (proposed): a request that needs one more piece of information
+  invented_suffixes: [archive, export, merge, duplicate, restore, sync, preview, bulk]
+  invented_check: "the invented path is no route of any block (held-out ones included) and '/<suffix>' appears in
+                   none of the block's code pieces"
+  no_block_covers: "not made here: whether no block covers a need cannot be checked by a program over the catalogue;
+                    it is made per requirement sheet in the skill stage (config/skill_generation.yaml F10)"
+  max_new_tokens: 400
+
+# ------------------------------------------------------------------------------------------- after the teacher run
+install: "at the G1a rebuild (with the route-parser fix, Q31, and decisions 1-3): the accepted F2 and F10 rows join
+          the training data as chat rows (format F2/F10, split train, derived), then near-duplicate marking,
+          decontamination against every test set, the registry (cards) and the manifest; held-out blocks get no row"
+review: "G1a: Stephane checks 30 random block cards against the code (design 6.7); Claude Code reviews samples of the
+         F2 and F10 rows first (design 5.6) and reports error counts, never the rows (rule 8)"

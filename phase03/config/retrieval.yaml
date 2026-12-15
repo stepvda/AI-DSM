@@ -1,0 +1,37 @@
+# Retrieval over the training pieces (design 7.2 option O2, 7.4; 80_experiments 10.7, E5 set-ups 3 and 4). Read by
+# harness/retrieval.py, scripts/retrieval_build.py and scripts/e2_sbbench.py (run modes retrieval and hybrid).
+# Draft until gate G2. The repository is public: this file holds settings only. The index lives in the work root
+# (`index_root`), never in git.
+
+version: retrieval-0.1-draft
+source: ~/AIDSM-SWB1/training_data           # <block>/<Sxx_family>/chunks.jsonl (phase03/training_data links here)
+index_root: ~/AIDSM-SWB1/retrieval           # one folder per build, <variant>-<key>; a build never overwrites one
+
+# QUESTION FOR STEPHANE. Default: the pieces of every block, held-out blocks included, because at test time retrieval
+# may read any block's documentation, as the registry holds the held-out block cards. `false` builds the variant
+# "noheldout" (rows whose split mark is heldout are left out of the index).
+include_heldout: true
+families: null                               # null = every family that has pieces (today S01-S07 and S09)
+
+# What is indexed per piece: the block id, the piece header (block name and one-line, path, kind) and the text.
+# Terms: \w+ words split at snake_case and camelCase boundaries, lower-cased; the joined identifier is kept as an extra
+# term, so getUserName and get_user_name share "getusername". Changing these settings gives a new index folder.
+tokenizer: {min_len: 2, max_len: 40, stopwords: true, fold_plurals: true, compounds: true}
+
+bm25: {k1: 1.2, b: 0.75}                     # query-time parameters (Lucene defaults); not part of the index
+k: 8                                         # pieces in the prompt (runbook Q83)
+# Size of the context block in estimated tokens (characters / 4, as the training data's `tokens`), so that every
+# model gets the same pieces.
+budget_tokens: {m0: 1000, default: 6000}
+# share: all k pieces are shown; short ones whole, long ones cut to an equal share of what is left (water-filling);
+# the lowest-ranked pieces are dropped first if a share would fall below min_piece_tokens. rank: whole pieces in rank
+# order, the first that does not fit is cut to the room left, the rest dropped. (Sheet queries rank long S09 patches
+# first: with rank, SB-S and SB-C got 2-3 pieces in 6,000 tokens; 16 Nov.)
+budget_fit: share
+min_piece_tokens: 64
+fusion: {method: rrf, k: 60, depth: 100}     # reciprocal rank fusion of the keyword and vector rankings (top 100 each)
+
+# Q83, decided by Stephane 15 Dec 2026: Qwen3-Embedding-0.6B (named in design 7.4), set here once downloaded and checked.
+# null = keyword search (BM25) only. The vectors of a named embedder are stored beside the index (dense/<name>.npy).
+embedder: null
+embed_max_chars: 8000                        # header + text handed to the embedder per piece, at most

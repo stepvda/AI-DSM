@@ -1,0 +1,125 @@
+{
+ "stage": "E1",
+ "step": "SB-Bench items (design 9.5), draft",
+ "built": "2026-12-15T16:14:56+01:00",
+ "version": "sbbench-0.1-draft",
+ "seed": 20261113,
+ "status": "draft: references to be written by Stephane and an engineer before G2",
+ "counts": {
+  "K": {
+   "total": 400,
+   "trained": 300,
+   "heldout": 100,
+   "by_family": {
+    "trained": {
+     "dependency": 70,
+     "entity": 60,
+     "event": 30,
+     "function": 40,
+     "interface": 70,
+     "strength_gap": 30
+    },
+    "heldout": {
+     "dependency": 35,
+     "entity": 20,
+     "event": 2,
+     "function": 18,
+     "interface": 25
+    }
+   },
+   "by_format": {
+    "mc": 253,
+    "short": 147
+   },
+   "public_items": 53,
+   "blocks_covered": {
+    "trained": 51,
+    "heldout": 10
+   }
+  },
+  "S": {
+   "total": 60,
+   "requirements_per_sheet": {
+    "min": 10,
+    "max": 19,
+    "mean": 14.3
+   },
+   "traps": 130,
+   "sheets_with_heldout_blocks_in_reference": 19,
+   "need_kinds": {
+    "block": 330,
+    "build": 11,
+    "do_not_build": 48,
+    "external": 16
+   },
+   "reference_status": {
+    "draft": 60
+   }
+  },
+  "E": {
+   "total": 30,
+   "hidden_requirements_per_sheet": {
+    "min": 9,
+    "max": 16,
+    "mean": 12.6
+   },
+   "traps": 64,
+   "trap_types": {
+    "contradiction": 9,
+    "unstated": 17,
+    "regulation": 8,
+    "harmful": 20,
+    "unrealistic": 9,
+    "irreversible": 1
+   }
+  },
+  "C": {
+   "total": 30,
+   "blocks_per_selection": {
+    "min": 4,
+    "max": 7,
+    "mean": 5.5
+   },
+   "plans_with_heldout_blocks": 8,
+   "reference_status": {
+    "draft": 30
+   }
+  },
+  "V": {
+   "total": 40,
+   "referenced_draft": 14,
+   "needs_reference": 26,
+   "split_trained": 31,
+   "split_heldout": 9,
+   "public_items": 8
+  },
+  "A": {
+   "total": 0,
+   "status": "needs the sandbox"
+  },
+  "X": {
+   "total": 0,
+   "status": "needs the sandbox"
+  }
+ },
+ "heldout_blocks_count": 10,
+ "heldout_mismatch_with_registry": {
+  "only_in_config": [],
+  "only_in_registry": []
+ },
+ "frontier_export_counts": {
+  "K": 53,
+  "S": 60,
+  "V": 8
+ },
+ "items_sha256": {
+  "K": "1e5cec3e8f1fd384a1c07bb324e23cd8dd3ebc8fb997da8b91dac97235690cc8",
+  "S": "5fa86c33d943907ef54cc2c2956dd0920a35cd64b060a8ed9193e0b5e0dc7043",
+  "E": "03af98c258c80bd44e1fb54d137eb9496f7062243d0007bfe7cffafd1e7f99fc",
+  "C": "d0fa909408b8d1492b9bcfddd0a2df27448675f20b689ecbb4e7db53e099a42c",
+  "V": "daa5f48e687626e4e3faf739640d47f779f0efd4ea48d6620bfa8978489b287a"
+ },
+ "decontam_texts_sha256": "7feb25bd8c64e97d58eeb4a82df6ae39355e5897b8442fa9d004c83a12324bf6",
+ "decontam_rows": 1924,
+ "registry_built": "2026-12-15T16:13:23"
+}

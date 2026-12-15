@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 """AIDSM-SWB1 stage E1: build the Software Builder training data (design chapters 5 and 6, pipeline P1-P10).
 
-    ~/AIDSM-SYC1/env/bin/python phase03/scripts/build_training_data.py            # everything
-    ~/AIDSM-SYC1/env/bin/python phase03/scripts/build_training_data.py --no-history
+    ~/AIDSM-SWB1/env/bin/python phase03/scripts/build_training_data.py            # everything
+    ~/AIDSM-SWB1/env/bin/python phase03/scripts/build_training_data.py --no-history
 
 Reads the own repositories in ~/Dev (config/sources.yaml) read-only, at their current HEAD commit where they are git
 repositories, and writes one folder per functional block under the work root (~/AIDSM-SWB1/training_data, linked as
 phase03/training_data), each with the ten source-family folders S01-S10 of the design (section 5.1).
 
 What this script builds (P1 inventory, P2 cleaning, P3 parsing, P4 linking by headings and paths, P6 chunking,
-P7 format F1 and history rows, P8 exact deduplication, P9 split marks, P10 manifest): every family that can be made
+P7 format F1 and history rows, P8 exact deduplication and the decontamination skip list, P9 split marks, P10 manifest): every family that can be made
 from the sources as they are. What it does not build is left as a README that says what is pending and why: the
 teacher-model derivations of P5 and formats F2-F10, the live crawl of S04, the dialogues of S08 and the replay of
 S10. Nothing is invented to fill a folder.
+
+P8 decontamination: scripts/decontaminate.py checks the rows against every test set and writes a skip list (row
+ids, no text) in the work root; this script leaves those train rows out (--skip; by default the list named in
+results/E1_decontamination.json, SHA-256 checked) and logs them in MANIFEST.json ("decontamination") and, with their
+text, in _meta/decontaminated.jsonl, which the next decontamination run reads again. Without a skip list the output
+is what it was before P8.
 
 Only paths, counts and fingerprints go into phase03/results; no training text is written inside the git kit.
 """
@@ -23,6 +29,7 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -192,13 +199,25 @@ def kind_of(rel):
     return None
 
 
+def repo_root(repo):
+    """Where a repository is read: `root` (a path, ~ allowed; e.g. a repository's .git restored into the work root
+    from the owner's archive) or dev_root/`path`."""
+    return Path(repo["root"]).expanduser() if repo.get("root") else DEV / repo["path"]
+
+
+def repo_rev(repo):
+    """The commit a git repository is read at: `rev` (e.g. a branch whose worktree is gone), else HEAD."""
+    return repo.get("rev") or "HEAD"
+
+
 def read_repo(repo):
-    """P1: every file of a repository with its content; git repositories are read at HEAD (exact, commit-pinned)."""
-    root = DEV / repo["path"]
+    """P1: every file of a repository with its content; git repositories are read at HEAD or `rev` (exact,
+    commit-pinned). Public blocks are read from their checked-out working tree at the pinned commit (no lazy fetches)."""
+    root = repo_root(repo)
     files = []
     if repo.get("git"):
-        commit = run(["git", "-C", str(root), "rev-parse", "HEAD"]).stdout.strip()
-        tree = run(["git", "-C", str(root), "ls-tree", "-r", "-z", "--long", "HEAD"]).stdout
+        commit = run(["git", "-C", str(root), "rev-parse", repo_rev(repo)]).stdout.strip()
+        tree = run(["git", "-C", str(root), "ls-tree", "-r", "-z", "--long", commit]).stdout
         entries = []
         for rec in tree.split("\0"):
             if not rec:
@@ -208,7 +227,7 @@ def read_repo(repo):
             if typ == "blob" and mode != "120000":
                 entries.append((path, obj, int(size) if size != "-" else 0))
         return commit, entries
-    commit = "working-tree@" + dt.datetime.now().strftime("%Y-%m-%d")
+    commit = repo.get("commit") or "working-tree@" + dt.datetime.now().strftime("%Y-%m-%d")
     for dp, dns, fns in os.walk(root):
         dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".")]
         for fn in fns:
@@ -415,6 +434,15 @@ def size_sections(items):
 
 # ------------------------------------------------------------------ P4 routing: blocks and families
 OVM = CFG["ovm_blocks"]
+# Public open-source blocks (design 5.3; config/public_blocks.yaml, downloaded by scripts/public_blocks.py)
+PUB = yaml.safe_load((KIT / "config" / "public_blocks.yaml").read_text(encoding="utf-8"))
+PUB_ROOT = Path(os.path.expanduser(PUB["download_root"]))
+PUB_BLOCKS = {v["block"]: v for v in PUB["blocks"].values() if v.get("role") in ("training", "heldout")}
+PERMISSIVE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "Unlicense"}
+HELDOUT = set(CFG["heldout_proposed"]) | {b for b, v in PUB_BLOCKS.items() if v["role"] == "heldout"}
+for _v in PUB["blocks"].values():          # kill criterion K7: copyleft or unclear licences never train
+    if _v.get("role") == "training" and _v["licence"] not in PERMISSIVE:
+        raise SystemExit(f"K7: public block {_v['block']} has licence {_v['licence']} and role training")
 PRIMARY, SECONDARY = {}, {}
 for bid, b in OVM.items():
     for t in b.get("tokens", []):
@@ -509,24 +537,248 @@ def family_for(path, default):
 
 
 # ------------------------------------------------------------------ P3 parsing: interfaces, tables, jobs, tests
-ROUTE_RX = [re.compile(r"\b(?:app|fastify|server|router|r|api|instance|f|scope|routes)\.(get|post|put|patch|delete)\(\s*"
-                       r"['\"`]([^'\"`]+)['\"`]", re.I),
-            re.compile(r"method:\s*['\"](GET|POST|PUT|PATCH|DELETE)['\"][^}]{0,200}?url:\s*['\"`]([^'\"`]+)", re.S),
-            re.compile(r"@(?:app|router|api|bp)\.(get|post|put|patch|delete|route)\(\s*['\"]([^'\"]+)['\"]", re.I)]
+# The first pattern takes a path only when it starts with "/" or a template base ("${BASE}/..."): with any string,
+# Python dict lookups such as r.get("why") or f.get("name") were read as GET routes (181 matches in 8 blocks of the
+# 12 Nov build; found 17 Nov, runbook Q31). The next rebuild of the training data and the registry picks this up.
+# A Python decorator (@router.get("/x")) is read by DECORATOR_RX only, which knows the router object, so that its
+# prefix can be added (25 Nov, below); the first pattern skips a call written right after "@".
+ROUTE_RX = [re.compile(r"(?<!@)\b(?:app|fastify|server|router|r|api|instance|f|scope|routes)\.(get|post|put|patch|delete)"
+                       r"\(\s*['\"`]((?:/|\$\{)[^'\"`]*)['\"`]", re.I),
+            re.compile(r"method:\s*['\"](GET|POST|PUT|PATCH|DELETE)['\"][^}]{0,200}?url:\s*['\"`]([^'\"`]+)", re.S)]
+DECORATOR_RX = re.compile(r"@(app|router|api|bp|fastify|server|r|instance|f|scope|routes)\.(get|post|put|patch|delete|route)"
+                          r"\(\s*['\"]([^'\"]+)['\"]", re.I)
+# FastAPI router prefixes (found 25 Nov, runbook Q31): `router = APIRouter(prefix="/meetings")` gives every route of
+# `@router.get(...)` in that file its prefix (441 routes of 5 blocks in the 12-13 Nov build were listed without it), and
+# `app.include_router(meetings.router, prefix="/api")` in another code file adds "/api" in front of all of that module's
+# routes (fastapi_mounts, mount_map). A prefix given by a variable or a table (dreamjob's ROUTERS list, onevoice-ai's
+# `prefix=prefix`), or a router mounted under two prefixes, is not resolved. Test files mount routers under test
+# prefixes and are left out of the mounts. Picked up by the next rebuild, as Q31's route fix.
+APIROUTER_RX = re.compile(r"(?m)^[ \t]*(\w+)[ \t]*(?::[ \t]*\w+[ \t]*)?=[ \t]*(?:fastapi\.)?APIRouter\(([^)]*)\)")
+PREFIX_ARG_RX = re.compile(r"\bprefix\s*=\s*(['\"])(/[^'\"]*)\1")
+INCLUDE_RX = re.compile(r"\binclude_router\(\s*([\w.]+)\s*(?:,([^)]*))?\)")
+IMPORT_FROM_RX = re.compile(r"(?m)^[ \t]*from[ \t]+([\w.]+)[ \t]+import[ \t]+(\([^)]*\)|[^\n]+)")
 TABLE_RX = re.compile(r"\b(?:createTable|alterTable)\(\s*['\"](\w+)['\"]")
 COL_RX = re.compile(r"addColumn\(\s*['\"](\w+)['\"]\s*,\s*['\"]?([\w() ]+)")
-SQLT_RX = re.compile(r"(?i)create table (?:if not exists )?[\"`]?(\w+)")
+# A CREATE TABLE name must be followed by its column list: "CREATE TABLE IF NOT EXISTS does not ..." in a comment gave a
+# table "does", and a statement broken over two lines a table "IF" (found 23 Nov by P5's smoke test, runbook Q89);
+# whitespace may be any, the name may be schema-qualified. Picked up by the next rebuild, as Q31's route fix.
+SQLT_RX = re.compile(r"(?i)\bcreate\s+table\s+(?:if\s+not\s+exists\s+)?(?:[\"`]?\w+[\"`]?\.)?[\"`]?(\w+)[\"`]?\s*\(")
 PYT_RX = re.compile(r"__tablename__\s*=\s*['\"](\w+)['\"]")
+# Route paths as written in code (found 25 Nov while checking P5's interface facts, runbook Q31): client calls and tests
+# write paths with template parameters and query strings (`/opportunities/${id}/vacancy`, `/opportunities?limit=200&
+# sort=${s}`; 245 registry rows of the 12-13 Nov build), and a server route may start with a constant exported by a
+# sibling file (`${TEMPLATES_BASE}/:id`, `app.get(TEMPLATES_BASE, ...)`). normalise_route cuts the query string, turns a
+# template that is a whole path segment into ":name" (the last identifier of its expression) and ends the path at a
+# template glued to other text; resolve_route replaces a template base by the repository's constant when the repository
+# gives that name one literal path (path_constants). Paths without a template or query string are left as written.
+# Picked up by the next rebuild, as Q31's route fix.
+ROUTE_CONST_RX = re.compile(r"\b(?:app|fastify|server|router|r|api|instance|f|scope|routes)\.(get|post|put|patch|delete)"
+                            r"\(\s*([A-Z][A-Z0-9_]*)\s*,")
+# app.get(base, ...) with a lower-case name: a route only when a constant of the same file gives it (local_base)
+ROUTE_LOCAL_RX = re.compile(r"\b(?:app|fastify|server|router|r|api|instance|f|scope|routes)\.(get|post|put|patch|delete)"
+                            r"\(\s*([a-z_]\w*)\s*,")
+# const base = "/api/relate/files/:fileId/ai" anywhere in a file, any case, indented or not (15 Dec: OV Mail's newer
+# route files build every path from such a function-local constant)
+LOCAL_CONST_RX = re.compile(r"\b(?:const|let|var)[ \t]+([A-Za-z_]\w*)[ \t]*(?::[ \t]*[\w.]+[ \t]*)?=[ \t]*"
+                            r"['\"`](/[^'\"`$\s]*)['\"`]")
+BASE_RX = re.compile(r"^\$\{([A-Za-z_]\w*)\}(?=/|$)")
+IDENT_RX = re.compile(r"[A-Za-z_]\w*")
+CONST_RX = re.compile(r"(?m)^[ \t]*(?:export[ \t]+)?(?:(?:const|let|var)[ \t]+)?([A-Z][A-Z0-9_]*)[ \t]*(?::[ \t]*[\w.]+[ \t]*)?"
+                      r"=[ \t]*['\"`](/[^'\"`$\s]*)['\"`]")
+
+
+def normalise_route(path):
+    """The route a path written in code stands for (see above). A template base at the start is kept for
+    resolve_route; a path that starts with neither "/" nor a template base is returned as written."""
+    p = path.strip()
+    if "${" not in p and "?" not in p and "#" not in p:
+        return p
+    m = BASE_RX.match(p)
+    base = m.group(0) if m else ""
+    rest = p[len(base):]
+    if not base and not rest.startswith("/"):
+        return p
+    cut = rest.split("?", 1)[0].split("#", 1)[0]
+    out = []
+    for seg in cut.split("/")[1:]:
+        if "${" not in seg:
+            out.append(seg)
+            continue
+        whole = re.fullmatch(r"\$\{([^{}]*)\}", seg)
+        if whole:
+            ids = IDENT_RX.findall(whole.group(1))
+            out.append(":" + (ids[-1] if ids else "param"))
+            continue
+        head = seg.split("${", 1)[0]
+        if head:
+            out.append(head)
+        cut = None                                  # the path ends at a template glued to other text
+        break
+    r = "/" + "/".join(out) if out else ""
+    if (cut is None or cut != rest) and len(r) > 1:
+        r = r.rstrip("/")
+    return base + (r or ("" if base else "/"))
+
+
+def add_path_constants(seen, text):
+    """Collect NAME = "/literal" assignments of one file into seen (name -> set of values)."""
+    for m in CONST_RX.finditer(text):
+        seen[m.group(1)].add(m.group(2))
+
+
+def unique_constants(seen):
+    """The constants a repository gives exactly one literal path; ambiguous names stay unresolved."""
+    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+
+
+def resolve_route(path, consts):
+    """(route, resolved): normalise_route, then a template base replaced by its constant. A bare constant that the
+    repository does not define (`app.get(NAME, ...)`) gives (None, False): no route."""
+    p = normalise_route(path)
+    m = BASE_RX.match(p)
+    if not m:
+        return p, False
+    val = consts.get(m.group(1))
+    if val is None:
+        return (None, False) if p == m.group(0) else (p, False)
+    return (val.rstrip("/") + p[m.end():]) or "/", True
+
+
+def _module_of(ref, text):
+    """The dotted module an include_router reference points to, through the file's imports: `meetings.router` with
+    `from app.routers import meetings` -> app.routers.meetings; `auth_router` with `from app.routers.auth import router
+    as auth_router` -> app.routers.auth. Without a matching import, the reference's first name."""
+    local = ref.split(".")[0]
+    for m in IMPORT_FROM_RX.finditer(text):
+        mod = m.group(1).lstrip(".")
+        for part in m.group(2).strip("()").split(","):
+            w = part.split()
+            if not w:
+                continue
+            name, alias = w[0], (w[2] if len(w) >= 3 and w[1] == "as" else w[0])
+            if alias == local:                      # X.router: X is a module; a bare name: the router object
+                return (f"{mod}.{name}" if mod else name) if "." in ref else (mod or name)
+    return local
+
+
+def fastapi_mounts(text):
+    """[(dotted module, prefix, name)] of the include_router calls of one file; prefix None when it is not a literal
+    path ("prefix=prefix", 'prefix=""'), "" when no prefix is given; name the bare reference (`auth_router`), for a
+    package that re-exports it (package_reexports), else None."""
+    out = []
+    for m in INCLUDE_RX.finditer(text):
+        args = m.group(2) or ""
+        if "prefix" in args:
+            pm = PREFIX_ARG_RX.search(args)
+            pre = pm.group(2) if pm else None
+        else:
+            pre = ""
+        ref = m.group(1)
+        out.append((_module_of(ref, text), pre, None if "." in ref else ref))
+    return out
+
+
+def package_reexports(path, text):
+    """{(package folder, name): submodule path without .py} of a package's __init__.py that re-exports routers:
+    `from .auth import router as auth_router` in app/routers/__init__.py -> (app/routers, auth_router): app/routers/auth."""
+    if posixpath.basename(path) != "__init__.py":
+        return {}
+    pkg, out = posixpath.dirname(path), {}
+    for m in IMPORT_FROM_RX.finditer(text):
+        mod = m.group(1)
+        if not mod.startswith(".") or mod.startswith(".."):
+            continue
+        for part in m.group(2).strip("()").split(","):
+            w = part.split()
+            if w:
+                alias = w[2] if len(w) >= 3 and w[1] == "as" else w[0]
+                out[(pkg, alias)] = posixpath.join(pkg, *mod[1:].split("."))
+    return out
+
+
+def mount_map(mounts, router_files, reexports=None):
+    """{file: prefix} for the router files mounted under exactly one literal prefix. mounts: fastapi_mounts of the
+    repository's code files (no tests); router_files: the paths of the files that define an APIRouter; reexports:
+    package_reexports of its __init__.py files."""
+    by_suffix = {}
+    for f in router_files:
+        by_suffix.setdefault(posixpath.splitext(f)[0], set()).add(f)
+    found = defaultdict(set)
+    for dotted, pre, name in mounts:
+        tail = dotted.replace(".", "/")
+        hits = {f for (pkg, alias), sub in (reexports or {}).items() if name and alias == name and
+                (pkg == tail or pkg.endswith("/" + tail)) for f in by_suffix.get(sub, ())}
+        if not hits:
+            hits = {f for stem, fs in by_suffix.items() for f in fs if stem == tail or stem.endswith("/" + tail)}
+        if not hits:
+            last = tail.rsplit("/", 1)[-1]
+            hits = {f for stem, fs in by_suffix.items() for f in fs if stem.rsplit("/", 1)[-1] == last}
+        if len(hits) == 1:
+            found[next(iter(hits))].add(pre)
+    return {f: next(iter(p)) for f, p in found.items() if len(p) == 1 and next(iter(p))}
+
+
+def resolve_routes(routes, consts, mounts=None):
+    """[(method, path, file)] resolved and de-duplicated, in order; unresolvable bare constants dropped; a route of a
+    mounted router file gets its mount prefix (mount_map)."""
+    out = []
+    for m, p, rel in routes:
+        rp, _ = resolve_route(p, consts)
+        if rp is not None:
+            out.append((m, join_prefix((mounts or {}).get(rel, ""), rp), rel))
+    return list(dict.fromkeys(out))
 JOB_RX = re.compile(r"\b(?:boss|queue|jobs?)\.(?:send|work|schedule|publish|createQueue)\(\s*['\"]([\w.:-]+)['\"]")
 TEST_RX = re.compile(r"\b(describe|it|test)(?:\.(?:each|only|skip|concurrent)(?:\([^)]*\))?)?\(\s*(['\"`])(.+?)\2")
 PYTEST_RX = re.compile(r"^\s*(?:async\s+)?def\s+(test_\w+)", re.M)
 
 
+def join_prefix(prefix, path):
+    """A router prefix in front of a route path ("/meetings" + "/{id}"); a path not starting with "/" as written."""
+    if not prefix or not path.startswith("/"):
+        return path
+    return prefix.rstrip("/") + path
+
+
+def router_prefixes(text):
+    """{object name: literal prefix} of the APIRouter objects one file defines ("" without a literal prefix)."""
+    out = {}
+    for m in APIROUTER_RX.finditer(text):
+        pm = PREFIX_ARG_RX.search(m.group(2))
+        out[m.group(1)] = pm.group(2) if pm else ""
+    return out
+
+
+def local_base(path, pos, defs):
+    """A route whose template base is a constant of its own file: the nearest definition before the route (`defs`:
+    [(position, name, literal path)] in file order) replaces `${name}`; otherwise the path is returned as written, for
+    the repository's constants (resolve_route)."""
+    m = BASE_RX.match(path)
+    if not m:
+        return path
+    val = None
+    for dpos, name, v in defs:
+        if dpos >= pos:
+            break
+        if name == m.group(1):
+            val = v
+    return path if val is None else (val.rstrip("/") + path[m.end():]) or "/"
+
+
 def parse_interfaces(text):
     routes = []
+    defs = [(m.start(), m.group(1), m.group(2)) for m in LOCAL_CONST_RX.finditer(text)]
     for rx in ROUTE_RX:
         for m in rx.finditer(text):
-            routes.append((m.group(1).upper(), m.group(2)))
+            routes.append((m.group(1).upper(), local_base(m.group(2), m.start(), defs)))
+    prefixes = router_prefixes(text)
+    for m in DECORATOR_RX.finditer(text):
+        routes.append((m.group(2).upper(), join_prefix(prefixes.get(m.group(1), ""), m.group(3))))
+    for m in ROUTE_CONST_RX.finditer(text):         # app.get(NAME, ...): resolved, or dropped, by resolve_route
+        routes.append((m.group(1).upper(), local_base("${" + m.group(2) + "}", m.start(), defs)))
+    for m in ROUTE_LOCAL_RX.finditer(text):         # app.get(base, ...): only through a constant of this file
+        lp = local_base("${" + m.group(2) + "}", m.start(), defs)
+        if not lp.startswith("${"):
+            routes.append((m.group(1).upper(), lp))
     tables = defaultdict(list)
     for m in list(TABLE_RX.finditer(text)) + list(SQLT_RX.finditer(text)) + list(PYT_RX.finditer(text)):
         tables[m.group(1)]
@@ -548,15 +800,49 @@ def parse_tests(text):
     return names
 
 
+# ------------------------------------------------------------------ P8 decontamination (scripts/decontaminate.py)
+DECONTAM_RESULT = KIT / "results" / "E1_decontamination.json"
+
+
+def load_skip(arg=None, result=DECONTAM_RESULT):
+    """The skip list of scripts/decontaminate.py: ids of training rows that overlap a test set (no text). By default
+    the list named in results/E1_decontamination.json, checked against the SHA-256 recorded there; a path takes that
+    file as it is; "none" (or no results file) builds without one, exactly as before P8."""
+    if arg == "none":
+        return None
+    if arg:
+        path, want = Path(arg).expanduser(), None
+    else:
+        if not Path(result).exists():
+            return None
+        sl = json.loads(Path(result).read_text(encoding="utf-8"))["skip_list"]
+        path, want = WORK / sl["path"].removeprefix("WORK/"), sl["sha256"]
+    raw = path.read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
+    if want and got != want:
+        raise SystemExit(f"{path}: SHA-256 {got} is not the {want} of {result}; run scripts/decontaminate.py again")
+    ids = {}
+    for line in raw.decode("utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            if r.get("pool", "training_data") == "training_data":
+                ids[r["id"]] = sorted({s["set"] for s in r.get("sets", [])})
+    label = "WORK/" + str(path.relative_to(WORK)) if WORK in path.parents else str(path)
+    return {"path": label, "sha256": got, "ids": ids}
+
+
 # ------------------------------------------------------------------ the store of rows
 class Store:
-    def __init__(self, cleaner):
+    def __init__(self, cleaner, skip=None):
         self.rows = defaultdict(list)       # (block, family) -> rows
         self.seen = defaultdict(set)        # (block, family) -> text hashes (P8 exact dedupe)
         self.dupes = Counter()
         self.cleaner = cleaner
         self.sources = defaultdict(lambda: defaultdict(set))   # block -> family -> source labels
         self.dropped = Counter()
+        self.skip = skip                    # P8 decontamination skip list (load_skip), or None
+        self.decontaminated = []            # rows left out because they overlap a test set
+        self.skipped = Counter()            # (block, family) -> rows left out
 
     def add(self, block, family, kind, text, src, header, fmt="F1", derived=False, extra=None):
         text = self.cleaner.redact(text, block)
@@ -574,9 +860,15 @@ class Store:
         rid = f"{block}:{family}:{hashlib.sha1((src.get('path', '') + str(src.get('lines', '')) + str(src.get('section', '')) + h).encode()).hexdigest()[:12]}"
         row = {"id": rid, "block": block, "family": family, "format": fmt, "kind": kind, "source": src,
                "header": header, "text": text, "tokens": tok(header + text), "derived": derived,
-               "split": "heldout" if block in CFG["heldout_proposed"] else "train", "sha256": h}
+               "split": "heldout" if block in HELDOUT else "train", "sha256": h}
+        if row["split"] == "train" and block in PUB_BLOCKS and PUB_BLOCKS[block]["licence"] not in PERMISSIVE:
+            raise SystemExit(f"K7: a {PUB_BLOCKS[block]['licence']} piece of {block} was about to enter training")
         if extra:
             row.update(extra)
+        if self.skip and row["split"] == "train" and row["id"] in self.skip["ids"]:
+            self.decontaminated.append(row)  # P8: overlaps a test set; its hash stays in `seen`, so a copy is a dupe
+            self.skipped[(block, family)] += 1
+            return
         self.rows[(block, family)].append(row)
         self.sources[block][family].add(src.get("label") or src.get("path", ""))
 
@@ -584,12 +876,16 @@ class Store:
 def block_name(bid):
     if bid in OVM:
         return OVM[bid]["name"]
+    if bid in PUB_BLOCKS:
+        return PUB_BLOCKS[bid]["name"] + " (public, " + PUB_BLOCKS[bid]["licence"] + ")"
     return CFG["other_blocks"].get(bid, {}).get("name", bid)
 
 
 def block_line(bid):
     if bid in OVM:
         return OVM[bid]["one_line"]
+    if bid in PUB_BLOCKS:
+        return PUB_BLOCKS[bid]["one_line"]
     return CFG["other_blocks"].get(bid, {}).get("one_line", "")
 
 
@@ -662,18 +958,27 @@ def add_decisions(store, text, src):
 
 
 def build_repo(store, cleaner, rid, repo, inventory, stats):
-    root = DEV / repo["path"]
+    root = repo_root(repo)
+    sparse = repo.get("sparse") or []
     commit, entries = read_repo(repo)
     reader = BlobReader(root) if repo.get("git") else None
     excludes = repo.get("exclude", []) or []
     doc_skip = set(repo.get("doc_skip", []) or [])
     is_mail = rid == "mail"
     interfaces = defaultdict(lambda: {"routes": [], "tables": {}, "jobs": set(), "files": Counter()})
+    const_seen = defaultdict(set)                 # NAME -> literal paths, for template bases (resolve_route)
+    mounts_seen, router_files, reexports = [], set(), {}   # FastAPI mounts, router files, package re-exports
     tests_by_block = defaultdict(list)
     counts = Counter()
     for rel, obj, size in sorted(entries):
         if is_mail and not rel.startswith(tuple(r + "/" for r in repo["code_roots"])):
             continue          # mail docs are routed separately (build_mail_docs); other top folders are held back
+        if sparse and not any(rel == sp or rel.startswith(sp + "/") for sp in sparse):
+            continue          # outside the sparse checkout of a large public repository (stray files of a first checkout)
+        if repo.get("public") and kind_of(rel) != "doc" and \
+                not rel.startswith(tuple(r + "/" for r in repo.get("code_roots") or [""])):
+            cleaner.removed.append({"repo": rid, "path": rel, "reason": "outside the public block's product code roots"})
+            continue
         reason = cleaner.skip_reason(rel, size, excludes)
         if is_mail and reason is None and (re.match(r"apps/web/src/i18n/(?!ui/)[^/]+/", rel) or
                                            rel.startswith("apps/web/src/help/content-")):
@@ -747,6 +1052,13 @@ def build_repo(store, cleaner, rid, repo, inventory, stats):
         counts["test files" if k == "test" else "code files"] += 1
         counts["lines of code"] += text.count("\n") + 1
         routes, tables, jobs = parse_interfaces(text)
+        add_path_constants(const_seen, text)
+        if k != "test":
+            if "include_router" in text:
+                mounts_seen += fastapi_mounts(text)
+            if "APIRouter" in text and APIROUTER_RX.search(text):
+                router_files.add(rel)
+            reexports.update(package_reexports(rel, text))
         it = interfaces[block]
         it["routes"] += [(m, p, rel) for m, p in routes]
         for t, cols in tables.items():
@@ -761,7 +1073,9 @@ def build_repo(store, cleaner, rid, repo, inventory, stats):
     if reader:
         reader.close()
     # P3 derived interface inventory (S02) and static test inventory (S04)
+    consts, mounts = unique_constants(const_seen), mount_map(mounts_seen, router_files, reexports)
     for block, it in interfaces.items():
+        it["routes"] = resolve_routes(it["routes"], consts, mounts)
         lines = [f"Interfaces and data found in the code of {block_name(block)} (derived by static parsing, not checked "
                  f"by hand; commit {commit[:12]})."]
         if it["routes"]:
@@ -847,6 +1161,10 @@ def build_mail_docs(store, cleaner, commit, inventory, stats):
             b = research.get(area)
             if not b or ext != ".md":
                 continue
+            if name.startswith("_"):          # _build.md: the area's chapters assembled into one file (found by P8)
+                cleaner.removed.append({"repo": "mail", "path": rel,
+                                        "reason": "assembled copy of the area's chapters; the chapters themselves are used"})
+                continue
             fn = name.lower()
             fam = "S05" if "market" in fn else "S03" if re.search(r"scope|journey", fn) else \
                 "S02" if re.search(r"data|api_reference|integrations", fn) else "S01"
@@ -870,7 +1188,7 @@ def build_mail_docs(store, cleaner, commit, inventory, stats):
 
 def build_history(store, cleaner, rid, repo, stats):
     """S09: each commit becomes one 'change request and patch' row per block it touched (design format F6)."""
-    root = DEV / repo["path"]
+    root = repo_root(repo)
     if not repo.get("git"):
         return
     if rid == "mail":
@@ -880,7 +1198,7 @@ def build_history(store, cleaner, rid, repo, stats):
     else:
         spec = ["."] + [f":(exclude,glob){p}" for p in (repo.get("exclude") or []) if not p.startswith("!")]
     proc = subprocess.Popen(["git", "-C", str(root), "log", "--no-merges", "--no-color", "--no-renames", "-p",
-                             "--format=%x00COMMIT %H%x01%aI%x01%s%x01%b%x02", "--"] + spec,
+                             "--format=%x00COMMIT %H%x01%aI%x01%s%x01%b%x02", repo_rev(repo), "--"] + spec,
                             stdout=subprocess.PIPE, text=True, errors="replace")
     n = Counter()
     buf = []
@@ -1011,7 +1329,7 @@ def write_outputs(store, cleaner, stats, inventory, started):
         it = stats["interfaces"].get(b, {})
         card = {"id": b, "name": block_name(b), "one_line": block_line(b),
                 "repo": next((rid for rid, r in CFG["repos"].items() if r.get("block") == b), "mail" if b in OVM else None),
-                "split": "heldout (proposed)" if b in CFG["heldout_proposed"] else "train",
+                "split": "heldout (proposed)" if b in HELDOUT else "train",
                 "interfaces_found": it, "families": fam_info,
                 "functions": None, "entities": None, "events": None, "extension_points": None, "strengths": None,
                 "gaps": None, "market_position": None, "price_position": None,
@@ -1042,6 +1360,22 @@ def write_outputs(store, cleaner, stats, inventory, started):
     with open(meta / "inventory.jsonl", "w", encoding="utf-8") as f:
         for r in inventory:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    if store.skip is not None:                # P8: rows left out for overlapping a test set (ids and counts only here)
+        rows = sorted(store.decontaminated, key=lambda r: r["id"])
+        dp = meta / "decontaminated.jsonl"   # the rows themselves, so that the next decontamination run sees them
+        with open(dp, "w", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        skipped_ids = {r["id"] for r in rows}
+        manifest["decontamination"] = {
+            "step": "P8, scripts/decontaminate.py", "skip_list": store.skip["path"],
+            "skip_list_sha256": store.skip["sha256"], "listed": len(store.skip["ids"]), "skipped": len(rows),
+            "skipped_tokens": sum(r["tokens"] for r in rows),
+            "by_family": dict(sorted(Counter(r["family"] for r in rows).items())),
+            "by_set": dict(sorted(Counter(s for r in rows for s in store.skip["ids"][r["id"]]).items())),
+            "listed_not_built": len(set(store.skip["ids"]) - skipped_ids),
+            "file": "_meta/decontaminated.jsonl", "file_sha256": hashlib.sha256(dp.read_bytes()).hexdigest(),
+            "ids": [r["id"] for r in rows]}
     manifest["removed"] = dict(Counter(r["reason"].split(" (")[0] for r in cleaner.removed))
     manifest["redactions"] = dict(Counter(k for (_, k) in cleaner.redactions.elements()))
     manifest["history"] = stats["history"]
@@ -1063,7 +1397,7 @@ def write_outputs(store, cleaner, stats, inventory, started):
             f.write(f"| {fid} {title} | {fam_tot[fid][0]:,} | {fam_tot[fid][1]:,} |\n")
         f.write("\n| Block | Split | Tokens | " + " | ".join(FAMILIES) + " |\n|---|---|---|" + "---|" * len(FAMILIES) + "\n")
         for b, total, fi in sorted(index_rows, key=lambda x: -x[1]):
-            split = "heldout*" if b in CFG["heldout_proposed"] else "train"
+            split = "heldout*" if b in HELDOUT else "train"
             f.write(f"| [{b}]({b}/README.md) | {split} | {total:,} | " +
                     " | ".join(f"{fi[fid]['rows']:,}" if fi[fid]['rows'] else "–" for fid in FAMILIES) + " |\n")
         f.write("\n\\* proposed held-out block, to be confirmed at gate G1.\n\n"
@@ -1076,11 +1410,15 @@ def write_outputs(store, cleaner, stats, inventory, started):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-history", action="store_true")
+    ap.add_argument("--skip", default=None, help="P8 skip list: a path, or 'none'; default: the list named in "
+                                                 "results/E1_decontamination.json (SHA-256 checked)")
     a = ap.parse_args()
     started = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     cleaner = Cleaner()
-    store = Store(cleaner)
+    skip = load_skip(a.skip)
+    print(f"P8 skip list: {skip['path']} ({len(skip['ids'])} rows)" if skip else "P8 skip list: none", flush=True)
+    store = Store(cleaner, skip)
     stats = {"repos": {}, "interfaces": {}, "history": {}}
     inventory = []
     for rid, repo in CFG["repos"].items():
@@ -1091,6 +1429,16 @@ def main():
         if not a.no_history:
             build_history(store, cleaner, rid, repo, stats)
         print(f"{rid}: {time.time() - t0:.0f} s", flush=True)
+    for name, v in PUB["blocks"].items():           # public blocks: working tree at the pinned commit, no history
+        if v.get("role") not in ("training", "heldout"):
+            continue
+        t0 = time.time()
+        rid = f"public/{name}"
+        repo = {"root": str(PUB_ROOT / name), "git": False, "rating": "P", "licence": v["licence"], "block": v["block"],
+                "commit": v["commit"], "exclude": v.get("exclude") or [], "code_roots": v.get("code_roots") or [],
+                "public": True, "sparse": [x.strip("/") for x in v.get("sparse") or []]}
+        build_repo(store, cleaner, rid, repo, inventory, stats)
+        print(f"{rid}: {time.time() - t0:.0f} s", flush=True)
     manifest, fam_tot, index_rows = write_outputs(store, cleaner, stats, inventory, started)
     # aggregate numbers only (no training text) for the kit's results folder
     res = KIT / "results"
@@ -1099,8 +1447,10 @@ def main():
                "families": {fid: {"pieces": v[0], "tokens": v[1]} for fid, v in fam_tot.items()},
                "blocks": {b: {"tokens": t, **{fid: fi[fid]["rows"] for fid in FAMILIES}} for b, t, fi in index_rows},
                "removed": manifest["removed"], "redactions": manifest["redactions"], "history": stats["history"],
-               "mail_docs": stats.get("mail_docs", {}), "heldout_proposed": CFG["heldout_proposed"],
+               "mail_docs": stats.get("mail_docs", {}), "heldout_proposed": sorted(HELDOUT),
                "manifest_sha256": hashlib.sha256((OUT / "_meta" / "MANIFEST.json").read_bytes()).hexdigest()}
+    if "decontamination" in manifest:       # P8 counts only (the ids stay in the work-root manifest)
+        summary["decontamination"] = {k: v for k, v in manifest["decontamination"].items() if k != "ids"}
     (res / "E1_data.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
     print(json.dumps(summary["families"], indent=1))
     print(f"blocks: {len(index_rows)}, seconds: {manifest['seconds']}")

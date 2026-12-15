@@ -32,7 +32,7 @@ At one extreme, everything is trained into the weights, and the model "just know
 The study builds O8 in a form that fits the lab:
 - **Registry:** a SQLite database of block cards, interfaces (from the parsed routes and schemas), entities and events, with the five tools listed under O3. It is a local process with no network service.
 - **Graph:** the code graph from step P3, stored as tables in the same database, queried through `check_fit` and a `related(entity)` tool.
-- **Retrieval:** a small open-weight embedding model running in the lab, about 0.6 billion parameters, plus keyword search. Hybrid search is known to handle the gap between business words and code words better than either method alone.
+- **Retrieval:** a small open-weight embedding model running in the lab (Qwen3-Embedding-0.6B, about 0.6 billion parameters), plus keyword search. Hybrid search is known to handle the gap between business words and code words better than either method alone.
 - **Weights:** the knowledge stage (formats F1, F2, F10) teaches the index; the skill stage (F3–F9) teaches the building, with tool calls to the registry in the examples.
 
 Experiment E5 then compares four set-ups on the same tasks, including tasks on held-out blocks:

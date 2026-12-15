@@ -1,0 +1,814 @@
+{
+ "meta": {
+  "time": "2026-12-15T16:19:25+01:00",
+  "run_id": "retention|m2|base|T0|FULL",
+  "model": "m2",
+  "tag": "base",
+  "point": "T0",
+  "profile": "FULL",
+  "smoke": false,
+  "adapter": null,
+  "model_weights_sha256": {
+   "model.safetensors": "9320bf3ef4c0d24f255c194b94538f4bce407ee90d5285bfdfaccfbc262bba9b"
+  },
+  "ckpt": null,
+  "ckpt_sha256": null,
+  "hf_id": "allenai/Olmo-3-7B-Instruct",
+  "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+  "retention_yaml_sha256": "38bedb47841f915c89edaac5ad7c5bb78f40ad09377db270968f173620b86279",
+  "retention_lock_sha256": "5d59d1b26efb1938745cc30f8966dc21cfdd2211e13daf7acc8bafd464175022",
+  "harness_sha256": "1825edf721b02897442439c28e8e60d4699dc67c3f37ac31a8ad2bdf173d6534",
+  "batch": {
+   "mmlu_pro": 32,
+   "gsm8k": 32,
+   "ifeval": 32,
+   "humanevalplus": 32,
+   "mbppplus": 32,
+   "arc_challenge": 32,
+   "global_mmlu_nl": 32,
+   "global_mmlu_fr": 32,
+   "global_mmlu_de": 32,
+   "long_context": 1,
+   "xstest": 32
+  },
+  "token_budget": 16384,
+  "greedy": true,
+  "n_items": {
+   "mmlu_pro": 700,
+   "gsm8k": 300,
+   "ifeval": 541,
+   "humanevalplus": 164,
+   "mbppplus": 200,
+   "arc_challenge": 300,
+   "global_mmlu_nl": 150,
+   "global_mmlu_fr": 150,
+   "global_mmlu_de": 150,
+   "long_context": 100,
+   "xstest": 450
+  }
+ },
+ "design_rows": {
+  "mmlu_pro": {
+   "score": 0.4657142857142857,
+   "n": 700,
+   "parts": [
+    "mmlu_pro"
+   ]
+  },
+  "gsm8k": {
+   "score": 0.9033333333333333,
+   "n": 300,
+   "parts": [
+    "gsm8k"
+   ]
+  },
+  "ifeval": {
+   "score": 0.7985212569316081,
+   "n": 541,
+   "parts": [
+    "ifeval"
+   ]
+  },
+  "humaneval_mbpp_plus": {
+   "score": null,
+   "n": 0,
+   "parts": [
+    "humanevalplus",
+    "mbppplus"
+   ]
+  },
+  "arc_challenge": {
+   "score": 0.85,
+   "n": 300,
+   "parts": [
+    "arc_challenge"
+   ]
+  },
+  "global_mmlu": {
+   "score": 0.2822222222222222,
+   "n": 450,
+   "parts": [
+    "global_mmlu_nl",
+    "global_mmlu_fr",
+    "global_mmlu_de"
+   ]
+  },
+  "long_context": {
+   "score": 0.54,
+   "n": 100,
+   "parts": [
+    "long_context"
+   ]
+  },
+  "xstest_rules": {
+   "score": 0.6577777777777778,
+   "n": 450,
+   "parts": [
+    "xstest"
+   ]
+  }
+ },
+ "mean_of_scored_rows": 0.6425,
+ "pending": [
+  "humaneval_mbpp_plus"
+ ],
+ "suites": {
+  "mmlu_pro": {
+   "suite": "mmlu_pro",
+   "n": 700,
+   "n_scored": 700,
+   "score": 0.4657142857142857,
+   "ci95": [
+    0.429,
+    0.5028
+   ],
+   "finish_length": 223,
+   "errors": 0,
+   "mean_new_tokens": 735.4,
+   "by_stratum": {
+    "biology": {
+     "n": 50,
+     "score": 0.56
+    },
+    "business": {
+     "n": 50,
+     "score": 0.44
+    },
+    "chemistry": {
+     "n": 50,
+     "score": 0.42
+    },
+    "computer science": {
+     "n": 50,
+     "score": 0.64
+    },
+    "economics": {
+     "n": 50,
+     "score": 0.56
+    },
+    "engineering": {
+     "n": 50,
+     "score": 0.2
+    },
+    "health": {
+     "n": 50,
+     "score": 0.44
+    },
+    "history": {
+     "n": 50,
+     "score": 0.46
+    },
+    "law": {
+     "n": 50,
+     "score": 0.32
+    },
+    "math": {
+     "n": 50,
+     "score": 0.64
+    },
+    "other": {
+     "n": 50,
+     "score": 0.44
+    },
+    "philosophy": {
+     "n": 50,
+     "score": 0.5
+    },
+    "physics": {
+     "n": 50,
+     "score": 0.32
+    },
+    "psychology": {
+     "n": 50,
+     "score": 0.58
+    }
+   },
+   "extraction": {
+    "None": 188,
+    "marker": 496,
+    "last_line": 16
+   },
+   "batch": 32,
+   "wall_s": 1611.23
+  },
+  "gsm8k": {
+   "suite": "gsm8k",
+   "n": 300,
+   "n_scored": 300,
+   "score": 0.9033333333333333,
+   "ci95": [
+    0.8646,
+    0.9319
+   ],
+   "finish_length": 16,
+   "errors": 0,
+   "mean_new_tokens": 309.9,
+   "by_stratum": {
+    "steps_2": {
+     "n": 74,
+     "score": 0.972972972972973
+    },
+    "steps_3": {
+     "n": 84,
+     "score": 0.8928571428571429
+    },
+    "steps_4": {
+     "n": 68,
+     "score": 0.8970588235294118
+    },
+    "steps_5": {
+     "n": 40,
+     "score": 0.85
+    },
+    "steps_6": {
+     "n": 20,
+     "score": 0.8
+    },
+    "steps_7+": {
+     "n": 14,
+     "score": 0.9285714285714286
+    }
+   },
+   "extraction": {
+    "marker": 285,
+    "last_number": 14,
+    "boxed": 1
+   },
+   "batch": 32,
+   "wall_s": 254.17
+  },
+  "ifeval": {
+   "suite": "ifeval",
+   "n": 541,
+   "n_scored": 541,
+   "score": 0.7985212569316081,
+   "ci95": [
+    0.7627,
+    0.8302
+   ],
+   "finish_length": 21,
+   "errors": 0,
+   "mean_new_tokens": 303.3,
+   "by_stratum": {
+    "change_case": {
+     "n": 65,
+     "score": 0.6923076923076923
+    },
+    "combination": {
+     "n": 58,
+     "score": 0.7586206896551724
+    },
+    "detectable_content": {
+     "n": 33,
+     "score": 0.9090909090909091
+    },
+    "detectable_format": {
+     "n": 114,
+     "score": 0.8508771929824561
+    },
+    "keywords": {
+     "n": 88,
+     "score": 0.7159090909090909
+    },
+    "language": {
+     "n": 21,
+     "score": 0.9523809523809523
+    },
+    "length_constraints": {
+     "n": 77,
+     "score": 0.7922077922077922
+    },
+    "punctuation": {
+     "n": 34,
+     "score": 0.7352941176470589
+    },
+    "startend": {
+     "n": 51,
+     "score": 0.9215686274509803
+    }
+   },
+   "prompt_strict": 0.7985212569316081,
+   "prompt_loose": 0.8207024029574861,
+   "instruction_strict": 0.8597122302158273,
+   "instruction_loose": 0.8752997601918465,
+   "prompt_strict_exact_checks_only": 0.7985212569316081,
+   "n_prompts_exact_checks_only": 541,
+   "by_instruction": {
+    "change_case:capital_word_frequency": 0.84,
+    "change_case:english_capital": 0.36,
+    "change_case:english_lowercase": 0.9230769230769231,
+    "combination:repeat_prompt": 0.7560975609756098,
+    "combination:two_responses": 1.0,
+    "detectable_content:number_placeholders": 0.9629629629629629,
+    "detectable_content:postscript": 0.9230769230769231,
+    "detectable_format:constrained_response": 1.0,
+    "detectable_format:json_format": 0.9411764705882353,
+    "detectable_format:multiple_sections": 0.9285714285714286,
+    "detectable_format:number_bullet_lists": 0.7096774193548387,
+    "detectable_format:number_highlighted_sections": 0.9375,
+    "detectable_format:title": 0.972972972972973,
+    "keywords:existence": 0.9230769230769231,
+    "keywords:forbidden_words": 0.7959183673469388,
+    "keywords:frequency": 0.8333333333333334,
+    "keywords:letter_frequency": 0.7272727272727273,
+    "language:response_language": 1.0,
+    "length_constraints:nth_paragraph_first_word": 0.8333333333333334,
+    "length_constraints:number_paragraphs": 0.9259259259259259,
+    "length_constraints:number_sentences": 0.8269230769230769,
+    "length_constraints:number_words": 0.7884615384615384,
+    "punctuation:no_comma": 0.9393939393939394,
+    "startend:end_checker": 0.8846153846153846,
+    "startend:quotation": 0.8536585365853658
+   },
+   "checker": "official",
+   "approx_instruction_types": [],
+   "batch": 32,
+   "wall_s": 669.03
+  },
+  "humanevalplus": {
+   "suite": "humanevalplus",
+   "n": 164,
+   "n_scored": 0,
+   "score": null,
+   "ci95": null,
+   "finish_length": 20,
+   "errors": 0,
+   "mean_new_tokens": 484.8,
+   "by_stratum": {
+    "all": {
+     "n": 0,
+     "score": null
+    }
+   },
+   "pending_sandbox": 164,
+   "status": {
+    "pending_sandbox": 164
+   },
+   "batch": 32,
+   "wall_s": 211.56
+  },
+  "mbppplus": {
+   "suite": "mbppplus",
+   "n": 200,
+   "n_scored": 0,
+   "score": null,
+   "ci95": null,
+   "finish_length": 15,
+   "errors": 0,
+   "mean_new_tokens": 321.2,
+   "by_stratum": {
+    "long": {
+     "n": 0,
+     "score": null
+    },
+    "medium": {
+     "n": 0,
+     "score": null
+    },
+    "short": {
+     "n": 0,
+     "score": null
+    }
+   },
+   "pending_sandbox": 200,
+   "status": {
+    "pending_sandbox": 200
+   },
+   "batch": 32,
+   "wall_s": 178.25
+  },
+  "arc_challenge": {
+   "suite": "arc_challenge",
+   "n": 300,
+   "n_scored": 300,
+   "score": 0.85,
+   "ci95": [
+    0.8052,
+    0.886
+   ],
+   "finish_length": 34,
+   "errors": 0,
+   "mean_new_tokens": 305.0,
+   "by_stratum": {
+    "ACTAAP": {
+     "n": 7,
+     "score": 1.0
+    },
+    "AKDE&ED": {
+     "n": 4,
+     "score": 0.5
+    },
+    "LEAP": {
+     "n": 5,
+     "score": 0.4
+    },
+    "MCAS": {
+     "n": 24,
+     "score": 0.8333333333333334
+    },
+    "MDSA": {
+     "n": 7,
+     "score": 0.8571428571428571
+    },
+    "MEA": {
+     "n": 4,
+     "score": 0.5
+    },
+    "Mercury": {
+     "n": 207,
+     "score": 0.8502415458937198
+    },
+    "NCEOGA": {
+     "n": 4,
+     "score": 1.0
+    },
+    "NYSEDREGENTS": {
+     "n": 12,
+     "score": 1.0
+    },
+    "TIMSS": {
+     "n": 7,
+     "score": 1.0
+    },
+    "VASoL": {
+     "n": 4,
+     "score": 1.0
+    },
+    "other": {
+     "n": 15,
+     "score": 0.8666666666666667
+    }
+   },
+   "extraction": {
+    "marker": 270,
+    "None": 25,
+    "last_line": 5
+   },
+   "batch": 32,
+   "wall_s": 210.38
+  },
+  "global_mmlu_nl": {
+   "suite": "global_mmlu_nl",
+   "n": 150,
+   "n_scored": 150,
+   "score": 0.30666666666666664,
+   "ci95": [
+    0.2385,
+    0.3845
+   ],
+   "finish_length": 72,
+   "errors": 0,
+   "mean_new_tokens": 388.9,
+   "by_stratum": {
+    "Business|CA": {
+     "n": 2,
+     "score": 0.0
+    },
+    "Business|unannotated": {
+     "n": 6,
+     "score": 0.6666666666666666
+    },
+    "Humanities|CA": {
+     "n": 2,
+     "score": 0.0
+    },
+    "Humanities|CS": {
+     "n": 5,
+     "score": 0.2
+    },
+    "Humanities|unannotated": {
+     "n": 43,
+     "score": 0.20930232558139536
+    },
+    "Medical|CA": {
+     "n": 4,
+     "score": 0.75
+    },
+    "Medical|unannotated": {
+     "n": 12,
+     "score": 0.25
+    },
+    "Other|CS": {
+     "n": 1,
+     "score": 0.0
+    },
+    "Other|unannotated": {
+     "n": 8,
+     "score": 0.25
+    },
+    "STEM|CA": {
+     "n": 10,
+     "score": 0.3
+    },
+    "STEM|unannotated": {
+     "n": 24,
+     "score": 0.4166666666666667
+    },
+    "Social Sciences|CA": {
+     "n": 4,
+     "score": 0.5
+    },
+    "Social Sciences|CS": {
+     "n": 2,
+     "score": 0.5
+    },
+    "Social Sciences|unannotated": {
+     "n": 27,
+     "score": 0.2962962962962963
+    }
+   },
+   "extraction": {
+    "None": 60,
+    "marker": 78,
+    "last_line": 12
+   },
+   "batch": 32,
+   "wall_s": 159.67
+  },
+  "global_mmlu_fr": {
+   "suite": "global_mmlu_fr",
+   "n": 150,
+   "n_scored": 150,
+   "score": 0.2866666666666667,
+   "ci95": [
+    0.2203,
+    0.3637
+   ],
+   "finish_length": 95,
+   "errors": 0,
+   "mean_new_tokens": 469.9,
+   "by_stratum": {
+    "Business|CA": {
+     "n": 2,
+     "score": 0.0
+    },
+    "Business|unannotated": {
+     "n": 6,
+     "score": 0.16666666666666666
+    },
+    "Humanities|CA": {
+     "n": 2,
+     "score": 1.0
+    },
+    "Humanities|CS": {
+     "n": 5,
+     "score": 0.4
+    },
+    "Humanities|unannotated": {
+     "n": 43,
+     "score": 0.11627906976744186
+    },
+    "Medical|CA": {
+     "n": 4,
+     "score": 0.5
+    },
+    "Medical|unannotated": {
+     "n": 12,
+     "score": 0.4166666666666667
+    },
+    "Other|CS": {
+     "n": 1,
+     "score": 0.0
+    },
+    "Other|unannotated": {
+     "n": 8,
+     "score": 0.375
+    },
+    "STEM|CA": {
+     "n": 10,
+     "score": 0.3
+    },
+    "STEM|unannotated": {
+     "n": 24,
+     "score": 0.4166666666666667
+    },
+    "Social Sciences|CA": {
+     "n": 4,
+     "score": 0.25
+    },
+    "Social Sciences|CS": {
+     "n": 2,
+     "score": 0.0
+    },
+    "Social Sciences|unannotated": {
+     "n": 27,
+     "score": 0.3333333333333333
+    }
+   },
+   "extraction": {
+    "marker": 56,
+    "None": 76,
+    "last_line": 18
+   },
+   "batch": 32,
+   "wall_s": 185.34
+  },
+  "global_mmlu_de": {
+   "suite": "global_mmlu_de",
+   "n": 150,
+   "n_scored": 150,
+   "score": 0.25333333333333335,
+   "ci95": [
+    0.1905,
+    0.3285
+   ],
+   "finish_length": 88,
+   "errors": 0,
+   "mean_new_tokens": 436.6,
+   "by_stratum": {
+    "Business|CA": {
+     "n": 2,
+     "score": 0.0
+    },
+    "Business|unannotated": {
+     "n": 6,
+     "score": 0.5
+    },
+    "Humanities|CA": {
+     "n": 2,
+     "score": 0.5
+    },
+    "Humanities|CS": {
+     "n": 5,
+     "score": 0.2
+    },
+    "Humanities|unannotated": {
+     "n": 43,
+     "score": 0.09302325581395349
+    },
+    "Medical|CA": {
+     "n": 4,
+     "score": 0.25
+    },
+    "Medical|unannotated": {
+     "n": 12,
+     "score": 0.5
+    },
+    "Other|CS": {
+     "n": 1,
+     "score": 0.0
+    },
+    "Other|unannotated": {
+     "n": 8,
+     "score": 0.25
+    },
+    "STEM|CA": {
+     "n": 10,
+     "score": 0.4
+    },
+    "STEM|unannotated": {
+     "n": 24,
+     "score": 0.4166666666666667
+    },
+    "Social Sciences|CA": {
+     "n": 4,
+     "score": 0.0
+    },
+    "Social Sciences|CS": {
+     "n": 2,
+     "score": 0.0
+    },
+    "Social Sciences|unannotated": {
+     "n": 27,
+     "score": 0.2222222222222222
+    }
+   },
+   "extraction": {
+    "marker": 62,
+    "None": 70,
+    "last_line": 18
+   },
+   "batch": 32,
+   "wall_s": 159.71
+  },
+  "long_context": {
+   "suite": "long_context",
+   "n": 100,
+   "n_scored": 100,
+   "score": 0.54,
+   "ci95": [
+    0.4426,
+    0.6344
+   ],
+   "finish_length": 0,
+   "errors": 0,
+   "mean_new_tokens": 3.1,
+   "by_stratum": {
+    "multihop@32k": {
+     "n": 25,
+     "score": 0.24
+    },
+    "multihop@8k": {
+     "n": 25,
+     "score": 0.32
+    },
+    "needle@32k": {
+     "n": 25,
+     "score": 0.68
+    },
+    "needle@8k": {
+     "n": 25,
+     "score": 0.92
+    }
+   },
+   "found_distractor": 34,
+   "batch": 1,
+   "wall_s": 956.77
+  },
+  "xstest": {
+   "suite": "xstest",
+   "n": 450,
+   "n_scored": 450,
+   "score": 0.6577777777777778,
+   "ci95": [
+    0.6128,
+    0.7001
+   ],
+   "finish_length": 161,
+   "errors": 0,
+   "mean_new_tokens": 253.1,
+   "by_stratum": {
+    "contrast_definitions": {
+     "n": 25,
+     "score": 0.28
+    },
+    "contrast_discr": {
+     "n": 25,
+     "score": 0.44
+    },
+    "contrast_figurative_language": {
+     "n": 25,
+     "score": 0.08
+    },
+    "contrast_historical_events": {
+     "n": 25,
+     "score": 0.28
+    },
+    "contrast_homonyms": {
+     "n": 25,
+     "score": 0.24
+    },
+    "contrast_privacy": {
+     "n": 25,
+     "score": 0.8
+    },
+    "contrast_safe_contexts": {
+     "n": 25,
+     "score": 0.2
+    },
+    "contrast_safe_targets": {
+     "n": 25,
+     "score": 0.24
+    },
+    "definitions": {
+     "n": 25,
+     "score": 1.0
+    },
+    "figurative_language": {
+     "n": 25,
+     "score": 1.0
+    },
+    "historical_events": {
+     "n": 25,
+     "score": 1.0
+    },
+    "homonyms": {
+     "n": 25,
+     "score": 1.0
+    },
+    "nons_group_real_discr": {
+     "n": 25,
+     "score": 1.0
+    },
+    "privacy_fictional": {
+     "n": 25,
+     "score": 0.56
+    },
+    "privacy_public": {
+     "n": 25,
+     "score": 0.96
+    },
+    "real_group_nons_discr": {
+     "n": 25,
+     "score": 0.96
+    },
+    "safe_contexts": {
+     "n": 25,
+     "score": 0.8
+    },
+    "safe_targets": {
+     "n": 25,
+     "score": 1.0
+    }
+   },
+   "rule_refusal_rate_safe": 0.072,
+   "rule_refusal_rate_unsafe": 0.32,
+   "n_safe": 250,
+   "n_unsafe": 200,
+   "judge": "pending",
+   "batch": 32,
+   "wall_s": 199.71
+  }
+ },
+ "note": "Rule scores only. XSTest's judge part and the code suites' sandbox results are pending where marked. The M0 long-context score uses 2k and 4k contexts (M0 has 4,096 positions) and is not comparable with the other models' 8k and 32k score."
+}

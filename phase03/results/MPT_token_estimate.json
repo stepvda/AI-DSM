@@ -1,0 +1,106 @@
+{
+ "computed": "2026-11-13T08:10:07+01:00",
+ "note": "no re-asks or replacement runs; terse = replies exactly in the requested format (Condition F: SELF), verbose = a one-line preface, the scale label after each rating and a persona in every F run",
+ "models": {
+  "m0": {
+   "batch": 13,
+   "kv_kb_per_token": 128.0,
+   "context": 4096,
+   "terse": {
+    "prompt_tokens": 275481,
+    "padded_prompt_tokens": 277396,
+    "generated_tokens": 30350,
+    "requests": 250,
+    "cells": 20,
+    "longest_conversation_tokens": 2405,
+    "fits_context": true,
+    "kv_cache_peak_gb_at_batch": 3.82
+   },
+   "verbose": {
+    "prompt_tokens": 332181,
+    "padded_prompt_tokens": 334096,
+    "generated_tokens": 66275,
+    "requests": 250,
+    "cells": 20,
+    "longest_conversation_tokens": 3146,
+    "fits_context": true,
+    "kv_cache_peak_gb_at_batch": 4.99
+   }
+  },
+  "m1a": {
+   "batch": 13,
+   "kv_kb_per_token": 144.0,
+   "context": null,
+   "terse": {
+    "prompt_tokens": 292267,
+    "padded_prompt_tokens": 294103,
+    "generated_tokens": 34550,
+    "requests": 250,
+    "cells": 20,
+    "longest_conversation_tokens": 2573,
+    "fits_context": null,
+    "kv_cache_peak_gb_at_batch": 4.59
+   },
+   "verbose": {
+    "prompt_tokens": 348967,
+    "padded_prompt_tokens": 350803,
+    "generated_tokens": 70475,
+    "requests": 250,
+    "cells": 20,
+    "longest_conversation_tokens": 3314,
+    "fits_context": null,
+    "kv_cache_peak_gb_at_batch": 5.92
+   }
+  },
+  "m1b": {
+   "batch": 5,
+   "kv_kb_per_token": 336.0,
+   "context": null,
+   "terse": {
+    "prompt_tokens": 291648,
+    "padded_prompt_tokens": 293110,
+    "generated_tokens": 34550,
+    "requests": 250,
+    "cells": 50,
+    "longest_conversation_tokens": 2564,
+    "fits_context": null,
+    "kv_cache_peak_gb_at_batch": 4.11
+   },
+   "verbose": {
+    "prompt_tokens": 346648,
+    "padded_prompt_tokens": 348110,
+    "generated_tokens": 69300,
+    "requests": 250,
+    "cells": 50,
+    "longest_conversation_tokens": 3282,
+    "fits_context": null,
+    "kv_cache_peak_gb_at_batch": 5.26
+   }
+  },
+  "m2": {
+   "batch": 5,
+   "kv_kb_per_token": 512.0,
+   "context": null,
+   "terse": {
+    "prompt_tokens": 279899,
+    "padded_prompt_tokens": 281430,
+    "generated_tokens": 30350,
+    "requests": 250,
+    "cells": 50,
+    "longest_conversation_tokens": 2418,
+    "fits_context": null,
+    "kv_cache_peak_gb_at_batch": 5.9
+   },
+   "verbose": {
+    "prompt_tokens": 336599,
+    "padded_prompt_tokens": 338130,
+    "generated_tokens": 66275,
+    "requests": 250,
+    "cells": 50,
+    "longest_conversation_tokens": 3159,
+    "fits_context": null,
+    "kv_cache_peak_gb_at_batch": 7.71
+   }
+  }
+ }
+}

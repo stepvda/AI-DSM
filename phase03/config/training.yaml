@@ -1,0 +1,139 @@
+# AIDSM-SWB1 training settings for E3 (knowledge stage), E4 (skill stage) and the M0 tuning sweep (design 8.3, 8.4,
+# 9.1, 10.5, 10.6, 11.2). Read by harness/formats.py, harness/train.py, harness/checkpoints.py, harness/routing.py and
+# scripts/m0_sweep.py. Draft until G2, then frozen; the learning rates below are placeholders until the M0 sweep has
+# run and Stephane has accepted its proposal (config/sweep_proposal.yaml, written by scripts/m0_sweep.py, never
+# applied automatically). Settings only: no training text.
+
+version: train-0.1-draft
+
+# Gate switches (CLAUDE.md rule 5): harness/train.py refuses an E3 run while g2 is false and an E4 run while g1b is
+# false. Stephane sets them when the gate has passed. The M0 sweep (not an arm) needs neither: it runs on M0 and on
+# the development blocks only.
+gates: {g2: false, g1b: false}
+seed: 20261114                    # data order, loss-set samples and packing derive from this seed and the run's seed
+
+# ------------------------------------------------------------------------------------------------- sequences
+# E0 (results/E0_timing.jsonl, 13 Nov): batch 1 x 2,048 positions with gradient checkpointing fits every model's budget.
+# One optimizer step = 8 sequences = 16,384 positions (gradient accumulation over 8 micro-batches), so each step carries
+# 0.14-0.26 replay (harness/replay.py docstring). The loss is the mean over every trained target of the step.
+seq_len: 2048                     # positions per sequence (each packed sequence holds seq_len + 1 tokens)
+micro_batch: 1                    # sequences per forward/backward pass
+step_sequences: 8                 # sequences per optimizer step (8 x 2,048 = 16,384 positions)
+packing:
+  open_bins: 32                   # first-fit over the last 32 open sequences (4 steps): keeps the mixed order local, so
+                                  # each step still carries the replay share, and fills 97% of the positions on the
+                                  # training split (8 bins: 93%; measured 14 Nov on 4,000 F1 rows with M0's tokenizer)
+  long_plain: window              # F1 rows over seq_len: consecutive windows, each starting with the row's header
+  long_chat: drop                 # chat rows over seq_len are left out and counted (an answer is never cut)
+
+# ------------------------------------------------------------------------------------------------- optimizer
+optimizer:
+  name: adamw
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.0               # E0 used 0.0; decay would pull A4's identity-initialised blocks away from identity
+  bias_correction: true           # standard AdamW (mlx's default is false: the first steps would be ~3x larger)
+  grad_clip: 1.0                  # global gradient norm, after accumulation
+  # bf16 weights lose AdamW updates below their rounding step (about 0.4% of the weight: an update of 1e-5 on a weight
+  # of 0.02 rounds to nothing), so arms that train bf16 weights keep a float32 master copy; the model keeps bf16 for
+  # speed. LoRA and expert parameters are float32 already. A1's moments are kept in bf16 to stay within 28 GB.
+  master_fp32: {A1: true, A2: false, A3: false, A4: true, A5: false}
+  moments_dtype: {A1: bfloat16, A2: float32, A3: float32, A4: float32, A5: float32}
+  accumulate_fp32: true           # gradients of the 8 micro-batches are summed in float32
+
+schedule:
+  kind: warmup_cosine             # linear warmup, then cosine decay to min_lr_ratio x peak
+  warmup_share: 0.03              # of the stage's (or the A5 expert phase's) optimizer steps
+  warmup_min_steps: 10
+  min_lr_ratio: 0.1
+
+# Peak learning rates: E0 placeholders until the M0 sweep (design 10.5) proposes values and they are fixed at G2.
+lr: {A1: 1.0e-5, A2: 1.0e-4, A3: 1.0e-4, A4: 1.0e-4, A5: 1.0e-4}
+epochs: {knowledge: 1, skill: 1}  # passes over the stage's training rows (the sweep proposes this "length" too)
+
+# ------------------------------------------------------------------------------------------------- arms and stages
+new_layers: {m0: 2, m1a: 4, m1b: 4, m2: 4}          # A4 inserted blocks (E0)
+replay_share: {A1: 0.0, A2: 0.0, A3: 0.20, A4: 0.20, A5: 0.20}     # design 8.3 and 10.5
+stages:
+  knowledge: {experiment: E3, formats: [F1, F2, F10]}
+  skill: {experiment: E4, formats: [F3, F4, F5, F6, F7, F8, F9, F10]}
+# The F6 rows built from git history (S09, "change request and patch") are written as plain text by
+# scripts/build_training_data.py. P7 turns them into a chat row (user: header and change request; assistant: the
+# patch), provisional until the skill-stage formats are fixed at G1b.
+f6_history_as_chat: true
+
+# ------------------------------------------------------------------------------------------------- P9 splits
+# Held-out blocks are never read for training or loss sets: the union of config/sbbench.yaml heldout_blocks,
+# config/sources.yaml heldout_proposed, the public blocks with role heldout, and every row marked split heldout.
+# Development blocks (P9, design 6.2; proposed 14 Nov, confirmed by Stephane 15 Dec 2026, Q51): never trained in E3/E4; the M0 sweep trains
+# on them and E3/E4 measure "catalogue_dev" loss on them. Proposed: the own training blocks with the fewest SB-K items
+# (11 trained SB-K items in all, which would move to a "dev" split of SB-K), about 2.2M tokens.
+dev:
+  blocks: [onevoice-ai-gateway, pws-game, ovm-games, ovm-api-connector, extremeplanning]
+
+# Loss sets for the LITE points (design 9.1 "loss on catalogue and general text"): fixed, seeded samples of rows that
+# fit one sequence, encoded and packed like training data, loss on the trained targets only.
+#   catalogue      pieces of the training blocks held back from every run (not trained): learning of the catalogue
+#   catalogue_dev  pieces of the development blocks (not trained in E3/E4): transfer to blocks never seen; in the
+#                  M0 sweep these pieces are held back from the sweep's training rows
+#   general        rows of the model's general replay pool, held back from the replay draws: forgetting
+loss_sets:
+  catalogue: {rows: 256}
+  catalogue_dev: {rows: 256}
+  general: {rows: 256}
+lite:
+  every: 0.10                     # a LITE point every 10% of a stage (design 9.1); a checkpoint at each
+  at_start: true                  # also point 0, before the first step (the curves' anchor)
+
+# ------------------------------------------------------------------------------------------------- A5
+# Expert groups (design 8.3: knowledge, dialogue, planning, code). A row's group: its format, or for F1 its family.
+a5:
+  experts: [knowledge, dialogue, planning, code]
+  rank: 16
+  groups:
+    knowledge: {formats: [F2, F7, F8, F10], f1_families: [S01, S02, S03, S04, S05, S06]}
+    dialogue: {formats: [F4]}
+    planning: {formats: [F3, F5, F9]}
+    code: {formats: [F6], f1_families: [S07, S09]}       # any other F1 family: knowledge
+  router:                         # harness/routing.py
+    feature: mean_last_hidden     # mean of the base model's final hidden states over the prompt (experts off)
+    max_prompt_tokens: 1024       # the router reads at most the last 1,024 prompt tokens
+    rows_per_group: 512           # training rows per group (seeded sample), 10% of them kept for a check
+    l2: 1.0e-3
+    steps: 500
+    lr: 0.05
+
+# ------------------------------------------------------------------------------------------------- checkpoints
+# Kept as base plus adapter chains, never full copies (design 11.2, 80 GB budget). Every LITE point writes the
+# trainable part (adapter, experts and router, new blocks; A1: see below) under ckpt/<run_id>/pNNN; one resume slot per
+# run (trainable weights in training precision, optimizer state, data position, RNG) is replaced at each LITE point.
+# Every LITE point is measured in the training process (harness/train.py LITE hooks), so a LITE checkpoint is needed
+# only to measure that point again later. Disk per checkpoint (the base weights are never copied): M0 LoRA or experts
+# 0.19 GB (float32), M0 A4 0.27 GB, M0 A1 3.0 GB; M1 LoRA 0.70 GB (m1a) / 1.05 GB (m1b), M1 A4 1.5 GB (m1a) / 1.9 GB
+# (m1b); M2 LoRA 0.64 GB, A4 1.6 GB. Keeping all ten per stage on M1 would need about 130 GB, so M1 and M2 keep their
+# stage ends (p100) only. The resume slot (float32 weights or master copy plus the moments) is larger: M0 A1 11.9 GB,
+# A4 1.6 GB (M0) to 11.6 GB (m1b), LoRA 0.6-3.2 GB. All checkpoints of the plan fit the 80 GB budget (about 41 GB with
+# m1a) only if the slot of a finished run is released; kept, the slots add about 110 GB. Decision 13 (Stephane,
+# 15 Dec 2026): a finished run's resume slot may be released once the run's checks pass, every path and SHA-256 logged;
+# its checkpoints stay (the release step is built before E3).
+checkpoints:
+  keep_lite_models: [m0]          # these models keep every LITE checkpoint; the others only p100
+  keep_lite_arms_never: [A1]      # A1 keeps only p100 (3 GB each)
+  resume_state: true              # one resume slot per run (see harness/train.py)
+
+# ------------------------------------------------------------------------------------------------- M0 sweep
+# scripts/m0_sweep.py (design 10.5): per arm, a short run per learning rate on the development blocks (a factor-3 grid
+# around the usual value of each method), LITE every 10%. Pick: the lowest catalogue_dev loss among the rates whose
+# general loss rose by at most max_general_rise (relative to point 0); if none qualifies, the lowest general rise.
+# Length: the epoch at which the chosen rate's catalogue_dev loss was lowest.
+sweep:
+  model: m0
+  epochs: 2
+  grid:
+    A1: [3.0e-6, 1.0e-5, 3.0e-5]
+    A2: [5.0e-5, 1.5e-4, 4.5e-4]
+    A3: [5.0e-5, 1.5e-4, 4.5e-4]
+    A4: [3.0e-5, 1.0e-4, 3.0e-4]
+    A5: [5.0e-5, 1.5e-4, 4.5e-4]
+  max_general_rise: 0.05          # relative rise of the general loss allowed for a rate to qualify
+  overhead: 0.15                  # time added to the E0 speed for loss sets, checkpoints and accumulation

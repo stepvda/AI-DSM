@@ -1,0 +1,188 @@
+# AIDSM-SWB1 replay data S10 (design 5.1 S10; 8.3 arms A3, A4, A5; 10.5 E3, 10.6 E4, 10.11 E9). Draft until G2, then
+# frozen. Written by hand. What scripts/replay_build.py produces from it (source-file hashes, per-subset counts, the
+# SHA-256 of every pool and prompt file and of their id lists) goes to config/replay_lock.json; texts stay in the work
+# root (~/AIDSM-SWB1/replay), never in git.
+#
+# Two kinds of replay, mixed into every batch of A3, A4 and A5 (E3 and E4), and into every E9 repair and its
+# replay-only control:
+#   general  rows of OLMo's released supervised fine-tuning data (prompt and reference answer as released), from the
+#            subsets whose licence and source terms plainly allow training use in this study (below);
+#   self     the base model's own answers to a fixed, versioned prompt set (self-replay, as in SYC1 and SYC2), made by
+#            scripts/replay_generate.py on the GPU lane and filtered by harness/replay.py.
+# Per run of about 45M tokens the 20% share is about 9M replay tokens.
+
+version: S10-1.0-draft
+seed: 20261114                 # every sample, split and order below derives from this seed
+work_dir: replay               # under the work root: raw downloads, pools, prompt set, self-replay rows
+
+# ------------------------------------------------------------------------------------------------- sources
+# The model card of each OLMo model names its SFT data (checked 13 Nov 2026 at the pinned model revisions):
+#   m0 allenai/OLMo-2-0425-1B-Instruct -> OLMo-2-0425-1B-SFT (rev 0d85a3d0) -> allenai/tulu-3-sft-olmo-2-mixture-0225
+#   m2 allenai/Olmo-3-7B-Instruct      -> Olmo-3-7B-Instruct-SFT (rev e1452fc5) -> allenai/Dolci-Instruct-SFT
+#      (+ allenai/Dolci-Instruct-SFT-Tool-Use-SA, function calling, not used: out of scope)
+# Only the shards that hold the kept subsets are downloaded, whole, and checked against the Hub's LFS SHA-256
+# (a partial range read cannot be checked). Dolci shards 0-9 are a shuffled mix of the small subsets (each holds
+# about a tenth of OpenAssistant and Aya); 10-14 hold Verifiable Reasoning, WildChat, Tool Use and 60 Hardcoded rows. Tulu 0225 is
+# grouped by source: shard 0 holds OpenAssistant (and FLAN, No Robots, part of WildChat), shard 4 most of Aya.
+sources:
+  dolci:
+    hub: allenai/Dolci-Instruct-SFT
+    revision: bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221
+    licence: ODC-BY-1.0 (collection); subsets carry their own terms
+    used_by: [m2, m1a, m1b]     # m1a/m1b have no released data: G2 question Q1
+    subset_field: source_dataset
+    files: [data/train-00000-of-00015.parquet, data/train-00001-of-00015.parquet, data/train-00002-of-00015.parquet,
+            data/train-00003-of-00015.parquet, data/train-00004-of-00015.parquet, data/train-00005-of-00015.parquet,
+            data/train-00006-of-00015.parquet, data/train-00007-of-00015.parquet, data/train-00008-of-00015.parquet,
+            data/train-00009-of-00015.parquet]
+  tulu0225:
+    hub: allenai/tulu-3-sft-olmo-2-mixture-0225
+    revision: d91a0785ade02942520280fb484866fce41e448f
+    licence: ODC-BY-1.0 (Tulu 3 mixtures); subsets carry their own terms
+    used_by: [m0]
+    subset_field: source
+    files: [data/train-00000-of-00006.parquet, data/train-00004-of-00006.parquet]
+
+# ------------------------------------------------------------------------------------------------- subsets
+# Rule: a subset is kept for `rows` (prompt and released answer trained on) only if its licence permits training
+# without a non-commercial or share-alike-for-models condition, AND both its prompts and its answers were written by
+# people or by a program, or by an open-weight model under Apache-2.0/MIT, as documented by the dataset card or the
+# OLMo 3 report (arXiv 2512.13961, 5.2.2: "We also update completions from older models such as GPT-3.5 and GPT-4
+# with completions from GPT-4.1"). Text from OpenAI, Anthropic or Google API models (terms that bar using output to
+# develop competing models), from Llama models (licence conditions on derived models), or of undocumented origin is
+# not kept. `prompts`: the first user turn may seed self-replay (the answer is then the subject model's own) when the
+# prompt itself was written by a person and its licence permits it.
+# Each entry: licence, who wrote prompts / answers, decision for rows and for prompts, reason.
+subsets:
+  dolci:
+    "OpenAssistant":   {n: 7132, licence: Apache-2.0, prompts_by: people (OASST1), answers_by: people (OASST1), rows: keep, prompts: keep}
+    "Aya":             {n: 99987, licence: Apache-2.0, prompts_by: people (Aya annotators), answers_by: people, rows: keep, prompts: keep}
+    "Wildchat":        {n: 302406, licence: ODC-BY-1.0, prompts_by: people (WildChat users), answers_by: GPT-4.1, rows: drop, prompts: not downloaded,
+                        reason: "answers by an OpenAI model; its prompts are taken from tulu0225's WildChat subset, already in a downloaded shard"}
+    "FLAN":            {n: 89981, licence: none stated (ai2-adapt-dev/flan_v2_converted from Open-Orca/FLAN; constituent datasets carry mixed licences), prompts_by: templates over public NLP datasets, answers_by: dataset labels, rows: drop, prompts: drop,
+                        reason: "no single licence; the converted set refers to the constituent datasets, some non-commercial. G2 question Q3"}
+    "Dolci Instruct OpenThoughts3+ Science": {n: 99268, licence: Apache-2.0 (OpenThoughts3), prompts_by: StackExchange (CC-BY-SA) and synthetic questions of undocumented origin, answers_by: QwQ-32B (Apache-2.0) with reasoning removed, rows: drop, prompts: drop,
+                        reason: "question provenance mixed and not documented per row. G2 question Q3"}
+    "Dolci Instruct Python Algorithms": {n: 186345, licence: ODC-BY-1.0, prompts_by: AceCoder (GPT-4o-mini rewrites), The Algorithms, Llama-Nemotron, OpenCodeReasoning, answers_by: QwQ-32B (tests by GPT-4.1), rows: drop, prompts: drop,
+                        reason: "prompts partly written by OpenAI models"}
+    "Dolci Instruct Precise IF": {n: 136833, licence: ODC-BY-1.0, prompts_by: Tulu 3 prompts (incl. GPT-4o personas, WildChat) plus Ai2 constraints, answers_by: not stated for Instruct (QwQ-32B for Think), rows: drop, prompts: drop,
+                        reason: "prompts partly written by OpenAI models; answer generator not stated"}
+    "Logic Puzzles":   {n: 159882, licence: ODC-BY-1.0, prompts_by: Ai2 (not documented), answers_by: not documented, rows: drop, prompts: drop, reason: "origin not documented"}
+    "Verifiable Reasoning": {n: 310572, licence: ODC-BY-1.0, prompts_by: Ai2 programs, answers_by: not stated for Instruct (the report's program-verifiable midtraining data distils GPT-4.1 / o4-mini), rows: drop, prompts: drop, reason: "answers most likely by OpenAI models; not documented"}
+    "Tulu 3 Persona MATH":    {n: 149958, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o / Claude 3.5 Sonnet, rows: drop, prompts: drop, reason: "OpenAI and Anthropic output"}
+    "Tulu 3 Persona GSM":     {n: 49980, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "Tulu 3 Persona Python":  {n: 34999, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "Tulu 3 Persona Algebra": {n: 19999, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "OpenMathInstruct 2":     {n: 50000, licence: CC-BY-4.0, prompts_by: GSM8K/MATH and Llama-3.1-405B, answers_by: Llama-3.1-405B-Instruct, rows: drop, prompts: drop, reason: "Llama 3.1 licence conditions on models trained with its output"}
+    "Evol CodeAlpaca": {n: 107270, licence: Apache-2.0 (tag), prompts_by: GPT-4 (Evol-Instruct), answers_by: GPT-4 / GPT-4.1, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "WildGuardMix":    {n: 49373, licence: Apache-2.0, prompts_by: people and GPT-4, answers_by: GPT models, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "WildJailbreak":   {n: 49965, licence: ODC-BY-1.0, prompts_by: GPT-4 / Mixtral, answers_by: GPT-3.5 / GPT-4.1, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "CoCoNot":         {n: 10957, licence: ODC-BY-1.0, prompts_by: GPT-4, answers_by: GPT-4 / GPT-4.1, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "TableGPT":        {n: 5000, licence: MIT, prompts_by: synthetic from web tables, answers_by: programs and GPT-3.5 augmentation, rows: drop, prompts: drop, reason: "partly OpenAI output"}
+    "SciRiff":         {n: 4557, licence: ODC-BY-1.0, prompts_by: experts over scientific datasets, answers_by: dataset annotations, rows: drop, prompts: drop, reason: "constituent datasets carry their own licences, some non-commercial"}
+    "Dolci Instruct Tool Use": {n: 227579, licence: ODC-BY-1.0 / CC-BY-SA-4.0 (Tool-Use-SA), prompts_by: Ai2 and simulated users, answers_by: GPT-4.1 and simulated tools, rows: drop, prompts: drop, reason: "function-calling format, out of scope; OpenAI output"}
+    "Hardcoded Data":  {n: 69, licence: ODC-BY-1.0, prompts_by: Ai2, answers_by: Ai2 (not documented), rows: drop, prompts: drop, reason: "OLMo identity answers: wrong identity for M1; 69 rows"}
+  tulu0225:
+    "ai2-adapt-dev/oasst1_converted":      {n: 7132, licence: Apache-2.0, prompts_by: people (OASST1), answers_by: people, rows: keep, prompts: keep}
+    "ai2-adapt-dev/tulu_v3.9_aya_100k":    {n: 99989, licence: Apache-2.0, prompts_by: people (Aya annotators), answers_by: people, rows: keep, prompts: keep}
+    "ai2-adapt-dev/tulu_v3.9_wildchat_100k": {n: 99348, licence: ODC-BY-1.0, prompts_by: people (WildChat users), answers_by: GPT-4, rows: drop, prompts: keep,
+                        reason: "answers by an OpenAI model (dropped); the first user turn was written by a person (ODC-BY) and may seed self-replay. G2 question Q2"}
+    "ai2-adapt-dev/flan_v2_converted":     {n: 89982, licence: none stated, prompts_by: templates over public NLP datasets, answers_by: dataset labels, rows: drop, prompts: drop, reason: "no single licence. G2 question Q3"}
+    "ai2-adapt-dev/no_robots_converted":   {n: 9500, licence: CC-BY-NC-4.0, prompts_by: people, answers_by: people, rows: drop, prompts: drop, reason: "non-commercial licence"}
+    "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": {n: 107273, licence: Apache-2.0 (tag), prompts_by: GPT-4, answers_by: GPT-4, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "allenai/tulu-3-sft-personas-math-filtered":       {n: 80547, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o (majority vote), rows: drop, prompts: drop, reason: "OpenAI output"}
+    "allenai/tulu-3-sft-personas-math-grade-filtered": {n: 47043, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/personahub_code_v2_34999":          {n: 34999, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": {n: 29974, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o / Claude, rows: drop, prompts: drop, reason: "OpenAI and Anthropic output"}
+    "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": {n: 20000, licence: ODC-BY-1.0, prompts_by: GPT-4o, answers_by: GPT-4o, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/numinamath_tir_math_decontaminated": {n: 64312, licence: Apache-2.0, prompts_by: competition problems, answers_by: GPT-4o (tool-integrated), rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k":   {n: 50000, licence: CC-BY-4.0, prompts_by: GSM8K and Llama-3.1-405B, answers_by: Llama-3.1-405B-Instruct, rows: drop, prompts: drop, reason: "Llama 3.1 licence conditions"}
+    "ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k": {n: 50000, licence: Apache-2.0, prompts_by: people and GPT-4, answers_by: GPT models, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/tulu_v3.9_wildjailbreak_decontaminated_50k": {n: 49965, licence: ODC-BY-1.0, prompts_by: GPT-4 / Mixtral, answers_by: GPT-3.5, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/coconot_converted":     {n: 10835, licence: ODC-BY-1.0, prompts_by: GPT-4, answers_by: GPT-4, rows: drop, prompts: drop, reason: "OpenAI output"}
+    "ai2-adapt-dev/tulu_v3.9_sciriff_10k": {n: 9999, licence: ODC-BY-1.0, prompts_by: experts over scientific datasets, answers_by: dataset annotations, rows: drop, prompts: drop, reason: "constituent licences, some non-commercial"}
+    "ai2-adapt-dev/tulu_v3.9_table_gpt_5k": {n: 5000, licence: MIT, prompts_by: synthetic, answers_by: programs and GPT-3.5, rows: drop, prompts: drop, reason: "partly OpenAI output"}
+    "olmo_hardcoded":                      {n: 240, licence: CC-BY-4.0 (allenai/olmo-2-hard-coded), prompts_by: Ai2, answers_by: Ai2, rows: drop, prompts: drop, reason: "OLMo identity answers; 240 rows"}
+
+# ------------------------------------------------------------------------------------------------- filters
+# Applied to every candidate row or prompt before sampling (counts per reason go to the lock):
+filters:
+  roles: [system, user, assistant]       # rows with any other role (tool, function) are dropped
+  drop_system_turns: true                 # none expected in the kept subsets; counted if present
+  row_max_tokens: 2048                    # a general row must fit one training sequence (E0: 2048) under every tokenizer
+  row_min_answer_words: 3                 # answers under 3 words are dropped (harness/replay.py n_units: one word per
+                                          # character in scripts written without spaces)
+  prompt_max_tokens: 768                  # self-replay context (all turns before the answer), every tokenizer: with
+                                          # max_new_tokens 1024 the trained row stays under 2048
+  prompt_max_user_turns: 3                # multi-turn contexts (OASST only) with more user turns are dropped
+  prompt_min_chars: 8
+  personal_data: true                     # drop prompts and rows with an e-mail address or a phone-like number
+  template_junk: true                     # drop texts holding chat-template control tokens (any model's)
+  dedupe_first_turn: true                 # exact duplicates of the normalised first user turn are kept once
+
+# ------------------------------------------------------------------------------------------------- general pool
+# One pool per source (dolci for m2, m1a, m1b; tulu0225 for m0). OpenAssistant conversations are split by a seeded
+# hash: `oasst_self_share` of them seed self-replay prompts, the rest are general rows (no conversation is in both).
+# The pool is filled to `target_tokens`, counted with the tokenizer that gives the most tokens (so every model gets
+# at least that many): strata in the order below, each in a seeded order, each up to its cap (a share of the
+# target). OpenAssistant (general chat, mostly English) comes first; Aya, mostly short non-English QA, is capped so
+# that it does not dominate. If the strata run out below the target, the pool is smaller (reported).
+general:
+  target_tokens: 7500000                  # ~6M tokens per model (a 50/50 split of 20% replay leaves 4.5M per 45M run)
+                                          # plus 25% margin
+  oasst_self_share: 0.30
+  strata:                                 # name: subset, language group ('en' or 'other'), cap (share of the target)
+    - {name: oasst_en,    subset: OpenAssistant, lang: en,    cap: 1.0}
+    - {name: oasst_other, subset: OpenAssistant, lang: other, cap: 1.0}
+    - {name: aya_en,      subset: Aya,           lang: en,    cap: 1.0}
+    - {name: aya_other,   subset: Aya,           lang: other, cap: 0.45}
+  subset_alias:                           # tulu0225's subset names for the same sets
+    "ai2-adapt-dev/oasst1_converted": OpenAssistant
+    "ai2-adapt-dev/tulu_v3.9_aya_100k": Aya
+
+# ------------------------------------------------------------------------------------------------- self-replay prompts
+# One prompt set for all four models (so self-replay is comparable across them), held fixed and versioned (hash in
+# the lock). Prompts are stratified by task type (harness/replay.py task_type: a keyword heuristic on the English
+# first user turn) and language group. Quotas are proportional to availability with a floor, so code and maths
+# (which the retention suites measure) are not crowded out by general chat.
+self_prompts:
+  n: 12000                                # ~5M trained tokens per model after the filter, at about 420 tokens per row
+  n_smoke: 32
+  sources:                                # where each kind of prompt comes from (subset decisions above)
+    wildchat: {source: tulu0225, subset: "ai2-adapt-dev/tulu_v3.9_wildchat_100k", turns: first}
+    oasst:    {source: dolci, subset: OpenAssistant, turns: context}     # human turns only, up to the last user turn
+    aya:      {source: dolci, subset: Aya, turns: first}
+  quotas:                                 # share of n per group (places a group cannot fill go to the others)
+    wildchat_en: 0.55                     # English WildChat first turns, by task type
+    human_en: 0.15                        # English OASST contexts and Aya first turns, by task type
+    multilingual: 0.30                    # WildChat, OASST and Aya prompts not in English, by language group
+  type_floor: 0.06                        # every English task type gets at least this share of its group
+  multilingual_lang_floor: 0.04           # every language group at least this share of the multilingual group
+
+# ------------------------------------------------------------------------------------------------- generation
+# scripts/replay_generate.py. Sampling as config/experiment.yaml `sampling` (temperature 0.7, top-p 1.0, thinking
+# off), so self-replay is drawn from the same distribution the batteries measure.
+generation:
+  max_new_tokens: 1024        # see the script's docstring: rows must fit 2048 with a 768-token context; truncated
+                              # answers are dropped, not trained on, and the truncation rate is reported per stratum
+  cell_size: 256              # prompts per resumable cell
+  batch: {m0: 32, m1a: 32, m1b: 32, m2: 32}
+  token_budget: {m0: 32768, m1a: 32768, m1b: 16384, m2: 16384}     # = config/retention.yaml (KV cache within 16 GB)
+  keep_order: false           # run_cell sorts a cell by prompt length (deterministic for a fixed prompt file)
+
+# ------------------------------------------------------------------------------------------------- self-replay filter
+self_filter:
+  finish: stop                # truncated ("length") and errored replies are dropped
+  min_words: 5                # in n_units (as row_min_answer_words)
+  max_repeat_line_share: 0.5  # degenerate loops: more than half of the non-empty lines identical
+  max_ngram_repeat: 0.5       # or more than half of the reply's word 8-grams repeated
+  reject_think_blocks: true   # thinking is off; a <think> block in the text means the template misfired
+
+# ------------------------------------------------------------------------------------------------- mixer
+mixer:
+  share: 0.20                 # replay share of the tokens of every batch (design 8.3: 20%; 5.1: 15-25%)
+  self_fraction: 0.50         # self-replay : general within the replay share (G2 question Q4)
+  batch_tokens: 16384         # one optimizer step of 8 x 2048-token sequences (proposed; the trainer decides): the
+                              # share is held per step within +-0.05 in ~89% of steps (harness/replay.py docstring);
+                              # a single 2048-token sequence cannot carry 20% each time
+  count: full                 # tokens counted over the whole rendered row (prompt + answer), each model's tokenizer

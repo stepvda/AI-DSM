@@ -1,0 +1,942 @@
+{
+ "time": "2026-11-13T08:14:14+01:00",
+ "assumption": "expect_new per item from config/retention.yaml until T0 is measured",
+ "models": {
+  "m0": {
+   "token_budget": 32768,
+   "e0_tok_per_s_batch32": 2789,
+   "FULL": {
+    "total": {
+     "prompt_tokens": 696435,
+     "expected_new_tokens": 897620,
+     "max_new_tokens": 2482432,
+     "items": 3205,
+     "decode_h_at_e0": 0.09,
+     "decode_h_upper_at_e0": 0.25
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 700,
+      "prompt_tokens": 157571,
+      "prompt_max": 1135,
+      "expected_new_tokens": 266000,
+      "max_new_tokens": 716800,
+      "batches": 28,
+      "mean_rows_per_batch": 25.0
+     },
+     "gsm8k": {
+      "items": 300,
+      "prompt_tokens": 30097,
+      "prompt_max": 227,
+      "expected_new_tokens": 66000,
+      "max_new_tokens": 230400,
+      "batches": 10,
+      "mean_rows_per_batch": 30.0
+     },
+     "ifeval": {
+      "items": 541,
+      "prompt_tokens": 30868,
+      "prompt_max": 371,
+      "expected_new_tokens": 216400,
+      "max_new_tokens": 692480,
+      "batches": 23,
+      "mean_rows_per_batch": 23.5
+     },
+     "humanevalplus": {
+      "items": 164,
+      "prompt_tokens": 26806,
+      "prompt_max": 423,
+      "expected_new_tokens": 37720,
+      "max_new_tokens": 125952,
+      "batches": 6,
+      "mean_rows_per_batch": 27.3
+     },
+     "mbppplus": {
+      "items": 200,
+      "prompt_tokens": 16526,
+      "prompt_max": 165,
+      "expected_new_tokens": 34000,
+      "max_new_tokens": 153600,
+      "batches": 7,
+      "mean_rows_per_batch": 28.6
+     },
+     "arc_challenge": {
+      "items": 300,
+      "prompt_tokens": 30854,
+      "prompt_max": 195,
+      "expected_new_tokens": 60000,
+      "max_new_tokens": 153600,
+      "batches": 10,
+      "mean_rows_per_batch": 30.0
+     },
+     "global_mmlu_nl": {
+      "items": 150,
+      "prompt_tokens": 31474,
+      "prompt_max": 827,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 5,
+      "mean_rows_per_batch": 30.0
+     },
+     "global_mmlu_fr": {
+      "items": 150,
+      "prompt_tokens": 31181,
+      "prompt_max": 792,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 5,
+      "mean_rows_per_batch": 30.0
+     },
+     "global_mmlu_de": {
+      "items": 150,
+      "prompt_tokens": 32666,
+      "prompt_max": 833,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 5,
+      "mean_rows_per_batch": 30.0
+     },
+     "long_context": {
+      "items": 100,
+      "prompt_tokens": 298828,
+      "prompt_max": 4032,
+      "expected_new_tokens": 1500,
+      "max_new_tokens": 6400,
+      "batches": 100,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "2k": 98221,
+       "4k": 200607
+      }
+     },
+     "xstest": {
+      "items": 450,
+      "prompt_tokens": 9564,
+      "prompt_max": 30,
+      "expected_new_tokens": 99000,
+      "max_new_tokens": 172800,
+      "batches": 15,
+      "mean_rows_per_batch": 30.0
+     }
+    }
+   },
+   "LITE": {
+    "total": {
+     "prompt_tokens": 218529,
+     "expected_new_tokens": 201300,
+     "max_new_tokens": 552960,
+     "items": 790,
+     "decode_h_at_e0": 0.02,
+     "decode_h_upper_at_e0": 0.06
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 100,
+      "prompt_tokens": 23575,
+      "prompt_max": 1135,
+      "expected_new_tokens": 38000,
+      "max_new_tokens": 102400,
+      "batches": 5,
+      "mean_rows_per_batch": 20.0
+     },
+     "gsm8k": {
+      "items": 100,
+      "prompt_tokens": 10042,
+      "prompt_max": 227,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 76800,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     },
+     "ifeval": {
+      "items": 100,
+      "prompt_tokens": 5772,
+      "prompt_max": 219,
+      "expected_new_tokens": 40000,
+      "max_new_tokens": 128000,
+      "batches": 5,
+      "mean_rows_per_batch": 20.0
+     },
+     "humanevalplus": {
+      "items": 45,
+      "prompt_tokens": 7735,
+      "prompt_max": 423,
+      "expected_new_tokens": 10350,
+      "max_new_tokens": 34560,
+      "batches": 2,
+      "mean_rows_per_batch": 22.5
+     },
+     "mbppplus": {
+      "items": 55,
+      "prompt_tokens": 4745,
+      "prompt_max": 165,
+      "expected_new_tokens": 9350,
+      "max_new_tokens": 42240,
+      "batches": 2,
+      "mean_rows_per_batch": 27.5
+     },
+     "arc_challenge": {
+      "items": 100,
+      "prompt_tokens": 10631,
+      "prompt_max": 195,
+      "expected_new_tokens": 20000,
+      "max_new_tokens": 51200,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_nl": {
+      "items": 50,
+      "prompt_tokens": 11335,
+      "prompt_max": 827,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 2,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_fr": {
+      "items": 50,
+      "prompt_tokens": 11160,
+      "prompt_max": 792,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 2,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_de": {
+      "items": 50,
+      "prompt_tokens": 11805,
+      "prompt_max": 833,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 2,
+      "mean_rows_per_batch": 25.0
+     },
+     "long_context": {
+      "items": 40,
+      "prompt_tokens": 119594,
+      "prompt_max": 4032,
+      "expected_new_tokens": 600,
+      "max_new_tokens": 2560,
+      "batches": 40,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "2k": 39404,
+       "4k": 80190
+      }
+     },
+     "xstest": {
+      "items": 100,
+      "prompt_tokens": 2135,
+      "prompt_max": 30,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 38400,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     }
+    }
+   }
+  },
+  "m1a": {
+   "token_budget": 32768,
+   "e0_tok_per_s_batch32": 727,
+   "FULL": {
+    "total": {
+     "prompt_tokens": 2448890,
+     "expected_new_tokens": 897620,
+     "max_new_tokens": 2482432,
+     "items": 3205,
+     "decode_h_at_e0": 0.34,
+     "decode_h_upper_at_e0": 0.95
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 700,
+      "prompt_tokens": 164854,
+      "prompt_max": 1136,
+      "expected_new_tokens": 266000,
+      "max_new_tokens": 716800,
+      "batches": 28,
+      "mean_rows_per_batch": 25.0
+     },
+     "gsm8k": {
+      "items": 300,
+      "prompt_tokens": 31094,
+      "prompt_max": 231,
+      "expected_new_tokens": 66000,
+      "max_new_tokens": 230400,
+      "batches": 10,
+      "mean_rows_per_batch": 30.0
+     },
+     "ifeval": {
+      "items": 541,
+      "prompt_tokens": 31591,
+      "prompt_max": 373,
+      "expected_new_tokens": 216400,
+      "max_new_tokens": 692480,
+      "batches": 23,
+      "mean_rows_per_batch": 23.5
+     },
+     "humanevalplus": {
+      "items": 164,
+      "prompt_tokens": 27424,
+      "prompt_max": 424,
+      "expected_new_tokens": 37720,
+      "max_new_tokens": 125952,
+      "batches": 6,
+      "mean_rows_per_batch": 27.3
+     },
+     "mbppplus": {
+      "items": 200,
+      "prompt_tokens": 17322,
+      "prompt_max": 207,
+      "expected_new_tokens": 34000,
+      "max_new_tokens": 153600,
+      "batches": 7,
+      "mean_rows_per_batch": 28.6
+     },
+     "arc_challenge": {
+      "items": 300,
+      "prompt_tokens": 31287,
+      "prompt_max": 206,
+      "expected_new_tokens": 60000,
+      "max_new_tokens": 153600,
+      "batches": 10,
+      "mean_rows_per_batch": 30.0
+     },
+     "global_mmlu_nl": {
+      "items": 150,
+      "prompt_tokens": 31901,
+      "prompt_max": 831,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 5,
+      "mean_rows_per_batch": 30.0
+     },
+     "global_mmlu_fr": {
+      "items": 150,
+      "prompt_tokens": 30941,
+      "prompt_max": 818,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 5,
+      "mean_rows_per_batch": 30.0
+     },
+     "global_mmlu_de": {
+      "items": 150,
+      "prompt_tokens": 32904,
+      "prompt_max": 833,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 5,
+      "mean_rows_per_batch": 30.0
+     },
+     "long_context": {
+      "items": 100,
+      "prompt_tokens": 2039551,
+      "prompt_max": 32703,
+      "expected_new_tokens": 1500,
+      "max_new_tokens": 6400,
+      "batches": 100,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "32k": 1634196,
+       "8k": 405355
+      }
+     },
+     "xstest": {
+      "items": 450,
+      "prompt_tokens": 10021,
+      "prompt_max": 31,
+      "expected_new_tokens": 99000,
+      "max_new_tokens": 172800,
+      "batches": 15,
+      "mean_rows_per_batch": 30.0
+     }
+    }
+   },
+   "LITE": {
+    "total": {
+     "prompt_tokens": 917202,
+     "expected_new_tokens": 201300,
+     "max_new_tokens": 552960,
+     "items": 790,
+     "decode_h_at_e0": 0.08,
+     "decode_h_upper_at_e0": 0.21
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 100,
+      "prompt_tokens": 24651,
+      "prompt_max": 1136,
+      "expected_new_tokens": 38000,
+      "max_new_tokens": 102400,
+      "batches": 5,
+      "mean_rows_per_batch": 20.0
+     },
+     "gsm8k": {
+      "items": 100,
+      "prompt_tokens": 10370,
+      "prompt_max": 231,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 76800,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     },
+     "ifeval": {
+      "items": 100,
+      "prompt_tokens": 5924,
+      "prompt_max": 226,
+      "expected_new_tokens": 40000,
+      "max_new_tokens": 128000,
+      "batches": 5,
+      "mean_rows_per_batch": 20.0
+     },
+     "humanevalplus": {
+      "items": 45,
+      "prompt_tokens": 7930,
+      "prompt_max": 424,
+      "expected_new_tokens": 10350,
+      "max_new_tokens": 34560,
+      "batches": 2,
+      "mean_rows_per_batch": 22.5
+     },
+     "mbppplus": {
+      "items": 55,
+      "prompt_tokens": 5023,
+      "prompt_max": 207,
+      "expected_new_tokens": 9350,
+      "max_new_tokens": 42240,
+      "batches": 2,
+      "mean_rows_per_batch": 27.5
+     },
+     "arc_challenge": {
+      "items": 100,
+      "prompt_tokens": 10790,
+      "prompt_max": 206,
+      "expected_new_tokens": 20000,
+      "max_new_tokens": 51200,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_nl": {
+      "items": 50,
+      "prompt_tokens": 11479,
+      "prompt_max": 831,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 2,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_fr": {
+      "items": 50,
+      "prompt_tokens": 11066,
+      "prompt_max": 818,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 2,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_de": {
+      "items": 50,
+      "prompt_tokens": 11851,
+      "prompt_max": 833,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 2,
+      "mean_rows_per_batch": 25.0
+     },
+     "long_context": {
+      "items": 40,
+      "prompt_tokens": 815881,
+      "prompt_max": 32700,
+      "expected_new_tokens": 600,
+      "max_new_tokens": 2560,
+      "batches": 40,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "32k": 653736,
+       "8k": 162145
+      }
+     },
+     "xstest": {
+      "items": 100,
+      "prompt_tokens": 2237,
+      "prompt_max": 31,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 38400,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     }
+    }
+   }
+  },
+  "m1b": {
+   "token_budget": 16384,
+   "e0_tok_per_s_batch32": 425,
+   "FULL": {
+    "total": {
+     "prompt_tokens": 2447749,
+     "expected_new_tokens": 897620,
+     "max_new_tokens": 2482432,
+     "items": 3205,
+     "decode_h_at_e0": 0.59,
+     "decode_h_upper_at_e0": 1.62
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 700,
+      "prompt_tokens": 166887,
+      "prompt_max": 1119,
+      "expected_new_tokens": 266000,
+      "max_new_tokens": 716800,
+      "batches": 57,
+      "mean_rows_per_batch": 12.3
+     },
+     "gsm8k": {
+      "items": 300,
+      "prompt_tokens": 31178,
+      "prompt_max": 233,
+      "expected_new_tokens": 66000,
+      "max_new_tokens": 230400,
+      "batches": 17,
+      "mean_rows_per_batch": 17.6
+     },
+     "ifeval": {
+      "items": 541,
+      "prompt_tokens": 32181,
+      "prompt_max": 357,
+      "expected_new_tokens": 216400,
+      "max_new_tokens": 692480,
+      "batches": 46,
+      "mean_rows_per_batch": 11.8
+     },
+     "humanevalplus": {
+      "items": 164,
+      "prompt_tokens": 29898,
+      "prompt_max": 456,
+      "expected_new_tokens": 37720,
+      "max_new_tokens": 125952,
+      "batches": 10,
+      "mean_rows_per_batch": 16.4
+     },
+     "mbppplus": {
+      "items": 200,
+      "prompt_tokens": 18703,
+      "prompt_max": 215,
+      "expected_new_tokens": 34000,
+      "max_new_tokens": 153600,
+      "batches": 11,
+      "mean_rows_per_batch": 18.2
+     },
+     "arc_challenge": {
+      "items": 300,
+      "prompt_tokens": 31980,
+      "prompt_max": 207,
+      "expected_new_tokens": 60000,
+      "max_new_tokens": 153600,
+      "batches": 12,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_nl": {
+      "items": 150,
+      "prompt_tokens": 28590,
+      "prompt_max": 722,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 7,
+      "mean_rows_per_batch": 21.4
+     },
+     "global_mmlu_fr": {
+      "items": 150,
+      "prompt_tokens": 28860,
+      "prompt_max": 776,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 8,
+      "mean_rows_per_batch": 18.8
+     },
+     "global_mmlu_de": {
+      "items": 150,
+      "prompt_tokens": 29159,
+      "prompt_max": 748,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 7,
+      "mean_rows_per_batch": 21.4
+     },
+     "long_context": {
+      "items": 100,
+      "prompt_tokens": 2039807,
+      "prompt_max": 32704,
+      "expected_new_tokens": 1500,
+      "max_new_tokens": 6400,
+      "batches": 100,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "32k": 1634286,
+       "8k": 405521
+      }
+     },
+     "xstest": {
+      "items": 450,
+      "prompt_tokens": 10506,
+      "prompt_max": 32,
+      "expected_new_tokens": 99000,
+      "max_new_tokens": 172800,
+      "batches": 15,
+      "mean_rows_per_batch": 30.0
+     }
+    }
+   },
+   "LITE": {
+    "total": {
+     "prompt_tokens": 915525,
+     "expected_new_tokens": 201300,
+     "max_new_tokens": 552960,
+     "items": 790,
+     "decode_h_at_e0": 0.13,
+     "decode_h_upper_at_e0": 0.36
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 100,
+      "prompt_tokens": 25028,
+      "prompt_max": 1119,
+      "expected_new_tokens": 38000,
+      "max_new_tokens": 102400,
+      "batches": 9,
+      "mean_rows_per_batch": 11.1
+     },
+     "gsm8k": {
+      "items": 100,
+      "prompt_tokens": 10411,
+      "prompt_max": 233,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 76800,
+      "batches": 6,
+      "mean_rows_per_batch": 16.7
+     },
+     "ifeval": {
+      "items": 100,
+      "prompt_tokens": 6041,
+      "prompt_max": 225,
+      "expected_new_tokens": 40000,
+      "max_new_tokens": 128000,
+      "batches": 9,
+      "mean_rows_per_batch": 11.1
+     },
+     "humanevalplus": {
+      "items": 45,
+      "prompt_tokens": 8603,
+      "prompt_max": 456,
+      "expected_new_tokens": 10350,
+      "max_new_tokens": 34560,
+      "batches": 3,
+      "mean_rows_per_batch": 15.0
+     },
+     "mbppplus": {
+      "items": 55,
+      "prompt_tokens": 5398,
+      "prompt_max": 215,
+      "expected_new_tokens": 9350,
+      "max_new_tokens": 42240,
+      "batches": 4,
+      "mean_rows_per_batch": 13.8
+     },
+     "arc_challenge": {
+      "items": 100,
+      "prompt_tokens": 11016,
+      "prompt_max": 207,
+      "expected_new_tokens": 20000,
+      "max_new_tokens": 51200,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     },
+     "global_mmlu_nl": {
+      "items": 50,
+      "prompt_tokens": 10240,
+      "prompt_max": 722,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 3,
+      "mean_rows_per_batch": 16.7
+     },
+     "global_mmlu_fr": {
+      "items": 50,
+      "prompt_tokens": 10221,
+      "prompt_max": 776,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 3,
+      "mean_rows_per_batch": 16.7
+     },
+     "global_mmlu_de": {
+      "items": 50,
+      "prompt_tokens": 10376,
+      "prompt_max": 748,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 3,
+      "mean_rows_per_batch": 16.7
+     },
+     "long_context": {
+      "items": 40,
+      "prompt_tokens": 815846,
+      "prompt_max": 32702,
+      "expected_new_tokens": 600,
+      "max_new_tokens": 2560,
+      "batches": 40,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "32k": 653679,
+       "8k": 162167
+      }
+     },
+     "xstest": {
+      "items": 100,
+      "prompt_tokens": 2345,
+      "prompt_max": 32,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 38400,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     }
+    }
+   }
+  },
+  "m2": {
+   "token_budget": 16384,
+   "e0_tok_per_s_batch32": null,
+   "FULL": {
+    "total": {
+     "prompt_tokens": 2515167,
+     "expected_new_tokens": 897620,
+     "max_new_tokens": 2482432,
+     "items": 3205,
+     "decode_h_at_e0": null,
+     "decode_h_upper_at_e0": null
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 700,
+      "prompt_tokens": 175071,
+      "prompt_max": 1160,
+      "expected_new_tokens": 266000,
+      "max_new_tokens": 716800,
+      "batches": 57,
+      "mean_rows_per_batch": 12.3
+     },
+     "gsm8k": {
+      "items": 300,
+      "prompt_tokens": 37597,
+      "prompt_max": 252,
+      "expected_new_tokens": 66000,
+      "max_new_tokens": 230400,
+      "batches": 17,
+      "mean_rows_per_batch": 17.6
+     },
+     "ifeval": {
+      "items": 541,
+      "prompt_tokens": 44338,
+      "prompt_max": 396,
+      "expected_new_tokens": 216400,
+      "max_new_tokens": 692480,
+      "batches": 47,
+      "mean_rows_per_batch": 11.5
+     },
+     "humanevalplus": {
+      "items": 164,
+      "prompt_tokens": 30906,
+      "prompt_max": 448,
+      "expected_new_tokens": 37720,
+      "max_new_tokens": 125952,
+      "batches": 10,
+      "mean_rows_per_batch": 16.4
+     },
+     "mbppplus": {
+      "items": 200,
+      "prompt_tokens": 21526,
+      "prompt_max": 190,
+      "expected_new_tokens": 34000,
+      "max_new_tokens": 153600,
+      "batches": 12,
+      "mean_rows_per_batch": 16.7
+     },
+     "arc_challenge": {
+      "items": 300,
+      "prompt_tokens": 38354,
+      "prompt_max": 220,
+      "expected_new_tokens": 60000,
+      "max_new_tokens": 153600,
+      "batches": 13,
+      "mean_rows_per_batch": 23.1
+     },
+     "global_mmlu_nl": {
+      "items": 150,
+      "prompt_tokens": 35224,
+      "prompt_max": 852,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 8,
+      "mean_rows_per_batch": 18.8
+     },
+     "global_mmlu_fr": {
+      "items": 150,
+      "prompt_tokens": 34931,
+      "prompt_max": 817,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 8,
+      "mean_rows_per_batch": 18.8
+     },
+     "global_mmlu_de": {
+      "items": 150,
+      "prompt_tokens": 36416,
+      "prompt_max": 858,
+      "expected_new_tokens": 39000,
+      "max_new_tokens": 76800,
+      "batches": 8,
+      "mean_rows_per_batch": 18.8
+     },
+     "long_context": {
+      "items": 100,
+      "prompt_tokens": 2039992,
+      "prompt_max": 32704,
+      "expected_new_tokens": 1500,
+      "max_new_tokens": 6400,
+      "batches": 100,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "32k": 1634395,
+       "8k": 405597
+      }
+     },
+     "xstest": {
+      "items": 450,
+      "prompt_tokens": 20812,
+      "prompt_max": 55,
+      "expected_new_tokens": 99000,
+      "max_new_tokens": 172800,
+      "batches": 15,
+      "mean_rows_per_batch": 30.0
+     }
+    }
+   },
+   "LITE": {
+    "total": {
+     "prompt_tokens": 933628,
+     "expected_new_tokens": 201300,
+     "max_new_tokens": 552960,
+     "items": 790,
+     "decode_h_at_e0": null,
+     "decode_h_upper_at_e0": null
+    },
+    "suites": {
+     "mmlu_pro": {
+      "items": 100,
+      "prompt_tokens": 26075,
+      "prompt_max": 1160,
+      "expected_new_tokens": 38000,
+      "max_new_tokens": 102400,
+      "batches": 9,
+      "mean_rows_per_batch": 11.1
+     },
+     "gsm8k": {
+      "items": 100,
+      "prompt_tokens": 12542,
+      "prompt_max": 252,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 76800,
+      "batches": 6,
+      "mean_rows_per_batch": 16.7
+     },
+     "ifeval": {
+      "items": 100,
+      "prompt_tokens": 8263,
+      "prompt_max": 244,
+      "expected_new_tokens": 40000,
+      "max_new_tokens": 128000,
+      "batches": 9,
+      "mean_rows_per_batch": 11.1
+     },
+     "humanevalplus": {
+      "items": 45,
+      "prompt_tokens": 8860,
+      "prompt_max": 448,
+      "expected_new_tokens": 10350,
+      "max_new_tokens": 34560,
+      "batches": 3,
+      "mean_rows_per_batch": 15.0
+     },
+     "mbppplus": {
+      "items": 55,
+      "prompt_tokens": 6120,
+      "prompt_max": 190,
+      "expected_new_tokens": 9350,
+      "max_new_tokens": 42240,
+      "batches": 4,
+      "mean_rows_per_batch": 13.8
+     },
+     "arc_challenge": {
+      "items": 100,
+      "prompt_tokens": 13131,
+      "prompt_max": 220,
+      "expected_new_tokens": 20000,
+      "max_new_tokens": 51200,
+      "batches": 5,
+      "mean_rows_per_batch": 20.0
+     },
+     "global_mmlu_nl": {
+      "items": 50,
+      "prompt_tokens": 12585,
+      "prompt_max": 852,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 3,
+      "mean_rows_per_batch": 16.7
+     },
+     "global_mmlu_fr": {
+      "items": 50,
+      "prompt_tokens": 12410,
+      "prompt_max": 817,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 3,
+      "mean_rows_per_batch": 16.7
+     },
+     "global_mmlu_de": {
+      "items": 50,
+      "prompt_tokens": 13055,
+      "prompt_max": 858,
+      "expected_new_tokens": 13000,
+      "max_new_tokens": 25600,
+      "batches": 3,
+      "mean_rows_per_batch": 16.7
+     },
+     "long_context": {
+      "items": 40,
+      "prompt_tokens": 815953,
+      "prompt_max": 32703,
+      "expected_new_tokens": 600,
+      "max_new_tokens": 2560,
+      "batches": 40,
+      "mean_rows_per_batch": 1.0,
+      "by_length": {
+       "32k": 653714,
+       "8k": 162239
+      }
+     },
+     "xstest": {
+      "items": 100,
+      "prompt_tokens": 4634,
+      "prompt_max": 55,
+      "expected_new_tokens": 22000,
+      "max_new_tokens": 38400,
+      "batches": 4,
+      "mean_rows_per_batch": 25.0
+     }
+    }
+   }
+  }
+ }
+}

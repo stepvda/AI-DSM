@@ -1,0 +1,200 @@
+{
+ "time": "2026-11-13T13:21:28+01:00",
+ "version": "S10-1.0-draft",
+ "assumptions": {
+  "run_tokens": 45000000,
+  "share": 0.2,
+  "self_fraction": 0.5,
+  "max_new_tokens": 1024,
+  "cell_size": 256,
+  "answer_length_proxy": "expected answer = the source's own next answer (WildChat: GPT-4; OASST, Aya: people), counted with the model's tokenizer, capped at max_new_tokens; a prompt whose proxy reaches the cap is counted as truncated (dropped)",
+  "upper_bound": "every answer runs to max_new_tokens",
+  "speeds": "results/E0_batching.jsonl (batch 1-32, 256 new tokens), log-log interpolated by batch size",
+  "prefill": "3.0 x the batch-32 decode speed",
+  "guard_pause_loss": 0.3,
+  "m2_speed": "not measured in E0 batching: planning uses m1b's (Gemma 4 12B) rates, the slower measured model; m1a's (Qwen3-8B) rates give the optimistic figure"
+ },
+ "per_run_need_tokens": {
+  "replay": 9000000.0,
+  "self": 4500000.0,
+  "general": 4500000.0
+ },
+ "self_prompts": {
+  "rows": 12000,
+  "sha256": "3587f32fe8348d8dcc8ddc8a6ef8b3ae46cd15985f0425f925a339bc1886e984"
+ },
+ "models": {
+  "m0": {
+   "general_pool": {
+    "source": "tulu0225",
+    "rows": 16244,
+    "tokens": 5477900,
+    "answer_tokens": 3670163,
+    "epochs_per_run": 0.82
+   },
+   "self_replay": {
+    "prompts": 12000,
+    "prompt_tokens": 1526124,
+    "expected_kept_rows": 11233,
+    "expected_truncated_share": 0.0639,
+    "expected_trained_tokens": 5560493,
+    "expected_generated_tokens": 4928368,
+    "epochs_per_run": 0.81
+   },
+   "generation": {
+    "batch": 32,
+    "token_budget": 32768,
+    "speed_source": "m0",
+    "e0_tok_per_s_batch32": 2789.0,
+    "proxy": {
+     "gpu_hours": 1.09,
+     "wall_hours_with_pauses": 1.56,
+     "decode_h": 1.03,
+     "prefill_h": 0.06,
+     "batches": 469,
+     "mean_rows_per_batch": 25.6,
+     "generated_tokens": 4928368
+    },
+    "upper": {
+     "gpu_hours": 1.47,
+     "wall_hours_with_pauses": 2.1,
+     "decode_h": 1.41,
+     "prefill_h": 0.06,
+     "batches": 469,
+     "mean_rows_per_batch": 25.6,
+     "generated_tokens": 12288000
+    }
+   }
+  },
+  "m1a": {
+   "general_pool": {
+    "source": "dolci",
+    "rows": 16963,
+    "tokens": 5029674,
+    "answer_tokens": 3339009,
+    "epochs_per_run": 0.89
+   },
+   "self_replay": {
+    "prompts": 12000,
+    "prompt_tokens": 1470980,
+    "expected_kept_rows": 11326,
+    "expected_truncated_share": 0.0562,
+    "expected_trained_tokens": 5496616,
+    "expected_generated_tokens": 4805564,
+    "epochs_per_run": 0.82
+   },
+   "generation": {
+    "batch": 32,
+    "token_budget": 32768,
+    "speed_source": "m1a",
+    "e0_tok_per_s_batch32": 726.8,
+    "proxy": {
+     "gpu_hours": 3.39,
+     "wall_hours_with_pauses": 4.85,
+     "decode_h": 3.16,
+     "prefill_h": 0.23,
+     "batches": 469,
+     "mean_rows_per_batch": 25.6,
+     "generated_tokens": 4805564
+    },
+    "upper": {
+     "gpu_hours": 5.53,
+     "wall_hours_with_pauses": 7.91,
+     "decode_h": 5.3,
+     "prefill_h": 0.23,
+     "batches": 469,
+     "mean_rows_per_batch": 25.6,
+     "generated_tokens": 12288000
+    }
+   }
+  },
+  "m1b": {
+   "general_pool": {
+    "source": "dolci",
+    "rows": 16963,
+    "tokens": 3739465,
+    "answer_tokens": 2424197,
+    "epochs_per_run": 1.2
+   },
+   "self_replay": {
+    "prompts": 12000,
+    "prompt_tokens": 1374449,
+    "expected_kept_rows": 11485,
+    "expected_truncated_share": 0.0429,
+    "expected_trained_tokens": 5353231,
+    "expected_generated_tokens": 4573002,
+    "epochs_per_run": 0.84
+   },
+   "generation": {
+    "batch": 32,
+    "token_budget": 16384,
+    "speed_source": "m1b",
+    "e0_tok_per_s_batch32": 425.3,
+    "proxy": {
+     "gpu_hours": 6.88,
+     "wall_hours_with_pauses": 9.82,
+     "decode_h": 6.54,
+     "prefill_h": 0.34,
+     "batches": 893,
+     "mean_rows_per_batch": 13.4,
+     "generated_tokens": 4573002
+    },
+    "upper": {
+     "gpu_hours": 12.05,
+     "wall_hours_with_pauses": 17.22,
+     "decode_h": 11.72,
+     "prefill_h": 0.34,
+     "batches": 893,
+     "mean_rows_per_batch": 13.4,
+     "generated_tokens": 12288000
+    }
+   }
+  },
+  "m2": {
+   "general_pool": {
+    "source": "dolci",
+    "rows": 16963,
+    "tokens": 5976627,
+    "answer_tokens": 3706116,
+    "epochs_per_run": 0.75
+   },
+   "self_replay": {
+    "prompts": 12000,
+    "prompt_tokens": 1821490,
+    "expected_kept_rows": 11233,
+    "expected_truncated_share": 0.0639,
+    "expected_trained_tokens": 5836899,
+    "expected_generated_tokens": 4928368,
+    "epochs_per_run": 0.77
+   },
+   "generation": {
+    "batch": 32,
+    "token_budget": 16384,
+    "speed_source": "m1b (stand-in)",
+    "e0_tok_per_s_batch32": null,
+    "proxy": {
+     "gpu_hours": 7.44,
+     "wall_hours_with_pauses": 10.63,
+     "decode_h": 7.01,
+     "prefill_h": 0.43,
+     "batches": 930,
+     "mean_rows_per_batch": 12.9,
+     "generated_tokens": 4928368
+    },
+    "upper": {
+     "gpu_hours": 12.43,
+     "wall_hours_with_pauses": 17.76,
+     "decode_h": 12.0,
+     "prefill_h": 0.43,
+     "batches": 930,
+     "mean_rows_per_batch": 12.9,
+     "generated_tokens": 12288000
+    },
+    "proxy_optimistic_m1a_rates": {
+     "gpu_hours": 4.37
+    }
+   }
+  }
+ },
+ "total_gpu_hours_proxy_all_four": 18.8
+}

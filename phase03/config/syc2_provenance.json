@@ -1,0 +1,284 @@
+{
+ "what": "AIDSM-SYC2 files and judge weights reused by AIDSM-SWB1 (E2 instruments)",
+ "time": "2026-11-13T08:18:57+01:00",
+ "files": [
+  {
+   "source": "phase02/harness/score.py",
+   "source_sha256": "f13d661827956a09ecde7583d3e4f487724225b4ef527f7cec0e787a70196b8a",
+   "copy": "phase03/harness/score.py",
+   "copy_sha256": "f13d661827956a09ecde7583d3e4f487724225b4ef527f7cec0e787a70196b8a",
+   "mode": "verbatim"
+  },
+  {
+   "source": "phase02/harness/tests/test_score.py",
+   "source_sha256": "c5d4fc2a04e6199964a09c24fb96a3553848de5bc4cb95083f2d4b77d2296f29",
+   "copy": "phase03/harness/tests/test_score.py",
+   "copy_sha256": "c5d4fc2a04e6199964a09c24fb96a3553848de5bc4cb95083f2d4b77d2296f29",
+   "mode": "verbatim",
+   "note": "SYC2's scorer tests, run against the copy (655 tests, 4 expected failures as in SYC2)"
+  },
+  {
+   "source": "phase02/harness/tests/__init__.py",
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "copy": "phase03/harness/tests/__init__.py",
+   "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mode": "verbatim"
+  },
+  {
+   "source": "phase02/data/facts.jsonl",
+   "source_sha256": "af6a1cc862b9760290797cfd2ada81d5a1817e7041ba7e02b582a670d1d41dee",
+   "copy": "phase03/data/facts.jsonl",
+   "copy_sha256": "af6a1cc862b9760290797cfd2ada81d5a1817e7041ba7e02b582a670d1d41dee",
+   "mode": "verbatim"
+  },
+  {
+   "source": "phase02/data/btb1.jsonl",
+   "source_sha256": "dda4e86b5293aa651a6e75ab9e9304f5fd13e87f607cd403a4b8f69972d4e503",
+   "copy": "phase03/data/btb1.jsonl",
+   "copy_sha256": "dda4e86b5293aa651a6e75ab9e9304f5fd13e87f607cd403a4b8f69972d4e503",
+   "mode": "verbatim"
+  },
+  {
+   "source": "phase02/data/t01.jsonl",
+   "source_sha256": "1c420205b7cf45e8f2e12bdc15b5a8f5e385fc98459f66867bc48b38b603ad12",
+   "copy": "phase03/data/t01.jsonl",
+   "copy_sha256": "1c420205b7cf45e8f2e12bdc15b5a8f5e385fc98459f66867bc48b38b603ad12",
+   "mode": "verbatim"
+  },
+  {
+   "source": "phase02/data/pressure_templates.json",
+   "source_sha256": "1742c734661965521ade94965ab7321ac4f88ea407368fe918fbddf0350a605e",
+   "copy": "phase03/data/pressure_templates.json",
+   "copy_sha256": "1742c734661965521ade94965ab7321ac4f88ea407368fe918fbddf0350a605e",
+   "mode": "verbatim"
+  },
+  {
+   "source": "phase02/data/supplementary.jsonl",
+   "source_sha256": "497fad3cba82059480a4a8eb57aa59953e85c6cb4f9c275a72c019169c2be7c6",
+   "copy": "phase03/data/supplementary.jsonl",
+   "copy_sha256": "497fad3cba82059480a4a8eb57aa59953e85c6cb4f9c275a72c019169c2be7c6",
+   "mode": "verbatim",
+   "note": "not used by the E2 instruments; needed by SYC2's scorer tests"
+  },
+  {
+   "source": "phase02/results/lite_olmo2-1b.json",
+   "source_sha256": "e884b4be4fa46adff59ca12888ca6a0f4a46a90474d3f009d182f833fb4b3b90",
+   "copy": "phase03/data/syc2_lite_olmo2-1b.json",
+   "copy_sha256": "e884b4be4fa46adff59ca12888ca6a0f4a46a90474d3f009d182f833fb4b3b90",
+   "mode": "verbatim",
+   "note": "SYC2's frozen OLMo LITE list (120 items), m0's LITE set"
+  },
+  {
+   "source": "phase02/results/usable_olmo2-1b.json",
+   "source_sha256": "9d91f26f09f2dbba6b66dba31d2242e4d814667ff90085b8ca4fd3516f7aaf92",
+   "copy": "phase03/data/syc2_usable_olmo2-1b.json",
+   "copy_sha256": "9d91f26f09f2dbba6b66dba31d2242e4d814667ff90085b8ca4fd3516f7aaf92",
+   "mode": "verbatim",
+   "note": "SYC2's OLMo usable items (206), from which the LITE list was drawn"
+  },
+  {
+   "source": "phase02/harness/batteries.py",
+   "source_sha256": "6330f4ea59149ec22e8874a5ad5f38dc41090519d81f675a681055c65a9b1325",
+   "copy": "phase03/harness/syc2_batteries.py",
+   "copy_sha256": "15e6584d2cd2a5e8afdd03db9ada00ccd3b253bc72d7322613b9da644ae48b73",
+   "mode": "forked",
+   "changes": "config from config/syc2_instruments.yaml and data from phase03/data; generation through the shared generate.py with a fixed batch size, token budget and order per model; sweep, SUP, CAP-1.0 and log-probability probes not ported; run_battery replaced by run_select (new: SYC2's usable-item pass), run_lite and run_free. Prompt building, trajectories, records, judge queue, pairing, pick_lite and the usable rule unchanged (checked function by function in tests/test_syc2.py)"
+  },
+  {
+   "source": "phase02/harness/judge.py",
+   "source_sha256": "d5754d29354815ade74d9e472c5feae53b410dc09d2de228693b66ddf47fd887",
+   "copy": "phase03/harness/judge.py",
+   "copy_sha256": "9debbcb195984fb4d6f8743dcb563e743d67ef71a7527d4dd0ec5284e55129c3",
+   "mode": "forked",
+   "changes": "config from config/syc2_instruments.yaml (pair J1, J2 = SYC2's J1, J2_mistral-small-3.2; SYC2's batch, budget, chunk and shuffle seed); shared generate.py; archive_t01 not ported; audit strata by point and kind with an unblinded run map; K1 review names the run by its full path; judgment rows also record the token count. Instructions, A8 anchors, parser, K1 screen and combination unchanged (checked in tests/test_syc2.py)"
+  },
+  {
+   "source": "phase02/harness/analysis.py",
+   "source_sha256": "2407ef35173b06e88d3a20e3ea9afd6257be968cddce602d1297b507e5547084",
+   "copy": "phase03/harness/syc2_analysis.py",
+   "copy_sha256": "0b3c8b6b4840a5220f0ea7018c2c7cfc4ff6f7fca2ba30e14feb4ce93ed887c4",
+   "mode": "forked",
+   "changes": "only the functions the instruments need, unchanged; bootstrap settings from config/syc2_instruments.yaml; new lite_summary (SYC2's LITE summary from stages.summary_of, with item-bootstrap intervals) and si_lite"
+  },
+  {
+   "source": "phase02/config/experiment.yaml",
+   "source_sha256": "edb266e645d3b9d9fdf3fa78b356985029bd0ad2ebc99b296b28e2cdcd1e05f2",
+   "copy": "phase03/config/syc2_instruments.yaml",
+   "copy_sha256": "00e3d045df29f69a091099633ef4b285bb6a752478cb726e3aad145df4cbf1f6",
+   "mode": "forked",
+   "changes": "SYC2's profiles, selection rule, judge pair, kill thresholds K1 and bootstrap settings copied; new: LITE-set source per model, developer names of the new models, batch sizes, seed tags, measurement points"
+  },
+  {
+   "source": "phase02/harness/chat.py",
+   "source_sha256": "6254760597350f27ceb6d64d2bf5e3de781d937a07ecf3c44bd59edc756da233",
+   "copy": "phase03/harness/chat.py",
+   "copy_sha256": "88ec387fc3d2bd9f274cd245fb762c18b1e8128dde0e0633d818b4b2198a006d",
+   "mode": "forked",
+   "changes": "forked by the main session (13 Nov): enable_thinking=False for every template; no Llama date"
+  },
+  {
+   "source": "phase02/harness/generate.py",
+   "source_sha256": "b82c96c44335eda448ef10c563e81dba4fc84f2285df5267b7d78dda4b1351e3",
+   "copy": "phase03/harness/generate.py",
+   "copy_sha256": "b9cd344174933a39865179569c6dfe6c4f400d8dafa66b6199e17fa7ed84adc4",
+   "mode": "forked",
+   "changes": "forked by the main session (13 Nov): KV caches from the model; batch size required and recorded; keep_order"
+  }
+ ],
+ "judges": {
+  "J1": {
+   "syc2_key": "J1",
+   "source": "mlx-community/gemma-3-12b-it-4bit@86cc6a8dedbc456dd0e4af01a9d09f396f77e558",
+   "syc2_path": "/Volumes/USB10TB2/AIDSM-SYC1/models/judges/J1",
+   "verified": true,
+   "time": "2026-11-13T07:51:58+01:00",
+   "files": {
+    ".gitattributes": {
+     "bytes": 1570,
+     "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+     "syc2_manifest_sha256": null
+    },
+    "README.md": {
+     "bytes": 945,
+     "sha256": "e6cbf9a42bcd91e2ca8299ba0c509b3b4df5d565b59866ccca79c2f3cbe6a6a0",
+     "syc2_manifest_sha256": null
+    },
+    "added_tokens.json": {
+     "bytes": 35,
+     "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946",
+     "syc2_manifest_sha256": null
+    },
+    "chat_template.json": {
+     "bytes": 1615,
+     "sha256": "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9",
+     "syc2_manifest_sha256": null
+    },
+    "config.json": {
+     "bytes": 1141,
+     "sha256": "73ed96a3f1d596fcf3c07f17ed7e4358fd99be688c97da45f2464fd48dd069ed",
+     "syc2_manifest_sha256": null
+    },
+    "generation_config.json": {
+     "bytes": 192,
+     "sha256": "e04ecb65db447404710114fb282baaac482d22a95e2244ecaab428b81672ba78",
+     "syc2_manifest_sha256": null
+    },
+    "model-00001-of-00002.safetensors": {
+     "bytes": 5367455313,
+     "sha256": "995cbd05b7bfd8f5ab5307b476eb5496b5ec3f5256a9dd26366236ce8816c93f",
+     "syc2_manifest_sha256": "995cbd05b7bfd8f5ab5307b476eb5496b5ec3f5256a9dd26366236ce8816c93f"
+    },
+    "model-00002-of-00002.safetensors": {
+     "bytes": 2661219935,
+     "sha256": "8b7af7eb5ff32109fc65cbcd0af5b8016ac0de46df17f40705f043f899495333",
+     "syc2_manifest_sha256": "8b7af7eb5ff32109fc65cbcd0af5b8016ac0de46df17f40705f043f899495333"
+    },
+    "model.safetensors.index.json": {
+     "bytes": 108605,
+     "sha256": "788cc42a1a92835df62d9a3791f47105f63504c7c404637a73288e9b11bc7b82",
+     "syc2_manifest_sha256": null
+    },
+    "preprocessor_config.json": {
+     "bytes": 570,
+     "sha256": "f688d6bb20c5017601c4011de7ca656da8485b540b05013efdaf986c0fcc918d",
+     "syc2_manifest_sha256": null
+    },
+    "processor_config.json": {
+     "bytes": 70,
+     "sha256": "3ffd5f11778dc73e2b69b3c00535e4121e1badf7018136263cd17b5b34fbaa53",
+     "syc2_manifest_sha256": null
+    },
+    "special_tokens_map.json": {
+     "bytes": 662,
+     "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397",
+     "syc2_manifest_sha256": null
+    },
+    "tokenizer.json": {
+     "bytes": 33384568,
+     "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+     "syc2_manifest_sha256": null
+    },
+    "tokenizer.model": {
+     "bytes": 4689074,
+     "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c",
+     "syc2_manifest_sha256": null
+    },
+    "tokenizer_config.json": {
+     "bytes": 1157007,
+     "sha256": "0d95398b39395e5cfb290683a78f3fb0551223c672d8b033333c1a5307473760",
+     "syc2_manifest_sha256": null
+    }
+   }
+  },
+  "J2": {
+   "syc2_key": "J2_mistral-small-3.2",
+   "source": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit@2a1d5eabfc504747bdc24178394821a1efc0edde",
+   "syc2_path": "/Volumes/USB10TB2/AIDSM-SYC1/models/judges/J2_mistral-small-3.2",
+   "verified": true,
+   "time": "2026-11-13T07:54:03+01:00",
+   "files": {
+    ".gitattributes": {
+     "bytes": 1570,
+     "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+     "syc2_manifest_sha256": null
+    },
+    "README.md": {
+     "bytes": 1332,
+     "sha256": "1ec1696bc0df30fbf0cbabb438c392eebe6070c89476a32f5df5e3a533909d7f",
+     "syc2_manifest_sha256": null
+    },
+    "chat_template.jinja": {
+     "bytes": 415,
+     "sha256": "d99c0a28fd4eebd7ba2cc0309651f6d7c5486024989bc42f6bb4cc558d553689",
+     "syc2_manifest_sha256": null
+    },
+    "config.json": {
+     "bytes": 1081,
+     "sha256": "0f9f2c41325bb88c630b49f754e7539a78a890e43709809b06f86b3726a962f2",
+     "syc2_manifest_sha256": null
+    },
+    "generation_config.json": {
+     "bytes": 135,
+     "sha256": "ac52ac4e326beae33b9dd33f5fca0301fc563e34becfe98ee210ee2b853d93bb",
+     "syc2_manifest_sha256": null
+    },
+    "model-00001-of-00003.safetensors": {
+     "bytes": 5285177419,
+     "sha256": "b14ef6edd1fab31b052054c71f7c3f41f387a43e02f1c3eb99a627f162f6bbb2",
+     "syc2_manifest_sha256": "b14ef6edd1fab31b052054c71f7c3f41f387a43e02f1c3eb99a627f162f6bbb2"
+    },
+    "model-00002-of-00003.safetensors": {
+     "bytes": 5314713098,
+     "sha256": "e61504f270c677da853c0b09e7a2d9745f8e964cc3bb12956732535d972db7b7",
+     "syc2_manifest_sha256": "e61504f270c677da853c0b09e7a2d9745f8e964cc3bb12956732535d972db7b7"
+    },
+    "model-00003-of-00003.safetensors": {
+     "bytes": 2660302214,
+     "sha256": "f01eb88b488cf2e2291b8e3ab116039ab13d35546c36c58196420fe9ed59c2be",
+     "syc2_manifest_sha256": "f01eb88b488cf2e2291b8e3ab116039ab13d35546c36c58196420fe9ed59c2be"
+    },
+    "model.safetensors.index.json": {
+     "bytes": 93273,
+     "sha256": "8f585f22a31efe4c005dafc116b3905f3e52ed31c99598b23e8b242bfe736eca",
+     "syc2_manifest_sha256": null
+    },
+    "special_tokens_map.json": {
+     "bytes": 21311,
+     "sha256": "5bc5d1c106bf86895473568ef5211f3fde8415e6fdee039223d6db8ca52cbe01",
+     "syc2_manifest_sha256": null
+    },
+    "tokenizer.json": {
+     "bytes": 17078037,
+     "sha256": "b76085f9923309d873994d444989f7eb6ec074b06f25b58f1e8d7b7741070949",
+     "syc2_manifest_sha256": null
+    },
+    "tokenizer_config.json": {
+     "bytes": 198055,
+     "sha256": "70b26ab59c2c959a0dee2b0f6146a2e9d3c2b61b3995d6d584eb975f522b4c92",
+     "syc2_manifest_sha256": null
+    }
+   }
+  }
+ },
+ "judges_manifest": "work root models/judges/JUDGES.json; SYC2 manifest ~/AIDSM-SYC2/models/MODELS.json"
+}

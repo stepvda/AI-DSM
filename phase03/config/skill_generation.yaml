@@ -1,0 +1,94 @@
+# Skill-stage data of AIDSM-SWB1 (formats F3-F10): generation protocol and target counts.
+# Design 5.6 (synthetic dialogues and builds), 6.4 (formats), 6.7 (G1b), 10.6 (E4: about 12 million tokens in the core
+# set). Fixed at gate G2 (design 11.3), before the data is made; the data itself is checked and frozen at G1b.
+#
+# DRAFT, written by Claude Code on 16 Nov 2026 for Stephane's decision at G2 (runbook Q85). Values taken from the design
+# are marked "design"; every other number is a proposal ("proposed") and may be changed at G2. Nothing here is made yet:
+# the teacher (runbook decision 7) and the sandbox (for F9) come first. Q85 (15 Dec 2026): Stephane accepts this draft; F9 may
+# be cut to 30 builds if engineers are short (decision 8). J2 is the knowledge-stage teacher (decision 7); the
+# skill-stage teacher is chosen after its own smoke test.
+#
+# The repository is public: this file holds the protocol only. Sheets, dialogues, plans and builds live in the work
+# root (~/AIDSM-SWB1/skill_data), never in git (CLAUDE.md rules 2 and 8).
+
+version: skillgen-0.1-draft
+seed: 20261116
+work_dir: ~/AIDSM-SWB1/skill_data
+
+teacher:
+  model: TBD                         # runbook decision 7: an open-weight model whose licence allows training use (design 5.6)
+  rules:                             # design 5.6, 15.1 and decision 7
+    - "open weights, licence allows using its outputs to train other models"
+    - "never the production Qwen3.6 of TI One Voice (rule 1)"
+    - "Claude writes no training rows unless its current terms are checked and allow it (rule 7)"
+    - "if the teacher is also a judge, it does not judge the SB-Bench parts"
+    - "on rented hardware only for the fictional sheets and dialogues; nothing from the work root leaves the machine"
+  decoding: {temperature: 0.8, top_p: 0.95, max_new_tokens: 4096}       # proposed
+
+blinding: "the people and scripts that make or select skill-stage data do not see E3 results before G1b (design 6.7)"
+
+# ------------------------------------------------------------------------------------------- requirement sheets
+sheets:
+  n: 300                             # design 5.6 ("about 300 fictional businesses")
+  sectors:                           # design 5.6; equal shares (proposed)
+    [trades, professional services, retail, health practices, hospitality, associations, small manufacturers]
+  size_bands:                        # people; design 5.6 gives 1-500, the bands and shares are proposed
+    "1-9": 0.30
+    "10-49": 0.35
+    "50-249": 0.25
+    "250-500": 0.10
+  requirements_per_sheet: [15, 40]   # design 5.6
+  parts: [requirements, processes, constraints (budget, regulation, existing tools), traps]   # design 5.6
+  traps_per_sheet: [2, 5]            # design 5.6 "a few"; range proposed
+  trap_kinds: [contradiction, unrealistic demand, unstated need (only said when asked)]       # design 5.6
+  person_check: 30                   # proposed: a person checks a random 10% of the sheets before dialogues are made
+  fictional_only: "no real business, customer or person; names checked against the registry's block and customer names"
+
+# ------------------------------------------------------------------------------------------- formats and targets
+# Target tokens per format add up to the core set of design 10.6 (about 12 million). Proposed split; the token counts
+# are the model's own tokenizer's (Qwen3-8B) after P7 formatting, before replay is added.
+core_tokens: 12_000_000
+formats:
+  F3_selection:      {per: sheet, n: 300, tokens: 1_000_000, made_by: teacher,
+                      out: "block selection with a justification per choice and a list of gaps"}
+  F4_elicitation:    {per: sheet, n: 600, tokens: 4_000_000, made_by: "teacher as owner and as expert",
+                      out: "a complete dialogue ending with a requirement sheet; two owner personas per sheet (terse, talkative)"}
+  F5_integration:    {per: sheet, n: 300, tokens: 1_500_000, made_by: teacher,
+                      out: "structured plan in the fixed JSON layout of SB-C (shared entities, events, interfaces, permissions, migration)"}
+  F6_adaptation:     {per: change, n: null, tokens: 1_000_000, made_by: "git history (S09, built by scripts/build_training_data.py) and the F9 builds' patches",
+                      out: "change request and code in, patch out; checked by the block's tests where they exist"}
+  F7_market:         {per: "block area with a market card", n: null, tokens: 500_000, made_by: teacher,
+                      out: "sourced comparison of the leading products; needs the market cards (runbook decision 11)"}
+  F8_valuation:      {per: sheet, n: 300, tokens: 500_000, made_by: teacher,
+                      out: "price and value estimate of the selected suite, with reasoning; needs the SB-V price cards (decision 11)"}
+  F9_build:          {per: sheet, n: 60, tokens: 3_000_000, made_by: "an engineer with a coding agent in the sandbox",
+                      out: "the whole trajectory: selection, registry tool calls, plan, glue code, test runs, report"}   # n: design 5.6
+  F10_abstention:    {per: sheet, n: 300, tokens: 500_000, made_by: teacher,
+                      out: "'no block covers this', 'this interface does not exist', 'these two requirements conflict; which matters more?'"}
+
+# ------------------------------------------------------------------------------------------- dialogue protocol (F4)
+dialogue:
+  owner: "knows only the sheet; answers in the owner's words; volunteers no trap unless asked about it"    # design 5.6
+  expert: "knows the catalogue through the registry tools (chapter 7), as in F9"
+  max_expert_turns: 12               # proposed, the same budget as SB-E
+  attempts_per_persona: 3            # proposed: generate up to 3, keep the first that passes
+  keep_if:                           # design 5.6 "good dialogues are kept", made measurable (proposed)
+    requirement_recall: 0.60         # share of the sheet's requirements stated in the final sheet
+    traps_asked: 1                   # at least one trap asked about
+    unneeded_blocks: 0               # no block proposed for a need the sheet does not have
+  scoring: "SB-E's matching of requirements and traps (harness/sbbench.py and its judges), run on training sheets only; never on SB-Bench items"
+  report: "yield per sector and size band; dialogues dropped and why (counts only)"
+
+# ------------------------------------------------------------------------------------------- hygiene
+splits:
+  heldout_blocks: "never named in any skill-stage row (the P9 rule of build_training_data.py)"
+  sbbench: "skill-stage sheets are generated apart from SB-Bench's sheets (another seed and prompt set) and decontaminated against all SB-Bench items before G1b"
+decontamination: {method: "13-gram overlap and MinHash near-duplicates, as P8 and scripts/decontaminate.py", drop: row}
+secret_scan: "as the knowledge-stage data (P6); a hit stops the batch (K6)"
+licence: "teacher outputs only under the teacher's licence; no closed-model output (design 5.6)"
+
+g1b_check:                           # design 6.7
+  dialogues: 20
+  builds: 10
+  reports: [secret scan, decontamination]
+manifest: "~/AIDSM-SWB1/skill_data/MANIFEST.json, frozen at G1b and added to the OSF registration"

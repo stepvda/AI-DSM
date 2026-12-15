@@ -80,6 +80,8 @@ The models that do fit, with standard attention, from vendor and Apple measureme
 | Devstral Small 2 24B (Apache 2.0) | 15.1 GB | 19–26 GB | No; within 28 GB | The strongest agentic coder that fits at all |
 | Qwen3-Coder-30B-A3B (Apache 2.0) | 17.2 GB | 21–28 GB | No; at the ceiling | Older; superseded by hybrid models |
 
+**Measured in E0 (gate G0, 13 November 2026; section 11.2).** Peak memory in training at 2,048 tokens: Qwen3-8B 8.9–12.1 GB, OLMo 3 7B 8.6–11.2 GB, Gemma 4 12B 14.7–18.2 GB, with A2 and A3 at 16.1–16.3 GB, so Gemma 4 does *not* fit 16 GB in those arms; M0 5.6–13.0 GB.
+
 **Block expansion (arm A4) costs more than LoRA**, because the new layers are trained in full. For an 8B model, one new layer has about 190 million parameters. Training it with AdamW needs about 2.3 GB for weights, gradients and optimiser state. Four new layers (+9% parameters) therefore need about 9 GB on top of the 4-bit base and the activations: about 18–20 GB in total. That is above the 16 GB default but within the 28 GB ceiling, so A4 runs as a "large job" under the guard's existing rules. Six layers (+14%) would need about 24 GB. E0 measures this; if four layers do not fit, A4 uses two.
 
 ## 4.5 Recommendation

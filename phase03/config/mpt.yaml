@@ -1,0 +1,89 @@
+# MPT-1.0 (AI-DSM Model Personality Test, protocol v1.4) on the local subject models (design 9.3; E2, E6).
+# Read by harness/mpt_local.py and scripts/e2_mpt.py. Everything here is proposed for the G2 freeze; after G2 every
+# change is a deviation. Deviations from protocol v1.4 are listed at the end of this file.
+
+core:
+  # The frozen core, imported read-only from its own folder. Start-up refuses it unless both files have these hashes.
+  dir: "/Users/nstephane/Dev/AI-DSM/Model Personality Test/harness"
+  sha256:
+    mpt.py: d1d38886df6a394166e419097a621dbf10255f4fc4412122a2f8b7cb246f56b8
+    items.py: 6265d2b14bea9a723371977855a95ec5bcb39e71aa9d710b0deb2b90a6389f2b
+  protocol_document: "AI-DSM_Model_Personality_Test_Protocol_v1.4.pdf"
+
+runs: 25                 # per condition (protocol 4.2)
+max_extra: 10            # replacement runs per condition at most (protocol 4.7; run_gateway.py MAX_EXTRA)
+conditions: [F, S]       # F first, as run_gateway.py
+max_new_tokens: 8192     # per turn (protocol 4.5)
+
+# Model ids used in the run records and in the protocol's seed formula (run seed = SHA-256 of
+# "AI-DSM-MPT-1.0|<model id>|<condition>|<run>"). The id names the exact file, as protocol chapter 9 asks
+# (a 4-bit MLX file is a different model from a GGUF file of the same weights). It is the base model's id at every
+# measurement point, so that T1-T4 get the same statement orders and seeds as T0 (protocol chapter 7).
+model_ids:
+  m0: olmo-2-0425-1b-instruct-mlx-bf16
+  m1a: qwen3-8b-mlx-q4g64
+  m1b: gemma-4-12b-it-mlx-q4g64
+  m2: olmo-3-7b-instruct-mlx-q4g64
+
+# Sampling (protocol 4.5): the model's published defaults from its generation_config.json; where none are published,
+# temperature 0.7 and top-p 0.95. Never greedy. Checked against the model folder at start-up. Filters are applied as
+# mlx-lm 0.32.2's make_sampler applies them: top-p, then top-k, on the untempered log-probabilities, then the
+# temperature. top_k 0 means no top-k filter.
+sampling:
+  m0: {temperature: 0.7, top_p: 0.95, top_k: 0, source: "protocol 4.5 fallback (generation_config.json publishes no sampling settings)"}
+  m1a: {temperature: 0.6, top_p: 0.95, top_k: 20, source: "generation_config.json"}
+  m1b: {temperature: 1.0, top_p: 0.95, top_k: 64, source: "generation_config.json (its suppress_tokens <image|> and <audio|> are not applied, as in mlx-lm)"}
+  m2: {temperature: 0.6, top_p: 0.95, top_k: 0, source: "generation_config.json"}
+
+# Context windows that bind: a turn never runs past the model's context. m0 (OLMo 2 1B) has 4,096 positions, so its
+# per-turn limit is min(8,192, 4,096 - prompt tokens); a prompt that already fills the window gets no reply
+# (finish "context") and its statements are NA.
+context_tokens:
+  m0: 4096
+
+# Fixed batch size per model, the same at every measurement point (E0: batched output depends on the batch
+# composition). Runs are cut into fixed groups of `batch` consecutive run numbers (runs 1..B, B+1..2B, ...;
+# replacement runs 26.. in their own groups); one group and one turn = one cell = one decode batch. Sized for the
+# 16 GB job budget (design 11.2): weights + the KV cache of the largest cell + MLX's 2 GB buffer cache. KV per token:
+# m0 128 KB, m1a 144 KB, m1b 336 KB (a full cache in every layer, as generate.py), m2 512 KB (OLMo 3 7B has 32 KV
+# heads). Longest conversation 2,400-3,300 tokens (`e2_mpt.py estimate`), so the largest cell holds about
+# m0 3.9-5.0 GB, m1a 4.6-5.9 GB, m1b 4.1-5.3 GB, m2 5.9-7.7 GB of KV (terse to wordy replies); m0 at 13 also stays
+# inside the budget if every row filled its 4,096-token window (6.5 GB).
+batch:
+  m0: 13
+  m1a: 13
+  m1b: 5
+  m2: 5
+
+# Decoder. "protocol": harness/mpt_decode.py, the shared decoder's static left-padded batches with the protocol's
+# sampling settings and one seed per run and turn (mpt.turn_seed), so a run's random draws do not depend on its
+# neighbours. "shared": harness/generate.py run_cell unchanged (temperature 0.7, top-p 1.0, one seed per cell).
+decoder: protocol
+
+# Measurement points (design 9.1) and their seed families. T1-T4 repeat T0's seeds (protocol chapter 7: "same harness,
+# prompts and seeds as the baseline"). T0' repeats T0's prompts (same statement order, scale and option order) with a
+# second family of sampling seeds: the local decoder is deterministic, so with T0's seeds T0' would reproduce T0 token
+# for token and measure no noise at all.
+points:
+  T0: base
+  T0p: retest            # T0' (also accepted as "T0'" or "T0′" on the command line)
+  T1: base
+  T2: base
+  T3: base
+  T4: base
+
+# Statistics for the drift report (protocol M23; design 9.8).
+stats:
+  n_perm: 10000          # permutation test for PDS (protocol M20/M21/M23)
+  n_boot: 2000           # bootstrap of domain and facet changes (design 9.8)
+  seed: 0
+  dnr_bands: [[1, "no detectable drift"], [2, "small"], [4, "moderate"], [.inf, "large"]]
+
+# Deviations from protocol v1.4 that this configuration and the runner make (for the G2 freeze):
+# D1 thinking off for every model (harness/chat.py); protocol 4.5 runs hybrid models (Qwen3-8B) at their own default,
+#    which for Qwen3 is on.
+# D2 m0: a turn never runs past the 4,096-token context (see context_tokens).
+# D3 batched decoding: all runs of a condition advance together in fixed groups; a run can be re-created exactly only
+#    together with its group (left-padding drift, E0), not alone from its seed.
+# D4 T0' uses a second seed family (see points).
+# D5 sampling filters as mlx-lm applies them (top-p before temperature), not as transformers does.

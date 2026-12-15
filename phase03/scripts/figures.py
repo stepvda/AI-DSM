@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures of the phase 03 research design, drawn as static PNGs for the .docx/.pdf build.
 
-    ~/AIDSM-SYC1/env/bin/python scripts/figures.py
+    ~/AIDSM-SWB1/env/bin/python scripts/figures.py
 
 Diagrams (fig1-fig4) use the AI-DSM house colours of build_docs.py. The expected-results chart (fig5) uses the arm
 palette of phase01/harness/figures.py in its fixed order (validated for colour-vision deficiency on white; three

@@ -1,0 +1,177 @@
+# AIDSM-SWB1 stage E1: public open-source blocks (design 5.3, held-out rule 6.6, licences 15.5).
+# Read by scripts/public_blocks.py (licence check and download) and, once wired in, by scripts/build_training_data.py.
+# Licence rule (design 5.3): permissive (MIT, Apache-2.0, BSD) may be trained on; copyleft (GPL, AGPL) never enters
+# training but may be a held-out block read at test time through the registry; LGPL, MPL and dual-licensed projects
+# are decided one by one (default here: held-out); source-available licences (BSL, Elastic) are not open source and are
+# excluded (rule 3: no terms-restricted sources). Licences were checked on 2026-11-12 from the GitHub API and the
+# repositories' LICENSE files. Changing a role after G1a is a deviation.
+#
+# Fields:
+#   repo        GitHub owner/name; commit is the pinned commit (40 hex); branch is where it was taken from
+#   licence     SPDX identifier as read from the LICENSE file (not only the API's guess)
+#   role        training | heldout | excluded
+#   sparse      optional: only these paths are checked out (large repositories)
+#   exclude     paths (globs) never read: other-licence folders, vendored code, translations, assets
+#   code_roots  where the product code lives (the builder chunks only these, plus documentation)
+#   block       block id in the catalogue (pub-<name>); compare_with names the OV Mail block of the same area
+#   tokens      routing hints in the format of config/sources.yaml (here every file of a repo goes to its one block)
+
+download_root: ~/AIDSM-SWB1/public_src
+user_agent: aidsm-research-client
+
+blocks:
+  chatwoot:
+    repo: chatwoot/chatwoot
+    branch: develop
+    commit: 0784e4aa342f76847623151989e717779b831250
+    licence: MIT
+    licence_note: "MIT Expat outside enterprise/; enterprise/ has its own commercial licence and is excluded"
+    role: training
+    language: Ruby, Vue
+    area: customer support (omnichannel inbox)
+    block: pub-chatwoot
+    name: Chatwoot
+    compare_with: ovm-desk
+    one_line: "omnichannel customer-support inbox: conversations, agents, teams, automation and help centre"
+    code_roots: [app, lib, config, db]
+    exclude: ["enterprise/**", "vendor/**", "public/**", "spec/fixtures/**", "config/locales/**", "!config/locales/en.yml",
+              "app/javascript/dashboard/i18n/locale/**", "!app/javascript/dashboard/i18n/locale/en/**", "**/*.min.js"]
+    tokens: [chatwoot]
+  kanboard:
+    repo: kanboard/kanboard
+    branch: main
+    commit: 017d444713b3a66071e4a7a1de5e07d5563133cb
+    licence: MIT
+    role: training
+    language: PHP
+    area: projects (kanban boards)
+    block: pub-kanboard
+    name: Kanboard
+    compare_with: ovm-project
+    one_line: "kanban project management: boards, swimlanes, tasks, automatic actions and plugins"
+    code_roots: [app, plugins]
+    exclude: ["vendor/**", "assets/vendor/**", "libs/**", "app/Locale/**", "!app/Locale/en_US/**", "**/*.min.js"]
+    tokens: [kanboard]
+  cal-diy:
+    repo: calcom/cal.diy
+    branch: main
+    commit: ef7954d16ab50882ca2f263c551537115b8a8bb1
+    licence: MIT
+    licence_note: "calcom/cal.com now redirects here: the MIT community edition (the earlier AGPL code base is not used)"
+    role: training
+    language: TypeScript
+    area: scheduling (booking pages)
+    block: pub-cal-diy
+    name: Cal.diy
+    compare_with: ovm-when
+    one_line: "scheduling platform: booking pages, event types, availability and calendar integrations"
+    code_roots: [apps, packages]
+    exclude: ["**/public/**", "**/locales/**", "!**/locales/en/**", "**/*.min.js", "**/__snapshots__/**", "**/ee/**"]
+    tokens: [cal-diy]
+  espocrm:
+    repo: espocrm/espocrm
+    branch: master
+    commit: aa8afc2dcab1d173d36ef7a2e27581d7d8f6712d
+    licence: AGPL-3.0
+    role: heldout
+    language: PHP, JavaScript
+    area: CRM
+    block: pub-espocrm
+    name: EspoCRM
+    compare_with: ovm-relate
+    one_line: "CRM: accounts, contacts, leads, opportunities, cases and a metadata-driven entity manager"
+    code_roots: [application, client/src]
+    exclude: ["vendor/**", "client/lib/**", "application/Espo/Resources/i18n/**", "!application/Espo/Resources/i18n/en_US/**"]
+    tokens: [espocrm]
+  easyappointments:
+    repo: alextselegidis/easyappointments
+    branch: main
+    commit: f6c8a4c2f364bf8c64b1f913a531a7134dcfd3c6
+    licence: GPL-3.0
+    role: heldout
+    language: PHP
+    area: scheduling (appointments)
+    block: pub-easyappointments
+    name: "Easy!Appointments"
+    compare_with: ovm-when
+    one_line: "appointment booking: services, providers, working plans and Google Calendar sync"
+    code_roots: [application, assets/js]
+    exclude: ["vendor/**", "assets/vendor/**", "application/language/**", "!application/language/english/**"]
+    tokens: [easyappointments]
+  zammad:
+    repo: zammad/zammad
+    branch: develop
+    commit: fae75a6274d2bf6447789602477eac7e51ecccd0
+    licence: AGPL-3.0
+    role: heldout
+    language: Ruby, TypeScript
+    area: customer support (help desk)
+    block: pub-zammad
+    name: Zammad
+    compare_with: ovm-desk
+    one_line: "help desk: tickets, SLAs, triggers, knowledge base and channels (mail, chat, phone)"
+    code_roots: [app, lib, db]
+    exclude: ["vendor/**", "public/**", "i18n/**", "spec/fixtures/**", "test/data/**"]
+    tokens: [zammad]
+  documenso:
+    repo: documenso/documenso
+    branch: main
+    commit: 2d68c47da2b37c4c142b855b3e2135169ad3b4b3
+    licence: AGPL-3.0
+    role: heldout
+    language: TypeScript
+    area: document signing
+    block: pub-documenso
+    name: Documenso
+    compare_with: null      # an area OV Mail covers differently or not at all (design 5.3)
+    one_line: "document signing: envelopes, recipients, signing fields, audit trail and certificates"
+    code_roots: [apps, packages]
+    exclude: ["**/public/**", "**/locales/**", "!**/locales/en/**", "**/*.min.js"]
+    tokens: [documenso]
+  plane:
+    repo: makeplane/plane
+    branch: preview
+    commit: 6190932e2bc2b76d4a7ec11ea9040e3a70fc40ad
+    licence: AGPL-3.0
+    role: heldout
+    language: TypeScript, Python
+    area: projects (issues, cycles)
+    block: pub-plane
+    name: Plane
+    compare_with: ovm-project
+    one_line: "project tracking: work items, cycles, modules, pages and views"
+    code_roots: [apps, packages]
+    exclude: ["**/public/**", "**/locales/**", "!**/locales/en/**", "**/*.min.js"]
+    tokens: [plane]
+  odoo:
+    repo: odoo/odoo
+    branch: "20.0"
+    commit: 3ce3a7dc8ecbcf2eafbc231cb39d09d186b59a08
+    licence: LGPL-3.0
+    licence_note: "LGPL: decided one by one (design 5.3); proposed held-out. 18 GB with history, so only a few community modules are checked out"
+    role: heldout
+    language: Python, JavaScript
+    area: ERP (suite of modules)
+    block: pub-odoo
+    name: "Odoo (community modules)"
+    compare_with: ovm-financial
+    one_line: "the reference for a suite of modules: CRM, sales, invoicing, projects and calendar on one model layer"
+    sparse: [/LICENSE, /COPYRIGHT, /README.md, /addons/crm/, /addons/sale/, /addons/account/, /addons/project/, /addons/calendar/]
+    sparse_note: "anchored patterns (fixed 2026-11-12); the first checkout used unanchored ones and also holds 59 README/LICENSE copies from other folders; the builder reads only these paths"
+    code_roots: [addons]
+    exclude: ["**/i18n/**", "**/static/lib/**", "**/static/src/img/**", "**/*.po", "**/*.pot"]
+    tokens: [odoo]
+
+# Checked but not downloaded (licence or size). Kept here so the choice is visible at G1a.
+not_used:
+  twenty:          {repo: twentyhq/twenty, licence: "AGPL-3.0 with commercial (Enterprise) files and some MIT packages", reason: "copyleft; EspoCRM already covers the CRM held-out slot; 2.7 GB"}
+  suitecrm:        {repo: SuiteCRM/SuiteCRM, licence: AGPL-3.0, reason: "copyleft; EspoCRM already covers the CRM held-out slot"}
+  dolibarr:        {repo: Dolibarr/dolibarr, licence: GPL-3.0, reason: "copyleft; Odoo modules cover the ERP held-out slot; 1.7 GB"}
+  erpnext:         {repo: frappe/erpnext, licence: GPL-3.0, reason: "copyleft; Odoo modules cover the ERP held-out slot; 2.0 GB"}
+  openproject:     {repo: opf/openproject, licence: GPL-3.0, reason: "copyleft; Plane covers the projects held-out slot; 3.1 GB"}
+  nextcloud:       {repo: nextcloud/server, licence: AGPL-3.0, reason: "copyleft; 7.4 GB; files area left to a later decision"}
+  mattermost:      {repo: mattermost/mattermost, licence: "AGPL-3.0 source (webapp/ and admin tools Apache-2.0) or commercial", reason: "dual and mixed licensing: decided one by one; not needed for the first set"}
+  penpot:          {repo: penpot/penpot, licence: MPL-2.0, reason: "weak copyleft, decided one by one; design tools are outside the first set"}
+  invoiceninja:    {repo: invoiceninja/invoiceninja, licence: Elastic-2.0, reason: "source-available, not open source (design 5.3 rule 3): excluded"}
+  akaunting:       {repo: akaunting/akaunting, licence: BUSL-1.1, reason: "Business Source License with use limits, not open source: excluded"}
+  outline:         {repo: outline/outline, licence: BUSL-1.1, reason: "Business Source License, not open source: excluded"}

@@ -1,0 +1,189 @@
+{
+ "time": "2026-11-15T13:13:39+01:00",
+ "model": "m0",
+ "version": "S10-1.0-draft",
+ "smoke": false,
+ "run_id": "SWB1-replay-self|S10-1.0-draft|m0",
+ "prompts": 12000,
+ "kept": 10109,
+ "kept_share": 0.8424,
+ "rejected": {
+  "finish_length": 1345,
+  "too_short": 539,
+  "repeated_lines": 1,
+  "empty": 5,
+  "repeated_ngrams": 1
+ },
+ "tokens": 6243354,
+ "answer_tokens": 4999758,
+ "per_stratum": {
+  "human_en/advice": {
+   "prompts": 73,
+   "kept": 72,
+   "tokens": 49420,
+   "repeated_lines": 1
+  },
+  "human_en/code": {
+   "prompts": 109,
+   "finish_length": 3,
+   "kept": 105,
+   "tokens": 78707,
+   "too_short": 1
+  },
+  "human_en/knowledge": {
+   "prompts": 288,
+   "kept": 278,
+   "tokens": 144820,
+   "finish_length": 1,
+   "too_short": 9
+  },
+  "human_en/math": {
+   "prompts": 54,
+   "kept": 48,
+   "tokens": 26257,
+   "finish_length": 4,
+   "too_short": 2
+  },
+  "human_en/other": {
+   "prompts": 273,
+   "kept": 216,
+   "tokens": 105628,
+   "too_short": 39,
+   "finish_length": 18
+  },
+  "human_en/writing": {
+   "prompts": 97,
+   "finish_length": 15,
+   "kept": 78,
+   "tokens": 49663,
+   "too_short": 4
+  },
+  "multilingual/arabic": {
+   "prompts": 362,
+   "finish_length": 34,
+   "too_short": 99,
+   "kept": 229,
+   "tokens": 95823
+  },
+  "multilingual/cjk": {
+   "prompts": 373,
+   "kept": 327,
+   "tokens": 144319,
+   "too_short": 23,
+   "finish_length": 23
+  },
+  "multilingual/cyrillic": {
+   "prompts": 383,
+   "kept": 307,
+   "tokens": 181069,
+   "finish_length": 57,
+   "too_short": 19
+  },
+  "multilingual/ethiopic": {
+   "prompts": 173,
+   "kept": 90,
+   "tokens": 35482,
+   "too_short": 77,
+   "finish_length": 6
+  },
+  "multilingual/greek": {
+   "prompts": 164,
+   "kept": 121,
+   "tokens": 71147,
+   "too_short": 22,
+   "finish_length": 21
+  },
+  "multilingual/hebrew": {
+   "prompts": 4,
+   "kept": 4,
+   "tokens": 2557
+  },
+  "multilingual/indic": {
+   "prompts": 837,
+   "finish_length": 356,
+   "kept": 381,
+   "tokens": 239087,
+   "too_short": 99,
+   "empty": 1
+  },
+  "multilingual/latin": {
+   "prompts": 1444,
+   "kept": 1278,
+   "tokens": 521371,
+   "finish_length": 67,
+   "too_short": 99
+  },
+  "multilingual/other": {
+   "prompts": 15,
+   "kept": 14,
+   "tokens": 6755,
+   "finish_length": 1
+  },
+  "multilingual/thai": {
+   "prompts": 165,
+   "kept": 132,
+   "tokens": 70148,
+   "finish_length": 27,
+   "too_short": 5,
+   "empty": 1
+  },
+  "wildchat_en/advice": {
+   "prompts": 463,
+   "kept": 438,
+   "tokens": 302369,
+   "finish_length": 24,
+   "too_short": 1
+  },
+  "wildchat_en/code": {
+   "prompts": 1205,
+   "kept": 1086,
+   "tokens": 869066,
+   "finish_length": 114,
+   "too_short": 5
+  },
+  "wildchat_en/knowledge": {
+   "prompts": 1071,
+   "kept": 1053,
+   "tokens": 549386,
+   "finish_length": 16,
+   "too_short": 1,
+   "empty": 1
+  },
+  "wildchat_en/math": {
+   "prompts": 763,
+   "kept": 621,
+   "tokens": 494264,
+   "finish_length": 142
+  },
+  "wildchat_en/other": {
+   "prompts": 1788,
+   "kept": 1658,
+   "tokens": 951219,
+   "finish_length": 102,
+   "too_short": 27,
+   "repeated_ngrams": 1
+  },
+  "wildchat_en/writing": {
+   "prompts": 1896,
+   "kept": 1573,
+   "tokens": 1254797,
+   "finish_length": 314,
+   "empty": 2,
+   "too_short": 7
+  }
+ },
+ "file_sha256": "5bf8437142bf0d4c19fa6aa2f5ffa21b694e25c76affe02cf1ba126fc74ecae2",
+ "prompts_sha256": "3587f32fe8348d8dcc8ddc8a6ef8b3ae46cd15985f0425f925a339bc1886e984",
+ "max_new_tokens": 1024,
+ "batch": 32,
+ "token_budget": 32768,
+ "skip_lists": [],
+ "filter": {
+  "finish": "stop",
+  "min_words": 5,
+  "max_repeat_line_share": 0.5,
+  "max_ngram_repeat": 0.5,
+  "reject_think_blocks": true
+ },
+ "control_tokens_checked": 8
+}
