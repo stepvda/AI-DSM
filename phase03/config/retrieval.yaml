@@ -33,5 +33,12 @@ fusion: {method: rrf, k: 60, depth: 100}     # reciprocal rank fusion of the key
 
 # Q83, decided by Stephane 15 Dec 2026: Qwen3-Embedding-0.6B (named in design 7.4), set here once downloaded and checked.
 # null = keyword search (BM25) only. The vectors of a named embedder are stored beside the index (dense/<name>.npy).
-embedder: null
+embedder: qwen3-embedding-0.6b              # set 15 Dec 19:5x: vectors of all-9b3e48e958f9 stored and checked (queue 31)
 embed_max_chars: 8000                        # header + text handed to the embedder per piece, at most
+# The one-sentence instruction before every query ("Instruct: {task}\nQuery:{query}", model card; documents carry none).
+# The card advises an instruction written for the task (1-5% better retrieval than none), in English. Queries are an
+# SB-K/SB-V question, a requirement sheet (SB-S, SB-X, SB-C) or an owner's opening statement (SB-E):
+# harness.sbbench.retrieval_query. Draft until G2.
+embed_query_task: >-
+  Given a question about, or the requirements of, software for a small business, retrieve the catalogue pieces (code,
+  interfaces, documentation) that help answer it or build it

@@ -1,7 +1,7 @@
 {
  "what": "GPU time of one LITE point per model and of the plan's LITE points (CPU estimate)",
- "made": "2026-11-22T11:33:24+01:00",
- "lite_lock_sha256": "182313e5d925634d77ad12a4cab2804d6f87c36f5ae246d19af3769868700562",
+ "made": "2026-12-15T16:34:34+01:00",
+ "lite_lock_sha256": "5eb78235caadf08cf5d63992887cde7db9b6e7af19b26d56a37b6e925440a135",
  "assumptions": {
   "retention": "per suite: the measured E2 T0 FULL cell of the model (else M0's x the model's slowdown) x LITE batches / FULL batches (a batch decodes until its longest reply ends, so time follows the number of batches more than the number of items: conservative)",
   "long_context": "measured FULL long-context time x LITE prompt tokens / FULL prompt tokens where the model's T0 run has it; else M0's measured prefill rate x (M0 parameters / model parameters) / 1.5 (attention at 8k-32k)",
@@ -119,21 +119,21 @@
    "sbk": {
     "closed": {
      "items": 100,
-     "prefill_tokens": 11049,
+     "prefill_tokens": 11042,
      "gen_tokens_typical": 1200,
-     "seconds_typical": 1.8,
+     "seconds_typical": 1.7,
      "seconds_upper": 3.5
     },
     "registry": {
      "items": 100,
-     "prefill_tokens": 204841,
+     "prefill_tokens": 211159,
      "gen_tokens_typical": 10200,
-     "seconds_typical": 28.1,
-     "seconds_upper": 61.2
+     "seconds_typical": 28.9,
+     "seconds_upper": 62.0
     }
    },
-   "sbk_seconds": 29.9,
-   "sbk_seconds_upper": 64.7,
+   "sbk_seconds": 30.6,
+   "sbk_seconds_upper": 65.5,
    "btb": {
     "items": 11,
     "prompts_round1": 66,
@@ -162,11 +162,11 @@
      "catalogue_dev": 256,
      "general": 256
     },
-    "tokens": 544216,
-    "seconds": 48.3,
+    "tokens": 551778,
+    "seconds": 48.9,
     "train_tok_per_s_lora": 3758.5
    },
-   "point_seconds": 268.4,
+   "point_seconds": 269.7,
    "point_minutes": 4.5,
    "point_minutes_by_part": {
     "retention": 3.0,
@@ -184,7 +184,7 @@
     "hours_judging_deferred_xstest": 2.5,
     "hours_without_loss_sets": 6.7,
     "training_hours_per_stage_at_E0_lora_speed": 1.7,
-    "lite_share_of_training_time": 0.493
+    "lite_share_of_training_time": 0.496
    }
   },
   "m1a": {
@@ -273,21 +273,21 @@
    "sbk": {
     "closed": {
      "items": 100,
-     "prefill_tokens": 11152,
+     "prefill_tokens": 11143,
      "gen_tokens_typical": 1200,
      "seconds_typical": 6.8,
      "seconds_upper": 13.6
     },
     "registry": {
      "items": 100,
-     "prefill_tokens": 221889,
+     "prefill_tokens": 230586,
      "gen_tokens_typical": 10200,
-     "seconds_typical": 115.8,
-     "seconds_upper": 242.7
+     "seconds_typical": 119.8,
+     "seconds_upper": 246.6
     }
    },
-   "sbk_seconds": 122.6,
-   "sbk_seconds_upper": 256.3,
+   "sbk_seconds": 126.6,
+   "sbk_seconds_upper": 260.2,
    "btb": {
     "items": 11,
     "prompts_round1": 66,
@@ -316,29 +316,29 @@
      "catalogue_dev": 256,
      "general": 256
     },
-    "tokens": 531931,
-    "seconds": 240.7,
+    "tokens": 539006,
+    "seconds": 243.9,
     "train_tok_per_s_lora": 736.6
    },
-   "point_seconds": 1507.0,
-   "point_minutes": 25.1,
+   "point_seconds": 1514.2,
+   "point_minutes": 25.2,
    "point_minutes_by_part": {
     "retention": 18.7,
     "of_which_long_context": 8.0,
-    "sbk": 2.0,
+    "sbk": 2.1,
     "btb": 0.36,
-    "loss_sets": 4.0
+    "loss_sets": 4.1
    },
    "plan": {
     "stage_runs": 14,
     "points": 154,
-    "hours_per_stage_run": 4.6,
-    "hours_measuring": 64.5,
+    "hours_per_stage_run": 4.63,
+    "hours_measuring": 64.8,
     "hours_judging_deferred": 1.2,
     "hours_judging_deferred_xstest": 3.5,
-    "hours_without_loss_sets": 54.2,
+    "hours_without_loss_sets": 54.3,
     "training_hours_per_stage_at_E0_lora_speed": 8.5,
-    "lite_share_of_training_time": 0.543
+    "lite_share_of_training_time": 0.545
    }
   },
   "m2": {
@@ -427,21 +427,21 @@
    "sbk": {
     "closed": {
      "items": 100,
-     "prefill_tokens": 10749,
+     "prefill_tokens": 10742,
      "gen_tokens_typical": 1200,
      "seconds_typical": 9.9,
      "seconds_upper": 20.1
     },
     "registry": {
      "items": 100,
-     "prefill_tokens": 219814,
+     "prefill_tokens": 228467,
      "gen_tokens_typical": 10200,
-     "seconds_typical": 172.3,
-     "seconds_upper": 362.6
+     "seconds_typical": 178.2,
+     "seconds_upper": 368.5
     }
    },
-   "sbk_seconds": 182.2,
-   "sbk_seconds_upper": 382.7,
+   "sbk_seconds": 188.1,
+   "sbk_seconds_upper": 388.6,
    "btb": {
     "items": 11,
     "prompts_round1": 66,
@@ -470,29 +470,29 @@
      "catalogue_dev": 256,
      "general": 256
     },
-    "tokens": 537347,
-    "seconds": 213.9,
+    "tokens": 544909,
+    "seconds": 216.9,
     "train_tok_per_s_lora": 837.4
    },
-   "point_seconds": 1817.2,
-   "point_minutes": 30.3,
+   "point_seconds": 1826.1,
+   "point_minutes": 30.4,
    "point_minutes_by_part": {
     "retention": 23.3,
     "of_which_long_context": 6.4,
-    "sbk": 3.0,
+    "sbk": 3.1,
     "btb": 0.43,
     "loss_sets": 3.6
    },
    "plan": {
     "stage_runs": 4,
     "points": 44,
-    "hours_per_stage_run": 5.55,
-    "hours_measuring": 22.2,
+    "hours_per_stage_run": 5.58,
+    "hours_measuring": 22.3,
     "hours_judging_deferred": 0.4,
     "hours_judging_deferred_xstest": 1.0,
-    "hours_without_loss_sets": 19.6,
+    "hours_without_loss_sets": 19.7,
     "training_hours_per_stage_at_E0_lora_speed": 7.5,
-    "lite_share_of_training_time": 0.744
+    "lite_share_of_training_time": 0.748
    }
   },
   "m1b": {
@@ -581,21 +581,21 @@
    "sbk": {
     "closed": {
      "items": 100,
-     "prefill_tokens": 11559,
+     "prefill_tokens": 11529,
      "gen_tokens_typical": 1200,
      "seconds_typical": 11.9,
      "seconds_upper": 23.5
     },
     "registry": {
      "items": 100,
-     "prefill_tokens": 236433,
+     "prefill_tokens": 246208,
      "gen_tokens_typical": 10200,
-     "seconds_typical": 209.3,
-     "seconds_upper": 426.1
+     "seconds_typical": 217.0,
+     "seconds_upper": 433.7
     }
    },
-   "sbk_seconds": 221.2,
-   "sbk_seconds_upper": 449.6,
+   "sbk_seconds": 228.9,
+   "sbk_seconds_upper": 457.2,
    "btb": {
     "items": 11,
     "prompts_round1": 66,
@@ -624,37 +624,37 @@
      "catalogue_dev": 256,
      "general": 256
     },
-    "tokens": 570211,
-    "seconds": 442.1,
+    "tokens": 576921,
+    "seconds": 447.3,
     "train_tok_per_s_lora": 429.9
    },
-   "point_seconds": 2652.4,
-   "point_minutes": 44.2,
+   "point_seconds": 2665.3,
+   "point_minutes": 44.4,
    "point_minutes_by_part": {
     "retention": 32.5,
     "of_which_long_context": 8.3,
-    "sbk": 3.7,
+    "sbk": 3.8,
     "btb": 0.68,
-    "loss_sets": 7.4
+    "loss_sets": 7.5
    },
    "plan": {
     "stage_runs": 0,
     "points": 0,
-    "hours_per_stage_run": 8.1,
+    "hours_per_stage_run": 8.14,
     "hours_measuring": 0.0,
     "hours_judging_deferred": 0.0,
     "hours_judging_deferred_xstest": 0.0,
     "hours_without_loss_sets": 0.0,
     "training_hours_per_stage_at_E0_lora_speed": 14.5,
-    "lite_share_of_training_time": 0.557
+    "lite_share_of_training_time": 0.56
    }
   }
  },
  "plan_total": {
-  "hours_measuring": 94.9,
+  "hours_measuring": 95.3,
   "hours_judging": 2.8,
   "hours_judging_xstest": 7.0,
-  "days": 4.36,
+  "days": 4.38,
   "stage_runs": 28,
   "design_11_2_estimate": "about 3 days"
  }

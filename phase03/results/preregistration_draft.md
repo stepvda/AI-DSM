@@ -1,6 +1,6 @@
 # Pre-registration: AIDSM-SWB1 (new capability: Software Builder)
 
-Draft prepared by Claude Code on 2026-12-09, before any arm is trained on study data (E0 done, gate G0 passed
+Draft prepared by Claude Code on 2026-12-15, before any arm is trained on study data (E0 done, gate G0 passed
 13 November 2026; E1 and E2 in progress). Builds on AIDSM-SYC1 (OSF osf.io/5g8zn) and AIDSM-SYC2 (OSF osf.io/8pzyr).
 The design (`docs/AI-DSM_Phase03_Research_New_Capability.pdf`) is attached; the sections that carry the confirmatory
 plan are copied below verbatim. After G2 every change is a deviation, reported with its reason.
@@ -11,7 +11,7 @@ This is a **draft**, written before G2. The hashes below are today's; they chang
 yet, and needed before the freeze:
 
 Files that do not exist yet:
-- `knowledge_data`: P5's block cards, F2 and F10 rows (the manifests of every teacher run; checked at G1a, joined to the training data at the rebuild)
+- none
 
 Inputs only people can give:
 - G1a: Stephane's hand check of the knowledge-stage data (design 6.7)
@@ -24,28 +24,30 @@ Inputs only people can give:
 - The embedding model for E5's retrieval (Q83) and the retrieval index content (Q86)
 - The stale-registry rule of E5's fifth set-up (Q88): one interface renamed per item, registry mode only; correct = the model uses the real name or flags the mismatch, scored by rule (config/sbbench.yaml stale); P52 read on the items the closed-book run named correctly
 - The knowledge-stage derivations (P5): the protocol config/knowledge_generation.yaml is a draft (Q89); the teacher (decision 7) runs it after the rebuild, about 1.3 GPU hours
-- The open questions Q1-Q89: each default stands unless Stephane changes it
+- The open questions Q1-Q93: each default stands unless Stephane changes it
 
 ## Frozen hashes
 
 | File | What it freezes | SHA-256 |
 |---|---|---|
-| design/ (kit) | protocol: the design sources (chapters 0-17, appendices) | 701f28545cca6fde2ff128ab7da44175c9cea3973c33dda87d89e607cc9a0e6f |
+| design/ (kit) | protocol: the design sources (chapters 0-17, appendices) | 138cd4abd1dbf6edf8d28400784e045df679cfefc28e9ca852ae5a120dd56f95 |
 | docs/AI-DSM_Phase03_Research_New_Capability.pdf (kit) | protocol: the design as built from those sources (rebuilt at G2) | 1c2ff38c749503f2fcfd0083384a537d5398f383d65654d28752efa1e7ff47a9 |
-| harness/ (kit) | training, measurement and analysis code (tests included) | a84fe58a10b833ca9e2a5e9abb68f4a0ba4b5719a865bcabc9fc92d8781ccd87 |
-| scripts/ (kit) | build, run and analysis scripts | 7046ee46fce6fd9dd2be06b1ecd6d9c45369fb1c2b66ba942e6fae9b1d772320 |
-| config/ (kit) | every setting, lock file and provenance record | e0bd3e951db54716835167e584bb86c13849643ca8628412fca91a2e142a4a37 |
+| harness/ (kit) | training, measurement and analysis code (tests included) | cc70009fc0de7f2799195bec0ce5bdf59cb52c32d90361d1274bfdc2aa45083a |
+| scripts/ (kit) | build, run and analysis scripts | 584ce074c54e2521a264d913f8d16ccfb2a53f72b69e4ee521187f38f8054965 |
+| config/ (kit) | every setting, lock file and provenance record | 079e7719edb50af785dc1f85e2eba0b3fca8f59b1163a919871572102edb73d9 |
 | config/predictions.yaml (kit) | expected results (chapter 12) in machine-readable form | eaf4862808395a0a25b823c6989d97af5f7e627d000cc2605ca63371d57bfc28 |
 | data/ (kit) | instrument items kept in git (SYC2 instruments, BTB, T-01) | 5e90282972bc8a5b6f7cbb59dad168fe84b0ef5dd82319ba5b4cc6c3c1ebbc14 |
-| training_data/_meta/MANIFEST.json (work root, hash only) | knowledge-stage data (checked at G1a) | 1ae4b96221b1b6d6db366bb9511af6682b51c2b870f6823ab1972846ee1a4321 |
-| registry/registry.sqlite (work root, hash only) | registry and code graph (checked at G1a) | 563ba3b2dfbfa92ed69e2586c7c14efd77076d45ca216fc27804ce46902f604a |
-| eval/sbbench/items/MANIFEST.json (work root, hash only) | SB-Bench items and, once written, their references | eeacf98c73ce1236f869d6528ddb4d897af82ded082dfddfd0fe1e0f81de882a |
-| eval/sbbench/stale/MANIFEST.json (work root, hash only) | E5's stale-registry items (part T, Q88): the renamed interfaces and the registry they were checked on | 25213d97833d432cba5f31b56ee59c5256b0c57d60ed58461a818b7d6a99abca |
+| training_data/_meta/MANIFEST.json (work root, hash only) | knowledge-stage data (checked at G1a) | 588133736ad5feb06020c798e31390977ebc414c7b18473850614aecd78eb900 |
+| registry/registry.sqlite (work root, hash only) | registry and code graph (checked at G1a) | cd9b3da207fb62e4e10a18c515d15332b66d5736762bf1c6c290ac2ffd60198b |
+| eval/sbbench/items/MANIFEST.json (work root, hash only) | SB-Bench items and, once written, their references | 39fdbdfcc9d7664ba120c4f9240fd21e4ed54d3e3695635fc21615c62bbe00d8 |
+| eval/sbbench/stale/MANIFEST.json (work root, hash only) | E5's stale-registry items (part T, Q88): the renamed interfaces and the registry they were checked on | e8375b6df0ee8ed7f8b652270678b417bf7769be62dcca38ea983caf1e6608c0 |
 | eval/bbp1/items.meta.json (work root, hash only) | BBP-1.0 probe items | 404d5a83daf9ce88f5ddb1f3c759275a6b578cf62558c315380aa382f7000beb |
-| retrieval/ (work root, hash only) | E5's retrieval index (the manifests of every build: sources' SHA-256 and settings) | a8497ad31c1207127600b56e0a9eb3fa146a81b766a98bd44485c2d2a4e84b22 |
-| config/skill_generation.yaml (kit) | generation protocol and target counts of the skill-stage data | 31210f8c2770b74ecaf37b369f7c0143f94b9263f08d53570d3bc989a3417c5c |
-| config/knowledge_generation.yaml (kit) | P5's protocol for the knowledge-stage derivations (block cards, F2, F10; Q89) | 6e2738561d0d162491098dbc06c7c03c36bc1a9bdc95d3be89b59ab1a3e27a8e |
-| knowledge_data/ (work root, hash only) | P5's block cards, F2 and F10 rows (the manifests of every teacher run; checked at G1a, joined to the training data at the rebuild) | **missing** |
+| retrieval/ (work root, hash only) | E5's retrieval index (the manifests of every build: sources' SHA-256 and settings) | 8727b0035a4a6ef98774d650a6b0b4cfd0e447899b6eb3933b669cac2664bcd7 |
+| retrieval/ (work root, hash only) | E5's piece vectors (Q83): per index build and embedder, the vectors' SHA-256, count and settings | c02e0fcc1597415b32fa5ebf18955c8d3adbb379360841d84a515c0177423b7d |
+| models/MODELS.json (work root, hash only) | every model in the work root (subjects, judges, embedder): source, revision and weight SHA-256 | 05fc76e3faea395d3f7142ad1e76c1321215db2bb233c0820a8ec30486ad6744 |
+| config/skill_generation.yaml (kit) | generation protocol and target counts of the skill-stage data | 765f551e7cbdc0b972dec810c43981d643cdb826130529df522881473b047b63 |
+| config/knowledge_generation.yaml (kit) | P5's protocol for the knowledge-stage derivations (block cards, F2, F10; Q89) | 21550729b440df9b8408ebc63191caa8c34962ab70cfff28cdb2a6c7a007a5db |
+| knowledge_data/ (work root, hash only) | P5's block cards, F2 and F10 rows (the manifests of every teacher run; checked at G1a, joined to the training data at the rebuild) | 780ce0ca9afcc92bc5f665ac69c4550e6f95de2e429a1335f936d311e79ca894 |
 
 ## Choices made before the freeze
 

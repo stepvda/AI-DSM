@@ -61,6 +61,10 @@ FROZEN = [
      "why": "BBP-1.0 probe items"},
     {"key": "retrieval_index", "kind": "tree", "where": "work", "path": "retrieval", "pattern": "manifest.json",
      "why": "E5's retrieval index (the manifests of every build: sources' SHA-256 and settings)"},
+    {"key": "retrieval_vectors", "kind": "tree", "where": "work", "path": "retrieval", "pattern": "dense/*.json",
+     "why": "E5's piece vectors (Q83): per index build and embedder, the vectors' SHA-256, count and settings"},
+    {"key": "models_manifest", "kind": "file", "where": "work", "path": "models/MODELS.json",
+     "why": "every model in the work root (subjects, judges, embedder): source, revision and weight SHA-256"},
     {"key": "skill_protocol", "kind": "file", "where": "kit", "path": "config/skill_generation.yaml",
      "why": "generation protocol and target counts of the skill-stage data"},
     {"key": "knowledge_protocol", "kind": "file", "where": "kit", "path": "config/knowledge_generation.yaml",
@@ -85,7 +89,7 @@ HUMAN = [
     "items the closed-book run named correctly",
     "The knowledge-stage derivations (P5): the protocol config/knowledge_generation.yaml is a draft (Q89); the teacher "
     "(decision 7) runs it after the rebuild, about 1.3 GPU hours",
-    "The open questions Q1-Q89: each default stands unless Stephane changes it",
+    "The open questions Q1-Q93: each default stands unless Stephane changes it",
 ]
 
 

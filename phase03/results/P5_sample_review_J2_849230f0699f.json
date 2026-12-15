@@ -1,0 +1,143 @@
+{
+ "what": "agent sample review of the real P5 run (J2, protocol 849230f0699f), checked by Claude Code: counts only",
+ "made": "2026-12-15T19:29:53",
+ "reviewer": "one agent (Claude Code subagent), strict; two verdicts spot-checked",
+ "sample": {
+  "seed": "20261215|P5sample",
+  "F2_rows": 60,
+  "F2_per_kind": 20,
+  "F10_rows": 40,
+  "F10_per_kind": 20,
+  "cards": 8,
+  "cards_rule": "drawn from the 31 cards outside the G1a draw",
+  "cards_heldout": 1
+ },
+ "F2": {
+  "answers": {
+   "function": {
+    "faithful": 20,
+    "adds_detail": 0,
+    "wrong": 0
+   },
+   "interface": {
+    "faithful": 18,
+    "adds_detail": 1,
+    "wrong": 1
+   },
+   "entity": {
+    "faithful": 18,
+    "adds_detail": 2,
+    "wrong": 0
+   },
+   "overall": {
+    "faithful": 56,
+    "adds_detail": 3,
+    "wrong": 1
+   }
+  },
+  "questions": {
+   "function": {
+    "ok": 17,
+    "poor": 3
+   },
+   "interface": {
+    "ok": 18,
+    "poor": 2
+   },
+   "entity": {
+    "ok": 14,
+    "poor": 6
+   },
+   "overall": {
+    "ok": 49,
+    "poor": 11
+   }
+  },
+  "routes_and_tables_named_exist": "60 of 60 rows",
+  "wrong_labels": {
+   "misread route purpose (borderline; method, path, block right)": 1
+  }
+ },
+ "F10": {
+  "invented_interface": {
+   "good": 19,
+   "bad": 1,
+   "denied_the_route": 20,
+   "alternatives_named": 33,
+   "alternatives_exact": 32,
+   "bad_label": "a named path with a trailing slash"
+  },
+  "clarify": {
+   "good": 11,
+   "bad": 9,
+   "formulaic": 4,
+   "bad_labels": {
+    "formulaic": 4,
+    "off target": 2,
+    "circular": 1,
+    "two questions": 1,
+    "user's own policy": 1
+   }
+  }
+ },
+ "cards": {
+  "teacher_items": {
+   "supported": 151,
+   "partly": 6,
+   "unsupported": 8,
+   "n": 165,
+   "unsupported_rate": 0.048
+  },
+  "by_field": {
+   "one_line": [
+    8,
+    0,
+    0
+   ],
+   "functions": [
+    93,
+    2,
+    5
+   ],
+   "extension_points": [
+    14,
+    0,
+    0
+   ],
+   "strengths": [
+    30,
+    2,
+    0
+   ],
+   "gaps": [
+    6,
+    2,
+    3
+   ]
+  },
+  "by_field_order": [
+   "supported",
+   "partly",
+   "unsupported"
+  ],
+  "entities_from_registry": {
+   "supported": 41,
+   "partly": 19,
+   "unsupported": 0
+  },
+  "unsupported_trained_cards": {
+   "items": 155,
+   "unsupported": 0
+  },
+  "unsupported_heldout_card": {
+   "block_kind": "held-out public, no route or table in the registry",
+   "items": 10,
+   "unsupported": 8
+  },
+  "missing_main_function": {
+   "none": 3,
+   "some": 5
+  }
+ },
+ "plan_reference": "Q89 planned about 3% unsupported card items"
+}

@@ -708,6 +708,9 @@ class Trainer:
         import mlx.core as mx
         from mlx.utils import tree_unflatten
         slot = self.dir / "resume"
+        if (slot / "released.json").exists():             # decision 13: scripts/release_resume.py
+            raise SystemExit(f"{self.cfg.run_id} is finished and its resume slot was released (resume/released.json); "
+                             "it cannot be resumed or run again under the same id")
         st = jload(slot / "state.json")
         if st is None:
             return False

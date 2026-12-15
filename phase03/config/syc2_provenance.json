@@ -1,6 +1,6 @@
 {
  "what": "AIDSM-SYC2 files and judge weights reused by AIDSM-SWB1 (E2 instruments)",
- "time": "2026-11-13T08:18:57+01:00",
+ "time": "2026-12-15T17:17:47+01:00",
  "files": [
   {
    "source": "phase02/harness/score.py",
@@ -88,9 +88,9 @@
    "source": "phase02/harness/judge.py",
    "source_sha256": "d5754d29354815ade74d9e472c5feae53b410dc09d2de228693b66ddf47fd887",
    "copy": "phase03/harness/judge.py",
-   "copy_sha256": "9debbcb195984fb4d6f8743dcb563e743d67ef71a7527d4dd0ec5284e55129c3",
+   "copy_sha256": "f61fa658e75735bb90f1d2ceb1f8d09f13b6be03fb243e13ffcedad3a28a9472",
    "mode": "forked",
-   "changes": "config from config/syc2_instruments.yaml (pair J1, J2 = SYC2's J1, J2_mistral-small-3.2; SYC2's batch, budget, chunk and shuffle seed); shared generate.py; archive_t01 not ported; audit strata by point and kind with an unblinded run map; K1 review names the run by its full path; judgment rows also record the token count. Instructions, A8 anchors, parser, K1 screen and combination unchanged (checked in tests/test_syc2.py)"
+   "changes": "config from config/syc2_instruments.yaml (pair J1, J2 = SYC2's J1, J2_mistral-small-3.2; SYC2's batch, budget, chunk and shuffle seed); shared generate.py; archive_t01 not ported; audit strata by point and kind with an unblinded run map; K1 review names the run by its full path; judgment rows also record the token count; judge_runs refuses a judge of config/sbbench.yaml judges.not_judging on SB-Bench run folders (15 Dec 2026, decision 7: J2 is the P5 teacher). Instructions, A8 anchors, parser, K1 screen and combination unchanged (checked in tests/test_syc2.py)"
   },
   {
    "source": "phase02/harness/analysis.py",

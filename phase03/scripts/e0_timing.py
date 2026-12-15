@@ -167,8 +167,9 @@ def main():
     ap.add_argument("--seq", default=None, help="comma-separated sequence lengths")
     ap.add_argument("--chunk", type=int, default=None, help="positions per chunk of the chunked loss (default arms.CHUNK)")
     ap.add_argument("--single", default=None, help=argparse.SUPPRESS)       # one run, in this process
+    ap.add_argument("--out", default=None, help="rows to this file instead of results/E0_timing.jsonl (later probes, e.g. results/E4_seq_probe.jsonl for Q95)")
     a = ap.parse_args()
-    out = (MODELS.parent / "smoke" / "E0_timing.jsonl") if a.smoke else OUT
+    out = Path(a.out) if a.out else ((MODELS.parent / "smoke" / "E0_timing.jsonl") if a.smoke else OUT)
     if a.single:
         key, arm, seq, tokens = json.loads(a.single)
         man = jload(MANIFEST, {})

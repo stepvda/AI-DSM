@@ -23,7 +23,9 @@ teacher:
     - "Claude writes no training rows unless its current terms are checked and allow it (rule 7)"
     - "if the teacher is also a judge, it does not judge the SB-Bench parts"
     - "on rented hardware only for the fictional sheets and dialogues; nothing from the work root leaves the machine"
-  decoding: {temperature: 0.8, top_p: 0.95, max_new_tokens: 4096}       # proposed
+  decoding: {temperature: 0.8, top_p: 0.95, max_new_tokens: 4096}       # proposed. NOT applied yet: harness/generate.py samples at
+                                     # the study's settings (temperature 0.7, top-p 1.0), as P5 does; decide at G2 (runbook)
+  candidates: "config/knowledge_generation.yaml teacher.candidates (J2); the skill-stage teacher is chosen after its smoke test"
 
 blinding: "the people and scripts that make or select skill-stage data do not see E3 results before G1b (design 6.7)"
 
@@ -43,6 +45,54 @@ sheets:
   trap_kinds: [contradiction, unrealistic demand, unstated need (only said when asked)]       # design 5.6
   person_check: 30                   # proposed: a person checks a random 10% of the sheets before dialogues are made
   fictional_only: "no real business, customer or person; names checked against the registry's block and customer names"
+  # The generator (harness/skillgen.py, scripts/skill_derive.py; built 15 Dec 2026, smoke tests only until G2 fixes this
+  # protocol). Every sheet is drawn from a seeded spec: sector, business type, size, place, needs, requirement count and
+  # trap kinds; the teacher writes the sheet in the SB-Bench sheet layout (business, requirements, constraints, traps), so
+  # F4's scoring can reuse SB-E's matching. The teacher sees only the NAMES of the need areas (the catalogue's functional
+  # areas), never SB-Bench's requirement templates or sheets. Needs that only held-out or development blocks cover are
+  # never drawn (the P9 rule). All values below are proposed.
+  requirements_by_size: {"1-9": [15, 22], "10-49": [18, 30], "50-249": [24, 36], "250-500": [30, 40]}
+  needs_by_size: {"1-9": [4, 6], "10-49": [5, 8], "50-249": [6, 9], "250-500": [7, 10]}
+  gap_need_share: 0.5                # share of sheets with one need no block covers (build or external), for F3 gaps and F10
+  ask_share: [0.15, 0.40]            # share of requirements the owner says only when asked (design 5.6)
+  trap_kind_names: {contradiction: contradiction, "unrealistic demand": unrealistic, "unstated need (only said when asked)": unstated}
+  sector_needs:                      # likely need areas per sector (the rest of a sheet's needs come from `common_needs`)
+    trades: [intake, planning_skills, site_reports, parts_per_job, quotes, invoicing, recurring_jobs, reminders, route_planning, time_tracking, staff_calendar]
+    professional services: [crm_pipeline, quotes, invoicing, time_tracking, expenses, projects_board, knowledge_base, office_docs, shared_files, board_meetings, recruiting]
+    retail: [website, newsletter, campaigns, customer_records, product_photos, stock_full, pos_till, invoicing, support_tickets, live_chat]
+    health practices: [booking, reminders, staff_calendar, customer_records, invoicing, surveys, video_calls, knowledge_base, shared_files]
+    hospitality: [booking, website, reminders, staff_calendar, newsletter, surveys, invoicing, team_chat, task_lists, pos_till]
+    associations: [member_community, newsletter, board_meetings, date_polls, website, shared_files, task_lists, custom_tables, surveys]
+    small manufacturers: [quotes, invoicing, custom_tables, projects_board, task_lists, api_link, stock_full, support_tickets, product_photos, diagrams]
+  common_needs: [business_email, shared_files, office_docs, team_chat, customer_records, website, task_lists, staff_directory, ai_drafting, migrate_mail, desktop_offline, video_calls, voice_notes, shared_notes, presentations, custom_tables]
+  business_types:                    # none is one of SB-Bench's 90 businesses' labels (checked by the tests)
+    trades: [tiler, glazier, scaffolding firm, chimney sweep, pest control service, well driller, carpet fitter, fence builder, sign maker, window cleaner, insulation installer, boiler service firm, crane hire firm, drain-cleaning service, stonemason]
+    professional services: [tax adviser, notary office, recruitment agency, marketing consultancy, patent attorney, payroll bureau, interpreting service, survey and valuation firm, quality auditor, public-procurement consultant, energy consultant, management trainer]
+    retail: [shoe shop, cheese shop, outdoor-gear shop, music-instrument shop, second-hand clothing shop, delicatessen, hardware store, perfumery, tea and spice shop, aquarium shop, stationery shop, jewellery shop]
+    health practices: [dermatology practice, osteopath, dietitian, podiatrist, occupational therapist, midwife practice, audiologist, orthodontist, chiropractor, sleep clinic, fertility counselling practice, sports doctor]
+    hospitality: [youth hostel, holiday-cottage rental, cocktail bar, food truck, lunch bar, conference venue, glamping site, boat-tour operator, ice-cream parlour, bowling alley, wedding venue, mountain-bike rental]
+    associations: [scouts group, residents' association, rowing club, chess club, alumni association, local history society, chamber choir network, cycling club, parents' association, animal shelter, beekeepers' association, community garden]
+    small manufacturers: [chocolate maker, sign-and-display maker, upholstery workshop, ceramics studio, bicycle-frame builder, sauce and preserve maker, 3D-printing service, saddlery, candle maker, small brewery for contract beer, garden-furniture maker, packaging printer]
+  places:                            # Belgian places and the languages a business there works in
+    - {where: Bruges, languages: Dutch}
+    - {where: Leuven, languages: "Dutch, English"}
+    - {where: Hasselt, languages: Dutch}
+    - {where: Kortrijk, languages: "Dutch, some French"}
+    - {where: Aalst, languages: Dutch}
+    - {where: Turnhout, languages: Dutch}
+    - {where: Ostend, languages: "Dutch, some English and French"}
+    - {where: Liège, languages: French}
+    - {where: Charleroi, languages: French}
+    - {where: Namur, languages: French}
+    - {where: Mons, languages: French}
+    - {where: Arlon, languages: "French, some Luxembourgish and German"}
+    - {where: Brussels, languages: "French and Dutch"}
+    - {where: Eupen, languages: "German, some French"}
+  check:
+    words_per_requirement: [6, 60]
+    requirement_count_slack: 3       # the teacher may write up to 3 requirements more or fewer than asked (within 15-40)
+    constraints: [2, 8]
+    sbbench_ngram: 13                # any 13-word run shared with an SB-Bench sheet, item or library template rejects the sheet
 
 # ------------------------------------------------------------------------------------------- formats and targets
 # Target tokens per format add up to the core set of design 10.6 (about 12 million). Proposed split; the token counts
@@ -77,7 +127,56 @@ dialogue:
     traps_asked: 1                   # at least one trap asked about
     unneeded_blocks: 0               # no block proposed for a need the sheet does not have
   scoring: "SB-E's matching of requirements and traps (harness/sbbench.py and its judges), run on training sheets only; never on SB-Bench items"
+  matcher: J1                        # proposed for G2 (12-15): one judge, not the teacher, so the teacher does not grade its
+                                     # own dialogues; only E_requirement and E_trap rows (harness/skilldlg.py)
+  owner_tokens: {terse: 140, talkative: 260}   # proposed: the owner's reply budget per persona (SB-E's owner: 180)
+  context_tokens: 32768
+  sheet: {per_need: 2, cap: 16}      # revision 2 (12-15 20:52, proposed): the owner knows an SB-E-sized part of the sheet
+                                     # (harness/skilldlg.dialogue_sheet): every need, its first volunteered requirement,
+                                     # the trap requirements, seeded others up to 2 a need, at most 16 (SB-E: 9-16, median
+                                     # 7 needs); recall and traps are matched on that part. F3 uses the whole sheet, F5 this part (plans.sheet)
+  expert_brief: r3                   # revision 3 (12-15, proposed): the expert asks each area directly, asks once for
+                                     # anything else, writes the SHEET at its last turn unless the owner has
+                                     # nothing more; each request carries its turn number (generation only)
   report: "yield per sector and size band; dialogues dropped and why (counts only)"
+
+# ------------------------------------------------------------------------------------------- integration plans (F5)
+plans:                               # proposed 12-15 (harness/skillplan.py), fixed at G2 with the rest
+  input: "the sheet as SB-C shows it and F3's reference choices (need library, trained blocks only); the trained shared platform blocks may also be named"
+  layout: "SB-C's plan layout sbc-1 (harness/sbbench.C_LAYOUT), checked by SB-C's structure checks (sbbench.check_plan)"
+  context: {routes: 25, tables: 12, columns: 10, events: 10}   # registry facts per selected block in the teacher's prompt,
+                                     # the ones sharing most words with the block's requirements first; test files left out
+  max_new_tokens: 3500
+  repair: true                       # revision 2 (12-15 21:05, proposed): a failed attempt gets the previous plan and what
+                                     # the check found (harness/skillplan.feedback), not the same prompt again
+  sheet: {per_need: 2, cap: 16}      # revision 3 (12-15 22:05, proposed): the plan is written for the SB-C-sized part of the
+                                     # sheet, the part F4's owner knows (harness/skilldlg.dialogue_sheet; SB-C: 13-19
+                                     # requirements); F3 keeps the whole sheet
+  token_budget: 36864               # cache tokens per batch (P5's 12,288 would run these long prompts one at a time;
+                                     # 36,864 is about 4 GB more KV cache for J2: about 18.5 GB peak instead of 14.4)
+  size: {flows: 5, interfaces: 6, permissions: 3, migration_steps: 5}   # revision 4 (12-15, proposed): limits the prompt and
+                                     # the too_long feedback state; SB-C's 30 reference plans: 3-6 flows (median 4), 4-7
+                                     # routes (5), 2 permissions, 4 migration steps. Guidance only: the check is plan_chars. Revision 5: the route
+                                     # limit is one per selected block when more blocks are selected (skillplan.route_limit)
+  keep_if:
+    invented: 0                      # every route, table, column, job and event named exists in that block (or is a new component)
+    grounding: 1.0                   # every selected block with registry facts is referenced by at least one of them
+    requirement_coverage: 0.6        # share of the requirements served by selected blocks that some flow cites
+    outside_selection: 0             # no block outside the selection and the trained shared platform blocks
+    plan_chars: 4800                 # revision 3: the plan as compact JSON (as the row holds it), at most 4,800 characters:
+                                     # 1,480-1,600 subject tokens at 3.0-3.24 characters a token (Gemma 4 the densest),
+                                     # under SB-C's answer budget of 1,700; SB-C's reference plans are 2,985-4,513
+    declared_existing: 0             # revision 3: no new component the registry has for a selected block or the block it names
+
+# ------------------------------------------------------------------------------------------- training rows (P7 for E4)
+rows:                                # proposed 12-15 (harness/skillrows.py, runbook Q94), fixed at G2 with the rest
+  layout: "chat rows as harness/formats.Encoder reads them (system, messages); loss on the last assistant turn only"
+  prompts: "the rows' own system and instruction words; SB-Bench's sheet rendering, answer layouts and last-turn note"
+  catalogue_index: trained           # F3 and F5 rows list the trained blocks (id and name); never a held-out block
+  f4_turns_per_dialogue: 3           # the SHEET turn and up to 2 earlier expert turns, seeded: about 3.6 M tokens for
+                                     # 600 dialogues of about 3,000 tokens, inside F4's 4 M (every turn: about 12 M)
+  split: train
+  refuse: [names_heldout_or_dev, sbbench_overlap]   # counted, never written
 
 # ------------------------------------------------------------------------------------------- hygiene
 splits:

@@ -115,7 +115,8 @@ a5:
 # A4 1.6 GB (M0) to 11.6 GB (m1b), LoRA 0.6-3.2 GB. All checkpoints of the plan fit the 80 GB budget (about 41 GB with
 # m1a) only if the slot of a finished run is released; kept, the slots add about 110 GB. Decision 13 (Stephane,
 # 15 Dec 2026): a finished run's resume slot may be released once the run's checks pass, every path and SHA-256 logged;
-# its checkpoints stay (the release step is built before E3).
+# its checkpoints stay. The release step: scripts/release_resume.py (finished runs only; log in
+# results/resume_release.jsonl; harness/train.py refuses to resume a released run).
 checkpoints:
   keep_lite_models: [m0]          # these models keep every LITE checkpoint; the others only p100
   keep_lite_arms_never: [A1]      # A1 keeps only p100 (3 GB each)

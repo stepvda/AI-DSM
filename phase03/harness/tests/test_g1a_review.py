@@ -62,6 +62,25 @@ class Sheet(unittest.TestCase):
             self.assertEqual(G.filled(back), 0)
 
 
+class Heldout(unittest.TestCase):
+    def test_outside_draw(self):
+        cards = {"a": {"split": "train"}, "b": {"split": "heldout (proposed)"}, "c": {"split": "heldout"},
+                 "d": {"split": None}, "e": {"split": "heldout"}}
+        self.assertEqual(G.heldout_outside_draw(cards, ["a", "c"]), ["b", "e"])
+        self.assertEqual(G.heldout_outside_draw(cards, []), ["b", "c", "e"])
+
+    def test_write_sheet_sets_aside(self):
+        rows = G.sheet_rows({"blk": CARD}, {})
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "h.csv"
+            G.write_sheet(p, rows)
+            G.write_sheet(p, rows[:2])
+            self.assertEqual(len(G.read_sheet(p)), 2)
+            aside = list((Path(d) / "_set_aside").glob("h.*.csv"))
+            self.assertEqual(len(aside), 1)
+            self.assertEqual(len(G.read_sheet(aside[0])), len(rows))
+
+
 class Score(unittest.TestCase):
     def rows(self):
         r = G.sheet_rows({"blk": CARD, "abc": {"one_line": "x", "functions": ["y", "z"]}}, {})

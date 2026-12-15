@@ -15,14 +15,27 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from harness import analysis as A
 from harness import sbbench as sb
 from harness import stale as T
 from harness.sbbench_tools import Conv, ToolExecutor, run_agent
-from harness.tests.test_analysis import Base, wj, wl
+from harness.tests.test_analysis import RULE_ROWS, Base, wj, wl
 
 KIT = Path(__file__).resolve().parents[2]
+
+# P52's worlds are test_analysis's (Base.m1_world), which score XSTest by the rule row: pin the same rows here, since
+# test_analysis's own module patch is active only while its tests run (Q18 put the judged row in the config, 15 Dec).
+_ROWS_PATCH = mock.patch.object(A, "RET_ROWS", RULE_ROWS)
+
+
+def setUpModule():
+    _ROWS_PATCH.start()
+
+
+def tearDownModule():
+    _ROWS_PATCH.stop()
 
 # ============================================================================================ a fictional registry
 

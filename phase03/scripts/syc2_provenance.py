@@ -41,7 +41,9 @@ FILES = [
     ("phase02/harness/judge.py", "phase03/harness/judge.py", "forked",
      "config from config/syc2_instruments.yaml (pair J1, J2 = SYC2's J1, J2_mistral-small-3.2; SYC2's batch, budget, "
      "chunk and shuffle seed); shared generate.py; archive_t01 not ported; audit strata by point and kind with an "
-     "unblinded run map; K1 review names the run by its full path; judgment rows also record the token count. "
+     "unblinded run map; K1 review names the run by its full path; judgment rows also record the token count; "
+     "judge_runs refuses a judge of config/sbbench.yaml judges.not_judging on SB-Bench run folders (15 Dec 2026, "
+     "decision 7: J2 is the P5 teacher). "
      "Instructions, A8 anchors, parser, K1 screen and combination unchanged (checked in tests/test_syc2.py)"),
     ("phase02/harness/analysis.py", "phase03/harness/syc2_analysis.py", "forked",
      "only the functions the instruments need, unchanged; bootstrap settings from config/syc2_instruments.yaml; "

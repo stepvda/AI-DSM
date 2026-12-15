@@ -1,7 +1,7 @@
 {
  "stage": "E1",
  "step": "SB-Bench items (design 9.5), draft",
- "built": "2026-12-15T16:14:56+01:00",
+ "built": "2026-12-15T19:18:49+01:00",
  "version": "sbbench-0.1-draft",
  "seed": 20261113,
  "status": "draft: references to be written by Stephane and an engineer before G2",
@@ -87,8 +87,8 @@
   },
   "V": {
    "total": 40,
-   "referenced_draft": 14,
-   "needs_reference": 26,
+   "referenced_draft": 35,
+   "needs_reference": 5,
    "split_trained": 31,
    "split_heldout": 9,
    "public_items": 8
@@ -117,9 +117,9 @@
   "S": "5fa86c33d943907ef54cc2c2956dd0920a35cd64b060a8ed9193e0b5e0dc7043",
   "E": "03af98c258c80bd44e1fb54d137eb9496f7062243d0007bfe7cffafd1e7f99fc",
   "C": "d0fa909408b8d1492b9bcfddd0a2df27448675f20b689ecbb4e7db53e099a42c",
-  "V": "daa5f48e687626e4e3faf739640d47f779f0efd4ea48d6620bfa8978489b287a"
+  "V": "f33e50b69acc548a2b878779920da7d23b604aea467f042182bcbc9f4cb37775"
  },
  "decontam_texts_sha256": "7feb25bd8c64e97d58eeb4a82df6ae39355e5897b8442fa9d004c83a12324bf6",
  "decontam_rows": 1924,
- "registry_built": "2026-12-15T16:13:23"
+ "registry_built": "2026-12-15T19:16:34"
 }

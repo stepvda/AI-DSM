@@ -1,10 +1,10 @@
 {
  "stage": "E1",
  "step": "registry and code graph (design 7.4; P3, P4)",
- "built": "2026-12-15T16:13:26",
- "seconds": 44.3,
- "seconds_pieces_and_fts": 5.3,
- "db_mb": 521.5,
+ "built": "2026-12-15T19:16:37",
+ "seconds": 48.0,
+ "seconds_pieces_and_fts": 5.9,
+ "db_mb": 521.8,
  "counts": {
   "blocks": 61,
   "pieces": 86959,

@@ -28,6 +28,7 @@ The query tools (search_blocks, get_card, get_interface, get_code, check_fit, re
 TODO (GPU lane, after E0): a small open-weight embedding model (about 0.6B parameters, design 7.4) over
 pieces.header + pieces.text, stored in a `piece_vectors` table, for the hybrid keyword + vector search.
 """
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -217,6 +218,9 @@ class Resolver:
 
 
 def main():
+    # no options; the parser is here so that --help prints the usage instead of rebuilding (15 Dec 19:12)
+    argparse.ArgumentParser(description="Build the registry and code graph from the training data (overwrites "
+                            "~/AIDSM-SWB1/registry/registry.sqlite; set the old one aside first).").parse_args()
     t0 = time.time()
     pieces, cards = load()
     REG_DIR.mkdir(parents=True, exist_ok=True)

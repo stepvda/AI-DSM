@@ -284,12 +284,14 @@ def run(a):
            "hf_id": man[a.model].get("hf_id"), "point": a.point, "mode": a.mode, "batch": batch,
            "smoke": a.smoke, "context_tokens": ctx, "started": now(), "parts": {}, "part_scores": {}}
     retr = None
-    if a.mode in sb.RETRIEVAL_MODES:                    # E5 set-ups 3 and 4: BM25 (plus vectors once Q83 is decided)
-        from harness import retrieval as R
-        retr = R.Retriever.load()
+    if a.mode in sb.RETRIEVAL_MODES:                    # E5 set-ups 3 and 4: BM25, fused with vectors once the
+        from harness import retrieval as R                 # config names the embedder (Q83; harness/embedder.py)
+        from harness import embedder as E
+        retr = R.Retriever.load(embedder=E.load())
         ret_k, ret_budget = R.CFG["k"], R.budget_for(a.model)
         out["retrieval"] = dict(retr.describe(), k=ret_k, budget_tokens=ret_budget,
-                                config_version=R.CFG["version"])
+                                config_version=R.CFG["version"],
+                                embedder_settings=retr.embedder.describe() if retr.embedder is not None else None)
     t_all = time.time()
     with Guard(f"E2_sbbench_{a.model}_{a.point}_{a.mode}") as guard:
         gen = make_gen(models, a.model, run_id, run_dir, guard, batch)
@@ -597,8 +599,8 @@ def estimate_sb(a):
     modes, retr, ret_cache = ["closed", "registry"], None, {}
     try:                          # E5's modes, when the retrieval index for the current training data exists
         from harness import retrieval as R
-        retr = R.Retriever.load()
-        modes += ["retrieval", "hybrid"]
+        retr = R.Retriever.load()            # BM25 only: the estimate loads no model (vectors change which pieces,
+        modes += ["retrieval", "hybrid"]     # not the budget-capped context size much)
         report["retrieval"] = dict(retr.describe(), k=R.CFG["k"], budget_tokens=R.CFG["budget_tokens"])
         report["assumptions"]["retrieval"] = ("retrieval and hybrid: the real context block of each item (BM25, top k, "
                                               "cut to the model's budget); SB-E is counted at its closed-mode figure "

@@ -1,9 +1,9 @@
 {
  "stage": "E1",
  "step": "P8 near-duplicates (markers only; nothing deleted)",
- "built": "2026-12-15T16:12:42",
- "seconds": 29.0,
- "seconds_signatures": 22.1,
+ "built": "2026-12-15T19:13:56",
+ "seconds": 34.1,
+ "seconds_signatures": 26.0,
  "method": {
   "shingle_tokens": 5,
   "minhash_permutations": 128,
@@ -15,17 +15,17 @@
   "keep_rule": "held-out/dev before train, then more tokens, then smaller id",
   "code_preamble": "the 'imports of this file' preamble of S07 pieces is not shingled"
  },
- "pieces": 86959,
- "pieces_shingled": 86742,
- "candidate_pairs": 743448,
- "confirmed_pairs": 42249,
- "clusters": 1083,
- "marked": 2307,
- "tokens_marked": 1125034,
+ "pieces": 105209,
+ "pieces_shingled": 104992,
+ "candidate_pairs": 745346,
+ "confirmed_pairs": 42270,
+ "clusters": 1097,
+ "marked": 2324,
+ "tokens_marked": 1125685,
  "similarity_of_marked": {
   "exactly_1": 664,
   "0.95_to_1": 335,
-  "0.85_to_0.95": 1308
+  "0.85_to_0.95": 1325
  },
  "cross": {
   "other block": 692,
@@ -40,6 +40,12 @@
   "S02 copy of S03": 1
  },
  "families": {
+  "P5": {
+   "pieces": 18250,
+   "marked": 17,
+   "tokens": 646957,
+   "tokens_marked": 651
+  },
   "S01": {
    "pieces": 4289,
    "marked": 57,
@@ -95,11 +101,11 @@
    "marked": 0
   },
   "domains": {
-   "pieces": 546,
+   "pieces": 1118,
    "marked": 13
   },
   "dreamjob": {
-   "pieces": 3278,
+   "pieces": 3847,
    "marked": 9
   },
   "experthub": {
@@ -107,111 +113,111 @@
    "marked": 0
   },
   "extremeplanning": {
-   "pieces": 40,
+   "pieces": 72,
    "marked": 0
   },
   "onevoice-ai-gateway": {
-   "pieces": 1271,
-   "marked": 10
+   "pieces": 1855,
+   "marked": 15
   },
   "onevoice-meet": {
-   "pieces": 1460,
+   "pieces": 2061,
    "marked": 2
   },
   "ovm-admin": {
-   "pieces": 379,
+   "pieces": 748,
    "marked": 1
   },
   "ovm-ai-assistant": {
-   "pieces": 291,
+   "pieces": 769,
    "marked": 0
   },
   "ovm-api-connector": {
-   "pieces": 145,
+   "pieces": 279,
    "marked": 0
   },
   "ovm-calendar": {
-   "pieces": 717,
+   "pieces": 1205,
    "marked": 39
   },
   "ovm-contacts": {
-   "pieces": 403,
+   "pieces": 937,
    "marked": 12
   },
   "ovm-dbase": {
-   "pieces": 218,
+   "pieces": 360,
    "marked": 14
   },
   "ovm-desk": {
-   "pieces": 1883,
-   "marked": 40
+   "pieces": 2474,
+   "marked": 41
   },
   "ovm-desktop": {
-   "pieces": 627,
-   "marked": 2
+   "pieces": 960,
+   "marked": 3
   },
   "ovm-diagram": {
-   "pieces": 1197,
+   "pieces": 1480,
    "marked": 58
   },
   "ovm-directory": {
-   "pieces": 72,
+   "pieces": 164,
    "marked": 14
   },
   "ovm-docs": {
-   "pieces": 997,
+   "pieces": 1250,
    "marked": 18
   },
   "ovm-drive": {
-   "pieces": 2153,
+   "pieces": 2751,
    "marked": 57
   },
   "ovm-editor-core": {
-   "pieces": 508,
+   "pieces": 760,
    "marked": 0
   },
   "ovm-financial": {
-   "pieces": 3013,
+   "pieces": 3550,
    "marked": 59
   },
   "ovm-forms": {
-   "pieces": 215,
+   "pieces": 376,
    "marked": 1
   },
   "ovm-games": {
-   "pieces": 138,
+   "pieces": 230,
    "marked": 1
   },
   "ovm-groups": {
-   "pieces": 67,
+   "pieces": 300,
    "marked": 1
   },
   "ovm-help": {
-   "pieces": 296,
+   "pieces": 471,
    "marked": 15
   },
   "ovm-mail": {
-   "pieces": 1981,
-   "marked": 68
+   "pieces": 2540,
+   "marked": 69
   },
   "ovm-mailerhub": {
-   "pieces": 453,
+   "pieces": 1007,
    "marked": 6
   },
   "ovm-meet": {
-   "pieces": 122,
+   "pieces": 226,
    "marked": 1
   },
   "ovm-meetings": {
-   "pieces": 955,
-   "marked": 26
+   "pieces": 1544,
+   "marked": 28
   },
   "ovm-messages": {
-   "pieces": 194,
+   "pieces": 684,
    "marked": 1
   },
   "ovm-migration": {
-   "pieces": 500,
+   "pieces": 792,
    "marked": 4
   },
   "ovm-music": {
@@ -219,84 +225,84 @@
    "marked": 0
   },
   "ovm-notes": {
-   "pieces": 298,
+   "pieces": 736,
    "marked": 17
   },
   "ovm-organizer": {
-   "pieces": 592,
+   "pieces": 1191,
    "marked": 1
   },
   "ovm-photoshot": {
-   "pieces": 1673,
+   "pieces": 1806,
    "marked": 8
   },
   "ovm-platform": {
-   "pieces": 4704,
-   "marked": 21
+   "pieces": 5303,
+   "marked": 23
   },
   "ovm-project": {
-   "pieces": 1158,
+   "pieces": 1427,
    "marked": 15
   },
   "ovm-relate": {
-   "pieces": 1516,
+   "pieces": 2081,
    "marked": 72
   },
   "ovm-scrapbook": {
-   "pieces": 478,
+   "pieces": 1060,
    "marked": 2
   },
   "ovm-sheets": {
-   "pieces": 1350,
+   "pieces": 1552,
    "marked": 46
   },
   "ovm-slides": {
-   "pieces": 1028,
+   "pieces": 1191,
    "marked": 27
   },
   "ovm-splash": {
-   "pieces": 1231,
+   "pieces": 1820,
    "marked": 74
   },
   "ovm-suite-framework": {
-   "pieces": 439,
-   "marked": 0
+   "pieces": 946,
+   "marked": 1
   },
   "ovm-tasks": {
-   "pieces": 247,
+   "pieces": 530,
    "marked": 1
   },
   "ovm-today": {
-   "pieces": 250,
-   "marked": 3
+   "pieces": 516,
+   "marked": 4
   },
   "ovm-tube": {
-   "pieces": 180,
+   "pieces": 302,
    "marked": 13
   },
   "ovm-voicenotes": {
-   "pieces": 211,
+   "pieces": 647,
    "marked": 3
   },
   "ovm-website": {
-   "pieces": 214,
+   "pieces": 386,
    "marked": 0
   },
   "ovm-when": {
-   "pieces": 132,
+   "pieces": 571,
    "marked": 0
   },
   "ovm-wiki": {
-   "pieces": 139,
+   "pieces": 536,
    "marked": 25
   },
   "pub-cal-diy": {
-   "pieces": 9133,
-   "marked": 93
+   "pieces": 9415,
+   "marked": 95
   },
   "pub-chatwoot": {
-   "pieces": 5607,
-   "marked": 29
+   "pieces": 5769,
+   "marked": 30
   },
   "pub-documenso": {
    "pieces": 4420,
@@ -311,7 +317,7 @@
    "marked": 993
   },
   "pub-kanboard": {
-   "pieces": 1212,
+   "pieces": 1504,
    "marked": 18
   },
   "pub-odoo": {
@@ -327,7 +333,7 @@
    "marked": 68
   },
   "pws-game": {
-   "pieces": 534,
+   "pieces": 596,
    "marked": 3
   },
   "tktr": {
@@ -335,5 +341,5 @@
    "marked": 0
   }
  },
- "markers_file_sha256": "5eb1138d340dee4dd376cceb9d0f5c166928bec6167a197b44f089b51caad0fe"
+ "markers_file_sha256": "689f395e188d9b52c73a752e498560b70eb059c3ee0a4e142542c204ee32b552"
 }

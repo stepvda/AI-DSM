@@ -76,8 +76,16 @@ class Facts:
     def __init__(self, path):
         con = sqlite3.connect(f"file:{Path(path).expanduser()}?mode=ro", uri=True)
         self.con = con
-        self.blocks = {r[0]: {"id": r[0], "name": r[1], "one_line": r[2], "split": r[3], "shared": bool(r[4])}
-                       for r in con.execute("select id, name, one_line, split, shared from blocks")}
+        # one_line: the builder's curated line (config/sources.yaml), never the teacher's. Once P5's cards are
+        # installed the registry serves the teacher's one_line and keeps the builder's as card one_line_registry;
+        # SB-K's purpose items stay on the curated line so that a rebuild after the install leaves them unchanged
+        # and their answers are not the wording the F2 rows teach (runbook 15 Dec 19:2x).
+        self.blocks = {}
+        for bid, name, one, split, shared, card in con.execute(
+                "select id, name, one_line, split, shared, card_json from blocks"):
+            cur = (json.loads(card) if card else {}).get("one_line_registry")
+            self.blocks[bid] = {"id": bid, "name": name, "one_line": cur if cur is not None else one,
+                                "split": split, "shared": bool(shared)}
         self.routes = defaultdict(set)
         for b, m, p in con.execute("select distinct block, method, path from interfaces"):
             self.routes[b].add((m.upper(), p))
@@ -699,7 +707,20 @@ def fmt_storage(gb):
     return f"{gb / 1000:g} TB" if gb >= 1000 else f"{gb} GB"
 
 
-def build_v(val, f, heldout):
+def band_reference(n, b):
+    """The draft reference of a needs_reference item that scripts/sbv_bands.py banded from dated pricing cards."""
+    rows = b["comparables"]
+    srcs = [{"product": r["product"], "tier": r["tier"], "urls": r["sources"], "date_seen": r["date_seen"],
+             "eur_annual_billing": r["eur_annual_billing"], "eur_monthly_billing": r["eur_monthly_billing"],
+             "conversion": r["conversion"]} for r in rows]
+    return {"status": "draft", "band": b["band"],
+            "basis": f"{n['basis']}; dated public pricing cards (decision 11), {b['rule']} rule",
+            "comparables": n["comparables"], "sources": srcs, "computation": b["computation"],
+            "left_out": b["left_out"], "note": b.get("note")}
+
+
+def build_v(val, f, heldout, bands=None):
+    bands = bands or {}
     F = val["source"]["facts"]
     src = [{"path": val["source"]["path"], "repo": val["source"]["repo"], "sections": val["source"]["sections"],
             "date_seen": val["source"]["date_seen"]}]
@@ -752,14 +773,22 @@ def build_v(val, f, heldout):
         b = n["block"]
         if b not in f.blocks:
             raise SystemExit(f"{n['id']}: unknown block {b}")
+        bb = bands.get(n["id"]) or {}
+        if bb.get("band"):
+            ref = band_reference(n, bb)
+        else:
+            ref = {"status": "needs_reference", "band": None, "basis": n["basis"],
+                   "comparables": n["comparables"], "sources": [],
+                   "reference_needed": bb.get("why") or ("dated pricing cards (design 5.4, Appendix B) for the "
+                                                          "comparables: sales model, list price per tier, date seen")}
+            if bb:
+                ref["cards"] = [{"product": r["product"], "tier": r["tier"], "eur_annual_billing":
+                                 r["eur_annual_billing"], "date_seen": r["date_seen"]} for r in bb["comparables"]]
+                ref["note"] = bb.get("note")
         items.append({"id": n["id"], "part": "V", "split": "heldout" if b in heldout else "trained",
                       "subject": {"kind": "block", "blocks": [b]},
                       "question": n["q"] + " Prices in EUR, excluding VAT.", "unit": val["unit_month"],
-                      "reference": {"status": "needs_reference", "band": None, "basis": n["basis"],
-                                    "comparables": n["comparables"], "sources": [],
-                                    "reference_needed": "dated pricing cards (design 5.4, Appendix B) for the "
-                                                        "comparables: sales model, list price per tier, date seen"},
-                      "public": bool(n.get("public")), "status": "draft"})
+                      "reference": ref, "public": bool(n.get("public")), "status": "draft"})
     return sorted(items, key=lambda i: i["id"])
 
 
@@ -844,7 +873,8 @@ def main():
                   "reference_plan": plan, "status": "draft",
                   "heldout_in_selection": sorted({x["block"] for x in sel} & heldout)})
     # ---- V
-    V = build_v(val, f, heldout)
+    vb = SRC / "valuation_bands.json"                 # decision 11: bands from dated pricing cards (sbv_bands.py)
+    V = build_v(val, f, heldout, json.loads(vb.read_text(encoding="utf-8"))["items"] if vb.exists() else None)
 
     # ---- validate and write
     errs = [e for it in K + S + E + C + V for e in sb.validate_item(it)]

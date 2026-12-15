@@ -1,0 +1,23 @@
+{
+ "time": "2026-12-15T19:15:48+01:00",
+ "smoke": false,
+ "teacher": "J2",
+ "protocol_version": "849230f0699f",
+ "run": "knowledge_data/knowgen-0.1-draft/J2/849230f0699f",
+ "target": "training_data",
+ "problems": {},
+ "problem_blocks": {},
+ "cards": 61,
+ "cards_heldout": 10,
+ "blocks_with_rows": 51,
+ "rows_F10": 242,
+ "rows_F2": 18008,
+ "tokens_F10": 16542,
+ "tokens_F2": 630415,
+ "skip_list": "WORK/eval/decontam/20261215-191400/skip.jsonl",
+ "installed": true,
+ "files": 51,
+ "files_set_aside": 0,
+ "left_out": 0,
+ "training_data_manifest_sha256": "588133736ad5feb06020c798e31390977ebc414c7b18473850614aecd78eb900"
+}

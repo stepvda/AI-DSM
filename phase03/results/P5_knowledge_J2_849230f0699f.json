@@ -1,0 +1,216 @@
+{
+ "time": "2026-12-15T19:11:27+01:00",
+ "version": "knowgen-0.1-draft",
+ "prompt_version": "affe347b168d",
+ "protocol_version": "849230f0699f",
+ "teacher": "J2",
+ "teacher_id": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit",
+ "smoke": false,
+ "blocks": [
+  "chattify",
+  "domains",
+  "dreamjob",
+  "experthub",
+  "extremeplanning",
+  "onevoice-ai-gateway",
+  "onevoice-meet",
+  "ovm-admin",
+  "ovm-ai-assistant",
+  "ovm-api-connector",
+  "ovm-calendar",
+  "ovm-contacts",
+  "ovm-dbase",
+  "ovm-desk",
+  "ovm-desktop",
+  "ovm-diagram",
+  "ovm-directory",
+  "ovm-docs",
+  "ovm-drive",
+  "ovm-editor-core",
+  "ovm-financial",
+  "ovm-forms",
+  "ovm-games",
+  "ovm-groups",
+  "ovm-help",
+  "ovm-mail",
+  "ovm-mailerhub",
+  "ovm-meet",
+  "ovm-meetings",
+  "ovm-messages",
+  "ovm-migration",
+  "ovm-music",
+  "ovm-notes",
+  "ovm-organizer",
+  "ovm-photoshot",
+  "ovm-platform",
+  "ovm-project",
+  "ovm-relate",
+  "ovm-scrapbook",
+  "ovm-sheets",
+  "ovm-slides",
+  "ovm-splash",
+  "ovm-suite-framework",
+  "ovm-tasks",
+  "ovm-today",
+  "ovm-tube",
+  "ovm-voicenotes",
+  "ovm-website",
+  "ovm-when",
+  "ovm-wiki",
+  "pub-cal-diy",
+  "pub-chatwoot",
+  "pub-documenso",
+  "pub-easyappointments",
+  "pub-espocrm",
+  "pub-kanboard",
+  "pub-odoo",
+  "pub-plane",
+  "pub-zammad",
+  "pws-game",
+  "tktr"
+ ],
+ "stages": {
+  "cards": {
+   "items": 61,
+   "accepted": 61,
+   "accepted_first_attempt": 61,
+   "failed": 0,
+   "attempts": 61,
+   "why_failed_attempts": {},
+   "gen_tokens": 29322,
+   "finish_length": 0,
+   "dropped_within_accepted": {
+    "not_grounded": 113,
+    "gap_quote_no_limitation": 61,
+    "entity_not_in_evidence": 27,
+    "gap_quote_not_in_evidence": 25,
+    "gap_quote_length": 23,
+    "over_limit": 11,
+    "gap_quote_rule": 4,
+    "about_evidence": 3
+   }
+  },
+  "f2": {
+   "items": 1837,
+   "accepted": 1837,
+   "accepted_first_attempt": 1834,
+   "failed": 0,
+   "attempts": 1840,
+   "why_failed_attempts": {
+    "too_few_pairs": 3
+   },
+   "gen_tokens": 843268,
+   "finish_length": 0,
+   "dropped_within_accepted": {
+    "interface_not_exact": 271,
+    "block_not_named": 74,
+    "table_not_exact": 16,
+    "duplicate_question": 1
+   }
+  },
+  "f10": {
+   "items": 242,
+   "accepted": 242,
+   "accepted_first_attempt": 240,
+   "failed": 0,
+   "attempts": 244,
+   "why_failed_attempts": {
+    "no_question": 1,
+    "block_not_named": 1
+   },
+   "gen_tokens": 18550,
+   "finish_length": 0
+  }
+ },
+ "rows": {
+  "F2": {
+   "rows": 18008,
+   "tokens": 630415,
+   "by_kind": {
+    "catalogue question (function)": 6280,
+    "catalogue question (interface)": 8308,
+    "catalogue question (entity)": 3420
+   }
+  },
+  "F10": {
+   "rows": 242,
+   "tokens": 16542,
+   "by_kind": {
+    "abstention (invented_interface)": 140,
+    "abstention (clarify)": 102
+   }
+  }
+ },
+ "jobs": [
+  {
+   "stage": "cards",
+   "start": "2026-12-15T16:15:18+01:00",
+   "end": "2026-12-15T16:34:20+01:00",
+   "prompts": 61,
+   "gen_tokens": 29322,
+   "wall_s": 1141.3,
+   "peak_gb": 14.37
+  },
+  {
+   "stage": "f2",
+   "start": "2026-12-15T16:34:20+01:00",
+   "end": "2026-12-15T19:06:13+01:00",
+   "prompts": 1840,
+   "gen_tokens": 843268,
+   "wall_s": 9111.8,
+   "peak_gb": 14.37
+  },
+  {
+   "stage": "f10",
+   "start": "2026-12-15T19:06:13+01:00",
+   "end": "2026-12-15T19:11:26+01:00",
+   "prompts": 244,
+   "gen_tokens": 18550,
+   "wall_s": 306.5,
+   "peak_gb": 14.37
+  }
+ ],
+ "cards": {
+  "n": 61,
+  "functions_mean": 12.15,
+  "entities_mean": 5.44,
+  "empty_gaps": 29,
+  "empty_extension_points": 7
+ },
+ "plan_full_catalogue": {
+  "blocks": 61,
+  "heldout": 10,
+  "trained": 51,
+  "interface_facts": 862,
+  "entity_facts": 347,
+  "invented_max": 172,
+  "clarify": 102,
+  "test_routes_dropped": 234,
+  "function_facts_max": 765
+ },
+ "projection": {
+  "cards": {
+   "s_per_prompt": 18.71,
+   "gen_tok_per_s": 25.7,
+   "items_full": 61,
+   "attempts_per_item": 1.0,
+   "hours_full": 0.32
+  },
+  "f2": {
+   "s_per_prompt": 4.95,
+   "gen_tok_per_s": 92.5,
+   "items_full": 1829,
+   "attempts_per_item": 1.0,
+   "hours_full": 2.52
+  },
+  "f10": {
+   "s_per_prompt": 1.26,
+   "gen_tok_per_s": 60.5,
+   "items_full": 274,
+   "attempts_per_item": 1.01,
+   "hours_full": 0.1
+  },
+  "hours_total": 2.94,
+  "note": "seconds per prompt measured in this run, times its attempts per item, times the full catalogue's items; a small run fills its batches less, so this is likely high"
+ }
+}

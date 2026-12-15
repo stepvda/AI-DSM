@@ -2,6 +2,7 @@
 """G1a review kit (design 6.7): the sheet Stephane fills in for the knowledge-stage data, and the score of his marks.
 
     ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py sheet --teacher KEY [--protocol V] [--smoke] [--force]
+    ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py heldout --teacher KEY [--protocol V] [--smoke] [--force]
     ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py score --teacher KEY [--protocol V] [--smoke]
 
 G1a asks for the source list with licences, 30 random block cards checked against the code, and the secret-scan and
@@ -13,6 +14,10 @@ registry serves their cards at test time) and writes, in the work root, never in
         cards_review.csv     one row per card item (one-line description, functions, entities, extension points,
                              strengths, gaps) and one "missing" row per card; Stephane writes the verdict column
         evidence/<block>.txt what the teacher saw for that card, checked against the card's evidence hash
+
+`heldout` (runbook Q93, proposed): the held-out cards the draw left out, on a sheet of their own,
+heldout_cards_review.csv, with their evidence: a held-out block's card is all the model can read about it at test
+time. Scored apart from the random draw, so the draw's error rate stays an estimate for all cards.
 
 `score` reads the filled sheet and writes counts only (no item text, rule 8) to results/G1a_cards_review.json:
 per field the items marked ok, wrong, unsure and blank, the error rate wrong / (ok + wrong) with a Wilson 95%
@@ -146,6 +151,36 @@ def score_rows(rows):
             "cards_missing_a_function": len(cards_missing), "complete": blanks == 0, "rows_not_marked": blanks}
 
 
+def heldout_outside_draw(cards, picked):
+    """The held-out cards (split "heldout...") that the draw did not pick, in id order."""
+    return sorted(b for b, c in cards.items() if str(c.get("split") or "").startswith("heldout") and b not in set(picked))
+
+
+def write_sheet(csv_path, srows):
+    """Write a sheet; an earlier one is set aside, never deleted (rule 8)."""
+    if csv_path.exists():
+        aside = csv_path.parent / "_set_aside" / f"{csv_path.stem}.{time.strftime('%Y%m%d-%H%M%S')}.csv"
+        aside.parent.mkdir(parents=True, exist_ok=True)
+        csv_path.rename(aside)
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as fh:       # BOM: Excel and Numbers read UTF-8
+        w = csv.DictWriter(fh, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerows(srows)
+
+
+def evidence_files(D, reg, cards, blocks, out):
+    """Write evidence/<block>.txt for these blocks; return the blocks whose evidence differs from the card's hash."""
+    rows, mismatch = reg.blocks(), []
+    (out / "evidence").mkdir(parents=True, exist_ok=True)
+    for b in blocks:
+        info = reg.info(b, rows[b])
+        ev = P.card_evidence(info, reg.doc_pieces(b), reg.code_paths(b, P.KCFG["cards"]["evidence"]["code_paths"]))
+        if sha256_text(ev) != (cards[b].get("provenance") or {}).get("evidence_sha256"):
+            mismatch.append(b)
+        D.write_keep(out / "evidence" / f"{b}.txt", ev)
+    return mismatch
+
+
 def where_to_look(reg, b, k=3):
     """The block's largest code folders (repo:first two path parts), to find the code a card describes."""
     c = collections.Counter()
@@ -202,6 +237,12 @@ def readme(teacher, protocol, picked, cards_dir, out, mismatch, other):
         lines += [f"**Warning:** the evidence built now for {', '.join(mismatch)} differs from what the teacher saw "
                   "(the card's evidence hash; the registry or P5's code changed after the run): check those cards "
                   "against the code, not the evidence file.", ""]
+    if (out / HELD_CSV).exists():
+        lines += ["## 1b. The held-out cards outside the draw (runbook Q93, proposed)", "",
+                  f"`{HELD_CSV}`, filled the same way: the held-out cards the draw left out. At test time a held-out "
+                  "block's card is all the model can read about it (registry mode), and five held-out public blocks "
+                  "have no route or table in the registry, so their cards rest on documents only. `score` counts "
+                  "this sheet apart from the thirty.", ""]
     lines += ["## 2. Source list with licences", "", "| Repository (own) | Licence | Rating | Code files |",
               "|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in other["own"]]
@@ -233,28 +274,36 @@ def cmd_sheet(a):
     if csv_path.exists() and filled(read_sheet(csv_path)) and not a.force:
         sys.exit(f"{csv_path} already has verdicts; --force sets it aside and writes a new sheet")
     reg = D.Reg()
-    rows = reg.blocks()
-    mismatch = []
-    (out / "evidence").mkdir(parents=True, exist_ok=True)
-    for b in picked:
-        info = reg.info(b, rows[b])
-        ev = P.card_evidence(info, reg.doc_pieces(b), reg.code_paths(b, P.KCFG["cards"]["evidence"]["code_paths"]))
-        if sha256_text(ev) != (cards[b].get("provenance") or {}).get("evidence_sha256"):
-            mismatch.append(b)
-        D.write_keep(out / "evidence" / f"{b}.txt", ev)
+    mismatch = evidence_files(D, reg, cards, picked, out)
     where = {b: where_to_look(reg, b) for b in picked}
     srows = sheet_rows({b: cards[b] for b in picked}, where)
-    if csv_path.exists():
-        aside = out / "_set_aside" / f"cards_review.{time.strftime('%Y%m%d-%H%M%S')}.csv"
-        aside.parent.mkdir(parents=True, exist_ok=True)
-        csv_path.rename(aside)
-    with open(csv_path, "w", encoding="utf-8-sig", newline="") as fh:       # BOM: Excel and Numbers read UTF-8
-        w = csv.DictWriter(fh, fieldnames=COLUMNS)
-        w.writeheader()
-        w.writerows(srows)
+    write_sheet(csv_path, srows)
     D.write_keep(out / "README.md", readme(a.teacher, a.protocol, picked, cdir.parent, out, mismatch, other_items()))
     print(json.dumps({"cards_available": len(cards), "drawn": len(picked), "rows": len(srows),
                       "evidence_mismatch": mismatch, "out": str(out)}, indent=1))
+
+
+HELD_CSV = "heldout_cards_review.csv"
+
+
+def cmd_heldout(a):
+    """Q93 (proposed): the held-out cards outside the draw, on their own sheet, scored apart from the draw."""
+    D = _derive()
+    cdir = card_root(a.teacher, a.protocol) / "cards"
+    cards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(cdir.glob("*.json"))}
+    if not cards:
+        sys.exit(f"no cards in {cdir}")
+    held = heldout_outside_draw(cards, draw(cards, P.KCFG["seed"]))
+    out = review_root(a.teacher, a.protocol)
+    csv_path = out / HELD_CSV
+    if csv_path.exists() and filled(read_sheet(csv_path)) and not a.force:
+        sys.exit(f"{csv_path} already has verdicts; --force sets it aside and writes a new sheet")
+    reg = D.Reg()
+    mismatch = evidence_files(D, reg, cards, held, out)
+    srows = sheet_rows({b: cards[b] for b in held}, {b: where_to_look(reg, b) for b in held})
+    write_sheet(csv_path, srows)
+    print(json.dumps({"heldout_outside_draw": held, "rows": len(srows), "evidence_mismatch": mismatch,
+                      "sheet": str(csv_path)}, indent=1))
 
 
 def cmd_score(a):
@@ -265,6 +314,9 @@ def cmd_score(a):
            "teacher": a.teacher, "protocol_version": a.protocol, "sheet_sha256": sha256_file(csv_path),
            "seed": P.KCFG["seed"], **score_rows(rows),
            "note": "counts of Stephane's marks only; the design sets no pass mark, the gate is his"}
+    held = out / HELD_CSV
+    if held.exists():                    # Q93: the held-out cards outside the draw, never mixed into the draw's rates
+        res["heldout_outside_draw"] = {"sheet_sha256": sha256_file(held), **score_rows(read_sheet(held))}
     jdump(res, RESULTS / "G1a_cards_review.json")
     print(json.dumps({k: res[k] for k in ("cards", "complete", "rows_not_marked", "cards_with_wrong_item",
                                           "cards_missing_a_function")} | {"all_items": res["fields"].get("all_items")},
@@ -273,16 +325,16 @@ def cmd_score(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["sheet", "score"])
+    ap.add_argument("cmd", choices=["sheet", "heldout", "score"])
     ap.add_argument("--teacher", default=P.KCFG["teacher"]["model"])
     ap.add_argument("--protocol", default=None, help="P5 protocol version (default: the current one)")
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--force", action="store_true", help="sheet: set aside a sheet that has verdicts")
+    ap.add_argument("--force", action="store_true", help="sheet, heldout: set aside a sheet that has verdicts")
     a = ap.parse_args()
     if not a.teacher:
         sys.exit("no teacher: give --teacher (decision 7 is open)")
     a.protocol = a.protocol or P.protocol_version()
-    {"sheet": cmd_sheet, "score": cmd_score}[a.cmd](a)
+    {"sheet": cmd_sheet, "heldout": cmd_heldout, "score": cmd_score}[a.cmd](a)
 
 
 if __name__ == "__main__":
