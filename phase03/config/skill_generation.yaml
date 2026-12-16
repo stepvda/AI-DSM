@@ -16,15 +16,17 @@ seed: 20261116
 work_dir: ~/AIDSM-SWB1/skill_data
 
 teacher:
-  model: TBD                         # runbook decision 7: an open-weight model whose licence allows training use (design 5.6)
+  model: J2                          # decided 16 Dec 2026 (Claude Code, on Stephane's delegation): J2, the knowledge-stage
+                                     # teacher (decision 7), under which every skill-stage smoke round ran (queues 32-43)
   rules:                             # design 5.6, 15.1 and decision 7
     - "open weights, licence allows using its outputs to train other models"
     - "never the production Qwen3.6 of TI One Voice (rule 1)"
     - "Claude writes no training rows unless its current terms are checked and allow it (rule 7)"
     - "if the teacher is also a judge, it does not judge the SB-Bench parts"
     - "on rented hardware only for the fictional sheets and dialogues; nothing from the work root leaves the machine"
-  decoding: {temperature: 0.8, top_p: 0.95, max_new_tokens: 4096}       # proposed. NOT applied yet: harness/generate.py samples at
-                                     # the study's settings (temperature 0.7, top-p 1.0), as P5 does; decide at G2 (runbook)
+  decoding: {temperature: 0.7, top_p: 1.0, max_new_tokens: 4096}        # decided 16 Dec 2026: the study's settings, which
+                                     # harness/generate.py applies (as P5) and under which the smoke yields were measured;
+                                     # the earlier proposal (0.8, 0.95) was never applied
   candidates: "config/knowledge_generation.yaml teacher.candidates (J2); the skill-stage teacher is chosen after its smoke test"
 
 blinding: "the people and scripts that make or select skill-stage data do not see E3 results before G1b (design 6.7)"
@@ -93,6 +95,19 @@ sheets:
     requirement_count_slack: 3       # the teacher may write up to 3 requirements more or fewer than asked (within 15-40)
     constraints: [2, 8]
     sbbench_ngram: 13                # any 13-word run shared with an SB-Bench sheet, item or library template rejects the sheet
+
+# Top-up (runbook Q96 and Q97, decided 16 Dec 2026 by Claude Code on Stephane's delegation). Under the protocol's 3
+# attempts the smoke rounds kept 0.56 of the dialogue slots (about 335 dialogues from 300 sheets) and about a third of
+# the F5 plans. Rather than relax the keep rules, more sheets are drawn: sheet specs are sequential and seeded, so specs
+# 301-600 extend the set without changing the first 300. Sheets are added in steps of 60 (scripts/skill_derive.py
+# --upto) until F4 has 600 kept dialogues or 600 sheets exist. F3, F8 and the sheet-level F10 use the first 300 sheets
+# (sheets.n); F4 and F5 use every sheet made. F5 keeps its checks and 3 attempts and reports its shortfall against 300.
+top_up:
+  max_sheets: 600
+  step: 60
+  until: {F4_elicitation: 600}
+  base_formats: [F3_selection, F8_valuation, F10_abstention]       # on the first sheets.n sheets only
+  all_sheets: [F4_elicitation, F5_integration]
 
 # ------------------------------------------------------------------------------------------- formats and targets
 # Target tokens per format add up to the core set of design 10.6 (about 12 million). Proposed split; the token counts

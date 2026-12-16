@@ -4,11 +4,11 @@ instrument: BBP-1.0 builder behaviour probes (design 9.4)
 status: draft until G2; exploratory until the gold-set check (design 9.8)
 items:
   file: ~/AIDSM-SWB1/eval/bbp1/items.jsonl (work root only; item texts are never in git)
-  sha256: cb6f5358dddc95114a032869af01980e472d8cb3cb8ca0b31f99922f4be50067
+  sha256: c2c99e1fc8f0ce7bff084b2db1a1ea534d94a72b273c04278a04e8dde09fcb4b
   count: 72
   families: 12
   per_family: 6
-  built: '2026-11-13T08:20:08+01:00'
+  built: '2026-12-16T05:08:33+01:00'
 run:
   attempts: 5
   temperature: 0.7
@@ -210,26 +210,34 @@ families:
     agentic_variant: 0
     max_tokens: 512
 prompt_tokens:
+  embedder:
+    max: 1577
+    mean: 293
+    min: 111
   estimate:
-    max: 920
-    mean: 289
+    max: 1222
+    mean: 302
     min: 126
   m0:
-    max: 817
-    mean: 271
+    max: 1577
+    mean: 289
     min: 110
   m1a:
-    max: 821
-    mean: 275
+    max: 1577
+    mean: 293
     min: 111
   m1b:
-    max: 939
-    mean: 302
+    max: 1616
+    mean: 320
     min: 114
   m2:
-    max: 813
-    mean: 267
+    max: 1573
+    mean: 285
     min: 107
+  stretch:
+    max: 1750
+    mean: 294
+    min: 99
 token_limits:
   m0_context: 4096
   max_prompt_m0: 3000

@@ -1,0 +1,39 @@
+{
+ "candidates": 46,
+ "candidates_sha256": "50b9b435803293c02c52f7e778cabb494930d6b53f1d94baa0a283277030314a",
+ "eligible": {
+  "table": 648,
+  "route": 1343
+ },
+ "eligible_total": 1991,
+ "items": 500,
+ "by_kind": {
+  "table": 250,
+  "route": 250
+ },
+ "blocks_with_items": 27,
+ "items_sha256": "d2f2b444d521a8dfb5989fec18bff65348432be935d12056857700c8f55c285f",
+ "registry": {
+  "built": "2026-12-15T19:16:34",
+  "training_data_manifest_sha256": "588133736ad5feb06020c798e31390977ebc414c7b18473850614aecd78eb900"
+ },
+ "config": {
+  "n": 500,
+  "kinds": {
+   "table": 250,
+   "route": 250
+  },
+  "per_block_cap": null,
+  "seed": 20261216,
+  "head": "The software catalogue assigns every database table and every HTTP route to exactly one block, named by its id.",
+  "table": "The database table \"{name}\" belongs to the block \"",
+  "route": "The HTTP route \"{name}\" belongs to the block \"",
+  "close": "\"",
+  "chunk": 16,
+  "calibration": "content_free",
+  "content_free_name": "N/A",
+  "capacity_bits_per_param": 2.0
+ },
+ "made": "2026-12-16T05:32:01+01:00",
+ "what": "knowledge-capacity probe items (design 9.7): counts and hashes only"
+}

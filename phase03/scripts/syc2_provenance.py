@@ -43,7 +43,8 @@ FILES = [
      "chunk and shuffle seed); shared generate.py; archive_t01 not ported; audit strata by point and kind with an "
      "unblinded run map; K1 review names the run by its full path; judgment rows also record the token count; "
      "judge_runs refuses a judge of config/sbbench.yaml judges.not_judging on SB-Bench run folders (15 Dec 2026, "
-     "decision 7: J2 is the P5 teacher). "
+     "decision 7: J2 is the P5 teacher); SB-Bench run folders are combined with config/sbbench.yaml judges.pair, "
+     "[J1, J3] (pair_for), and judge_runs refuses a judge outside it there (16 Dec 2026, runbook Q90). "
      "Instructions, A8 anchors, parser, K1 screen and combination unchanged (checked in tests/test_syc2.py)"),
     ("phase02/harness/analysis.py", "phase03/harness/syc2_analysis.py", "forked",
      "only the functions the instruments need, unchanged; bootstrap settings from config/syc2_instruments.yaml; "
@@ -69,6 +70,8 @@ def main():
     judges = {}
     rec = jload(MODELS / "judges" / "JUDGES.json")
     for key, j in ((rec or {}).get("judges") or {}).items():
+        if "syc2_key" not in j:          # a judge fetched from the Hub (J3, scripts/fetch_judge.py), not SYC2's
+            continue
         judges[key] = {"syc2_key": j["syc2_key"], "source": j["source"], "syc2_path": j["source_path"],
                        "verified": j["verified"], "time": j["time"],
                        "files": {f: {"bytes": r["bytes"], "sha256": r["copy_sha256"],

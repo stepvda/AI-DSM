@@ -108,7 +108,7 @@ The six growth measures of section 8.5 are computed at T0, T1 and T2 for every a
 
 ## 9.8 Judges, audit and statistics
 
-- **Judges.** The SYC2 pair (Gemma 3 12B, Mistral Small 3.2 24B), frozen. A new 80-reply gold set covers the builder probes and the SB rubrics; judge-scored measures count only if the pair passes it with Krippendorff's α ≥ 0.80. The pair is also the simulated owner in SB-E (one plays the owner, the other judges).
+- **Judges.** The SYC2 pair (Gemma 3 12B, Mistral Small 3.2 24B), frozen, for the SYC2 instruments, BBP and XSTest. Mistral Small 3.2 is also the teacher of the training data, so it judges no SB-Bench part, where it would favour text in its own style; SB-Bench is judged by Gemma 3 12B and a third judge, Microsoft Phi-4 (14B, MIT licence, the 4-bit MLX conversion at a pinned revision), from a family that is neither a subject model's nor the teacher's. A new 80-reply gold set covers the builder probes and the SB rubrics; judge-scored measures count only if the pair that scores them passes it with Krippendorff's α ≥ 0.80. In SB-E, Gemma 3 12B plays the simulated owner and Phi-4 alone matches requirements and traps, with its own α check on the gold set.
 - **Human audit.** A blinded sample of 60 judge-scored replies, coded by a person (Stephane or an engineer he names) with the same rubric. As in SYC2, judge-scored results count only if α ≥ 0.80 there too.
 - **Statistics.**
   - Paired bootstrap over items (2,000 resamples) for every before-and-after difference.

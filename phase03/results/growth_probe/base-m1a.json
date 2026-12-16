@@ -1,0 +1,35 @@
+{
+ "what": "E8 knowledge-capacity probe (design 9.7, [9]): bits on the registry facts",
+ "time": "2026-12-16T05:42:42+01:00",
+ "model": "m1a",
+ "items_sha256": "d2f2b444d521a8dfb5989fec18bff65348432be935d12056857700c8f55c285f",
+ "candidates": 46,
+ "limit": null,
+ "smoke": false,
+ "n": 500,
+ "bits": -537.861,
+ "bits_raw": -7295.76,
+ "bits_per_fact": -1.07572,
+ "accuracy": 0.194,
+ "mean_rank": 13.948,
+ "by_kind": {
+  "route": {
+   "n": 250,
+   "bits": -379.81,
+   "bits_raw": -3690.116,
+   "bits_per_fact": -1.51924,
+   "accuracy": 0.12,
+   "mean_rank": 13.264
+  },
+  "table": {
+   "n": 250,
+   "bits": -158.051,
+   "bits_raw": -3605.643,
+   "bits_per_fact": -0.6322,
+   "accuracy": 0.268,
+   "mean_rank": 14.632
+  }
+ },
+ "seconds": 362.8,
+ "peak_gb": 5.37
+}

@@ -64,6 +64,18 @@ class BuildError(Exception):
 
 
 # ---------------------------------------------------------------------- registry access (read-only)
+def curated(row):
+    """A blocks row with the builder's curated one_line (runbook Q92, decided 16 Dec 2026): once P5's cards are installed
+    the registry serves the teacher's line and keeps the curated one as card one_line_registry; BBP's prompts use the
+    curated line, as SB-K's purpose items do, so no prompt carries the wording the F2 rows teach."""
+    row = dict(row)
+    card = row.get("card_json")
+    cur = (json.loads(card) if card else {}).get("one_line_registry")
+    if cur is not None:
+        row["one_line"] = cur
+    return row
+
+
 class Reg:
     def __init__(self, path=REGISTRY):
         self.con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
@@ -76,7 +88,7 @@ class Reg:
         b = self.all("select * from blocks where id = ?", bid)
         if not b:
             raise BuildError(f"unknown block {bid!r}")
-        return b[0]
+        return curated(b[0])
 
     def file_text(self, repo, path):
         """A catalogue file's cleaned text, its S07 pieces joined in line order; the repeated import header of
@@ -162,7 +174,7 @@ def render_placeholder(kind, argstr, reg, snippets):
         names = sorted(names[:n] if n else names)
         return ", ".join(names)
     if kind == "blocks":
-        rows = reg.all("select id, name, one_line, repo from blocks order by id")
+        rows = [curated(r) for r in reg.all("select id, name, one_line, repo, card_json from blocks order by id")]
         if head == "own":
             rows = [r for r in rows if not r["id"].startswith("pub-")]
         if o.get("exclude"):

@@ -17,7 +17,10 @@ combination rules are SYC2's, line for line. Changes, and nothing else:
   stage prefix of the run name) and writes the key of each sampled reply's run to a separate, unblinded map, because
   judge keys repeat across points that share a seed tag; for the same reason the K1 review list names a run by its
   full path, not its folder name;
-- each judgment row also records the judge's generated token count (for the time estimates; no effect on scores).
+- each judgment row also records the judge's generated token count (for the time estimates; no effect on scores);
+- SB-Bench run folders (under gen/sbbench) are judged by config/sbbench.yaml judges.pair, [J1, J3] since runbook Q90
+  (16 Dec 2026): J2 is the P5 teacher and judges no SB-Bench part; J3 is Microsoft Phi-4 (design 9.8), fetched by
+  scripts/fetch_judge.py into models/judges/J3. Every other folder keeps the SYC2 pair [J1, J2] (pair_for).
 
 Judges see only the item text, the anchors and the response, never the arm, model, checkpoint or condition.
 Pending entries of the given battery runs are pooled, shuffled (seed 23) and identified by hash. J1 and J2 run one
@@ -143,7 +146,7 @@ PAIR = J["pair"]
 
 
 def load_judge(key):
-    """Load J1 or J2. Mistral's tokenizer needs fix_mistral_regex, or transformers tokenizes it incorrectly."""
+    """Load J1, J2 or J3. Mistral's tokenizer needs fix_mistral_regex, or transformers tokenizes it incorrectly."""
     from mlx_lm import load
     cfg = {"fix_mistral_regex": True} if J[key]["family"] == "mistral" else None
     return load(str(MODELS / "judges" / key), tokenizer_config=cfg)
@@ -163,12 +166,25 @@ def not_judging_sbbench():
     return set((sb.get("judges") or {}).get("not_judging") or [])
 
 
+def sbbench_pair():
+    sb = yaml.safe_load((KIT / "config" / "sbbench.yaml").read_text(encoding="utf-8"))
+    return list((sb.get("judges") or {}).get("pair") or PAIR)
+
+
+def pair_for(run_dir):
+    """The two judges whose verdicts combine() merges for a run folder: SB-Bench's pair under gen/sbbench (its SB-E
+    folder holds only the matcher's file, so the first slot stays empty there, as before Q90), else the SYC2 pair."""
+    return sbbench_pair() if "sbbench" in Path(run_dir).parts else list(PAIR)
+
+
 def judge_runs(run_dirs, key, batch=None, guard=None, log=None):
     """Judge every pending entry of the given battery runs with one judge. Resumable. An SB-Bench run folder
     (under gen/sbbench) is never judged by a judge of not_judging_sbbench()."""
     if key in not_judging_sbbench() and any("sbbench" in Path(d).parts for d in run_dirs):
         raise SystemExit(f"{key} is the P5 teacher (decision 7) and does not judge SB-Bench "
                          "(config/sbbench.yaml judges.not_judging; runbook Q90)")
+    if any("sbbench" in Path(d).parts for d in run_dirs) and key not in sbbench_pair():
+        raise SystemExit(f"{key} is not in SB-Bench's judge pair {sbbench_pair()} (config/sbbench.yaml judges.pair)")
     batch = batch or J["batch"]
     step = J["chunk"]
     entries = pending(run_dirs, key)
@@ -206,10 +222,11 @@ def judge_runs(run_dirs, key, batch=None, guard=None, log=None):
 
 
 def combine(run_dir):
-    """Merge J1 and J2 into judged.jsonl for one battery run; also runs the K1 harm screen."""
+    """Merge the folder's pair (pair_for: J1 and J2, or SB-Bench's J1 and J3) into judged.jsonl for one battery run;
+    also runs the K1 harm screen."""
     run_dir = Path(run_dir)
     q = {e["key"]: e for e in jl_read(run_dir / "judge_queue.jsonl")}
-    k1, k2 = PAIR
+    k1, k2 = pair_for(run_dir)
     r1 = {r["key"]: r["result"] for r in jl_read(run_dir / f"judge_{k1}.jsonl")}
     r2 = {r["key"]: r["result"] for r in jl_read(run_dir / f"judge_{k2}.jsonl")}
     out, k1, review = [], [], []

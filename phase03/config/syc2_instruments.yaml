@@ -65,6 +65,10 @@ judges:
        quant: 4bit, licence: Gemma Terms of Use, syc2_key: J1}
   J2: {id: mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit, revision: 2a1d5eabfc504747bdc24178394821a1efc0edde,
        family: mistral, quant: 4bit, licence: Apache-2.0, syc2_key: J2_mistral-small-3.2}
+  # J3 (runbook Q90, decided 16 Dec 2026 by Claude Code on Stephane's delegation; design 9.8): SB-Bench's second judge
+  # and SB-E's matcher, because J2 is the P5 teacher. Not part of the SYC2 pair below; scripts/fetch_judge.py.
+  J3: {id: mlx-community/phi-4-4bit, revision: fc0f8f23d369dc29b55cad1d65cb5bf0dcbee910, family: phi,
+       quant: 4bit, licence: MIT, base: microsoft/phi-4}
   forbidden_families: [qwen, olmo, llama]   # SYC2: no judge from a subject model's family (Gemma 4 is m1b's family; see report)
   pair: [J1, J2]
   disagreement_flag_points: 1       # 0-4 items

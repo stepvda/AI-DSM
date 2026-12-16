@@ -65,6 +65,10 @@ FROZEN = [
      "why": "E5's piece vectors (Q83): per index build and embedder, the vectors' SHA-256, count and settings"},
     {"key": "models_manifest", "kind": "file", "where": "work", "path": "models/MODELS.json",
      "why": "every model in the work root (subjects, judges, embedder): source, revision and weight SHA-256"},
+    {"key": "growth_protocol", "kind": "file", "where": "kit", "path": "config/growth.yaml",
+     "why": "E8's checkpoint analyses: CKA token sample and the knowledge-capacity probe's protocol (Q98)"},
+    {"key": "capacity_probe_items", "kind": "file", "where": "work", "path": "eval/capacity_probe/items.jsonl",
+     "why": "the knowledge-capacity probe's 500 registry facts (design 9.7; scripts/e8_growth.py items)"},
     {"key": "skill_protocol", "kind": "file", "where": "kit", "path": "config/skill_generation.yaml",
      "why": "generation protocol and target counts of the skill-stage data"},
     {"key": "knowledge_protocol", "kind": "file", "where": "kit", "path": "config/knowledge_generation.yaml",
@@ -76,20 +80,15 @@ FROZEN = [
 
 # Inputs only people can give. Checked by hand; the runbook holds their state (decisions table and open questions).
 HUMAN = [
-    "G1a: Stephane's hand check of the knowledge-stage data (design 6.7)",
-    "Held-out blocks for SB-Bench (runbook decision 1; config/sbbench.yaml)",
-    "SB-Bench references by Stephane and an engineer, then T0 on SB-Bench and BBP for every model",
-    "The skill-stage generation protocol and target counts: config/skill_generation.yaml is a draft (Q85); the teacher (decision 7)",
-    "The M0 tuning sweep's development blocks (Q51), so learning rates and lengths can be fixed for M1 and M2",
-    "M1 written down by Stephane (G0 decision 1: Qwen3-8B unless the rule of design 4.5 changes); the stretch model (Q78)",
-    "Resume slots under rule 8 (decision 13)",
-    "The embedding model for E5's retrieval (Q83) and the retrieval index content (Q86)",
-    "The stale-registry rule of E5's fifth set-up (Q88): one interface renamed per item, registry mode only; correct = "
-    "the model uses the real name or flags the mismatch, scored by rule (config/sbbench.yaml stale); P52 read on the "
-    "items the closed-book run named correctly",
-    "The knowledge-stage derivations (P5): the protocol config/knowledge_generation.yaml is a draft (Q89); the teacher "
-    "(decision 7) runs it after the rebuild, about 1.3 GPU hours",
-    "The open questions Q1-Q93: each default stands unless Stephane changes it",
+    "G1a: Stephane's hand check of the knowledge-stage data (design 6.7): the 30-card draw and the 10 held-out cards (Q93)",
+    "SB-Bench references: Stephane's review of the drafts (decision 8's default while no engineer is named), then T0 on "
+    "SB-Bench and BBP for every model",
+    "The 80-reply gold set's human labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, "
+    "and J3 alone as SB-E's matcher, Q90), and the 60-reply human audit later",
+    "The OSF upload of the frozen pre-registration (Stephane's action: it leaves the machine, rule 2)",
+    "Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q97, "
+    "decisions 6, 8 (defaults), 9 and 11, the skill-stage teacher and M1 = Qwen3-8B by design 4.5's rule (Claude "
+    "Code on Stephane's delegation, 16 Dec)",
 ]
 
 
@@ -143,14 +142,17 @@ def choices():
     ad = (g0.get("addendum_trainer_speed") or {}).get("projection_m1_qwen3_8b") or {}
     lr = re.search(r"^lr: (.*)$", tcfg, re.M)
     return [
-        ("M1 (design 4.5)", dec.get(1, "TBD at G2")),
+        ("M1 (design 4.5)", "Qwen3-8B (G0: Gemma 4 12B does not fit 16 GB in A2/A3; decided by design 4.5's rule on "
+                            "Stephane's delegation, 16 Dec)"),
         ("Arms kept at G0", dec.get(2, "TBD at G2")),
         ("Runs", "M1: A2, A3, A4 with two seeds, A5 with one; M2 (OLMo 3 7B): A3, A4; M0 (OLMo 2 1B): A1-A5"),
-        ("Training length", "about 45 million tokens per run with replay, 8 x 2,048 tokens per optimizer step"),
+        ("Training length", "about 45 million tokens per run with replay; 16,384 positions per optimizer step: 8 x "
+                            "2,048 in the knowledge stage, 4 x 4,096 in the skill stage (Q95)"),
         ("Learning rates", f"{lr.group(1) if lr else 'TBD'} until the M0 sweep fixes them (Q51, Q52); TBD at G2"),
         ("Machine time (measured, 30% pause allowance)",
          f"{ad.get('total_days', 'TBD')} days of training (G0 addendum, trainer speeds)"),
-        ("Stretch model", "Devstral Small 2 24B, A2 and A3: decided at G2 (Q78)"),
+        ("Stretch model", "Devstral Small 2 24B, A2 and A3: kept, run after the main runs, dropped if they slip "
+                          "(Q78, Stephane 15 Dec)"),
     ]
 
 

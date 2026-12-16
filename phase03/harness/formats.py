@@ -238,6 +238,13 @@ def load_tokenizer(model_key=None, path=None):
     return _lt(Path(path), eos_token_ids=eos)
 
 
+def stage_seq(stage, cfg=None):
+    """(seq_len, step_sequences) of a training stage: config/training.yaml stage_sequences over the defaults (Q95)."""
+    c = cfg or TCFG
+    o = (c.get("stage_sequences") or {}).get(stage) or {}
+    return int(o.get("seq_len", c["seq_len"])), int(o.get("step_sequences", c["step_sequences"]))
+
+
 class Encoder:
     """Rows to (ids, mask) for one model; see the module docstring for the two encodings."""
 

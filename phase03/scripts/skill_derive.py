@@ -3,8 +3,12 @@
 step 2 F4 dialogues (harness/skilldlg.py), F3 selections and sheet-level F10 (harness/skillfmt.py), F5 integration
 plans (harness/skillplan.py).
 
-    ~/AIDSM-SWB1/env/bin/python scripts/skill_derive.py --stage {plan,sheets,dialogues,f3,f10,f5,rows} --teacher KEY [--limit N]
-        [--attempts N] [--smoke] [--sheets FOLDER] [--census m0,m1a,...]
+    ~/AIDSM-SWB1/env/bin/python scripts/skill_derive.py --stage {plan,sheets,dialogues,f3,f10,f5,rows,topup} --teacher KEY
+        [--limit N] [--upto N] [--attempts N] [--smoke] [--sheets FOLDER] [--census m0,m1a,...]
+
+Top-up (config top_up; Q96, Q97): --upto N draws specs 1..N (300, 360, ... 600) for the sheets stage; dialogues and f5
+then work on every accepted sheet, f3 and f10 on the first sheets.n only. `--stage topup` (no model) reads the kept
+dialogues and the specs drawn and prints the next --upto, or that the top-up is done.
 
 plan    no model: draws the seeded sheet specs and counts them (sectors, size bands, needs, gaps, traps).
 sheets  the teacher writes one fictional requirement sheet per spec (design 5.6 step 1), in SB-Bench's sheet layout;
@@ -51,6 +55,7 @@ if "--smoke" in sys.argv:
 from harness.common import RESULTS, SMOKE, WORK, jdump, jl_append, jl_read, now, release, setup_env  # noqa: E402
 from harness import p5 as P  # noqa: E402
 from harness import skillgen as G  # noqa: E402
+from harness import skilltopup as TU  # noqa: E402
 
 import yaml  # noqa: E402
 
@@ -281,6 +286,17 @@ def stage_dialogues(a, out, terms, grams):
                                                    "mean_recall_all", "mean_turns_all", "tokens")}))
 
 
+def stage_topup(out):
+    """No model: the top-up's next step from the current dialogue protocol's kept dialogues and the specs drawn."""
+    from harness import skilldlg as D
+    drawn = max([r.get("specs", 0) for r in jl_read(out / "jobs.jsonl") if r.get("specs")] or [0])
+    keep_p = out / f"dialogues_{D.protocol_version()}" / "keep.jsonl"
+    kept = len({r["slot"] for r in jl_read(keep_p) if r.get("kept")}) if keep_p.exists() else 0
+    nxt = TU.next_upto(kept, drawn)
+    log(f"top-up {out.name}: specs drawn {drawn}, F4 kept {kept}: {nxt['reason']}")
+    print(json.dumps(dict(nxt, specs_drawn=drawn, kept_dialogues=kept, folder=str(out))))
+
+
 def stage_single(a, out, terms, grams, rows, trained):
     """F3 (block selection) or the sheet-level F10 (abstention) on the accepted sheets (harness/skillfmt.py)."""
     from harness import skillfmt as F
@@ -289,6 +305,8 @@ def stage_single(a, out, terms, grams, rows, trained):
         sys.exit(f"no accepted sheets in {out}: run --stage sheets first")
     sheets = [json.loads(x) for x in (out / "sheets.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     sheets = sheets[: a.limit] if a.limit else sheets
+    base = TU.base_keys(G.sheet_specs(LIB["needs"], trained))         # the top-up's extra sheets get no F3 or F10
+    sheets = [s for s in sheets if s["id"] in base]
     fproto = F.protocol_version()                          # taken once
     fdir = out / f"formats_{fproto}"
     one_line = {b: r["one_line"] for b, r in rows.items() if b in trained}
@@ -422,7 +440,7 @@ def stage_rows(a, out, rows, trained):
     from harness import skillfmt as F
     from harness import skillplan as PLN
     from harness import skillrows as RP
-    from harness.formats import TCFG, Encoder, dev_blocks, heldout_blocks, load_tokenizer
+    from harness.formats import TCFG, Encoder, dev_blocks, heldout_blocks, load_tokenizer, stage_seq
     rproto = RP.protocol_version()
 
     def sub(prefix, proto):
@@ -481,7 +499,7 @@ def stage_rows(a, out, rows, trained):
         + f"; F4 dialogues skipped {dict(f4_skipped)}")
     census = {}
     for key in a.census.split(","):
-        enc = Encoder(load_tokenizer(key), key)
+        enc = Encoder(load_tokenizer(key), key, seq_len=stage_seq("skill")[0])     # the skill stage's (Q95)
         census[key] = {}
         for fmt, rs in kept.items():
             lens, ans = [], []
@@ -500,7 +518,7 @@ def stage_rows(a, out, rows, trained):
     rep = {"what": "skill-stage training rows (design 6.4; Q94): counts and token lengths only", "made": now(),
            "teacher": a.teacher, "sheet_protocol": out.name, "row_protocol": rproto, "sources": proto_of,
            "sources_key": skey, "folder": rdir.name, "smoke": SMOKE,
-           "seq_len": TCFG["seq_len"], "long_chat": TCFG["packing"]["long_chat"],
+           "seq_len": stage_seq("skill")[0], "long_chat": TCFG["packing"]["long_chat"],
            "rows": {k: len(v) for k, v in kept.items()}, "refused": {k: dict(v) for k, v in refused.items()},
            "f4_dialogues": len(dl), "f4_dialogues_skipped": dict(f4_skipped),
            "f4_rows_by_kind": dict(Counter(r["kind"] for r in kept["F4"])),
@@ -526,11 +544,13 @@ def plan_counts(specs):
 def main():
     global LIB
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["plan", "sheets", "dialogues", "f3", "f10", "f5", "rows"])
+    ap.add_argument("--stage", required=True, choices=["plan", "sheets", "dialogues", "f3", "f10", "f5", "rows", "topup"])
     ap.add_argument("--attempts", type=int, default=None, help="dialogues: at most this many attempts per persona "
                     "(default: the protocol's attempts_per_persona)")
     ap.add_argument("--teacher", default=None)
     ap.add_argument("--limit", type=int, default=None, help="only the first N specs (smoke tests)")
+    ap.add_argument("--upto", type=int, default=None, help="sheets: draw specs 1..N under the top-up (config top_up: "
+                    "sheets.n, then steps of top_up.step up to top_up.max_sheets); default sheets.n")
     ap.add_argument("--smoke", action="store_true", help="output under WORK/smoke; required before G2")
     ap.add_argument("--sheets", default=None, help="rows (smoke only): this sheet folder instead of the current sheet "
                     "protocol's, and in it the newest output folder of each kind when the current protocol's is missing")
@@ -542,7 +562,11 @@ def main():
     LIB = yaml.safe_load((SB / "src" / "library.yaml").read_text(encoding="utf-8"))
     rows = blocks()
     trained = trained_blocks(rows)
-    specs = G.sheet_specs(LIB["needs"], trained)
+    try:
+        upto = TU.check_upto(a.upto)
+    except ValueError as e:
+        sys.exit(str(e))
+    specs = G.sheet_specs(LIB["needs"], trained, n=upto)
     if a.stage == "plan":
         print(json.dumps(plan_counts(specs), indent=1))
         return
@@ -561,6 +585,8 @@ def main():
             sys.exit(f"no sheet folder {out}")
     if a.stage == "rows":
         return stage_rows(a, out, rows, trained)
+    if a.stage == "topup":
+        return stage_topup(out)
     out.mkdir(parents=True, exist_ok=True)
     names, terms = forbidden_names(rows, LIB), G.block_terms({b: r["name"] for b, r in rows.items()})
     grams = G.sbbench_ngrams(sbbench_texts(LIB))

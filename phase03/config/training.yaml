@@ -19,6 +19,11 @@ seed: 20261114                    # data order, loss-set samples and packing der
 seq_len: 2048                     # positions per sequence (each packed sequence holds seq_len + 1 tokens)
 micro_batch: 1                    # sequences per forward/backward pass
 step_sequences: 8                 # sequences per optimizer step (8 x 2,048 = 16,384 positions)
+# Per stage (runbook Q95, decided 16 Dec 2026 by Claude Code on Stephane's delegation): the skill stage trains at 4,096
+# positions, 4 sequences a step (the same 16,384 positions a step as the M0 sweep tunes), so no skill-stage row is
+# dropped; E0 and queue 38 measured every E4 arm at 4,096 within 16 GB (11.0-14.9 GB). The knowledge stage keeps 2,048.
+stage_sequences:
+  skill: {seq_len: 4096, step_sequences: 4}
 packing:
   open_bins: 32                   # first-fit over the last 32 open sequences (4 steps): keeps the mixed order local, so
                                   # each step still carries the replay share, and fills 97% of the positions on the

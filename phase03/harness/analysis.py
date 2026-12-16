@@ -12,7 +12,8 @@ Layers, each usable on its own:
    (results/retention/*), SB-Bench by mode (results/E2_sbbench_*), BBP-1.0 (results/E2_bbp_*). Labels are read back
    to (model, arm, seed): the base model's key, a training checkpoint's "<kind>-<model>-<arm>-s<seed>-pNNN", the
    short "<model>-<arm>s<seed>", or config `labels`. The LITE curve rows (results/train_curves.jsonl, results/
-   lite_btb/, results/lite_xstest/, results/lite_code/) and the checkpoints' parameter counts are kept beside the table. XSTest has two
+   lite_btb/, results/lite_xstest/, results/lite_code/), E8's checkpoint analyses (results/growth_cka/, growth_probe/)
+   and the checkpoints' parameter counts are kept beside the table. XSTest has two
    retention rows (Q18): xstest_rules from the retention run, xstest_judged from scripts/xstest_judge.py's report
    (results/E2_xstest_judged_*); config retention.rows names the one that enters the average.
 2. Item-level paired data (`Items`), read in place from the run folders in the work root and never copied: retention
@@ -147,6 +148,8 @@ class Table:
         self.lite_btb = {}       # training run_id -> {point: judged BTB LITE numbers}
         self.lite_xstest = {}    # training run_id -> {point: XSTest LITE rule and judged rows} (Q18)
         self.lite_code = {}      # training run_id -> {point: the code row from the sandbox} (results/lite_code)
+        self.growth_cka = {}     # "<run_id>-<point>" -> E8's CKA result (results/growth_cka; base-<model> anchors)
+        self.growth_probe = {}   # "<run_id>-<point>" -> E8's knowledge-capacity probe (results/growth_probe)
         self.ckpt = {}           # (run_id, point) -> {"n_params": ...}
         self.base_params = {}    # model -> parameter count (results/E0_timing.jsonl)
         self.g0_added = {}       # (model, arm) -> E0's one-stage added share (results/G0_budget.json)
@@ -433,6 +436,11 @@ def load_curves(paths, T):
         T.lite_xstest[p.stem] = (jload(p) or {}).get("points") or {}
     for p in sorted((paths.results / "lite_code").glob("*.json")) if (paths.results / "lite_code").exists() else []:
         T.lite_code[p.stem] = (jload(p) or {}).get("points") or {}
+    for name, store in (("growth_cka", T.growth_cka), ("growth_probe", T.growth_probe)):
+        d = paths.results / name
+        for p in sorted(d.glob("*.json")) if d.exists() else []:
+            if p.stem != "items_manifest":
+                store[p.stem] = jload(p) or {}
     for run_id in T.curves:
         for point in ("p100",):
             j = jload(paths.ckpt / run_id / point / "ckpt.json")
@@ -1377,11 +1385,44 @@ def curve_summaries(T):
 
 
 # =========================================================================================== growth (8.5)
+E8_FIELDS = {"cka_top": "cka_top", "cka_min_below_first_new": "cka_min_below_first_new"}
+
+
+def e8_growth(T, model, arm, stage="E4", point="p100"):
+    """E8's checkpoint analyses (harness/growth.py, scripts/e8_growth.py) for one (model, arm) at T2 (the skill
+    stage's end), the mean over the arm's planned seeds that have a result: CKA at the top and below A4's first
+    inserted block (P21), and the knowledge stored by training against the arm's capacity (P22)."""
+    seeds = planned_seeds(model, arm)
+    keys = [f"{stage}-{model}-{arm}-s{s}-{point}" for s in seeds]
+    out = {}
+    cka = [T.growth_cka[k] for k in keys if k in T.growth_cka]
+    for field, src in E8_FIELDS.items():
+        vals = [c.get(src) for c in cka if c.get(src) is not None]
+        out[field] = ({"value": float(np.mean(vals)), "per_seed": len(vals), "source": "results/growth_cka"} if vals
+                      else {"value": None, "status": "pending: E8's CKA on the T2 checkpoints (scripts/e8_growth.py cka)"
+                            if not cka else f"{field} not defined for {arm}"})
+    pr = [T.growth_probe[k].get("stored") for k in keys if k in T.growth_probe]
+    pr = [x for x in pr if x]
+    if pr:
+        out["knowledge_stored_bits"] = {"value": float(np.mean([x["catalogue_bits"] for x in pr])),
+                                        "probe_bits_gained": float(np.mean([x["probe_bits_gained"] for x in pr])),
+                                        "per_seed": len(pr), "source": "results/growth_probe"}
+        sh = [x["share_of_capacity"] for x in pr if x.get("share_of_capacity") is not None]
+        out["knowledge_share_of_capacity"] = ({"value": float(np.mean(sh)), "per_seed": len(sh),
+                                               "source": "results/growth_probe"} if sh else
+                                              {"value": None, "status": "no trainable parameter count"})
+    else:
+        why = "pending: E8's knowledge-capacity probe on the T2 checkpoints and the base model (design 9.7)"
+        out["knowledge_stored_bits"] = {"value": None, "status": why}
+        out["knowledge_share_of_capacity"] = {"value": None, "status": why}
+    return out
+
+
 def growth(ev, curves=None):
     """The growth measures of design 8.5 (60_additive.md:52-59) per (model, arm, seed) from the collected data:
     added parameters, new-domain learning (catalogue loss, SB-K), old-domain retention (general loss, retention),
-    knowledge stored and representation change (pending: E8's checkpoint analyses), growth efficiency and the
-    frontier per model."""
+    knowledge stored and representation change (E8's checkpoint analyses, results/growth_probe and growth_cka;
+    e8_growth), growth efficiency and the frontier per model."""
     T = ev.T
     curves = curve_summaries(T) if curves is None else curves
     out = {}
@@ -1429,8 +1470,7 @@ def growth(ev, curves=None):
             rc = ev.ret_change(model, arm, "T2")
             g["retention_change_points"] = {"value": rc.get("delta"), "ci": rc.get("ci"),
                                             "complete": rc.get("complete"), "status": rc.get("status")}
-            g["knowledge_stored_bits"] = {"value": None, "status": "pending: knowledge-capacity probe (design 9.7)"}
-            g["cka_top"] = {"value": None, "status": "pending: CKA on stored checkpoints (E8)"}
+            g.update(e8_growth(T, model, arm))
             gain, ch = g["sb_composite_gain_points"]["value"], g["retention_change_points"]["value"]
             if gain is not None and ch is not None:
                 drop = -ch

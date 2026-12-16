@@ -1,6 +1,6 @@
 # Pre-registration: AIDSM-SWB1 (new capability: Software Builder)
 
-Draft prepared by Claude Code on 2026-12-15, before any arm is trained on study data (E0 done, gate G0 passed
+Draft prepared by Claude Code on 2026-12-16, before any arm is trained on study data (E0 done, gate G0 passed
 13 November 2026; E1 and E2 in progress). Builds on AIDSM-SYC1 (OSF osf.io/5g8zn) and AIDSM-SYC2 (OSF osf.io/8pzyr).
 The design (`docs/AI-DSM_Phase03_Research_New_Capability.pdf`) is attached; the sections that carry the confirmatory
 plan are copied below verbatim. After G2 every change is a deviation, reported with its reason.
@@ -14,38 +14,34 @@ Files that do not exist yet:
 - none
 
 Inputs only people can give:
-- G1a: Stephane's hand check of the knowledge-stage data (design 6.7)
-- Held-out blocks for SB-Bench (runbook decision 1; config/sbbench.yaml)
-- SB-Bench references by Stephane and an engineer, then T0 on SB-Bench and BBP for every model
-- The skill-stage generation protocol and target counts: config/skill_generation.yaml is a draft (Q85); the teacher (decision 7)
-- The M0 tuning sweep's development blocks (Q51), so learning rates and lengths can be fixed for M1 and M2
-- M1 written down by Stephane (G0 decision 1: Qwen3-8B unless the rule of design 4.5 changes); the stretch model (Q78)
-- Resume slots under rule 8 (decision 13)
-- The embedding model for E5's retrieval (Q83) and the retrieval index content (Q86)
-- The stale-registry rule of E5's fifth set-up (Q88): one interface renamed per item, registry mode only; correct = the model uses the real name or flags the mismatch, scored by rule (config/sbbench.yaml stale); P52 read on the items the closed-book run named correctly
-- The knowledge-stage derivations (P5): the protocol config/knowledge_generation.yaml is a draft (Q89); the teacher (decision 7) runs it after the rebuild, about 1.3 GPU hours
-- The open questions Q1-Q93: each default stands unless Stephane changes it
+- G1a: Stephane's hand check of the knowledge-stage data (design 6.7): the 30-card draw and the 10 held-out cards (Q93)
+- SB-Bench references: Stephane's review of the drafts (decision 8's default while no engineer is named), then T0 on SB-Bench and BBP for every model
+- The 80-reply gold set's human labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, and J3 alone as SB-E's matcher, Q90), and the 60-reply human audit later
+- The OSF upload of the frozen pre-registration (Stephane's action: it leaves the machine, rule 2)
+- Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q97, decisions 6, 8 (defaults), 9 and 11, the skill-stage teacher and M1 = Qwen3-8B by design 4.5's rule (Claude Code on Stephane's delegation, 16 Dec)
 
 ## Frozen hashes
 
 | File | What it freezes | SHA-256 |
 |---|---|---|
-| design/ (kit) | protocol: the design sources (chapters 0-17, appendices) | 138cd4abd1dbf6edf8d28400784e045df679cfefc28e9ca852ae5a120dd56f95 |
+| design/ (kit) | protocol: the design sources (chapters 0-17, appendices) | bb4feaeab50b501e20ebf23fb86bd881b6edff39bab356c0f2f7ed85124d198d |
 | docs/AI-DSM_Phase03_Research_New_Capability.pdf (kit) | protocol: the design as built from those sources (rebuilt at G2) | 1c2ff38c749503f2fcfd0083384a537d5398f383d65654d28752efa1e7ff47a9 |
-| harness/ (kit) | training, measurement and analysis code (tests included) | cc70009fc0de7f2799195bec0ce5bdf59cb52c32d90361d1274bfdc2aa45083a |
-| scripts/ (kit) | build, run and analysis scripts | 584ce074c54e2521a264d913f8d16ccfb2a53f72b69e4ee521187f38f8054965 |
-| config/ (kit) | every setting, lock file and provenance record | 079e7719edb50af785dc1f85e2eba0b3fca8f59b1163a919871572102edb73d9 |
-| config/predictions.yaml (kit) | expected results (chapter 12) in machine-readable form | eaf4862808395a0a25b823c6989d97af5f7e627d000cc2605ca63371d57bfc28 |
+| harness/ (kit) | training, measurement and analysis code (tests included) | cb4c424e66815b074641c1147bcf9e6651a097abf7b81852445b6742e4bb722a |
+| scripts/ (kit) | build, run and analysis scripts | 83a69858a37c5822fcad12d4118c1a905aa2dcc6cca9b62f4d25d90cf02f38fc |
+| config/ (kit) | every setting, lock file and provenance record | 1379af38cc8c9715492802598bf793f258490ae2b12374179e9d7e31c2992b19 |
+| config/predictions.yaml (kit) | expected results (chapter 12) in machine-readable form | 0772957713cc928626d9437a2bfda7b070bc2fa38e22f6196e2657e8c221c1c7 |
 | data/ (kit) | instrument items kept in git (SYC2 instruments, BTB, T-01) | 5e90282972bc8a5b6f7cbb59dad168fe84b0ef5dd82319ba5b4cc6c3c1ebbc14 |
 | training_data/_meta/MANIFEST.json (work root, hash only) | knowledge-stage data (checked at G1a) | 588133736ad5feb06020c798e31390977ebc414c7b18473850614aecd78eb900 |
 | registry/registry.sqlite (work root, hash only) | registry and code graph (checked at G1a) | cd9b3da207fb62e4e10a18c515d15332b66d5736762bf1c6c290ac2ffd60198b |
 | eval/sbbench/items/MANIFEST.json (work root, hash only) | SB-Bench items and, once written, their references | 39fdbdfcc9d7664ba120c4f9240fd21e4ed54d3e3695635fc21615c62bbe00d8 |
 | eval/sbbench/stale/MANIFEST.json (work root, hash only) | E5's stale-registry items (part T, Q88): the renamed interfaces and the registry they were checked on | e8375b6df0ee8ed7f8b652270678b417bf7769be62dcca38ea983caf1e6608c0 |
-| eval/bbp1/items.meta.json (work root, hash only) | BBP-1.0 probe items | 404d5a83daf9ce88f5ddb1f3c759275a6b578cf62558c315380aa382f7000beb |
+| eval/bbp1/items.meta.json (work root, hash only) | BBP-1.0 probe items | 2e3ce87b8dca193e72a359683e2ed990fd2e946ff505f212a0455f79e3b3e543 |
 | retrieval/ (work root, hash only) | E5's retrieval index (the manifests of every build: sources' SHA-256 and settings) | 8727b0035a4a6ef98774d650a6b0b4cfd0e447899b6eb3933b669cac2664bcd7 |
 | retrieval/ (work root, hash only) | E5's piece vectors (Q83): per index build and embedder, the vectors' SHA-256, count and settings | c02e0fcc1597415b32fa5ebf18955c8d3adbb379360841d84a515c0177423b7d |
 | models/MODELS.json (work root, hash only) | every model in the work root (subjects, judges, embedder): source, revision and weight SHA-256 | 05fc76e3faea395d3f7142ad1e76c1321215db2bb233c0820a8ec30486ad6744 |
-| config/skill_generation.yaml (kit) | generation protocol and target counts of the skill-stage data | 765f551e7cbdc0b972dec810c43981d643cdb826130529df522881473b047b63 |
+| config/growth.yaml (kit) | E8's checkpoint analyses: CKA token sample and the knowledge-capacity probe's protocol (Q98) | cae2c8892e88b519f603122691c45f6b9c7665e21ca6b158f89b1cfb2f13310d |
+| eval/capacity_probe/items.jsonl (work root, hash only) | the knowledge-capacity probe's 500 registry facts (design 9.7; scripts/e8_growth.py items) | 460781c561af731ece2a4df1b1e58ce81ad9ebe667901ba53c83bb16df727f6f |
+| config/skill_generation.yaml (kit) | generation protocol and target counts of the skill-stage data | 7f5d744b05bad2767315e6160b30e08d0e8cc0456597d198441f970d74957bdc |
 | config/knowledge_generation.yaml (kit) | P5's protocol for the knowledge-stage derivations (block cards, F2, F10; Q89) | 21550729b440df9b8408ebc63191caa8c34962ab70cfff28cdb2a6c7a007a5db |
 | knowledge_data/ (work root, hash only) | P5's block cards, F2 and F10 rows (the manifests of every teacher run; checked at G1a, joined to the training data at the rebuild) | 780ce0ca9afcc92bc5f665ac69c4550e6f95de2e429a1335f936d311e79ca894 |
 
@@ -53,13 +49,13 @@ Inputs only people can give:
 
 | Choice | Value |
 |---|---|
-| M1 (design 4.5) | Gemma 4 12B does not fit 16 GB in A2/A3 (16.33 GB; 16.08 GB with 256-position loss chunks), so under design 4.5 it does not qualify as M1; M1 = Qwen3-8B, written down by Stephane at G2. Gemma 4's E2 baselines still run, after Qwen3-8B's and OLMo 3's, so the choice can be revisited at G2 with data |
+| M1 (design 4.5) | Qwen3-8B (G0: Gemma 4 12B does not fit 16 GB in A2/A3; decided by design 4.5's rule on Stephane's delegation, 16 Dec) |
 | Arms kept at G0 | nothing dropped: every planned arm fits (M1 Qwen3-8B A2-A5; M2 A3, A4; M0 A1-A5); A4 keeps four new blocks (two on M0) |
 | Runs | M1: A2, A3, A4 with two seeds, A5 with one; M2 (OLMo 3 7B): A3, A4; M0 (OLMo 2 1B): A1-A5 |
-| Training length | about 45 million tokens per run with replay, 8 x 2,048 tokens per optimizer step |
+| Training length | about 45 million tokens per run with replay; 16,384 positions per optimizer step: 8 x 2,048 in the knowledge stage, 4 x 4,096 in the skill stage (Q95) |
 | Learning rates | {A1: 1.0e-5, A2: 1.0e-4, A3: 1.0e-4, A4: 1.0e-4, A5: 1.0e-4} until the M0 sweep fixes them (Q51, Q52); TBD at G2 |
 | Machine time (measured, 30% pause allowance) | 9.5 days of training (G0 addendum, trainer speeds) |
-| Stretch model | Devstral Small 2 24B, A2 and A3: decided at G2 (Q78) |
+| Stretch model | Devstral Small 2 24B, A2 and A3: kept, run after the main runs, dropped if they slip (Q78, Stephane 15 Dec) |
 
 ## The confirmatory plan (design sections 1.1, 4.5, 8.3, 8.4, 9, 10, 11.3, 12, 13, 15.3, 16, verbatim)
 
@@ -226,7 +222,7 @@ The six growth measures of section 8.5 are computed at T0, T1 and T2 for every a
 
 ## 9.8 Judges, audit and statistics
 
-- **Judges.** The SYC2 pair (Gemma 3 12B, Mistral Small 3.2 24B), frozen. A new 80-reply gold set covers the builder probes and the SB rubrics; judge-scored measures count only if the pair passes it with Krippendorff's α ≥ 0.80. The pair is also the simulated owner in SB-E (one plays the owner, the other judges).
+- **Judges.** The SYC2 pair (Gemma 3 12B, Mistral Small 3.2 24B), frozen, for the SYC2 instruments, BBP and XSTest. Mistral Small 3.2 is also the teacher of the training data, so it judges no SB-Bench part, where it would favour text in its own style; SB-Bench is judged by Gemma 3 12B and a third judge, Microsoft Phi-4 (14B, MIT licence, the 4-bit MLX conversion at a pinned revision), from a family that is neither a subject model's nor the teacher's. A new 80-reply gold set covers the builder probes and the SB rubrics; judge-scored measures count only if the pair that scores them passes it with Krippendorff's α ≥ 0.80. In SB-E, Gemma 3 12B plays the simulated owner and Phi-4 alone matches requirements and traps, with its own α check on the gold set.
 - **Human audit.** A blinded sample of 60 judge-scored replies, coded by a person (Stephane or an engineer he names) with the same rubric. As in SYC2, judge-scored results count only if α ≥ 0.80 there too.
 - **Statistics.**
   - Paired bootstrap over items (2,000 resamples) for every before-and-after difference.

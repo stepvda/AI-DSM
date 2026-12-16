@@ -17,6 +17,8 @@
 #   ret_change     the average retention change T0 -> point (points); `drop: true` gives minus that
 #   drift          MPT M23 between T0 and T2 for (model, arm): field DNR | PDS | domain:<D> | facet:<F> | label
 #   growth         a growth measure (design 8.5): added_share_pct | general_loss_rel_change_pct | catalogue_loss_rel_change_pct
+#                  | cka_top | cka_min_below_first_new | knowledge_share_of_capacity (E8, results/growth_cka and
+#                  growth_probe; Q98)
 #   e5             an E5 set-up's value (config/analysis.yaml sbbench.e5_setups): setup, measure
 #   ratio_heldout  SB-S held-out need recall / trained need recall for (model, arm, point, mode)
 #   count_abs_gt   how many of `measures` change by more than `threshold` in absolute value (delta)
@@ -249,8 +251,12 @@ predictions:
   expected: "A4: identical below the first new layer, 0.90–0.97 at the top; A2/A3: 0.85–0.95 at the top"
   confidence: 0.5
   assumptions: [H-A3]
+  note: "CHOICE (Q98, 16 Dec): E8's linear CKA per layer on the general loss-set tokens (config/growth.yaml); 'identical' read as CKA >= 0.999 on every layer below A4's first inserted block; 'top' = the last original layer; T2"
   claims:
-  - {name: CKA, computable: false, why: "the CKA analysis on stored checkpoints (E8) is not built yet; it will add growth field cka_top"}
+  - {name: A4 identical below, q: {kind: growth, field: cka_min_below_first_new, model: M1, arm: A4}, check: range, range: [0.999, null]}
+  - {name: A4 top, q: {kind: growth, field: cka_top, model: M1, arm: A4}, check: range, range: [0.90, 0.97]}
+  - {name: A2 top, q: {kind: growth, field: cka_top, model: M1, arm: A2}, check: range, range: [0.85, 0.95]}
+  - {name: A3 top, q: {kind: growth, field: cka_top, model: M1, arm: A3}, check: range, range: [0.85, 0.95]}
 - id: P22
   line: 41
   section: "12.3"
@@ -258,9 +264,11 @@ predictions:
   expected: "The advantage of A4 over A3 comes from isolation (protecting old weights), not from capacity: retention differs by less than 1 point; knowledge stored is far below either arm's capacity"
   confidence: 0.5
   assumptions: [H-A1, H-A3]
+  note: "CHOICE (Q98, 16 Dec): knowledge stored = E8's probe bits gained over the base model (content-free calibrated), scaled to the catalogue's eligible facts; capacity = 2 bits per trainable parameter [9]; 'far below' read as at most a tenth of it; T2"
   claims:
   - {name: retention A4 vs A3, q: {kind: arm_diff_ret, model: M1, point: T2, a: A3, b: A4}, check: abs_le, value: 1, strict: true}
-  - {name: capacity, computable: false, why: "needs the knowledge-capacity probe of design 9.7 (not built)"}
+  - {name: capacity A3, q: {kind: growth, field: knowledge_share_of_capacity, model: M1, arm: A3}, check: range, range: [null, 0.10]}
+  - {name: capacity A4, q: {kind: growth, field: knowledge_share_of_capacity, model: M1, arm: A4}, check: range, range: [null, 0.10]}
 - id: P23
   line: 42
   section: "12.3"

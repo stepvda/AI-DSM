@@ -1,0 +1,20 @@
+{
+ "what": "E8 representation change: linear CKA per layer against the base model (design 8.5)",
+ "time": "2026-12-16T05:36:39+01:00",
+ "model": "m1a",
+ "sample_sha256": "ac91e3308d40ae5e7f6cd9c0977f22a688637e15d3c73d5dc15df7285ad82b1e",
+ "tokens": 2048,
+ "rows": 256,
+ "base_layers": 36,
+ "config": {
+  "rows": 256,
+  "max_tokens": 512,
+  "per_row": 8,
+  "skip_first": 8,
+  "seed": 20261216,
+  "identical": 0.999
+ },
+ "smoke": false,
+ "seconds": 31.6,
+ "peak_gb": null
+}

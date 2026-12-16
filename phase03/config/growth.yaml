@@ -1,0 +1,51 @@
+# E8's two analyses on stored checkpoints (design 8.5, 9.7, 10.10): representation change (linear CKA by layer against
+# the anchor, [30]) and the knowledge-capacity probe ([9]). Read by harness/growth.py and scripts/e8_growth.py; the
+# analysis (harness/analysis.py growth) reads results/growth_cka/ and results/growth_probe/ for predictions P21, P22.
+#
+# DRAFT, written by Claude Code on 16 Dec 2026 (runbook Q98) so that P21 and P22 are computable before G2 freezes the
+# analysis; every number below is a proposal unless marked "design". Fixed at G2 with the rest.
+version: growth-0.1-draft
+
+cka:
+  # "How much the model's internal states on general prompts moved, compared with the anchor" (design 8.5). The anchor
+  # is the base model (T0). The prompts are the model's general loss-set rows (config/training.yaml loss_sets.general,
+  # drawn at the knowledge stage's length): held back from the replay draws of every run, so no arm trained on them.
+  rows: 256                 # all of the general loss set
+  max_tokens: 512           # each row's first 512 tokens of its chat encoding
+  per_row: 8                # token positions per row, drawn with a seed from the row id: 2,048 tokens in all
+  skip_first: 8             # positions 0-7 are never drawn: the first tokens carry outsized activations that would
+                            # dominate a linear CKA
+  seed: 20261216
+  # A layer is the residual stream an original block hands to the next original block: after block i, and after any
+  # block A4 inserted behind it. "Top" is the last original block's (design 8.5 "small in the original layers").
+  identical: 0.999          # P21 "identical below the first new layer", read as CKA >= 0.999 on every such layer
+
+probe:
+  # "500 catalogue facts with known answers, asked in a format never used in training" (design 9.7, [9]). The facts
+  # are the registry's: which block owns a database table or an HTTP route, for tables and routes that exactly one
+  # block has (over every block, held-out and development ones included) and whose name does not contain the owner's
+  # id. The answer set is the blocks E3 and E4 train on (train split minus the development blocks). The format is a
+  # plain-text sentence completed with a block id (no chat template; training rows are code pieces with a header,
+  # chat questions and chat answers), scored by the log-probability of each candidate id, never generated.
+  n: 500                    # design
+  kinds: {table: 250, route: 250}
+  per_block_cap: null       # none: the draw takes one fact per block in turn (seeded order), so every block with
+                            # facts gives about the same number until the small ones run out (27 of the 46 trained
+                            # blocks have unique tables or routes; a cap of 15 gave only 372 facts)
+  seed: 20261216
+  head: "The software catalogue assigns every database table and every HTTP route to exactly one block, named by its id."
+  table: "The database table \"{name}\" belongs to the block \""
+  route: "The HTTP route \"{name}\" belongs to the block \""
+  close: "\""               # the candidate's continuation ends with the closing quote
+  chunk: 16                 # candidate sequences per forward pass
+  # Calibration (content-free, Zhao et al. 2021; surface-form competition, Holtzman et al. 2021): each candidate's
+  # score is its log-probability after the fact's sentence minus its log-probability after the same sentence with the
+  # name "N/A" (once per kind), so a model's prior for some id strings (short or frequent ids) is not counted as
+  # knowledge. Smoke 12-16 on M0's base model, raw scores: -37.9 bits a fact, mean rank 37.9 of 46 (worse than
+  # chance). The raw bits are reported beside the calibrated ones.
+  calibration: content_free
+  content_free_name: "N/A"
+  # Bits ([9]): per fact, log2(S) + log2 p(true block), p normalised over the S candidates; summed over facts. Knowledge
+  # stored by training = a checkpoint's bits minus the base model's. Scaled to the catalogue: the gain per probe fact
+  # times the number of eligible facts. Capacity: 2 bits per trainable parameter ([9]).
+  capacity_bits_per_param: 2.0

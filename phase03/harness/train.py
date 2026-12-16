@@ -118,8 +118,9 @@ class RunConfig:
         if self.self_fraction is None:
             from .replay import PCFG
             self.self_fraction = float(PCFG["mixer"]["self_fraction"])
-        self.seq_len = int(self.seq_len or c["seq_len"])
-        self.step_sequences = int(self.step_sequences or c["step_sequences"])
+        sl, ss = F.stage_seq(self.stage, c)               # per stage (Q95): the skill stage at 4,096 positions
+        self.seq_len = int(self.seq_len or sl)
+        self.step_sequences = int(self.step_sequences or ss)
         self.micro_batch = int(self.micro_batch or c["micro_batch"])
         self.lite_every = float(self.lite_every or c["lite"]["every"])
         self.at_start = bool(c["lite"]["at_start"] if self.at_start is None else self.at_start)
@@ -223,10 +224,14 @@ def build_plan(cfg, enc, rows=None, general_rows=None, self_rows=None, parent_sp
     general_rows, self_rows = general_rows or [], self_rows or []
 
     lsets_rows = {}
+    # Q95: the loss sets are drawn at the knowledge stage's length even when the skill stage trains longer sequences,
+    # so both stages measure the same rows and no row the knowledge stage held back enters the skill stage's replay.
+    base_len = min(enc.seq_len, F.stage_seq("knowledge")[0])
+    draw_enc = enc if enc.seq_len == base_len else F.Encoder(enc.wrapper, cfg.model_key, seq_len=base_len)
     for name in ("catalogue", "catalogue_dev", "general"):
         n = cfg.loss_rows.get(name, 0)
         lc = dict(TCFG, loss_sets={k: {"rows": cfg.loss_rows.get(k, 0)} for k in TCFG["loss_sets"]})
-        lsets_rows[name] = F.loss_set_rows(name, enc, rows=src, cfg=lc, general_rows=general_rows) if n else []
+        lsets_rows[name] = F.loss_set_rows(name, draw_enc, rows=src, cfg=lc, general_rows=general_rows) if n else []
     held_back = {r["id"] for name in ("catalogue", "catalogue_dev") for r in lsets_rows[name]}
     general_held = {r["id"] for r in lsets_rows["general"]}
 
@@ -835,8 +840,8 @@ def code_hashes():
 
 def write_manifest(cfg, plan, run_dir, extra=None):
     man = {"run_id": cfg.run_id, "created": now(), "config": cfg.key(), "notes": cfg.notes,
-           "training_yaml": {k: TCFG[k] for k in ("version", "seq_len", "step_sequences", "optimizer", "schedule",
-                                                  "packing", "lite", "a5", "new_layers")},
+           "training_yaml": {k: TCFG.get(k) for k in ("version", "seq_len", "step_sequences", "stage_sequences",
+                                                      "optimizer", "schedule", "packing", "lite", "a5", "new_layers")},
            "code_sha256": code_hashes(), "data": plan.manifest,
            "seeds": {"run": cfg.seed, "config": TCFG["seed"]}, **(extra or {})}
     p = Path(run_dir) / "manifest.json"
