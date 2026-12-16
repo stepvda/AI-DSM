@@ -1,7 +1,7 @@
 {
  "stage": "E2",
  "what": "SB-Bench token estimates per part and run mode (CPU, tokenizer only)",
- "made": "2026-11-13T08:30:14+01:00",
+ "made": "2026-12-16T06:03:51+01:00",
  "assumptions": {
   "typical_final_tokens": {
    "K": 12,
@@ -20,7 +20,8 @@
   "batch_cap": "effective batch = min(32, 32768 // (prompt + max_new)) as in harness.generate",
   "upper_bound": "every reply runs to its max_new_tokens",
   "sbe": "12 builder turns of ~80 tokens, owner replies of ~50, final sheet ~550 (upper bound: 260 and 180 per turn, sheet 1,100); the owner is J1 (Gemma 3 12B), assumed at Gemma 4 12B's E0 speed; 24 model swaps per run at ~10 s each are not included",
-  "judges": "judge.py: J1 at Gemma 4 12B's E0 speed, J2 (24B) at half of it, batch limited by its 12,288-token budget; 160 new tokens per judgment at most, ~60 typical"
+  "judges": "judge.py: J1 at Gemma 4 12B's E0 speed, J2 (24B) at half of it, batch limited by its 12,288-token budget; 160 new tokens per judgment at most, ~60 typical",
+  "retrieval": "retrieval and hybrid: the real context block of each item (BM25, top k, cut to the model's budget); SB-E is counted at its closed-mode figure (its context block is not included)"
  },
  "models": {
   "m1a": {
@@ -34,7 +35,7 @@
      "prompt_tokens_max": 182,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 44678,
+     "prefill_tokens": 44675,
      "gen_tokens_typical": 4800,
      "gen_tokens_upper": 19200,
      "hours_typical": 0.01,
@@ -46,11 +47,35 @@
      "prompt_tokens_max": 433,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 890555,
+     "prefill_tokens": 1004441,
      "gen_tokens_typical": 40800,
      "gen_tokens_upper": 192000,
-     "hours_typical": 0.13,
-     "hours_upper": 0.19
+     "hours_typical": 0.14,
+     "hours_upper": 0.21
+    },
+    "K-retrieval": {
+     "items": 400,
+     "prompt_tokens_mean": 4933,
+     "prompt_tokens_max": 7040,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 1973230,
+     "gen_tokens_typical": 4800,
+     "gen_tokens_upper": 19200,
+     "hours_typical": 0.26,
+     "hours_upper": 0.27
+    },
+    "K-hybrid": {
+     "items": 400,
+     "prompt_tokens_mean": 5184,
+     "prompt_tokens_max": 7291,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 6790106,
+     "gen_tokens_typical": 40800,
+     "gen_tokens_upper": 192000,
+     "hours_typical": 0.9,
+     "hours_upper": 1.02
     },
     "S-closed": {
      "items": 60,
@@ -70,19 +95,43 @@
      "prompt_tokens_max": 1528,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 593913,
+     "prefill_tokens": 598291,
      "gen_tokens_typical": 49800,
      "gen_tokens_upper": 162000,
      "hours_typical": 0.11,
-     "hours_upper": 0.18
+     "hours_upper": 0.19
+    },
+    "S-retrieval": {
+     "items": 60,
+     "prompt_tokens_mean": 7209,
+     "prompt_tokens_max": 7618,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 432515,
+     "gen_tokens_typical": 39000,
+     "gen_tokens_upper": 66000,
+     "hours_typical": 0.09,
+     "hours_upper": 0.12
+    },
+    "S-hybrid": {
+     "items": 60,
+     "prompt_tokens_mean": 7460,
+     "prompt_tokens_max": 7869,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 2415731,
+     "gen_tokens_typical": 49800,
+     "gen_tokens_upper": 162000,
+     "hours_typical": 0.36,
+     "hours_upper": 0.47
     },
     "C-closed": {
      "items": 30,
-     "prompt_tokens_mean": 1523,
+     "prompt_tokens_mean": 1525,
      "prompt_tokens_max": 1630,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 45696,
+     "prefill_tokens": 45755,
      "gen_tokens_typical": 36000,
      "gen_tokens_upper": 51000,
      "hours_typical": 0.03,
@@ -90,15 +139,39 @@
     },
     "C-registry": {
      "items": 30,
-     "prompt_tokens_mean": 1775,
+     "prompt_tokens_mean": 1777,
      "prompt_tokens_max": 1882,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 626830,
-     "gen_tokens_typical": 44010,
-     "gen_tokens_upper": 122200,
-     "hours_typical": 0.11,
-     "hours_upper": 0.17
+     "prefill_tokens": 706904,
+     "gen_tokens_typical": 44055,
+     "gen_tokens_upper": 122600,
+     "hours_typical": 0.13,
+     "hours_upper": 0.18
+    },
+    "C-retrieval": {
+     "items": 30,
+     "prompt_tokens_mean": 7612,
+     "prompt_tokens_max": 7997,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 228366,
+     "gen_tokens_typical": 36000,
+     "gen_tokens_upper": 51000,
+     "hours_typical": 0.07,
+     "hours_upper": 0.08
+    },
+    "C-hybrid": {
+     "items": 30,
+     "prompt_tokens_mean": 7864,
+     "prompt_tokens_max": 8249,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 1979193,
+     "gen_tokens_typical": 44055,
+     "gen_tokens_upper": 122600,
+     "hours_typical": 0.31,
+     "hours_upper": 0.39
     },
     "V-closed": {
      "items": 40,
@@ -118,11 +191,35 @@
      "prompt_tokens_max": 439,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 45995,
+     "prefill_tokens": 50367,
      "gen_tokens_typical": 10600,
      "gen_tokens_upper": 30000,
      "hours_typical": 0.01,
      "hours_upper": 0.02
+    },
+    "V-retrieval": {
+     "items": 40,
+     "prompt_tokens_mean": 5732,
+     "prompt_tokens_max": 8978,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 229287,
+     "gen_tokens_typical": 8800,
+     "gen_tokens_upper": 18000,
+     "hours_typical": 0.04,
+     "hours_upper": 0.04
+    },
+    "V-hybrid": {
+     "items": 40,
+     "prompt_tokens_mean": 5983,
+     "prompt_tokens_max": 9229,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 495173,
+     "gen_tokens_typical": 10600,
+     "gen_tokens_upper": 30000,
+     "hours_typical": 0.07,
+     "hours_upper": 0.09
     },
     "E": {
      "items": 30,
@@ -140,7 +237,9 @@
    },
    "hours_total_typical": {
     "closed": 0.25,
-    "registry": 0.54
+    "registry": 0.57,
+    "retrieval": 0.64,
+    "hybrid": 1.82
    }
   },
   "m1b": {
@@ -154,7 +253,7 @@
      "prompt_tokens_max": 184,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 46202,
+     "prefill_tokens": 46308,
      "gen_tokens_typical": 4800,
      "gen_tokens_upper": 19200,
      "hours_typical": 0.01,
@@ -166,11 +265,35 @@
      "prompt_tokens_max": 439,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 947227,
+     "prefill_tokens": 1060757,
      "gen_tokens_typical": 40800,
      "gen_tokens_upper": 192000,
-     "hours_typical": 0.23,
-     "hours_upper": 0.34
+     "hours_typical": 0.26,
+     "hours_upper": 0.36
+    },
+    "K-retrieval": {
+     "items": 400,
+     "prompt_tokens_mean": 5536,
+     "prompt_tokens_max": 8309,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 2214465,
+     "gen_tokens_typical": 4800,
+     "gen_tokens_upper": 19200,
+     "hours_typical": 0.49,
+     "hours_upper": 0.51
+    },
+    "K-hybrid": {
+     "items": 400,
+     "prompt_tokens_mean": 5791,
+     "prompt_tokens_max": 8564,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 7565228,
+     "gen_tokens_typical": 40800,
+     "gen_tokens_upper": 192000,
+     "hours_typical": 1.7,
+     "hours_upper": 1.92
     },
     "S-closed": {
      "items": 60,
@@ -190,19 +313,43 @@
      "prompt_tokens_max": 1638,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 634679,
+     "prefill_tokens": 638435,
      "gen_tokens_typical": 49800,
      "gen_tokens_upper": 162000,
      "hours_typical": 0.2,
      "hours_upper": 0.32
     },
+    "S-retrieval": {
+     "items": 60,
+     "prompt_tokens_mean": 7812,
+     "prompt_tokens_max": 8399,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 468708,
+     "gen_tokens_typical": 39000,
+     "gen_tokens_upper": 66000,
+     "hours_typical": 0.17,
+     "hours_upper": 0.21
+    },
+    "S-hybrid": {
+     "items": 60,
+     "prompt_tokens_mean": 8067,
+     "prompt_tokens_max": 8654,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 2605745,
+     "gen_tokens_typical": 49800,
+     "gen_tokens_upper": 162000,
+     "hours_typical": 0.65,
+     "hours_upper": 0.83
+    },
     "C-closed": {
      "items": 30,
-     "prompt_tokens_mean": 1645,
+     "prompt_tokens_mean": 1647,
      "prompt_tokens_max": 1754,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 49357,
+     "prefill_tokens": 49419,
      "gen_tokens_typical": 36000,
      "gen_tokens_upper": 51000,
      "hours_typical": 0.06,
@@ -210,15 +357,39 @@
     },
     "C-registry": {
      "items": 30,
-     "prompt_tokens_mean": 1901,
+     "prompt_tokens_mean": 1903,
      "prompt_tokens_max": 2010,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 683015,
-     "gen_tokens_typical": 44010,
-     "gen_tokens_upper": 122200,
-     "hours_typical": 0.21,
-     "hours_upper": 0.31
+     "prefill_tokens": 756979,
+     "gen_tokens_typical": 44055,
+     "gen_tokens_upper": 122600,
+     "hours_typical": 0.22,
+     "hours_upper": 0.32
+    },
+    "C-retrieval": {
+     "items": 30,
+     "prompt_tokens_mean": 8205,
+     "prompt_tokens_max": 8755,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 246162,
+     "gen_tokens_typical": 36000,
+     "gen_tokens_upper": 51000,
+     "hours_typical": 0.11,
+     "hours_upper": 0.14
+    },
+    "C-hybrid": {
+     "items": 30,
+     "prompt_tokens_mean": 8461,
+     "prompt_tokens_max": 9011,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 2127832,
+     "gen_tokens_typical": 44055,
+     "gen_tokens_upper": 122600,
+     "hours_typical": 0.55,
+     "hours_upper": 0.7
     },
     "V-closed": {
      "items": 40,
@@ -238,11 +409,35 @@
      "prompt_tokens_max": 450,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 47905,
+     "prefill_tokens": 52187,
      "gen_tokens_typical": 10600,
      "gen_tokens_upper": 30000,
      "hours_typical": 0.02,
      "hours_upper": 0.03
+    },
+    "V-retrieval": {
+     "items": 40,
+     "prompt_tokens_mean": 6210,
+     "prompt_tokens_max": 10232,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 248399,
+     "gen_tokens_typical": 8800,
+     "gen_tokens_upper": 18000,
+     "hours_typical": 0.07,
+     "hours_upper": 0.08
+    },
+    "V-hybrid": {
+     "items": 40,
+     "prompt_tokens_mean": 6465,
+     "prompt_tokens_max": 10487,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 534715,
+     "gen_tokens_typical": 10600,
+     "gen_tokens_upper": 30000,
+     "hours_typical": 0.13,
+     "hours_upper": 0.16
     },
     "E": {
      "items": 30,
@@ -260,7 +455,9 @@
    },
    "hours_total_typical": {
     "closed": 0.36,
-    "registry": 0.89
+    "registry": 0.93,
+    "retrieval": 1.07,
+    "hybrid": 3.26
    }
   },
   "m0": {
@@ -274,7 +471,7 @@
      "prompt_tokens_max": 181,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 44264,
+     "prefill_tokens": 44251,
      "gen_tokens_typical": 4800,
      "gen_tokens_upper": 19200,
      "hours_typical": 0.0,
@@ -286,11 +483,35 @@
      "prompt_tokens_max": 432,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 821106,
+     "prefill_tokens": 806463,
      "gen_tokens_typical": 40800,
      "gen_tokens_upper": 192000,
      "hours_typical": 0.03,
      "hours_upper": 0.05
+    },
+    "K-retrieval": {
+     "items": 400,
+     "prompt_tokens_mean": 1067,
+     "prompt_tokens_max": 1226,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 426840,
+     "gen_tokens_typical": 4800,
+     "gen_tokens_upper": 19200,
+     "hours_typical": 0.01,
+     "hours_upper": 0.02
+    },
+    "K-hybrid": {
+     "items": 400,
+     "prompt_tokens_mean": 1318,
+     "prompt_tokens_max": 1477,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 1954230,
+     "gen_tokens_typical": 40800,
+     "gen_tokens_upper": 192000,
+     "hours_typical": 0.07,
+     "hours_upper": 0.09
     },
     "S-closed": {
      "items": 60,
@@ -310,19 +531,43 @@
      "prompt_tokens_max": 1514,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 585696,
+     "prefill_tokens": 577507,
      "gen_tokens_typical": 49800,
      "gen_tokens_upper": 162000,
      "hours_typical": 0.03,
      "hours_upper": 0.05
     },
+    "S-retrieval": {
+     "items": 60,
+     "prompt_tokens_mean": 2111,
+     "prompt_tokens_max": 2242,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 126668,
+     "gen_tokens_typical": 39000,
+     "gen_tokens_upper": 66000,
+     "hours_typical": 0.01,
+     "hours_upper": 0.02
+    },
+    "S-hybrid": {
+     "items": 60,
+     "prompt_tokens_mean": 2362,
+     "prompt_tokens_max": 2493,
+     "items_over_context": 0,
+     "items_with_elided_results": 60,
+     "prefill_tokens": 824459,
+     "gen_tokens_typical": 49800,
+     "gen_tokens_upper": 162000,
+     "hours_typical": 0.04,
+     "hours_upper": 0.07
+    },
     "C-closed": {
      "items": 30,
-     "prompt_tokens_mean": 1512,
+     "prompt_tokens_mean": 1514,
      "prompt_tokens_max": 1616,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 45354,
+     "prefill_tokens": 45417,
      "gen_tokens_typical": 36000,
      "gen_tokens_upper": 51000,
      "hours_typical": 0.01,
@@ -330,15 +575,39 @@
     },
     "C-registry": {
      "items": 30,
-     "prompt_tokens_mean": 1763,
+     "prompt_tokens_mean": 1765,
      "prompt_tokens_max": 1867,
      "items_over_context": 0,
      "items_with_elided_results": 30,
-     "prefill_tokens": 460734,
-     "gen_tokens_typical": 44010,
-     "gen_tokens_upper": 122200,
+     "prefill_tokens": 461868,
+     "gen_tokens_typical": 44055,
+     "gen_tokens_upper": 122600,
      "hours_typical": 0.03,
      "hours_upper": 0.04
+    },
+    "C-retrieval": {
+     "items": 30,
+     "prompt_tokens_mean": 2493,
+     "prompt_tokens_max": 2579,
+     "items_over_context": 30,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 74782,
+     "gen_tokens_typical": 36000,
+     "gen_tokens_upper": 51000,
+     "hours_typical": 0.01,
+     "hours_upper": 0.02
+    },
+    "C-hybrid": {
+     "items": 30,
+     "prompt_tokens_mean": 2744,
+     "prompt_tokens_max": 2830,
+     "items_over_context": 0,
+     "items_with_elided_results": 30,
+     "prefill_tokens": 573510,
+     "gen_tokens_typical": 44055,
+     "gen_tokens_upper": 122600,
+     "hours_typical": 0.03,
+     "hours_upper": 0.05
     },
     "V-closed": {
      "items": 40,
@@ -358,11 +627,35 @@
      "prompt_tokens_max": 437,
      "items_over_context": 0,
      "items_with_elided_results": 0,
-     "prefill_tokens": 44633,
+     "prefill_tokens": 45036,
      "gen_tokens_typical": 10600,
      "gen_tokens_upper": 30000,
      "hours_typical": 0.0,
      "hours_upper": 0.0
+    },
+    "V-retrieval": {
+     "items": 40,
+     "prompt_tokens_mean": 1134,
+     "prompt_tokens_max": 1189,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 45349,
+     "gen_tokens_typical": 8800,
+     "gen_tokens_upper": 18000,
+     "hours_typical": 0.0,
+     "hours_upper": 0.0
+    },
+    "V-hybrid": {
+     "items": 40,
+     "prompt_tokens_mean": 1385,
+     "prompt_tokens_max": 1440,
+     "items_over_context": 0,
+     "items_with_elided_results": 0,
+     "prefill_tokens": 122144,
+     "gen_tokens_typical": 10600,
+     "gen_tokens_upper": 30000,
+     "hours_typical": 0.01,
+     "hours_upper": 0.01
     },
     "E": {
      "items": 30,
@@ -380,14 +673,37 @@
    },
    "hours_total_typical": {
     "closed": 0.16,
-    "registry": 0.23
+    "registry": 0.23,
+    "retrieval": 0.17,
+    "hybrid": 0.29
    }
+  }
+ },
+ "retrieval": {
+  "index": "all-9b3e48e958f9",
+  "index_key": "9b3e48e958f9640494d9ea98dfcd019c5b576b67ebcc2bbcad824f9b0526f83f",
+  "pieces": 86959,
+  "include_heldout": true,
+  "families": null,
+  "embedder": null,
+  "k1": 1.2,
+  "b": 0.75,
+  "fusion": "none (BM25 only)",
+  "rrf_k": 60,
+  "depth": 100,
+  "budget_fit": "share",
+  "min_piece_tokens": 64,
+  "token_estimate": "characters / 4",
+  "k": 8,
+  "budget_tokens": {
+   "m0": 1000,
+   "default": 6000
   }
  },
  "judges_per_run": {
   "S_C_V": {
    "rows": 130,
-   "prompt_tokens": 164654,
+   "prompt_tokens": 165028,
    "judges": "J1 and J2",
    "hours_J1": 0.09,
    "hours_J2": 0.17
@@ -395,7 +711,7 @@
   "E": {
    "rows": 502,
    "prompt_tokens": 542704,
-   "judges": "J2 only",
+   "judges": "J3 only",
    "hours": 0.59
   },
   "note": "per run (one model, one mode); judge speed not measured in E0: J1 at Gemma 4 12B's batch-4 rate, J2 at half; prefill at 3x that rate"

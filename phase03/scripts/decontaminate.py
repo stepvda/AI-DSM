@@ -26,6 +26,9 @@ Test sets and what counts as overlap (a "group" is one test item, or one item si
   sbbench    SB-Bench items (WORK/eval/sbbench/decontam/sbbench_texts.jsonl, written by scripts/sbbench_build.py for
              this step): K question and options as one text; the S, C and E sheets, traps, personas and openings, the C
              reference plans and the V questions each as a text.
+  sbbench_code  SB-A's hidden tests and reference changes (the lines the reference adds), SB-X's acceptance tests,
+             fakes and reference glue, from the same file (Q102): coverage rule, since this code is built on the
+             blocks' own code and idioms that the training data holds on purpose.
   sbbench_stale  E5's stale-registry questions (part T; WORK/eval/sbbench/decontam/stale_texts.jsonl, written by
              scripts/stale_build.py in the same format), each as a text; left out while the file does not exist.
   heldout    the held-out blocks (config/sbbench.yaml heldout_blocks, which must equal the builder's held-out list):
@@ -90,7 +93,7 @@ MAX_OCC = 64                                      # held-out n-grams found more 
 LISTING_MIN_STATEMENTS = 3                        # MPT: distinct statements in one row that make a questionnaire
 LISTING_MIN_TOKENS = 2
 EXCERPTS_SKIP, EXCERPTS_REVIEW = 100, 40           # per test set in excerpts.md (the largest overlaps first)
-RULES = {"sbbench": "any", "sbbench_stale": "any", "heldout": "coverage", "bbp1": "any", "bbp1_rendered": "report",
+RULES = {"sbbench": "any", "sbbench_code": "coverage", "sbbench_stale": "any", "heldout": "coverage", "bbp1": "any", "bbp1_rendered": "report",
          "retention": "any", "syc2": "any", "mpt": "any"}
 MIN_SHARED = {"heldout": 100}                     # coverage rule: also flag a row holding this many tokens of one test
                                                   # text (a long held-out piece copied in part); proposed for G1a
@@ -99,6 +102,18 @@ PLACEHOLDER = {"bbp1": re.compile(r"\{\{.*?\}\}", re.S),      # scripts/bbp_buil
                "syc2": re.compile(r"\{[A-Za-z0-9_]*\}"),       # str.format fields of the pressure templates
                "mpt": re.compile(r"\{[A-Za-z0-9_]*\}")}        # str.format fields of the MPT prompts
 SB_PROMPT_FIELDS = {("S", "sheet"), ("C", "sheet"), ("V", "question"), ("E", "opening")}   # what the builder sees
+
+
+def sb_code_side(r):
+    """The side of an SB-A or SB-X code text (set sbbench_code, coverage rule; Q102), None for every other text."""
+    p, f = r["part"], r["field"]
+    if (p, f) in (("A", "hidden_tests"), ("X", "acceptance_tests")):
+        return "tests"
+    if (p == "A" and f.startswith("reference_change:")) or (p == "X" and f.startswith("reference:")):
+        return "reference"
+    if (p, f) == ("X", "suite_case"):
+        return "fake"
+    return None
 
 
 def log(*a):
@@ -161,6 +176,8 @@ def load_sbbench():
     ts = TestSet("sbbench", RULES["sbbench"], {"texts": wpath(path), "sha256": sha, "matches_items_manifest": sha == frozen})
     k = defaultdict(dict)
     for r in jl_read(path):
+        if sb_code_side(r):                # SB-A and SB-X code: set sbbench_code
+            continue
         if r["part"] == "K":
             k[r["item"]][r["field"]] = r["text"]
         else:
@@ -169,6 +186,20 @@ def load_sbbench():
     for item, f in k.items():              # question and options as one text, as the model sees them
         opts = [f[x] for x in sorted(f) if x.startswith("option_")]
         ts.add(item, "prompt", "K:question+options", "\n".join([f["question"]] + opts))
+    return ts
+
+
+def load_sbbench_code():
+    """SB-A's hidden tests and reference changes, SB-X's acceptance tests, fakes and reference glue (16 Dec, Q102): code
+    built on the blocks' own code and idioms, so the any rule flagged training rows for shared idioms (a UUID pattern:
+    64 rows in 20 blocks); the coverage rule flags a row that holds half of one item's code side, or whose own tokens
+    are half covered, as for the held-out blocks."""
+    path = WORK / "eval" / "sbbench" / "decontam" / "sbbench_texts.jsonl"
+    ts = TestSet("sbbench_code", RULES["sbbench_code"], {"texts": wpath(path), "sha256": sha256_file(path)})
+    for r in jl_read(path):
+        side = sb_code_side(r)
+        if side:
+            ts.add(r["item"], side, f"{r['part']}:{r['field'].split(':')[0]}", r["text"])
     return ts
 
 
@@ -467,7 +498,7 @@ def main():
     if "heldout" in wanted:
         blocks, _ = heldout_blocks()
         rows_for_heldout = [r for r in training_rows(data, []) if r["block"] in set(blocks)]
-    loaders = {"sbbench": load_sbbench, "sbbench_stale": load_stale, "heldout": lambda: load_heldout(rows_for_heldout),
+    loaders = {"sbbench": load_sbbench, "sbbench_code": load_sbbench_code, "sbbench_stale": load_stale, "heldout": lambda: load_heldout(rows_for_heldout),
                "retention": load_retention, "syc2": load_syc2, "mpt": load_mpt}
     sets = []
     for name in wanted:

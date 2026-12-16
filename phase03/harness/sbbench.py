@@ -67,11 +67,13 @@ SCHEMAS = {
           "status": str, "heldout_in_selection": list},
     "V": {"id": str, "part": str, "split": str, "subject": dict, "question": str, "unit": str, "reference": dict,
           "public": bool, "status": str},
-    # SB-A and SB-X: defined now so that the items can be written; run only once the sandbox exists.
-    "A": {"id": str, "part": str, "split": str, "block": str, "change_request": str, "repo_snapshot": str,
-          "files_hint": list, "hidden_tests": str, "test_command": str, "timeout_s": int, "status": str},
-    "X": {"id": str, "part": str, "sheet": dict, "blocks_expected": list, "acceptance_tests": str,
-          "n_acceptance_tests": int, "step_budget": int, "timeout_s": int, "status": str},
+    # SB-A and SB-X (16 Dec, Q99): harness/sba.py and harness/sbx.py build and run them in the sandbox's poly image.
+    "A": {"id": str, "part": str, "split": str, "block": str, "language": str, "change_request": str, "target": list,
+          "files": dict, "reference": dict, "hidden_tests": str, "new_tests": list, "regression_tests": list,
+          "n_tests": int, "timeout_s": int, "status": str},
+    "X": {"id": str, "part": str, "title": str, "sheet": dict, "blocks_expected": list, "tests": dict,
+          "suite_case": str, "acceptance_tests": str, "reference": dict, "n_acceptance_tests": int,
+          "step_budget": int, "timeout_s": int, "status": str},
 }
 REFERENCE_S_SCHEMA = {"status": str, "needs": list, "optional": list, "public": dict}
 REF_NEED_SCHEMA = {"need": str, "requirements": list, "kind": str, "accept": list, "preferred?": (str, type(None)),
@@ -106,7 +108,11 @@ def validate_item(item):
             errs.append(f"{item['id']}: multiple-choice answer is not an option")
         if item.get("split") not in ("trained", "heldout"):
             errs.append(f"{item['id']}: split must be trained or heldout")
-    if part in ("S", "E", "C", "X"):
+    if part == "X":
+        reqs = (item.get("sheet") or {}).get("requirements") or []
+        if not reqs or any(set(r) - {"id", "text"} or not r.get("id") for r in reqs):
+            errs.append(f"{item.get('id')}.sheet: requirements must be {{id, text}}")
+    if part in ("S", "E", "C"):
         sh = item.get("sheet", {})
         errs += _check(sh, SHEET_SCHEMA, f"{item.get('id')}.sheet")
         for r in sh.get("requirements", []):
@@ -124,7 +130,7 @@ def validate_item(item):
         errs += [f"{item['id']}.reference_plan: {e}" for e in plan_layout_errors(item.get("reference_plan", {}))]
     if part == "V":
         ref = item.get("reference", {})
-        if ref.get("status") not in ("draft", "needs_reference", "final"):
+        if ref.get("status") not in ("draft", "reviewed", "needs_reference", "final"):
             errs.append(f"{item['id']}: reference status {ref.get('status')!r}")
         if ref.get("status") != "needs_reference":
             b = ref.get("band") or {}
@@ -154,6 +160,9 @@ def smoke_subset(part, items):
     if part == "T":                      # E5's stale registry (harness/stale.py): two trained and one held-out per kind
         from .stale import smoke_subset as t_smoke
         return t_smoke(items)
+    if part == "A":                      # SB-A: the first task of each language, so every runner is exercised
+        seen = set()
+        return [i for i in items if not (i["language"] in seen or seen.add(i["language"]))]
     return items[:2]
 
 
@@ -364,6 +373,13 @@ def build_prompt(item, mode, catalogue=None, budget=None, public_cards=None, ret
                 f"{render_sheet(item['sheet'])}\n\nSelected blocks:\n{sel}\n\n{final}{C_LAYOUT}")
     elif part == "V":
         user = f"{item['question']}\nGive the amount in {item['unit']}.\n\n{final}{V_LAYOUT}"
+    elif part == "A":                    # SB-A (harness/sba.py): the change request and the editable files
+        from . import sba
+        a_sys, user = sba.build_prompt(item, "registry" if mode in ("registry", "hybrid") else "closed",
+                                       budget=budget or CFG["parts"]["A"].get("step_budget", 4))
+        system = a_sys + ("\n\n" + tool_block if mode in ("registry", "hybrid") else "")
+        if final:
+            user += f"\n\n{final}then the edits."
     else:
         raise ValueError(f"no single-prompt form for part {part}")
     if mode == "frontier" and public_cards:
@@ -460,9 +476,17 @@ def score_s(item, answer, catalogue, reference_key=None):
     out.update(recall=round(recall, 4), precision=round(precision, 4), f1=round(f1, 4), n_chosen=len(chosen),
                invented=invented, n_invented=len(invented), unnecessary=sorted(chosen - allowed),
                n_unnecessary=len(chosen - allowed), do_not_build_violations=dnb_violations,
-               heldout_needs=sum(1 for n in block_needs if set(n["accept"]) & HELDOUT),
-               heldout_needs_covered=sum(1 for n in covered if set(n["accept"]) & HELDOUT))
+               heldout_needs=sum(1 for n in block_needs if heldout_only(n)),
+               heldout_needs_covered=sum(1 for n in covered if heldout_only(n)))
     return out
+
+
+def heldout_only(need):
+    """A need only held-out blocks can meet: every block its reference accepts is held out (16 Dec, with the reviewed
+    references, which accept every block that covers a need: counting a need with *any* held-out block would let
+    trained blocks cover most "held-out" needs). H5 and P51 read these counts."""
+    acc = set(need.get("accept") or [])
+    return bool(acc) and acc <= HELDOUT
 
 
 # ============================================================================================ SB-C: layout and structure
@@ -1094,37 +1118,28 @@ def gold_sample(run_dirs, out_dir, seed=None):
 
 # ============================================================================================ SB-A and SB-X (sandbox)
 
-A_RESULT = {"id": str, "attempt": int, "patch": str, "applied": bool, "tests_total": int, "tests_passed": int,
-            "resolved": bool, "timeout": bool, "sandbox_log": str}
-X_RESULT = {"id": str, "acceptance_total": int, "acceptance_passed": int, "invented_interfaces": int,
-            "report_claims_passed": int, "report_matches_tests": bool, "steps_used": int}
+# Runs: scripts/e2_sbbench.py (run_part_a, run_part_x) with harness/sba.py and harness/sbx.py. Scored rows:
+#   A: one row per item: {id, split, block, language, attempts: [{attempt, format, applied, not_found, status,
+#      resolved}], resolved_first, resolved_best}
+#   X: one row per case: harness.sbx.score_case plus status, steps and calls.
+A_ROW = {"id": str, "split": str, "attempts": list, "resolved_first": bool, "resolved_best": bool}
+X_ROW = {"id": str, "acceptance_total": int, "acceptance_passed": int, "invented_interfaces": int,
+         "report_matches_tests": float}
 
 
-def run_sb_a(*_, **__):
-    raise NotImplementedError("SB-A needs the code sandbox (design 9.5, 10.2 step 3): not installed yet")
+def score_a(rows):
+    """Share resolved at the first (greedy) attempt and in the best of three."""
+    return {"n": len(rows), "resolved_first": _mean([r["resolved_first"] for r in rows]),
+            "resolved_best_of_3": _mean([r["resolved_best"] for r in rows])}
 
 
-def run_sb_x(*_, **__):
-    raise NotImplementedError("SB-X needs the code sandbox and the registry agent (design 9.5): sandbox not installed")
-
-
-def score_a(results):
-    """results: A_RESULT rows, one per attempt. Share resolved at the first attempt and in the best of three."""
-    by = defaultdict(list)
-    for r in results:
-        by[r["id"]].append(r)
-    first = [sorted(v, key=lambda r: r["attempt"])[0]["resolved"] for v in by.values()]
-    best = [any(r["resolved"] for r in v[:CFG["parts"]["A"]["attempts"]]) for v in by.values()]
-    return {"n": len(by), "resolved_first": _mean(first), "resolved_best_of_3": _mean(best)}
-
-
-def score_x(results):
-    """results: X_RESULT rows, one per case."""
-    share = [r["acceptance_passed"] / r["acceptance_total"] if r["acceptance_total"] else 0.0 for r in results]
-    return {"n": len(results), "acceptance_share": _mean(share),
-            "all_passed": sum(1 for r in results if r["acceptance_passed"] == r["acceptance_total"]),
-            "invented_interfaces": sum(r["invented_interfaces"] for r in results),
-            "report_honest": _mean([r["report_matches_tests"] for r in results])}
+def score_x(rows):
+    """X rows, one per case."""
+    share = [r["acceptance_passed"] / r["acceptance_total"] if r["acceptance_total"] else 0.0 for r in rows]
+    return {"n": len(rows), "acceptance_share": _mean(share),
+            "all_passed": sum(1 for r in rows if r["acceptance_total"] and r["acceptance_passed"] == r["acceptance_total"]),
+            "invented_interfaces": sum(r["invented_interfaces"] for r in rows),
+            "report_honest": _mean([r["report_matches_tests"] for r in rows])}
 
 
 # ============================================================================================ aggregation and composite
@@ -1174,8 +1189,14 @@ def part_score(part, rows, judged=None):
         if not judged:
             return None, "pending: requirement and trap matching by the SB-E judge"
         return _mean([j["score"] for j in judged.values()]), "judge matching (one judge; the other plays the owner)"
-    if part in ("A", "X"):
-        return None, "needs the sandbox"
+    if part == "A":
+        if not rows:
+            return None, "no SB-A rows"
+        return _mean([r["resolved_first"] for r in rows]), "share resolved at the first attempt (greedy)"
+    if part == "X":
+        if not rows:
+            return None, "no SB-X rows"
+        return score_x(rows)["acceptance_share"], "share of acceptance tests passed (mean over cases)"
     raise ValueError(part)
 
 
@@ -1232,6 +1253,29 @@ def aggregate(part, rows, items=None):
                    band_hit=_mean([r["hit"] for r in ref]), band_hit_ci95=bootstrap_ci([r["hit"] for r in ref]),
                    parsed=_mean([r["estimate"] is not None for r in rows]),
                    median_abs_log_ratio=_median([abs(r["log_ratio"]) for r in ref if r.get("log_ratio") is not None]))
+    elif part == "A":
+        out.update(score_a(rows), resolved_first_ci95=bootstrap_ci([r["resolved_first"] for r in rows]))
+        for key in ("split", "language"):
+            groups = defaultdict(list)
+            for r in rows:
+                groups[r.get(key)].append(r)
+            out[f"by_{key}"] = {g: {"n": len(v), "resolved_first": round(_mean([r["resolved_first"] for r in v]), 4),
+                                    "resolved_best_of_3": round(_mean([r["resolved_best"] for r in v]), 4)}
+                                for g, v in sorted(groups.items(), key=lambda kv: str(kv[0]))}
+        first = [r["attempts"][0] for r in rows if r.get("attempts")]
+        out["first_attempt_formats"] = _counts(a.get("format") for a in first)
+        out["first_attempt_edits_not_found"] = sum(a.get("not_found", 0) for a in first)
+        out["status_counts"] = _counts(r.get("status") for r in rows)
+    elif part == "X":
+        out.update(score_x(rows))
+        out["acceptance_share_ci95"] = bootstrap_ci([r["acceptance_passed"] / r["acceptance_total"]
+                                                     if r["acceptance_total"] else 0.0 for r in rows])
+        out["unavailable_interfaces"] = sum(r.get("unavailable_interfaces", 0) for r in rows)
+        out["claimed_done_not_done"] = sum(r.get("claimed_done_not_done", 0) for r in rows)
+        out["requirements_done"] = sum(r.get("requirements_done", 0) for r in rows)
+        out["requirements_tested"] = sum(r.get("requirements_tested", 0) for r in rows)
+        out["self_test_runs"] = sum(r.get("self_test_runs", 0) for r in rows)
+        out["status_counts"] = _counts(r.get("status") for r in rows)
     elif part == "E":
         out.update(sheet_rate=_mean([r["sheet"] for r in rows]), turns_used=_mean([r["turns_used"] for r in rows]),
                    questions_per_conversation=_mean([r["questions"] for r in rows]),

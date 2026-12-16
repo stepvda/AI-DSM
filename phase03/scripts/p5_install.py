@@ -40,6 +40,11 @@ Order around it (runbook): the rebuild with the skip list applied, scripts/build
 scripts/near_duplicates.py, scripts/decontaminate.py, this script again (it applies the new skip list),
 scripts/build_registry.py (the cards), the SB-Bench items, scripts/g1a_review.py sheet.
 
+G1a corrections (runbook Q93; 16 Dec): when the review folder of this run holds corrections.json
+(scripts/g1a_review.py corrections), every item it lists is removed from its card before the install, after a check
+that the card's item at that field and position has the listed SHA-256, and so are the F2 rows made from a removed
+function (fact fn<i>) or entity (the entity facts of that name). Each removal is listed in the manifest's p5 section.
+
 Counts only (no text) go to results/P5_install_<teacher>_<protocol>.json (with --smoke, WORK/smoke/results).
 """
 import argparse
@@ -185,6 +190,69 @@ def check_registry_sync(reg_meta, manifest, manifest_sha):
     return [] if sha == manifest_sha else [("registry_not_from_this_build", "registry")]
 
 
+# ------------------------------------------------------------------------------------------- G1a corrections
+def corrections_file(teacher, protocol):
+    return (WORK / "smoke" if SMOKE else WORK) / "review" / "G1a" / f"{teacher}_{protocol}" / "corrections.json"
+
+
+def _item_text(x):
+    return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)       # as g1a_review.card_items shows it
+
+
+def apply_corrections(cards, facts, rows, corr):
+    """Cards without the items of `corr` (scripts/g1a_review.py corrections), and rows without the F2 rows made from a
+    removed function or entity. Returns (cards, rows, removed, f2_rows_removed, problems); the inputs are not changed.
+    An item whose text at that field and position does not have the listed SHA-256 is not removed (a problem)."""
+    out_cards, drop_facts, removed, problems = dict(cards), set(), [], []
+    by_block = {}
+    for it in corr.get("items") or []:
+        by_block.setdefault(it["block"], []).append(it)
+    for b, its in sorted(by_block.items()):
+        if b not in cards:
+            problems.append(("correction_block_without_card", b))
+            continue
+        card = json.loads(json.dumps(cards[b]))
+        drop = {}
+        for it in its:
+            f, n = it["field"], int(it["n"])
+            v = card.get(f)
+            vals = [] if v is None or isinstance(v, str) else list(v)
+            if not 1 <= n <= len(vals):
+                problems.append(("correction_not_applicable", f"{b}:{f}:{n}"))
+                continue
+            x = vals[n - 1]
+            if sha256_text(_item_text(x)) != it["item_sha256"]:
+                problems.append(("correction_item_differs", f"{b}:{f}:{n}"))
+                continue
+            fids = []
+            if f == "functions":
+                fid = f"fn{n - 1:02d}"
+                same = [q for q in facts.get(b, []) if q.get("id") == fid]
+                if same and same[0].get("text") == x:
+                    fids.append(fid)
+                elif same:
+                    problems.append(("correction_fact_differs", f"{b}:{fid}"))
+            elif f == "entities" and isinstance(x, dict):
+                fids = [q["id"] for q in facts.get(b, []) if q.get("kind") == "entity" and q.get("name") == x.get("name")]
+            drop.setdefault(f, set()).add(n - 1)
+            drop_facts.update((b, i) for i in fids)
+            removed.append({k: it[k] for k in ("sheet", "row", "block", "field", "n", "item_sha256")} | {"facts": fids})
+        for f, idx in drop.items():
+            card[f] = [x for i, x in enumerate(card[f]) if i not in idx]
+        out_cards[b] = card
+    out_rows, n_rows = {}, Counter()
+    for (fmt, b), rs in rows.items():
+        keep = []
+        for r in rs:
+            parts = str(r.get("id", "")).split(":")
+            if fmt == "F2" and len(parts) > 3 and (b, parts[3]) in drop_facts:
+                n_rows[b] += 1
+            else:
+                keep.append(r)
+        out_rows[(fmt, b)] = keep
+    return out_cards, out_rows, removed, n_rows, problems
+
+
 # ------------------------------------------------------------------------------------------------ install
 def merged_card(builder_card, p5_card):
     """The builder's own fields, then the P5 card's; fields of an earlier install that this card lacks become None."""
@@ -295,6 +363,21 @@ def main():
     problems += check_current(cards, facts, reg, K["seed"])
     problems += check_registry_sync(registry_build(D.REGISTRY), real_manifest, sha256_file(real_manifest_path))
     held = D.heldout(reg.blocks())
+    corr_path, corr_sec = corrections_file(a.teacher, protocol), None
+    if corr_path.exists():
+        corr = json.loads(corr_path.read_text(encoding="utf-8"))
+        if (corr.get("teacher"), corr.get("protocol_version")) != (a.teacher, protocol):
+            problems.append(("corrections_of_another_run", str(corr_path)))
+        else:
+            cards, rows, removed, f2_removed, cprob = apply_corrections(cards, facts, rows, corr)
+            problems += cprob
+            corr_sec = {"file": str(corr_path.relative_to(WORK)), "sha256": sha256_file(corr_path),
+                        "marked_by": corr.get("marked_by"), "items_listed": len(corr.get("items") or []),
+                        "items_removed": len(removed),
+                        "by_field": dict(sorted(Counter(r["field"] for r in removed).items())),
+                        "cards_changed": len({r["block"] for r in removed}),
+                        "heldout_cards_changed": len({r["block"] for r in removed if r["block"] in held}),
+                        "f2_rows_removed": sum(f2_removed.values()), "removed": removed}
     skip = B.load_skip()
     new_cards, by_block, left_out, counts = plan_install(cards, rows, builder_cards, held,
                                                          set((skip or {}).get("ids") or {}),
@@ -307,7 +390,8 @@ def main():
                                   for k in kinds},
                "cards": len(new_cards), "cards_heldout": len([b for b in new_cards if b in held]),
                "blocks_with_rows": len(by_block), **dict(sorted(counts.items())),
-               "skip_list": (skip or {}).get("path"), "installed": False}
+               "skip_list": (skip or {}).get("path"), "installed": False,
+               "g1a_corrections": {k: v for k, v in (corr_sec or {}).items() if k != "removed"} or None}
     if problems and not SMOKE:
         print(json.dumps(summary, indent=1))
         sys.exit("refused: the problems above must be resolved first (nothing was written)")
@@ -324,7 +408,7 @@ def main():
            "problems": dict(sorted(kinds.items())),
            "cards": sorted(new_cards), "rows": {f: counts.get(f"rows_{f}", 0) for f in FORMATS},
            "tokens": {f: counts.get(f"tokens_{f}", 0) for f in FORMATS},
-           "rows_refused_heldout": counts.get("rows_refused_heldout", 0)}
+           "rows_refused_heldout": counts.get("rows_refused_heldout", 0), "g1a_corrections": corr_sec}
     sec = write_install(target, D.write_keep, new_cards, by_block, left_out, builder_manifest, sec, skip)
     summary.update(installed=True, files=len(sec["files"]), files_set_aside=len(sec["files_set_aside"]),
                    left_out=(sec.get("decontamination") or {}).get("skipped"),

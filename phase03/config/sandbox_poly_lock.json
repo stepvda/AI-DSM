@@ -1,0 +1,17 @@
+{
+ "time": "2026-12-16T06:34:01+01:00",
+ "image_tag": "aidsm-swb1-sandbox-poly:1",
+ "image_id": "sha256:3579df619dc429f5f39c9d4668d6ddee58b9d268dcebbd5fb3572eabbd4263f1",
+ "base": "python:3.12-slim",
+ "base_digest": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+ "node_image": "node:24-slim",
+ "node_digest": "node@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8",
+ "python": "3.12.16",
+ "node": "v24.24.0",
+ "php": "8.4.28",
+ "ruby": "3.3.14",
+ "docker_server": "29.5.2",
+ "dockerfile_sha256": "d181c06a33058023bf9692a8b73cdae65a84b1d2d1d3cff756d9f7cfbe3f4836",
+ "sitecustomize_sha256": "18c0020ea7a5e447af84b62234dcfe6e860c18c62385fe15d6adc5f1d90dfa5d",
+ "previous": null
+}

@@ -575,7 +575,7 @@ class TestRunner(unittest.TestCase):
         self.assertNotIn("T", e2.PART_ORDER)
         self.assertEqual(e2.parts_of(self.ns("stale")), ["T"])
         self.assertEqual(e2.parts_of(self.ns("stale", "T")), ["T"])
-        self.assertEqual(e2.parts_of(self.ns("closed")), ["K", "S", "C", "V", "E"])           # T is never a default
+        self.assertEqual(e2.parts_of(self.ns("closed")), ["K", "S", "C", "V", "E", "A", "X"])  # T is never a default (A, X since 16 Dec)
         self.assertEqual(e2.parts_of(self.ns("closed", "T")), ["T"])
         self.assertEqual(e2.parts_of(self.ns("registry", "K,T")), ["K", "T"])
         with self.assertRaises(SystemExit):
@@ -638,6 +638,16 @@ class TestRunner(unittest.TestCase):
             out3 = {"model": "m", "parts": {"K": {"accuracy": 0.7}}}
             e2.carry_over(out3, p)                             # runs that never had T: unchanged behaviour
             self.assertEqual(out3, {"model": "m", "parts": {"K": {"accuracy": 0.7}}})
+            wj(p, {"model": "m", "owner_model": "J1", "parts": {"K": {"a": 1}, "V": {"b": 2}, "T": {"n": 3}}})
+            out4 = {"model": "m", "parts": {"A": {"resolved": 0.1}, "X": {"share": 0.2}}}
+            e2.carry_over(out4, p)                             # a sandbox-parts run keeps everything else
+            self.assertEqual(sorted(out4["parts"]), ["A", "K", "T", "V", "X"])
+            self.assertEqual(out4["owner_model"], "J1")
+            wj(p, out4)
+            out5 = {"model": "m", "parts": {"K": {"a": 5}, "V": {"b": 6}}}
+            e2.carry_over(out5, p)                             # a K..E rerun keeps the add-on parts A, X and T
+            self.assertEqual(sorted(out5["parts"]), ["A", "K", "T", "V", "X"])
+            self.assertEqual(out5["parts"]["K"], {"a": 5})
 
     def test_smoke_subset(self):
         items = [dict(TABLE_ITEM, id=f"T-{i:03d}", split="trained" if i < 5 else "heldout", kind=k)

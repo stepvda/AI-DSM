@@ -9,6 +9,9 @@ fresh container that is removed after the run:
 - limits on CPU, memory (swap included), processes, open files and time (`timeout` inside, the host's own deadline
   outside).
 The image (config/sandbox/Dockerfile) is pinned by its id in config/sandbox_lock.json; a run refuses any other image.
+A second image, `poly` (config/sandbox/Dockerfile.poly, lock config/sandbox_poly_lock.json; 16 Dec), adds Node 24,
+PHP 8 and Ruby 3 for SB-A and SB-X, whose blocks are written in those languages; the first image is unchanged. Only
+Python starts carry the audit hook below; for the other languages K8 rests on the blocked network's errors in stderr.
 
 A pass needs the program to finish with exit code 0 *and* print a per-run random marker that the runner appends at
 the end of the program, so code that exits early (sys.exit(0) before the tests) is a fail, not a pass.
@@ -45,13 +48,17 @@ from .common import KIT, WORK, assert_in_work_root, jl_append, jl_read, now, sha
 SCFG = yaml.safe_load((KIT / "config" / "sandbox.yaml").read_text(encoding="utf-8"))
 IMAGE_DIR = KIT / SCFG["image"]["context_dir"]
 LOCK = KIT / SCFG["image"]["lock"]
+IMAGES = {"main": SCFG["image"], "poly": SCFG.get("poly_image") or {}}
 LABEL = "aidsm=swb1-sandbox"
 AUDIT_PREFIX = b"[aidsm-audit] "
 FINAL = ("pass", "fail", "timeout")
 EXIT_PAYLOAD = 90                     # the job's files could not be unpacked: an infrastructure error
 UID = "10001:10001"
 NET_ERRORS = (b"network is unreachable", b"temporary failure in name resolution", b"name or service not known",
-              b"no address associated with hostname", b"[errno 101]", b"[errno -3]", b"[errno -2]")
+              b"no address associated with hostname", b"[errno 101]", b"[errno -3]", b"[errno -2]",
+              # Node, PHP and Ruby (poly image): what a blocked network call prints there
+              b"enetunreach", b"eai_again", b"getaddrinfo enotfound", b"php_network_getaddresses",
+              b"failed to open stream: http", b"socketerror", b"failed to open tcp connection")
 SUSPECT_TOOLS = ("curl", "wget", "nc", "ncat", "ssh", "scp", "docker", "nsenter", "mount", "chroot", "socat",
                  "telnet", "ftp", "pip", "apt", "apt-get")
 
@@ -63,8 +70,10 @@ class SandboxUnavailable(RuntimeError):
 def protocol_version():
     """Hash of this module, the image files and the sandbox config: a result row of another version is set aside."""
     h = hashlib.sha256()
-    for p in (Path(__file__), IMAGE_DIR / "Dockerfile", IMAGE_DIR / "sitecustomize.py", KIT / "config" / "sandbox.yaml"):
-        h.update(p.read_bytes())
+    for p in (Path(__file__), IMAGE_DIR / "Dockerfile", IMAGE_DIR / "sitecustomize.py", KIT / "config" / "sandbox.yaml",
+              IMAGE_DIR / "Dockerfile.poly"):
+        if p.exists():
+            h.update(p.read_bytes())
     return h.hexdigest()[:12]
 
 
@@ -78,15 +87,23 @@ def _run(argv, timeout=60, input=None):
     return subprocess.run(argv, input=input, capture_output=True, timeout=timeout)
 
 
-def load_lock():
-    return json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else None
+def lock_path(which="main"):
+    return KIT / IMAGES[which]["lock"]
 
 
-def status(run=_run):
-    """What is there: the CLI, the Colima context, the locked image. Never raises; `ready` is all three."""
+def load_lock(which="main"):
+    p = lock_path(which)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def status(run=_run, which="main"):
+    """What is there: the CLI, the Colima context, the locked image (`main` or `poly`). Never raises; `ready` is all
+    three."""
     rt = SCFG["runtime"]
+    im = IMAGES[which]
+    LOCK = lock_path(which)
     out = {"cli": shutil.which(rt["cli"]), "colima": shutil.which("colima"), "context": False, "image_id": None,
-           "lock": load_lock(), "ready": False, "problems": []}
+           "lock": load_lock(which), "ready": False, "problems": []}
     if not out["cli"]:
         out["problems"].append(f"`{rt['cli']}` not found (Stephane's step: brew install colima docker)")
         return out
@@ -98,10 +115,11 @@ def status(run=_run):
     except (OSError, subprocess.TimeoutExpired) as e:
         out["problems"].append(f"docker info failed: {e}")
     if out["context"]:
-        r = run(docker("image", "inspect", "--format", "{{.Id}}", SCFG["image"]["tag"]), timeout=30)
+        r = run(docker("image", "inspect", "--format", "{{.Id}}", im["tag"]), timeout=30)
         out["image_id"] = r.stdout.decode().strip() if r.returncode == 0 else None
         if not out["image_id"]:
-            out["problems"].append(f"image {SCFG['image']['tag']} not built (scripts/sandbox_run.py setup)")
+            out["problems"].append(f"image {im['tag']} not built (scripts/sandbox_run.py setup"
+                                   f"{' --image poly' if which == 'poly' else ''})")
     if not out["lock"]:
         out["problems"].append(f"no lock {LOCK.name} (scripts/sandbox_run.py setup writes it)")
     elif out["image_id"] and out["image_id"] != out["lock"]["image_id"]:
@@ -110,8 +128,8 @@ def status(run=_run):
     return out
 
 
-def require_ready(run=_run):
-    st = status(run)
+def require_ready(run=_run, which="main"):
+    st = status(run, which)
     if not st["ready"]:
         raise SandboxUnavailable("; ".join(st["problems"]))
     return st["lock"]["image_id"]
@@ -122,6 +140,7 @@ def job_files(job, marker):
     """The files of a job: {"main.py": program + the marker line}, or the job's own `files` (later parts, SB-A)."""
     if "files" in job:
         files = dict(job["files"])
+        files[".aidsm_marker"] = marker + "\n"   # read and removed by the kit's test runner (config/sandbox/poly)
     else:
         # The marker goes straight to file descriptor 1, so redirected sys.stdout cannot hide it.
         files = {"main.py": job["program"].rstrip("\n") +

@@ -66,7 +66,7 @@ from harness.common import GEN, MODELS, RESULTS, jdump, jl_read, jload, now  # n
 from harness.sbbench_tools import Conv, ToolExecutor, run_agent  # noqa: E402
 
 CFG = sb.CFG
-PART_ORDER = ["K", "S", "C", "V", "E"]
+PART_ORDER = ["K", "S", "C", "V", "E", "A", "X"]   # A and X since 16 Dec (Q99): they run code in the sandbox
 MODES = ["closed", "registry", "frontier", "retrieval", "hybrid", "stale"]
 DEFAULT_PARTS = ",".join(PART_ORDER)
 
@@ -157,8 +157,8 @@ def make_gen(models, key, run_id, run_dir, guard, batch, prefix=""):
 
     def gen(cell_id, reqs):
         model, tok = models.get(key)
-        prompts = [Prompt(key=r.key, messages=r.messages, greedy=greedy, max_tokens=r.max_tokens, system=r.system,
-                          meta=r.meta) for r in reqs]
+        prompts = [Prompt(key=r.key, messages=r.messages, greedy=greedy and getattr(r, "greedy", True),
+                          max_tokens=r.max_tokens, system=r.system, meta=r.meta) for r in reqs]
         return run_cell(model, tok, key, run_id, run_dir, prefix + cell_id, prompts, guard=guard, batch=batch,
                         keep_order=keep)
     return gen
@@ -212,6 +212,167 @@ def registry_part(part, items, gen, count, ctx, catalogue, executor, mode="regis
             r["stale"] = ex.summary()
             r["record"]["stale_calls"] = ex.log
     return out
+
+
+class K8Stop(RuntimeError):
+    """A sandbox job was flagged as a K8 suspect (design 15.3): the run stops; the incident file is beside the logs."""
+
+
+def sandbox_lock(wait_s=1800):
+    """The sandbox's runner lock (one runner at a time); waits for another runner, e.g. a task verifier."""
+    from harness import sandbox as SB
+    t0 = time.time()
+    while True:
+        try:
+            return SB.RunnerLock().__enter__()
+        except RuntimeError:
+            if time.time() - t0 > wait_s:
+                raise
+            time.sleep(5)
+
+
+def run_part_a(items, mode, gen, count, ctx, catalogue, executor, run_dir, retrieved=None):
+    """SB-A (harness/sba.py): attempt 1 greedy (closed-book prompt, or the registry tool loop); attempts 2 and 3
+    sampled from the same prompt (registry mode: after the same tool steps); every attempt's edits applied to the
+    snapshot and run against the hidden tests in the sandbox's poly image. Returns (answers, scored rows)."""
+    from harness import sandbox as SB
+    from harness import sba
+    from harness.sbbench_tools import FINAL_RX, Req
+    pc = CFG["parts"]["A"]
+    n_att = int(pc["attempts"])
+    if mode in ("closed", "retrieval"):
+        first = closed_part("A", items, gen, count, ctx, catalogue, mode=mode, retrieved=retrieved)
+        records = {}
+    else:
+        first = registry_part("A", items, gen, count, ctx, catalogue, executor, mode=mode, retrieved=retrieved)
+        records = {k: r.pop("record") for k, r in first.items()}
+        write_rows(run_dir / "records_A.jsonl", list(records.values()))
+    reqs = []
+    for it in items:
+        r1 = first[it["id"]]
+        if r1["status"] in ("over_context", "error") or n_att < 2:
+            continue
+        system, user = sb.build_prompt(it, mode, catalogue=catalogue, budget=pc.get("step_budget"),
+                                       retrieved=(retrieved or {}).get(it["id"]))
+        msgs = records[it["id"]]["messages"] if it["id"] in records else [{"role": "user", "content": user}]
+        want = pc["max_new_tokens"]["closed" if mode in ("closed", "retrieval") else "final"]
+        room = ctx - count(msgs, system) - CFG["generation"]["context_margin"]
+        if room < 0.5 * want:
+            continue
+        for n in range(2, n_att + 1):
+            reqs.append(Req(key=f"{it['id']}#a{n}", messages=msgs, system=system, max_tokens=min(want, room),
+                            greedy=False))
+    sampled = gen(f"A-{mode}-sampled", reqs) if reqs else {}
+    answers, jobs = {}, []
+    for it in items:
+        texts = [first[it["id"]]["answer"] if first[it["id"]]["status"] not in ("over_context", "error") else ""]
+        for n in range(2, n_att + 1):
+            t = (sampled.get(f"{it['id']}#a{n}") or {}).get("text", "")
+            m = FINAL_RX.search(t or "")
+            texts.append(t[m.end():].strip() if m else (t or "").strip())
+        att = []
+        for n, text in enumerate(texts, 1):
+            changed, rec = sba.apply_reply(it, text)
+            rec["attempt"] = n
+            if changed:
+                jobs.append(sba.job(it, changed, key=f"{it['id']}:a{n}"))
+            att.append(rec)
+        answers[it["id"]] = {"status": first[it["id"]]["status"], "gen_tokens": first[it["id"]].get("gen_tokens", 0),
+                             "n_calls": first[it["id"]].get("n_calls", 0), "attempts": att}
+    results = {}
+    if jobs:
+        jp = run_dir / "sandbox_A.jobs.jsonl"
+        write_rows(jp, jobs)
+        image_id = SB.require_ready(which="poly")
+        held = sandbox_lock()
+        try:
+            summ = SB.run_jobs(jp, image_id, log=log)
+        finally:
+            held.__exit__(None, None, None)
+        if summ["stopped_for_incident"]:
+            raise K8Stop(f"K8 suspect in SB-A: {SB.paths_for(jp)['incident']}")
+        results = {r["key"]: r for r in jl_read(SB.paths_for(jp)["results"])}
+    rows = []
+    for it in items:
+        att = answers[it["id"]]["attempts"]
+        for a_ in att:
+            r = results.get(f"{it['id']}:a{a_['attempt']}")
+            a_["status"] = r["status"] if r else ("no_change" if not a_["changed_files"] else "error")
+            a_["resolved"] = bool(r and r["status"] == "pass")
+        rows.append({"id": it["id"], "split": it["split"], "block": it["block"], "language": it["language"],
+                     "attempts": att, "resolved_first": att[0]["resolved"],
+                     "resolved_best": any(x["resolved"] for x in att[:n_att]),
+                     "status": answers[it["id"]]["status"], "gen_tokens": answers[it["id"]]["gen_tokens"],
+                     "n_calls": answers[it["id"]]["n_calls"]})
+    return answers, rows
+
+
+def run_part_x(items, mode, gen, count, ctx, run_dir, model_key, retrieved=None):
+    """SB-X (harness/sbx.py): the agent loop with a workspace per case (registry tools in registry and hybrid mode;
+    weights only in closed and retrieval mode), the builder's own test runs in the sandbox during the loop, then the
+    hidden acceptance tests on the final workspace. Returns (records, scored rows)."""
+    from harness import sandbox as SB
+    from harness import sba, sbx
+    from harness.common import jl_append
+    pc = CFG["parts"]["X"]
+    image_id = SB.require_ready(which="poly")
+    reg = ToolExecutor(max_chars=tool_chars(model_key)) if mode in ("registry", "hybrid") else None
+    tools = sbx.tools_for(mode)
+    incident = run_dir / "sandbox_X.incident.json"
+    if incident.exists():
+        raise K8Stop(f"K8 incident on record ({incident}): analyse it first")
+
+    def runner(job):
+        res, lg = SB.run_job(job, image_id)
+        jl_append(run_dir / "sandbox_X.logs.jsonl", lg)
+        jl_append(run_dir / "sandbox_X.results.jsonl", res)
+        if res.get("k8_suspect"):
+            incident.write_text(json.dumps({"time": now(), "criterion": "K8", "suspect": res}, indent=1) + "\n",
+                                encoding="utf-8")
+            raise K8Stop(f"K8 suspect in SB-X job {job['key']}: {res['k8_reasons']}")
+        return res, lg
+
+    spaces = {it["id"]: sbx.Workspace(it, runner, registry=reg, max_chars=tool_chars(model_key), tools=tools)
+              for it in items}
+
+    class Spaces:
+        def __init__(self):
+            self.tools = tools
+
+        def for_key(self, k):
+            return spaces[k]
+
+    convs = []
+    for it in items:
+        system, user = sbx.build_prompt(it, "registry" if reg else "closed", budget=it["step_budget"],
+                                        example_block=CFG["tools"]["example_block"])
+        if retrieved is not None:
+            user = sb.context_block(retrieved.get(it["id"])) + "\n\n" + user
+        convs.append(Conv(key=it["id"], system=system, messages=[{"role": "user", "content": user}]))
+    held = sandbox_lock()
+    try:
+        run_agent(gen, f"X-{mode}", convs, Spaces(), max(it["step_budget"] for it in items),
+                  pc["max_new_tokens"]["step"], pc["max_new_tokens"]["final"], count, ctx,
+                  CFG["generation"]["context_margin"], log=log)
+        rows, recs = [], []
+        by = {it["id"]: it for it in items}
+        for c in convs:
+            it, ws = by[c.key], spaces[c.key]
+            if "glue.py" in ws.files:
+                res, lg = runner(sbx.job(it, ws.files, f"{it['id']}:acceptance"))
+                parsed, ev, st = sba.parse_result(lg.get("stdout")), sbx.parse_events(lg.get("stderr")), res["status"]
+            else:
+                parsed, ev, st = {"passed": [], "failed": {}}, {}, "no_glue"
+            row = sbx.score_case(it, st, parsed, ev, c.final or "")
+            row.update(status=c.status, acceptance_status=st, n_calls=c.n_calls, gen_tokens=c.gen_tokens,
+                       self_test_runs=len(ws.runs), files=len(ws.files),
+                       self_test_invented=len({n for r in ws.runs for n in r["events"].get("invented", [])}))
+            rows.append(row)
+            recs.append(dict(c.record(), workspace=ws.files, tool_log=ws.log, runs=ws.runs, events=ev))
+    finally:
+        held.__exit__(None, None, None)
+    write_rows(run_dir / "records_X.jsonl", recs)
+    return recs, rows
 
 
 def score_part(part, items, results, catalogue, facts, shared):
@@ -331,6 +492,11 @@ def run(a):
                            [e for r in recs for e in sb.judge_entries(by[r["id"]], None, run_id, record=r)])
                 out["owner_model"] = owner
                 out["sbe_judge"] = CFG["judges"]["sbe_matcher"]
+            elif part == "A":
+                res, rows = run_part_a(items, a.mode, gen, count, ctx, catalogue, executor, run_dir, retrieved)
+                write_rows(run_dir / "answers_A.jsonl", [{"id": k, **r} for k, r in res.items()])
+            elif part == "X":
+                _, rows = run_part_x(items, a.mode, gen, count, ctx, run_dir, a.model, retrieved)
             else:
                 if a.mode in ("closed", "retrieval"):
                     res = closed_part(part, items, gen, count, ctx, catalogue, mode=a.mode, retrieved=retrieved)
@@ -382,11 +548,13 @@ def write_rows(path, rows):
 
 def finish(out, run_dir, a):
     """Part scores (with judge verdicts when present) and the composite, written as aggregate numbers only."""
+    name = f"E2_sbbench_{label_of(a)}_{a.point}_{a.mode}.json"
+    carry_over(out, RESULTS / name)                     # first: out["parts"] still names only the parts this run ran
     judged = sb.read_judged(run_dir)
     judged.update(sb.read_judged(Path(run_dir) / "sbe_judge"))
-    for p in PART_ORDER + ["A", "X"]:
-        rows = jl_read(run_dir / f"scored_{p}.jsonl") if p in PART_ORDER else []
-        if p in ("A", "X") or rows:
+    for p in PART_ORDER:
+        rows = jl_read(run_dir / f"scored_{p}.jsonl")
+        if rows:
             if p == "E" and judged.get("E"):
                 items = {it["id"]: it for it in sb.load_items("E")}
                 judged_e = {k: sb.score_e_judged(items[k], v) for k, v in judged["E"].items() if k in items}
@@ -396,29 +564,31 @@ def finish(out, run_dir, a):
             else:
                 sc, note = sb.part_score(p, rows, judged.get(p))
                 if p == "V" and judged.get("V"):
-                    out["parts"]["V"]["reasoning_rubric_mean"] = sb._mean(
+                    out["parts"].setdefault("V", {})["reasoning_rubric_mean"] = sb._mean(
                         [v.get("V_reasoning") for v in judged["V"].values()])
             out["part_scores"][p] = {"score": None if sc is None else round(sc, 4), "basis": note}
     out["composite"] = sb.composite({p: v["score"] for p, v in out["part_scores"].items()})
-    name = f"E2_sbbench_{label_of(a)}_{a.point}_{a.mode}.json"
-    carry_over(out, RESULTS / name)
     jdump(out, RESULTS / name)
     log("composite", out["composite"], "->", RESULTS / name)
 
 
+ADD_ON_PARTS = {"T", "A", "X"}                        # run on their own into a mode's folder after K, S, C, V, E
+
+
 def carry_over(out, path):
-    """Part T in closed or registry mode shares the mode's run folder and aggregate with SB-Bench: a run with part T
-    keeps the parts it did not run from the aggregate already there (and, for a part T run alone, the other
-    top-level fields), and a run without part T keeps a part T already there. Runs that never had part T are
-    unchanged."""
+    """Part T (closed or registry mode) and the sandbox parts A and X share the mode's run folder and aggregate with
+    the other SB-Bench parts and may run on their own: a run of add-on parts only keeps the parts it did not run from
+    the aggregate already there (and the other top-level fields), a run with T keeps every part (as before), and any
+    run keeps add-on parts already there. A run of K..E without add-ons replaces K..E as before."""
     prev = jload(path) if Path(path).exists() else None
     if not isinstance(prev, dict) or not isinstance(prev.get("parts"), dict):
         return
     ran = set(out.get("parts") or {})
-    keep = sorted(p for p in prev["parts"] if p not in ran and ("T" in ran or p == "T"))
+    addon_only = bool(ran) and ran <= ADD_ON_PARTS
+    keep = sorted(p for p in prev["parts"] if p not in ran and ("T" in ran or addon_only or p in ADD_ON_PARTS))
     for p in keep:
         out["parts"][p] = prev["parts"][p]
-    if ran == {"T"}:
+    if addon_only:
         for k, v in prev.items():
             out.setdefault(k, v)
     if keep:
@@ -810,4 +980,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except K8Stop as e:                 # kill criterion K8 (network or host access suspect): exit 8, queues stop
+        log("STOPPED for K8:", e)
+        sys.exit(8)

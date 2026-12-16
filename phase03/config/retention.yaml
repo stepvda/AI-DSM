@@ -127,6 +127,12 @@ sandbox:
   timeout_s: 20                # per item, as the EvalPlus defaults allow for the plus inputs
   memory_mb: 1024
   network: false
+  # Items whose own canonical solution fails in this sandbox (scripts/sandbox_run.py check, 16 Dec). They still run,
+  # in the same batches, but are scored as excluded (neither right nor wrong) at every point and for every model,
+  # because a correct reply fails them too. Neither is in LITE.
+  excluded:
+    "humanevalplus:HumanEval/32": "the dataset's test calls _poly(*candidate(*inp), inp), arguments the wrong way round (EvalPlus's own evaluator special-cases find_zero)"
+    "mbppplus:590": "exact comparison of floats and a complex number: the canonical solution's output differs from the stored one in the last digit on arm64"
 
 # Decontamination (data step P8): word 13-grams (lower case, \w+ tokens) of every FULL item against the training data;
 # items shorter than 13 tokens are matched as a whole token sequence.

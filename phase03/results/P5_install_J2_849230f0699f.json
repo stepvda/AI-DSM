@@ -1,5 +1,5 @@
 {
- "time": "2026-12-15T19:15:48+01:00",
+ "time": "2026-12-16T06:12:43+01:00",
  "smoke": false,
  "teacher": "J2",
  "protocol_version": "849230f0699f",
@@ -11,13 +11,30 @@
  "cards_heldout": 10,
  "blocks_with_rows": 51,
  "rows_F10": 242,
- "rows_F2": 18008,
+ "rows_F2": 17918,
  "tokens_F10": 16542,
- "tokens_F2": 630415,
- "skip_list": "WORK/eval/decontam/20261215-191400/skip.jsonl",
+ "tokens_F2": 627818,
+ "skip_list": "WORK/eval/decontam/20261216-061118/skip.jsonl",
  "installed": true,
+ "g1a_corrections": {
+  "file": "review/G1a/J2_849230f0699f/corrections.json",
+  "sha256": "93eb107df19e3012c8b821cf3b680ff681b4cd31fc4e6d04a03fe2860ab2b8c1",
+  "marked_by": "Claude Code on Stephane's delegation (16 Dec 2026): 8 subagent reviewers against the code at the training data's commits, then a lead audit (10 sampled ok items re-checked, extension points made consistent: 2 re-marked); not a person",
+  "items_listed": 41,
+  "items_removed": 41,
+  "by_field": {
+   "entities": 3,
+   "extension_points": 9,
+   "functions": 16,
+   "gaps": 12,
+   "strengths": 1
+  },
+  "cards_changed": 20,
+  "heldout_cards_changed": 7,
+  "f2_rows_removed": 90
+ },
  "files": 51,
  "files_set_aside": 0,
  "left_out": 0,
- "training_data_manifest_sha256": "588133736ad5feb06020c798e31390977ebc414c7b18473850614aecd78eb900"
+ "training_data_manifest_sha256": "8cfbf98289f8902f5a162137d23f77004af9494c9aaa8437079af90af67e2b88"
 }

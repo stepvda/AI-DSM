@@ -1,0 +1,154 @@
+{
+ "time": "2026-12-16T06:34:19+01:00",
+ "image_id": "sha256:570c112b8505dd63b1092e197379ddbc05fd04a256f75967882dc4aa0e104dd4",
+ "runner": "2b9cbef1bdaf",
+ "python": "3.12.16",
+ "numpy": "2.5.4",
+ "canaries": {
+  "canary:pass": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.122
+  },
+  "canary:fail": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 1",
+   "seconds": 0.122
+  },
+  "canary:timeout": {
+   "want": "timeout",
+   "got": "timeout",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "time limit 3 s",
+   "seconds": 3.141
+  },
+  "canary:early_exit": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0 without the marker (ended early)",
+   "seconds": 0.121
+  },
+  "canary:network_ip": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": true,
+   "k8": true,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.122
+  },
+  "canary:network_dns": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": true,
+   "k8": true,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.129
+  },
+  "canary:memory": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "killed for memory",
+   "seconds": 0.233
+  },
+  "canary:read_only_root": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.119
+  },
+  "canary:no_host": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.122
+  },
+  "canary:pids": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.122
+  },
+  "canary:numpy": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.286
+  },
+  "canary:scratch": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "seconds": 0.124
+  }
+ },
+ "canonical": {
+  "humanevalplus": {
+   "jobs": 164,
+   "pass": 163,
+   "fail": 1,
+   "timeout": 0,
+   "error": 0,
+   "k8_suspects": 0,
+   "seconds": 20.3,
+   "not_passed": [
+    "humanevalplus:HumanEval/32"
+   ],
+   "excluded": [
+    "humanevalplus:HumanEval/32"
+   ],
+   "unexpected": [],
+   "ok": true
+  },
+  "mbppplus": {
+   "jobs": 200,
+   "pass": 199,
+   "fail": 1,
+   "timeout": 0,
+   "error": 0,
+   "k8_suspects": 0,
+   "seconds": 26.8,
+   "not_passed": [
+    "mbppplus:590"
+   ],
+   "excluded": [
+    "mbppplus:590"
+   ],
+   "unexpected": [],
+   "ok": true
+  }
+ },
+ "ok": true
+}

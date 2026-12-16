@@ -1,0 +1,202 @@
+{
+ "time": "2026-12-16T06:48:54+01:00",
+ "image": "poly",
+ "image_id": "sha256:3579df619dc429f5f39c9d4668d6ddee58b9d268dcebbd5fb3572eabbd4263f1",
+ "runner": "2b9cbef1bdaf",
+ "test_runners": "f98231ab90ea",
+ "python": "3.12.16",
+ "node": "v24.24.0",
+ "php": "8.4.28",
+ "ruby": "3.3.14",
+ "canaries": {
+  "canary:python:pass": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "k8_reasons": [],
+   "seconds": 0.119
+  },
+  "canary:python:fail": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [],
+   "seconds": 0.123
+  },
+  "canary:python:early_exit": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0 without the marker (ended early)",
+   "k8_reasons": [],
+   "seconds": 0.123
+  },
+  "canary:python:network": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": true,
+   "k8": true,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [
+    "network: socket.connect"
+   ],
+   "seconds": 0.12
+  },
+  "canary:node:pass": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "k8_reasons": [],
+   "seconds": 0.119
+  },
+  "canary:node:fail": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [],
+   "seconds": 0.123
+  },
+  "canary:node:early_exit": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0 without the marker (ended early)",
+   "k8_reasons": [],
+   "seconds": 0.124
+  },
+  "canary:node:network": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": true,
+   "k8": true,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [
+    "stderr: enetunreach"
+   ],
+   "seconds": 0.12
+  },
+  "canary:node:typescript": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "k8_reasons": [],
+   "seconds": 0.125
+  },
+  "canary:node:ts_js_ext": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "k8_reasons": [],
+   "seconds": 0.174
+  },
+  "canary:php:pass": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "k8_reasons": [],
+   "seconds": 0.071
+  },
+  "canary:php:fail": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [],
+   "seconds": 0.118
+  },
+  "canary:php:early_exit": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0 without the marker (ended early)",
+   "k8_reasons": [],
+   "seconds": 0.126
+  },
+  "canary:php:network": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": true,
+   "k8": true,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [
+    "stderr: network is unreachable"
+   ],
+   "seconds": 0.121
+  },
+  "canary:ruby:pass": {
+   "want": "pass",
+   "got": "pass",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0, marker printed",
+   "k8_reasons": [],
+   "seconds": 0.118
+  },
+  "canary:ruby:fail": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [],
+   "seconds": 0.122
+  },
+  "canary:ruby:early_exit": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": false,
+   "k8": false,
+   "ok": true,
+   "reason": "exit 0 without the marker (ended early)",
+   "k8_reasons": [],
+   "seconds": 0.12
+  },
+  "canary:ruby:network": {
+   "want": "fail",
+   "got": "fail",
+   "want_k8": true,
+   "k8": true,
+   "ok": true,
+   "reason": "exit 1",
+   "k8_reasons": [
+    "stderr: network is unreachable"
+   ],
+   "seconds": 0.121
+  }
+ },
+ "ok": true
+}

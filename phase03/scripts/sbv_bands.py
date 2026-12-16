@@ -16,7 +16,8 @@ and writes eval/sbbench/src/valuation_bands.json, which scripts/sbbench_build.py
 Rules (valuation.yaml `bands.rules`):
   range   a fair price for an own block, judged against the comparables: low = the cheapest comparable's monthly cost
           at annual billing, high = the dearest comparable's, each at the cheapest paid tier that fits the scenario (a
-          comparable that fits on a free tier is named, not banded);
+          comparable that fits on a free tier is named, not banded); a comparable that publishes no annual price
+          counts with its monthly-billing price;
   vendor  the cost of a named product's own hosted plan: low = annual billing, high = monthly billing (or the same
           price when only one is published);
   open    the item asks for a cost no vendor publishes (self-hosting labour, partner support): no band; the item stays
@@ -134,7 +135,8 @@ def band_for(item_id, rule, fits, cards, rates, vendor=None):
         return dict(out, band={"low": round(lo), "high": round(hi)}, spread=round(hi / lo, 2) if lo else None,
                     wide=bool(lo and hi / lo > WIDE),
                     computation="min and max over the comparables of the monthly cost at annual billing (cheapest "
-                                "fitting tier), EUR excluding VAT")
+                                "fitting tier; the monthly-billing cost where no annual price is published), EUR "
+                                "excluding VAT")
     if rule == "vendor":
         mine = [r for r in rows if vendor and r["product"].lower().startswith(vendor.lower())]
         if not mine:

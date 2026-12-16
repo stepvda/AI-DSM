@@ -80,13 +80,17 @@ FROZEN = [
 
 # Inputs only people can give. Checked by hand; the runbook holds their state (decisions table and open questions).
 HUMAN = [
-    "G1a: Stephane's hand check of the knowledge-stage data (design 6.7): the 30-card draw and the 10 held-out cards (Q93)",
-    "SB-Bench references: Stephane's review of the drafts (decision 8's default while no engineer is named), then T0 on "
-    "SB-Bench and BBP for every model",
-    "The 80-reply gold set's human labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, "
-    "and J3 alone as SB-E's matcher, Q90), and the 60-reply human audit later",
-    "The OSF upload of the frozen pre-registration (Stephane's action: it leaves the machine, rule 2)",
-    "Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q97, "
+    "G1a (design 6.7): done 16 Dec by Claude Code on Stephane's delegation, not by a person: 30-card draw and the 6 "
+    "held-out cards outside it checked against the code; items marked wrong removed from the cards and their F2 rows "
+    "(Q93; results/G1a_cards_review.json, the install manifest)",
+    "SB-Bench references: reviewed 16 Dec by Claude Code on the delegation (the draft is Claude Code's own, 13 Nov), "
+    "then T0 on SB-Bench and BBP for every model",
+    "The 80-reply gold set's labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, "
+    "and J3 alone as SB-E's matcher, Q90): delegated to Claude Code (coded blind, as SYC2's audit); the 60-reply audit "
+    "later, the same way",
+    "The OSF upload of the frozen pre-registration: Stephane's account (rule 2); as in SYC2, Claude Code can register "
+    "through the OSF API when he gives his password at the time (never stored)",
+    "Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q98, "
     "decisions 6, 8 (defaults), 9 and 11, the skill-stage teacher and M1 = Qwen3-8B by design 4.5's rule (Claude "
     "Code on Stephane's delegation, 16 Dec)",
 ]
@@ -153,6 +157,12 @@ def choices():
          f"{ad.get('total_days', 'TBD')} days of training (G0 addendum, trainer speeds)"),
         ("Stretch model", "Devstral Small 2 24B, A2 and A3: kept, run after the main runs, dropped if they slip "
                           "(Q78, Stephane 15 Dec)"),
+        ("Human checks (design 6.7, 9.5, 9.8)",
+         "Delegated by Stephane to Claude Code on 16 Dec 2026 (\"proceed on my behalf with all that remains\"): the G1a "
+         "check of the block cards against the code, the review of the SB-Bench references, the gold-set labels and "
+         "the 60-reply audit. They are model reviews, not a person's: the cards' teacher is Mistral Small 3.2, but "
+         "the SB-Bench draft is Claude Code's own, and judge agreement on the gold set is agreement with Claude's "
+         "labels. No engineer was named (decision 8); the worked builds wait for one or for rule 7's terms check"),
     ]
 
 

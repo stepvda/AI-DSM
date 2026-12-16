@@ -126,6 +126,51 @@ class Cards(unittest.TestCase):
         self.assertTrue(I.check_registry_sync((None, "x"), {"built": "t1"}, "y"))
 
 
+class Corrections(unittest.TestCase):
+    """G1a corrections (runbook Q93, 16 Dec): items marked wrong leave the card, with the F2 rows made from them."""
+
+    def setUp(self):
+        import hashlib as h
+        self.sha = lambda t: h.sha256(t.encode("utf-8")).hexdigest()
+        self.cards = {"b1": {"functions": ["Send invoices", "Fly to the moon", "Track time"],
+                             "entities": [{"name": "Invoice", "purpose": "invoices"}, {"name": "Rocket", "purpose": "x"}],
+                             "gaps": ["No tests"]}}
+        self.facts = {"b1": [{"id": "fn00", "kind": "function", "text": "Send invoices"},
+                             {"id": "fn01", "kind": "function", "text": "Fly to the moon"},
+                             {"id": "enab12", "kind": "entity", "name": "Rocket"}]}
+        self.rows = {("F2", "b1"): [row("b1", "F2", "fn00", 0), row("b1", "F2", "fn01", 0), row("b1", "F2", "fn01", 1),
+                                    row("b1", "F2", "enab12", 0)],
+                     ("F10", "b1"): [row("b1", "F10", "inv1", 0)]}
+
+    def item(self, field, n, text):
+        return {"sheet": "cards", "row": 1, "block": "b1", "field": field, "n": n, "item_sha256": self.sha(text)}
+
+    def test_removes_items_and_their_rows(self):
+        corr = {"items": [self.item("functions", 2, "Fly to the moon"),
+                          self.item("entities", 2, json.dumps({"name": "Rocket", "purpose": "x"})),
+                          self.item("gaps", 1, "No tests")]}
+        cards, rows, removed, n, probs = I.apply_corrections(self.cards, self.facts, self.rows, corr)
+        self.assertEqual(probs, [])
+        self.assertEqual(cards["b1"]["functions"], ["Send invoices", "Track time"])
+        self.assertEqual([e["name"] for e in cards["b1"]["entities"]], ["Invoice"])
+        self.assertEqual(cards["b1"]["gaps"], [])
+        self.assertEqual([r["id"] for r in rows[("F2", "b1")]], ["p5:b1:F2:fn00:0"])
+        self.assertEqual(len(rows[("F10", "b1")]), 1)
+        self.assertEqual(n["b1"], 3)
+        self.assertEqual([r["facts"] for r in removed], [["fn01"], ["enab12"], []])
+        self.assertEqual(len(self.cards["b1"]["functions"]), 3)          # the input is not changed
+
+    def test_text_must_match(self):
+        corr = {"items": [self.item("functions", 1, "Fly to the moon"), self.item("functions", 9, "x"),
+                          {**self.item("functions", 1, "Send invoices"), "block": "zz"}]}
+        cards, rows, removed, n, probs = I.apply_corrections(self.cards, self.facts, self.rows, corr)
+        self.assertEqual(sorted(k for k, _ in probs), ["correction_block_without_card", "correction_item_differs",
+                                                       "correction_not_applicable"])
+        self.assertEqual(cards["b1"]["functions"], self.cards["b1"]["functions"])
+        self.assertEqual(removed, [])
+        self.assertEqual(sum(len(v) for v in rows.values()), 5)
+
+
 class Plan(unittest.TestCase):
     def test_refused_left_out_and_bad(self):
         rows = {("F2", "a"): [row("a", "F2", "fn00", 0), row("a", "F2", "fn00", 1)],

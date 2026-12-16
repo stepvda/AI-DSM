@@ -158,6 +158,10 @@ hypotheses:
     min_heldout_ratio: 0.70       # "reaches >= 70% of its trained-block SB-S score on held-out blocks"
     # CHOICE: SB-S score on blocks = need-level recall of the needs whose accepted blocks are held out, against the
     # needs on trained blocks (SB-S rows record both); test for Holm: H0 "hybrid exactness <= weights-only".
+    # 16 Dec (decided on Stephane's delegation, after the references review added public blocks to most needs):
+    # a need counts as held-out only if every block it accepts is held out (harness/sbbench.py heldout_only).
+    # That leaves 5 needs in 5 sheets (S-18, S-24, S-43, S-45, S-49): the ratio condition is low-power, reported
+    # with its counts and read as descriptive; it does not enter Holm (the H5 test is the exactness one).
   H6:
     design: "95_analysis.md:17"
     min_removed_share: 0.50       # ">= 50% of the problem removed"

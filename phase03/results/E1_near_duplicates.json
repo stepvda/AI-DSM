@@ -1,9 +1,9 @@
 {
  "stage": "E1",
  "step": "P8 near-duplicates (markers only; nothing deleted)",
- "built": "2026-12-15T19:13:56",
- "seconds": 34.1,
- "seconds_signatures": 26.0,
+ "built": "2026-12-16T06:11:18",
+ "seconds": 30.8,
+ "seconds_signatures": 23.2,
  "method": {
   "shingle_tokens": 5,
   "minhash_permutations": 128,
@@ -15,9 +15,9 @@
   "keep_rule": "held-out/dev before train, then more tokens, then smaller id",
   "code_preamble": "the 'imports of this file' preamble of S07 pieces is not shingled"
  },
- "pieces": 105209,
- "pieces_shingled": 104992,
- "candidate_pairs": 745346,
+ "pieces": 105119,
+ "pieces_shingled": 104902,
+ "candidate_pairs": 745343,
  "confirmed_pairs": 42270,
  "clusters": 1097,
  "marked": 2324,
@@ -41,9 +41,9 @@
  },
  "families": {
   "P5": {
-   "pieces": 18250,
+   "pieces": 18160,
    "marked": 17,
-   "tokens": 646957,
+   "tokens": 644360,
    "tokens_marked": 651
   },
   "S01": {
@@ -161,7 +161,7 @@
    "marked": 58
   },
   "ovm-directory": {
-   "pieces": 164,
+   "pieces": 154,
    "marked": 14
   },
   "ovm-docs": {
@@ -197,7 +197,7 @@
    "marked": 15
   },
   "ovm-mail": {
-   "pieces": 2540,
+   "pieces": 2530,
    "marked": 69
   },
   "ovm-mailerhub": {
@@ -237,11 +237,11 @@
    "marked": 8
   },
   "ovm-platform": {
-   "pieces": 5303,
+   "pieces": 5283,
    "marked": 23
   },
   "ovm-project": {
-   "pieces": 1427,
+   "pieces": 1417,
    "marked": 15
   },
   "ovm-relate": {
@@ -297,7 +297,7 @@
    "marked": 25
   },
   "pub-cal-diy": {
-   "pieces": 9415,
+   "pieces": 9375,
    "marked": 95
   },
   "pub-chatwoot": {

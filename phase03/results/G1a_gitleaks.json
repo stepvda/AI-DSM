@@ -1,0 +1,52 @@
+{
+ "what": "G1a secret scan with gitleaks (decision 5): counts only",
+ "time": "2026-12-16T05:57:13+01:00",
+ "scanned": "2026-12-16T05:56:43+01:00",
+ "gitleaks": "8.30.1",
+ "classes": {
+  "commit_hash": "a git commit id in a chunk's source record",
+  "prose_or_code": "ordinary words or an identifier that matches a key pattern",
+  "local_test_account": "a throwaway account on a local test server (example.test)",
+  "public_by_design": "a value every page view shows (a reCAPTCHA site key)",
+  "public_repo_example": "an example, placeholder or test-fixture value published in a public repository",
+  "live": "a real credential: redact and rebuild before G1a"
+ },
+ "folders": {
+  "training_data": {
+   "findings": 30,
+   "by_rule": {
+    "generic-api-key": 14,
+    "sourcegraph-access-token": 12,
+    "curl-auth-user": 2,
+    "gitlab-oauth-app-secret": 1,
+    "linkedin-client-id": 1
+   },
+   "by_class": {
+    "commit_hash": 12,
+    "public_repo_example": 10,
+    "prose_or_code": 4,
+    "local_test_account": 2,
+    "public_by_design": 2
+   },
+   "by_block": {
+    "ovm-diagram": 12,
+    "pub-kanboard": 4,
+    "dreamjob": 3,
+    "pub-chatwoot": 3,
+    "ovm-splash": 2,
+    "pub-plane": 2,
+    "ovm-platform": 2,
+    "pub-odoo": 1,
+    "pub-cal-diy": 1
+   }
+  },
+  "knowledge_data": {
+   "findings": 0,
+   "by_rule": {},
+   "by_class": {},
+   "by_block": {}
+  }
+ },
+ "live": 0,
+ "untriaged": 0
+}

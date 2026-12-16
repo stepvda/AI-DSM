@@ -1,6 +1,6 @@
 {
  "meta": {
-  "time": "2026-12-15T16:19:21+01:00",
+  "time": "2026-12-16T06:06:03+01:00",
   "run_id": "retention|m1a|base|T0|FULL",
   "model": "m1a",
   "tag": "base",
@@ -15,9 +15,9 @@
   "ckpt_sha256": null,
   "hf_id": "Qwen/Qwen3-8B",
   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
-  "retention_yaml_sha256": "38bedb47841f915c89edaac5ad7c5bb78f40ad09377db270968f173620b86279",
+  "retention_yaml_sha256": "46dd66807b8cc07c58e5236f9ed1d2ad1b109b1bb7ad9e33317ae79ae3857207",
   "retention_lock_sha256": "5d59d1b26efb1938745cc30f8966dc21cfdd2211e13daf7acc8bafd464175022",
-  "harness_sha256": "1825edf721b02897442439c28e8e60d4699dc67c3f37ac31a8ad2bdf173d6534",
+  "harness_sha256": "ebcb56fd9260f4462a06996a9f89d21bf9b5f051be21f3884ffe63479fdccdd2",
   "batch": {
    "mmlu_pro": 32,
    "gsm8k": 32,
@@ -70,8 +70,8 @@
    ]
   },
   "humaneval_mbpp_plus": {
-   "score": null,
-   "n": 0,
+   "score": 0.638121546961326,
+   "n": 362,
    "parts": [
     "humanevalplus",
     "mbppplus"
@@ -108,10 +108,8 @@
    ]
   }
  },
- "mean_of_scored_rows": 0.7765,
- "pending": [
-  "humaneval_mbpp_plus"
- ],
+ "mean_of_scored_rows": 0.7592,
+ "pending": [],
  "suites": {
   "mmlu_pro": {
    "suite": "mmlu_pro",
@@ -326,52 +324,63 @@
   },
   "humanevalplus": {
    "suite": "humanevalplus",
-   "n": 164,
-   "n_scored": 0,
-   "score": null,
-   "ci95": null,
+   "n": 163,
+   "n_scored": 163,
+   "score": 0.6993865030674846,
+   "ci95": [
+    0.6251,
+    0.7645
+   ],
    "finish_length": 2,
    "errors": 0,
-   "mean_new_tokens": 312.2,
+   "mean_new_tokens": 310.8,
    "by_stratum": {
     "all": {
-     "n": 0,
-     "score": null
+     "n": 163,
+     "score": 0.6993865030674846
     }
    },
-   "pending_sandbox": 164,
+   "excluded": 1,
+   "pending_sandbox": 0,
    "status": {
-    "pending_sandbox": 164
+    "fail": 48,
+    "pass": 114,
+    "timeout": 1
    },
    "batch": 32,
    "wall_s": 99.36
   },
   "mbppplus": {
    "suite": "mbppplus",
-   "n": 200,
-   "n_scored": 0,
-   "score": null,
-   "ci95": null,
+   "n": 199,
+   "n_scored": 199,
+   "score": 0.5879396984924623,
+   "ci95": [
+    0.5185,
+    0.654
+   ],
    "finish_length": 4,
    "errors": 0,
-   "mean_new_tokens": 229.6,
+   "mean_new_tokens": 229.9,
    "by_stratum": {
     "long": {
-     "n": 0,
-     "score": null
+     "n": 65,
+     "score": 0.4307692307692308
     },
     "medium": {
-     "n": 0,
-     "score": null
+     "n": 67,
+     "score": 0.6417910447761194
     },
     "short": {
-     "n": 0,
-     "score": null
+     "n": 67,
+     "score": 0.6865671641791045
     }
    },
-   "pending_sandbox": 200,
+   "excluded": 1,
+   "pending_sandbox": 0,
    "status": {
-    "pending_sandbox": 200
+    "fail": 82,
+    "pass": 117
    },
    "batch": 32,
    "wall_s": 97.5

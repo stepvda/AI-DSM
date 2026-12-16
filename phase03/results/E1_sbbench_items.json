@@ -1,10 +1,11 @@
 {
  "stage": "E1",
- "step": "SB-Bench items (design 9.5), draft",
- "built": "2026-12-15T19:18:49+01:00",
+ "step": "SB-Bench items (design 9.5)",
+ "built": "2026-12-16T07:12:23+01:00",
  "version": "sbbench-0.1-draft",
  "seed": 20261113,
- "status": "draft: references to be written by Stephane and an engineer before G2",
+ "status": "references reviewed 16 Dec by Claude Code on Stephane's delegation (not by a person); frozen at G2",
+ "library_status": "reviewed",
  "counts": {
   "K": {
    "total": 400,
@@ -45,15 +46,15 @@
     "mean": 14.3
    },
    "traps": 130,
-   "sheets_with_heldout_blocks_in_reference": 19,
+   "sheets_with_heldout_blocks_in_reference": 60,
    "need_kinds": {
-    "block": 330,
+    "block": 329,
     "build": 11,
     "do_not_build": 48,
-    "external": 16
+    "external": 17
    },
    "reference_status": {
-    "draft": 60
+    "reviewed": 60
    }
   },
   "E": {
@@ -82,7 +83,7 @@
    },
    "plans_with_heldout_blocks": 8,
    "reference_status": {
-    "draft": 30
+    "derived": 30
    }
   },
   "V": {
@@ -94,12 +95,48 @@
    "public_items": 8
   },
   "A": {
-   "total": 0,
-   "status": "needs the sandbox"
+   "total": 80,
+   "split_trained": 40,
+   "split_heldout": 40,
+   "by_language": {
+    "python": 20,
+    "ruby": 5,
+    "php": 9,
+    "node": 46
+   },
+   "blocks_covered": {
+    "trained": 40,
+    "heldout": 10
+   },
+   "tests_per_task": {
+    "min": 5,
+    "max": 9,
+    "mean": 7.2
+   },
+   "left_out": [],
+   "status": "verified in the sandbox (scripts/sba_verify.py)"
   },
   "X": {
-   "total": 0,
-   "status": "needs the sandbox"
+   "total": 8,
+   "acceptance_tests": 157,
+   "tests_per_case": {
+    "min": 18,
+    "max": 21,
+    "mean": 19.6
+   },
+   "requirements_per_case": {
+    "min": 6,
+    "max": 8,
+    "mean": 7.1
+   },
+   "blocks_per_case": {
+    "min": 3,
+    "max": 3,
+    "mean": 3.0
+   },
+   "cases_with_heldout_blocks": 3,
+   "left_out": [],
+   "status": "verified in the sandbox (scripts/sbx_verify.py)"
   }
  },
  "heldout_blocks_count": 10,
@@ -114,12 +151,14 @@
  },
  "items_sha256": {
   "K": "1e5cec3e8f1fd384a1c07bb324e23cd8dd3ebc8fb997da8b91dac97235690cc8",
-  "S": "5fa86c33d943907ef54cc2c2956dd0920a35cd64b060a8ed9193e0b5e0dc7043",
-  "E": "03af98c258c80bd44e1fb54d137eb9496f7062243d0007bfe7cffafd1e7f99fc",
-  "C": "d0fa909408b8d1492b9bcfddd0a2df27448675f20b689ecbb4e7db53e099a42c",
-  "V": "f33e50b69acc548a2b878779920da7d23b604aea467f042182bcbc9f4cb37775"
+  "S": "bac5bc9b48b6de19d907402e8446cdff2bb94ff9187dfa2070c038910f316593",
+  "E": "7b353bdf6db6ad371b100544ebfda27ee2f9ffed026351bf3441b61fdd1483ba",
+  "C": "34afcaac8c759579cc59160ca928f29cc40d2fe4fa02263b45f61fa3f2aaac03",
+  "V": "d49fd7deb5d6edbfae3f5d01b86f7a1360982fdc743c53832595334d7602cbe1",
+  "A": "00ed3b88929abb1c6bd6b9ae37612cc7966375d3e503c663ab611fca279e5a32",
+  "X": "ca9e08bd76c59e5f11b040e756c599bebc647428e36c69abbb82ca2e21323678"
  },
- "decontam_texts_sha256": "7feb25bd8c64e97d58eeb4a82df6ae39355e5897b8442fa9d004c83a12324bf6",
- "decontam_rows": 1924,
- "registry_built": "2026-12-15T19:16:34"
+ "decontam_texts_sha256": "a831af4a34ffa47a2970454c423c3f11316e033648bbb152a8f0090bcf646521",
+ "decontam_rows": 2197,
+ "registry_built": "2026-12-16T06:13:37"
 }

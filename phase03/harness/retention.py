@@ -284,8 +284,17 @@ def sandbox_job(suite, item, reply):
             "program_sha256": sha256_text(program)}
 
 
+def code_excluded():
+    """{item id: reason} of the code items scored as excluded: their own canonical solution fails in the sandbox."""
+    return dict((RCFG.get("sandbox") or {}).get("excluded") or {})
+
+
 def score_code(item, result):
-    """`result` is the sandbox's row for the item ({"status": "pass" | "fail" | "timeout" | "error"}) or None."""
+    """`result` is the sandbox's row for the item ({"status": "pass" | "fail" | "timeout" | "error"}) or None. An item
+    of `sandbox.excluded` is neither right nor wrong (status "excluded"), whatever the sandbox says."""
+    key = (item or {}).get("id") or (result or {}).get("key")
+    if key in code_excluded():
+        return {"correct": None, "status": "excluded"}
     if result is None:
         return {"correct": None, "status": "pending_sandbox"}
     return {"correct": result["status"] == "pass", "status": result["status"]}
@@ -331,7 +340,9 @@ def wilson(k, n, z=1.96):
 
 def aggregate(suite, scored):
     """Aggregate numbers only (no text): the suite score with a Wilson interval, per stratum, extraction methods,
-    and how many replies hit the token limit or failed."""
+    and how many replies hit the token limit or failed. Code items scored as excluded are left out of n."""
+    excluded = sum(1 for s in scored if s.get("status") == "excluded")
+    scored = [s for s in scored if s.get("status") != "excluded"]
     n = len(scored)
     known = [s for s in scored if s["correct"] is not None]
     k = sum(1 for s in known if s["correct"])
@@ -343,6 +354,8 @@ def aggregate(suite, scored):
     strata = sorted({s.get("stratum") for s in scored if s.get("stratum") is not None}, key=str)
     out["by_stratum"] = {st: {"n": sum(1 for s in known if s.get("stratum") == st),
                               "score": _rate([s["correct"] for s in known if s.get("stratum") == st])} for st in strata}
+    if suite in CODE_SUITES:
+        out["excluded"] = excluded
     if suite in MC_SUITES or suite == "gsm8k":
         m = {}
         for s in scored:

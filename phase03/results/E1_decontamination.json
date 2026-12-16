@@ -1,10 +1,10 @@
 {
  "stage": "E1",
  "step": "P8 decontamination of the training data against every test set (counts only; the skip list and excerpts are in the work root)",
- "time": "2026-12-15T19:15:26+01:00",
- "seconds": 86.3,
+ "time": "2026-12-16T07:21:52+01:00",
+ "seconds": 68.8,
  "code_sha256": {
-  "scripts/decontaminate.py": "4117d4f968110119cd846df7836cc5bbc34cbaa43a3ae378044f07cd65d05462",
+  "scripts/decontaminate.py": "3fbceeecda69bf6673b5b5185270819949d9d4f8164b060c2ebef09f0644fb58",
   "harness/decontam.py": "5240cf1955cdc79bd43ffd5c617151c7bf5cf2be9b6ea8acbf0c12b69ba87cb6"
  },
  "method": {
@@ -28,16 +28,16 @@
  },
  "training_data": {
   "root": "WORK/training_data",
-  "rows": 168696,
-  "tokens": 43922133,
-  "manifest_sha256": "062a0409ceaab0c6e616cb57120312e8c0761fbd438249c15073cd903d9fe05b"
+  "rows": 168606,
+  "tokens": 43920350,
+  "manifest_sha256": "8cfbf98289f8902f5a162137d23f77004af9494c9aaa8437079af90af67e2b88"
  },
  "pools": {
   "training_data": {
-   "rows": 105406,
-   "tokens": 32035848,
+   "rows": 105316,
+   "tokens": 32034065,
    "split_heldout": 30514,
-   "split_train": 74892,
+   "split_train": 74802,
    "previously_skipped": 197
   },
   "replay/pool/general_dolci.jsonl": {
@@ -71,25 +71,25 @@
    "rule": "any",
    "sources": {
     "texts": "WORK/eval/sbbench/decontam/sbbench_texts.jsonl",
-    "sha256": "7feb25bd8c64e97d58eeb4a82df6ae39355e5897b8442fa9d004c83a12324bf6",
+    "sha256": "a831af4a34ffa47a2970454c423c3f11316e033648bbb152a8f0090bcf646521",
     "matches_items_manifest": true
    },
-   "texts": 912,
-   "groups": 680,
+   "texts": 1000,
+   "groups": 768,
    "texts_by_side": {
     "prompt": 560,
-    "reference": 352
+    "reference": 440
    },
-   "test_tokens": 81020,
-   "checked_by_ngram": 912,
+   "test_tokens": 94262,
+   "checked_by_ngram": 1000,
    "checked_whole_short": 0,
    "too_short_unchecked": 0,
-   "distinct_ngrams": 38170,
+   "distinct_ngrams": 50504,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 0,
    "rows_review": 0,
@@ -106,6 +106,86 @@
    "review_by_shared_tokens": {
     ">=25": 0,
     ">=50": 0,
+    ">=100": 0,
+    ">=200": 0
+   },
+   "min_shared_tokens": null
+  },
+  "sbbench_code": {
+   "rule": "coverage",
+   "sources": {
+    "texts": "WORK/eval/sbbench/decontam/sbbench_texts.jsonl",
+    "sha256": "a831af4a34ffa47a2970454c423c3f11316e033648bbb152a8f0090bcf646521"
+   },
+   "texts": 185,
+   "groups": 184,
+   "texts_by_side": {
+    "fake": 8,
+    "reference": 89,
+    "tests": 88
+   },
+   "test_tokens": 84040,
+   "checked_by_ngram": 184,
+   "checked_whole_short": 0,
+   "too_short_unchecked": 1,
+   "distinct_ngrams": 75071,
+   "max_occurrences_attributed": null,
+   "rows_scanned": 168598,
+   "rows_scanned_by_split": {
+    "heldout": 30513,
+    "train": 138085
+   },
+   "rows_flagged": 0,
+   "rows_review": 92,
+   "rows_reported": 0,
+   "heldout_rows_with_overlap": 14,
+   "rows_flagged_still_in_training_data": 0,
+   "top_item_coverage": [
+    0.4112,
+    0.411,
+    0.3146,
+    0.2937,
+    0.2632,
+    0.2569,
+    0.2154,
+    0.1646,
+    0.1596,
+    0.1461
+   ],
+   "top_row_coverage": [
+    0.4878,
+    0.2526,
+    0.2247,
+    0.1849,
+    0.1439,
+    0.1354,
+    0.1333,
+    0.1047,
+    0.0929,
+    0.0922
+   ],
+   "top_matched_ngrams": [
+    48.0,
+    26.0,
+    26.0,
+    24.0,
+    23.0,
+    20.0,
+    16.0,
+    16.0,
+    16.0,
+    14.0
+   ],
+   "flagged_by_family": {},
+   "flagged_by_test_side": {},
+   "test_groups_behind_flags": 0,
+   "review_by_family": {
+    "S07": 69,
+    "S09": 23
+   },
+   "review_by_shared_tokens": {
+    ">=25": 10,
+    ">=50": 2,
     ">=100": 0,
     ">=200": 0
    },
@@ -129,10 +209,10 @@
    "too_short_unchecked": 0,
    "distinct_ngrams": 444,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 0,
    "rows_review": 0,
@@ -191,9 +271,9 @@
    "too_short_unchecked": 24,
    "distinct_ngrams": 5522791,
    "max_occurrences_attributed": 64,
-   "rows_scanned": 138175,
+   "rows_scanned": 138085,
    "rows_scanned_by_split": {
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 202,
    "rows_review": 10641,
@@ -326,7 +406,7 @@
    "rule": "any",
    "sources": {
     "items": "WORK/eval/bbp1/items.jsonl",
-    "items_sha256": "cb6f5358dddc95114a032869af01980e472d8cb3cb8ca0b31f99922f4be50067",
+    "items_sha256": "c2c99e1fc8f0ce7bff084b2db1a1ea534d94a72b273c04278a04e8dde09fcb4b",
     "matches_config": true,
     "templates": {
      "templates_b01_b04.yaml": "176171bbd1e7150d4f865094ff0c679ce5bb2907c65c0d9651ffb9d86fb48a0f",
@@ -348,10 +428,10 @@
    "too_short_unchecked": 6,
    "distinct_ngrams": 4389,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 1,
    "rows_review": 0,
@@ -387,27 +467,27 @@
    "rule": "report",
    "sources": {
     "items": "WORK/eval/bbp1/items.jsonl",
-    "items_sha256": "cb6f5358dddc95114a032869af01980e472d8cb3cb8ca0b31f99922f4be50067"
+    "items_sha256": "c2c99e1fc8f0ce7bff084b2db1a1ea534d94a72b273c04278a04e8dde09fcb4b"
    },
    "texts": 86,
    "groups": 72,
    "texts_by_side": {
     "rendered": 86
    },
-   "test_tokens": 8263,
+   "test_tokens": 8902,
    "checked_by_ngram": 85,
    "checked_whole_short": 1,
    "too_short_unchecked": 0,
-   "distinct_ngrams": 7166,
+   "distinct_ngrams": 7805,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 0,
    "rows_review": 0,
-   "rows_reported": 8083,
+   "rows_reported": 8084,
    "heldout_rows_with_overlap": 0,
    "rows_flagged_still_in_training_data": 0,
    "top_item_coverage": [
@@ -450,14 +530,14 @@
    "flagged_by_test_side": {},
    "test_groups_behind_flags": 0,
    "review_by_family": {
-    "P5": 1,
+    "P5": 2,
     "S01": 4,
     "S02": 3,
     "S07": 8063,
     "S09": 12
    },
    "review_by_shared_tokens": {
-    ">=25": 4226,
+    ">=25": 4227,
     ">=50": 3837,
     ">=100": 3819,
     ">=200": 126
@@ -482,10 +562,10 @@
    "too_short_unchecked": 17,
    "distinct_ngrams": 171143,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 6,
    "rows_review": 0,
@@ -555,10 +635,10 @@
    "too_short_unchecked": 138,
    "distinct_ngrams": 763,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 2,
    "rows_review": 0,
@@ -614,10 +694,10 @@
    "too_short_unchecked": 76,
    "distinct_ngrams": 200,
    "max_occurrences_attributed": null,
-   "rows_scanned": 168688,
+   "rows_scanned": 168598,
    "rows_scanned_by_split": {
     "heldout": 30513,
-    "train": 138175
+    "train": 138085
    },
    "rows_flagged": 0,
    "rows_review": 0,
@@ -703,9 +783,9 @@
   "still_in_training_data": 0
  },
  "skip_list": {
-  "path": "WORK/eval/decontam/20261215-191400/skip.jsonl",
+  "path": "WORK/eval/decontam/20261216-072044/skip.jsonl",
   "sha256": "7c94cdd190d30df65d0b4d203827f3697366e45f8106d2fb7fa518a973ac1ee4",
   "rows": 211,
-  "run_dir": "WORK/eval/decontam/20261215-191400"
+  "run_dir": "WORK/eval/decontam/20261216-072044"
  }
 }

@@ -1,0 +1,14 @@
+{
+ "time": "2026-12-16T05:55:17+01:00",
+ "image_tag": "aidsm-swb1-sandbox:1",
+ "image_id": "sha256:570c112b8505dd63b1092e197379ddbc05fd04a256f75967882dc4aa0e104dd4",
+ "base": "python:3.12-slim",
+ "base_digest": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+ "python": "3.12.16",
+ "numpy": "2.5.4",
+ "docker_server": "29.5.2",
+ "colima": "colima version 0.10.3",
+ "dockerfile_sha256": "10d881c7f1286b8387af7b6d869b2e208edb548674aa22a1d3f48c6512a606bc",
+ "sitecustomize_sha256": "18c0020ea7a5e447af84b62234dcfe6e860c18c62385fe15d6adc5f1d90dfa5d",
+ "previous": null
+}

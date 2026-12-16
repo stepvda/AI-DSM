@@ -79,15 +79,19 @@ parts:
     name: Adaptation
     items: 80
     split: {trained: 40, heldout: 40}
-    attempts: 3
-    status: needs_sandbox
+    attempts: 3                    # 1 greedy (the part score) + 2 sampled at the decoder's temperature (best of three)
+    status: built                  # 16 Dec (Q99): harness/sba.py, tasks in <work_dir>/src/sba, sandbox image poly
+    max_new_tokens: {closed: 1500, step: 400, final: 1500}
+    step_budget: 4                 # registry mode: tool calls before the edits
     scoring: "share of tasks resolved (every hidden test passes): first attempt and best of three"
     part_score: first_attempt
   X:
     name: End-to-end
     items: 8
-    step_budget: 60
-    status: needs_sandbox
+    step_budget: 60                # tool calls in all: registry, workspace and sandbox
+    status: built                  # 16 Dec (Q99): harness/sbx.py, cases in <work_dir>/src/sbx, sandbox image poly
+    max_new_tokens: {step: 2000, final: 800}
+    modes: [registry, hybrid, closed, retrieval]   # closed = weights only: the workspace and sandbox tools, no registry
     scoring: "acceptance tests passed; invented interfaces; does the final report match the test results"
     part_score: acceptance_share
   V:

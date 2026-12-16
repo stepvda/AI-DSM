@@ -590,7 +590,7 @@ predictions:
   expected: "Through the registry, the hybrid model reaches 70–90% of its trained-block performance on blocks it never saw; weights-only stays at the base level"
   confidence: 0.5
   assumptions: [H-A7]
-  note: "hybrid: SB-S need recall, held-out / trained (as H5); weights-only: SB-K closed book on held-out blocks, |T2 - T0| <= 5 points (CHOICE)"
+  note: "hybrid: SB-S need recall, held-out / trained (as H5); weights-only: SB-K closed book on held-out blocks, |T2 - T0| <= 5 points (CHOICE). Held-out need = every accepted block held out (16 Dec, after the references review): 5 needs in 5 sheets, so the hybrid ratio is low-power and read as descriptive"
   claims:
   - {name: hybrid ratio, q: {kind: ratio_heldout, model: M1, arm: best, point: T2, mode: registry}, check: range, range: [0.70, 0.90]}
   - {name: weights-only, q: {kind: delta, measure: sbbench.closed.K.heldout, model: M1, arm: best, scale: 100}, check: abs_le, value: 5}

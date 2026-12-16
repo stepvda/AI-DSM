@@ -1,0 +1,19 @@
+# AIDSM-SWB1 code sandbox, second image (design 9.5 SB-A and SB-X; design 15.2): the languages of the catalogue's
+# blocks. Built by `scripts/sandbox_run.py setup --image poly`; like the first image, the build is the only step with
+# network (the two base images and Debian's php-cli and ruby), and every run is offline (--network none). Pinned by its
+# id in config/sandbox_poly_lock.json. The first image (HumanEval+, MBPP+) is not changed by this one.
+#   Python 3.12 (the same base and audit hook as the first image), Node 24 (runs TypeScript by stripping or
+#   transforming its types, no packages), PHP 8 CLI and Ruby 3, with their standard libraries only.
+ARG BASE=python:3.12-slim
+ARG NODE=node:24-slim
+FROM ${NODE} AS node
+FROM ${BASE}
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends php-cli ruby libstdc++6 \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin runner
+COPY sitecustomize.py /usr/local/lib/python3.12/site-packages/sitecustomize.py
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PIP_NO_INDEX=1 HOME=/tmp NODE_OPTIONS= NO_COLOR=1
+USER 10001:10001
+WORKDIR /scratch

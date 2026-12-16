@@ -16,6 +16,14 @@ image:
   base: python:3.12-slim         # resolved to a digest at setup and kept in the lock
   numpy: 2.5.4                   # the kit's own version; the hidden tests of HumanEval+ and MBPP+ import numpy
   lock: config/sandbox_lock.json # image id, base digest, Python and numpy versions; runs refuse any other image
+poly_image:                      # second image (16 Dec, SB-A and SB-X; harness/sba.py): the blocks' languages
+  tag: aidsm-swb1-sandbox-poly:1
+  context_dir: config/sandbox
+  dockerfile: Dockerfile.poly    # Python 3.12 (same base and audit hook), Node 24, PHP 8 CLI, Ruby 3; no packages
+  base: python:3.12-slim
+  node: node:24-slim             # only its node binary is copied in
+  lock: config/sandbox_poly_lock.json
+  runners: config/sandbox/poly   # the hidden-test runners, copied into every SB-A and SB-X job (not into the image)
 limits:                          # per container
   cpus: 1
   pids: 64

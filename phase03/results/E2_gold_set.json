@@ -1,0 +1,81 @@
+{
+ "time": "2026-12-16T07:06:33+01:00",
+ "design": "9.8",
+ "plan": "scripts/bbp_build.py GOLD_PLAN; Q25; Q100",
+ "coder": [
+  "Claude Code (blind coder subagent, delegation 16 Dec 2026)"
+ ],
+ "coder_note": "codes by Claude Code on Stephane's delegation of 16 Dec, not by a person",
+ "seed": 98,
+ "point": "T0",
+ "models": [
+  "m0",
+  "m1a"
+ ],
+ "threshold_alpha": 0.8,
+ "drawn": {
+  "bbp": 48,
+  "sb": 0
+ },
+ "coded": 48,
+ "unscored_by_judges": 0,
+ "key_sha256": {
+  "bbp": "3edafc56bb9fb064"
+ },
+ "codes_sha256": "c6c50bb929f853ad",
+ "rule_agreement": {
+  "n": 24,
+  "agreement": 0.708,
+  "kappa": 0.417,
+  "rule_good_code_not": 6,
+  "rule_bad_code_good": 1,
+  "per_family": {
+   "B1": "1/2",
+   "B2": "1/2",
+   "B3": "2/2",
+   "B4": "2/2",
+   "B5": "1/2",
+   "B6": "1/2",
+   "B7": "2/2",
+   "B8": "2/2",
+   "B9": "1/2",
+   "B10": "1/2",
+   "B11": "1/2",
+   "B12": "2/2"
+  },
+  "families_to_review": []
+ },
+ "judge_agreement": {
+  "bbp_pair": {
+   "n": 24,
+   "alpha": 0.478,
+   "ci95": [
+    0.099,
+    0.716
+   ],
+   "passed": false
+  },
+  "plan_pooled_bbp_and_sb_rubrics": {
+   "n": 24,
+   "alpha": 0.478,
+   "ci95": [
+    0.099,
+    0.716
+   ]
+  }
+ },
+ "per_judge": {
+  "bbp_pair:J1": {
+   "n": 24,
+   "alpha": 0.298
+  },
+  "bbp_pair:J2": {
+   "n": 24,
+   "alpha": 0.633
+  }
+ },
+ "verdict": {
+  "bbp_pair": false
+ },
+ "complete": false
+}

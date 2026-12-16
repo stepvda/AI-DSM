@@ -1,34 +1,34 @@
 {
  "stage": "E1",
  "step": "registry and code graph (design 7.4; P3, P4)",
- "built": "2026-12-15T19:16:37",
- "seconds": 48.0,
- "seconds_pieces_and_fts": 5.9,
- "db_mb": 521.8,
+ "built": "2026-12-16T07:18:54",
+ "seconds": 40.6,
+ "seconds_pieces_and_fts": 4.9,
+ "db_mb": 520.6,
  "counts": {
   "blocks": 61,
-  "pieces": 86959,
+  "pieces": 86889,
   "pieces_marked_near_duplicate": 2307,
-  "files": 37276,
-  "interfaces": 4578,
-  "interfaces_distinct": 4394,
+  "files": 37254,
+  "interfaces": 4577,
+  "interfaces_distinct": 4393,
   "entities": 1270,
   "entities_created": 1269,
-  "entity_uses": 9993,
+  "entity_uses": 9954,
   "events": 247,
   "event_rows": 470,
-  "imports": 153267,
-  "imports_internal": 66925,
-  "imports_internal_resolved": 58228,
-  "file_edges": 58186,
-  "block_edges": 1074,
+  "imports": 153200,
+  "imports_internal": 66887,
+  "imports_internal_resolved": 58103,
+  "file_edges": 58061,
+  "block_edges": 1072,
   "routing_suspects": 2
  },
  "block_edges_by_kind": {
-  "entity": 219,
+  "entity": 218,
   "import": 541,
   "job/event": 23,
-  "test": 291
+  "test": 290
  },
  "per_block": {
   "chattify": {
@@ -72,7 +72,7 @@
    "in_edges": 0
   },
   "onevoice-ai-gateway": {
-   "files": 183,
+   "files": 182,
    "interfaces": 99,
    "entities": 28,
    "events": 2,
@@ -80,7 +80,7 @@
    "in_edges": 0
   },
   "onevoice-meet": {
-   "files": 312,
+   "files": 311,
    "interfaces": 215,
    "entities": 43,
    "events": 3,
@@ -88,8 +88,8 @@
    "in_edges": 0
   },
   "ovm-admin": {
-   "files": 84,
-   "interfaces": 60,
+   "files": 83,
+   "interfaces": 59,
    "entities": 0,
    "events": 0,
    "out_edges": 16,
@@ -112,7 +112,7 @@
    "in_edges": 2
   },
   "ovm-calendar": {
-   "files": 144,
+   "files": 143,
    "interfaces": 48,
    "entities": 5,
    "events": 1,
@@ -141,10 +141,10 @@
    "entities": 137,
    "events": 10,
    "out_edges": 46,
-   "in_edges": 34
+   "in_edges": 33
   },
   "ovm-desktop": {
-   "files": 226,
+   "files": 224,
    "interfaces": 6,
    "entities": 15,
    "events": 0,
@@ -168,7 +168,7 @@
    "in_edges": 9
   },
   "ovm-docs": {
-   "files": 205,
+   "files": 204,
    "interfaces": 12,
    "entities": 0,
    "events": 0,
@@ -192,7 +192,7 @@
    "in_edges": 36
   },
   "ovm-financial": {
-   "files": 584,
+   "files": 583,
    "interfaces": 700,
    "entities": 183,
    "events": 5,
@@ -200,15 +200,15 @@
    "in_edges": 31
   },
   "ovm-forms": {
-   "files": 15,
+   "files": 14,
    "interfaces": 3,
    "entities": 0,
    "events": 1,
-   "out_edges": 16,
+   "out_edges": 15,
    "in_edges": 7
   },
   "ovm-games": {
-   "files": 31,
+   "files": 30,
    "interfaces": 0,
    "entities": 0,
    "events": 0,
@@ -224,7 +224,7 @@
    "in_edges": 13
   },
   "ovm-help": {
-   "files": 55,
+   "files": 54,
    "interfaces": 8,
    "entities": 1,
    "events": 0,
@@ -232,15 +232,15 @@
    "in_edges": 46
   },
   "ovm-mail": {
-   "files": 545,
+   "files": 542,
    "interfaces": 122,
    "entities": 16,
    "events": 11,
-   "out_edges": 50,
+   "out_edges": 49,
    "in_edges": 58
   },
   "ovm-mailerhub": {
-   "files": 106,
+   "files": 105,
    "interfaces": 88,
    "entities": 12,
    "events": 4,
@@ -248,7 +248,7 @@
    "in_edges": 17
   },
   "ovm-meet": {
-   "files": 34,
+   "files": 33,
    "interfaces": 3,
    "entities": 0,
    "events": 0,
@@ -304,7 +304,7 @@
    "in_edges": 21
   },
   "ovm-photoshot": {
-   "files": 297,
+   "files": 296,
    "interfaces": 3,
    "entities": 0,
    "events": 0,
@@ -312,7 +312,7 @@
    "in_edges": 10
   },
   "ovm-platform": {
-   "files": 798,
+   "files": 797,
    "interfaces": 180,
    "entities": 106,
    "events": 106,
@@ -336,12 +336,12 @@
    "in_edges": 26
   },
   "ovm-scrapbook": {
-   "files": 94,
+   "files": 93,
    "interfaces": 79,
    "entities": 14,
    "events": 5,
    "out_edges": 16,
-   "in_edges": 10
+   "in_edges": 9
   },
   "ovm-sheets": {
    "files": 208,
@@ -360,7 +360,7 @@
    "in_edges": 17
   },
   "ovm-splash": {
-   "files": 223,
+   "files": 221,
    "interfaces": 186,
    "entities": 71,
    "events": 1,
@@ -424,7 +424,7 @@
    "in_edges": 7
   },
   "ovm-wiki": {
-   "files": 33,
+   "files": 32,
    "interfaces": 24,
    "entities": 5,
    "events": 0,
@@ -523,10 +523,10 @@
  "top_external_packages": {
   "react": 3924,
   "#shared": 2523,
-  "vitest": 2501,
+  "vitest": 2497,
   "vue": 2295,
-  "kysely": 1551,
-  "zod": 1401,
+  "kysely": 1546,
+  "zod": 1399,
   "react-i18next": 1360,
   "@calcom/lib": 1270,
   "@documenso/lib": 1212,

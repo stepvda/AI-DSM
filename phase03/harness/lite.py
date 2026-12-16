@@ -658,7 +658,7 @@ def code_points(run_dir):
                 if r is not None:
                     images.add(r.get("image_id"))
                     k8 += bool(r.get("k8_suspect"))
-                scored.append(R.score_code(None, r))
+                scored.append(R.score_code({"id": j["key"]}, r))
             agg = R.aggregate(s, scored)
             pending += agg["n"] - agg["n_scored"]
             suites[s] = {"n": agg["n"], "n_scored": agg["n_scored"], "score": _r(agg["score"]),

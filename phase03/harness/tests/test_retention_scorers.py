@@ -284,6 +284,22 @@ class Code(unittest.TestCase):
         self.assertEqual(R.score_code(item, None), {"correct": None, "status": "pending_sandbox"})
         self.assertTrue(R.score_code(item, {"status": "pass"})["correct"])
 
+    def test_excluded_items(self):
+        """The two items whose canonical solution fails in the sandbox (16 Dec check) are neither right nor wrong, and
+        leave n, so a point with every other item scored is complete."""
+        ex = R.code_excluded()
+        self.assertEqual(set(ex), {"humanevalplus:HumanEval/32", "mbppplus:590"})
+        for key in ex:
+            for res in (None, {"status": "pass", "key": key}, {"status": "fail", "key": key}):
+                self.assertEqual(R.score_code({"id": key}, res), {"correct": None, "status": "excluded"})
+            self.assertEqual(R.score_code(None, {"status": "fail", "key": key})["status"], "excluded")
+        scored = [R.score_code({"id": "mbppplus:590"}, {"status": "fail"}),
+                  R.score_code({"id": "mbppplus:2"}, {"status": "pass"}),
+                  R.score_code({"id": "mbppplus:3"}, {"status": "fail"})]
+        agg = R.aggregate("mbppplus", scored)
+        self.assertEqual((agg["n"], agg["n_scored"], agg["score"], agg["excluded"]), (2, 2, 0.5, 1))
+        self.assertNotIn("excluded", R.aggregate("gsm8k", []))
+
 
 class Aggregate(unittest.TestCase):
     def test_wilson_and_pending(self):

@@ -9,7 +9,7 @@ traps and fictional businesses; research_facts.yaml: strengths and gaps with the
 the researched chapters in ~/Dev/mail/docs/research for the provenance check.
 
 Outputs, all in the work root (<work_dir>, mode 700):
-- items/{K,S,E,C,V}.jsonl and items/MANIFEST.json (SHA-256 of every file);
+- items/{K,S,E,C,V,A,X}.jsonl and items/MANIFEST.json (SHA-256 of every file);
 - decontam/sbbench_texts.jsonl: every item text one row per field, for the decontamination of the training data (P8);
 - exports/frontier/: the public parts for manual frontier runs (public blocks and fictional sheets only);
 - fixtures/private_fixtures.json: good and bad replies for private items, used by the tests.
@@ -17,12 +17,18 @@ In git only results/E1_sbbench_items.json: counts, statuses and SHA-256, no text
 
 SB-K: rules over the registry (routes, tables, jobs and events, imports, block edges) and the curated strengths and
 gaps, with a fixed seed. Every multiple-choice distractor is checked not to be true of the block. SB-S, SB-E, SB-C
-and SB-V: composed from the library; every reference is marked `status: draft` until Stephane and an engineer write
-the final references before G2. SB-A and SB-X: not built (they need the sandbox).
+and SB-V: composed from the library. The SB-S and SB-E references carry the library's own `status` (draft until
+the references review; `reviewed` since 16 Dec, a review by Claude Code on Stephane's delegation, not by a person);
+the SB-C plans are derived from them and machine-checked against the registry (status `derived`); the SB-V bands keep
+`draft` (their arithmetic was checked 16 Dec, the comparables are the drafted ones). SB-A and SB-X (16 Dec, Q99):
+the task and case sources of <work_dir>/src/sba and src/sbx whose sandbox verdict (verify.json) is valid for their
+current content; the rest is listed as left out.
 """
 import argparse
+import difflib
 import hashlib
 import json
+import os
 import math
 import random
 import re
@@ -546,7 +552,7 @@ def reference_s(biz, sheet, lib, f, shared):
 
     needs, optional = entries("ref")
     pneeds, poptional = entries("pub")
-    return {"status": "draft", "drafted_by": "Claude Code (frontier draft, design 9.5)", "needs": needs,
+    return {"status": lib.get("status", "draft"), "drafted_by": "Claude Code (frontier draft, design 9.5)", "needs": needs,
             "optional": optional, "public": {"needs": pneeds, "optional": poptional},
             "traps": [{"id": t["id"], "handling": t["handling"]} for t in sheet["traps"]]}
 
@@ -616,7 +622,7 @@ def pick_any(f, b):
 
 
 def reference_plan(sheet, sel, lib, f, biz):
-    plan = {"plan_version": "sbc-1", "status": "draft", "blocks": [], "shared_entities": [], "flows": [],
+    plan = {"plan_version": "sbc-1", "status": "derived" if lib.get("status") == "reviewed" else "draft", "blocks": [], "shared_entities": [], "flows": [],
             "interfaces_used": [], "events_used": [], "permissions": [], "new_components": [],
             "migration_steps": [], "open_questions": []}
     endpoint = {}
@@ -795,11 +801,56 @@ def build_v(val, f, heldout, bands=None):
 # ============================================================================================ main
 
 def write_jsonl(path, rows):
+    """Atomic (a temporary file, then a rename) and untouched when the content is unchanged, so a run that reads the
+    items while a rebuild adds other parts never sees a half-written file."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        for r in rows:
-            fh.write(json.dumps(r, ensure_ascii=False, sort_keys=False) + "\n")
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=False) + "\n" for r in rows).encode("utf-8")
+    if not (path.exists() and path.read_bytes() == data):
+        tmp = path.with_name(f".{path.name}.tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
+    return hashlib.sha256(data).hexdigest()
+
+
+def reference_change(snapshot, reference):
+    """The lines an SB-A reference adds or rewrites relative to the snapshot (difflib, line level), in order; a file
+    the snapshot does not have counts whole. The unchanged lines are the block's own code, which is training data on
+    purpose (16 Dec: the whole files flagged 1,840 training rows of the trained blocks' code)."""
+    if snapshot is None:
+        return reference
+    a, b = snapshot.splitlines(), reference.splitlines()
+    out = []
+    for tag, _, _, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag in ("replace", "insert"):
+            out += b[j1:j2]
+    return "\n".join(out)
+
+
+def build_verified(kind, heldout):
+    """SB-A tasks (kind "sba") or SB-X cases (kind "sbx") from <work_dir>/src/<kind>/: only those whose verify.json
+    (scripts/sba_verify.py, scripts/sbx_verify.py) is valid for their current content. Returns (items, left out)."""
+    from harness import sba, sbx
+    mod = sba if kind == "sba" else sbx
+    load = sba.load_task if kind == "sba" else sbx.load_case
+    root = SRC / kind
+    items, left = [], []
+    for d in sorted(root.iterdir()) if root.exists() else []:
+        if not d.is_dir() or d.name.startswith(("_", ".")):
+            continue
+        item, errs = load(d)
+        vf = d / "verify.json"
+        v = json.loads(vf.read_text(encoding="utf-8")) if vf.exists() else None
+        why = ("structure" if errs else "not verified" if not v else "invalid" if not v.get("valid") else
+               "changed since verified" if v.get("content_sha256") != mod.content_sha256(item) else None)
+        if kind == "sba" and not why and (item["block"] in heldout) != (item["split"] == "heldout"):
+            why = "split does not match the held-out list"
+        if why:
+            left.append({"id": d.name, "why": why})
+            continue
+        item["status"] = "verified"
+        item["verify"] = {k: v.get(k) for k in ("time", "image_id", "runner", "sandbox_runner", "content_sha256")}
+        items.append(item)
+    return items, left
 
 
 def main():
@@ -834,13 +885,13 @@ def main():
             ref = reference_s(biz, sheet, lib, f, shared)
             held = sorted({b for n in ref["needs"] for b in n["accept"]} & heldout)
             S.append({"id": f"S-{biz['id'][1:]}", "part": "S", "sheet": sheet, "reference": ref, "public": True,
-                      "status": "draft", "heldout_in_reference": held})
+                      "status": ref["status"], "heldout_in_reference": held})
         else:
             E.append({"id": f"E-{biz['id'][1:]}", "part": "E", "sheet": sheet,
                       "owner": {"name": biz["owner"], "persona": owner_persona(biz, sheet), "opening": opening(biz, sheet)},
                       "to_find": {"requirements": [r["id"] for r in sheet["requirements"]],
                                   "traps": [t["id"] for t in sheet["traps"]]},
-                      "status": "draft"})
+                      "status": lib.get("status", "draft")})
     # ---- C: 30 of the SB-S sheets, the ones whose selected blocks are best grounded in the registry
     bizS = {f"S-{b['id'][1:]}": b for b in lib["businesses"] if b["part"] == "S"}
     cands = []
@@ -870,21 +921,25 @@ def main():
             raise SystemExit(f"draft reference plan for {s['id']} fails its own checks: {bad} {chk['invented'][:5]}")
         C.append({"id": f"C-{n:03d}", "part": "C", "sheet_id": s["id"], "sheet": s["sheet"],
                   "selection": [{"block": x["block"], "role": x["role"], "needs": x["needs"]} for x in sel],
-                  "reference_plan": plan, "status": "draft",
+                  "reference_plan": plan, "status": plan["status"],
                   "heldout_in_selection": sorted({x["block"] for x in sel} & heldout)})
     # ---- V
     vb = SRC / "valuation_bands.json"                 # decision 11: bands from dated pricing cards (sbv_bands.py)
     V = build_v(val, f, heldout, json.loads(vb.read_text(encoding="utf-8"))["items"] if vb.exists() else None)
 
+    # ---- A and X (16 Dec, Q99): verified task and case sources
+    A, A_left = build_verified("sba", heldout)
+    X, X_left = build_verified("sbx", heldout)
+
     # ---- validate and write
-    errs = [e for it in K + S + E + C + V for e in sb.validate_item(it)]
+    errs = [e for it in K + S + E + C + V + A + X for e in sb.validate_item(it)]
     if errs:
         raise SystemExit("schema errors:\n  " + "\n  ".join(errs[:40]))
-    ids = [it["id"] for it in K + S + E + C + V]
+    ids = [it["id"] for it in K + S + E + C + V + A + X]
     assert len(ids) == len(set(ids)), "duplicate item ids"
     items_dir = sb.ITEMS
     hashes = {p: write_jsonl(items_dir / f"{p}.jsonl", rows) for p, rows in
-              (("K", K), ("S", S), ("E", E), ("C", C), ("V", V))}
+              (("K", K), ("S", S), ("E", E), ("C", C), ("V", V), ("A", A), ("X", X))}
     # decontamination input: every text of every item, one field per row
     dec = []
     for it in K:
@@ -903,6 +958,19 @@ def main():
                     "text": json.dumps(it["reference_plan"], ensure_ascii=False)})
     for it in V:
         dec.append({"item": it["id"], "part": "V", "field": "question", "text": it["question"]})
+    for it in A:                    # the block's own files are training data on purpose; the task's texts are not
+        dec.append({"item": it["id"], "part": "A", "field": "change_request", "text": it["change_request"]})
+        dec.append({"item": it["id"], "part": "A", "field": "hidden_tests", "text": it["hidden_tests"]})
+        for pth, txt in sorted(it["reference"].items()):   # only what the reference adds: the rest is the snapshot,
+            dec.append({"item": it["id"], "part": "A", "field": f"reference_change:{pth}",   # the block's own code
+                        "text": reference_change(it["files"].get(pth), txt)})
+    for it in X:
+        dec.append({"item": it["id"], "part": "X", "field": "sheet", "text": "\n".join(
+            [it["sheet"].get("business") or ""] + [r["text"] for r in it["sheet"]["requirements"]])})
+        for fld in ("suite_case", "acceptance_tests"):
+            dec.append({"item": it["id"], "part": "X", "field": fld, "text": it[fld]})
+        for pth, txt in sorted(it["reference"].items()):
+            dec.append({"item": it["id"], "part": "X", "field": f"reference:{pth}", "text": txt})
     dec_sha = write_jsonl(WORK / "decontam" / "sbbench_texts.jsonl", dec)
     # frontier export: public parts only
     pub_blocks = sorted(b for b in f.blocks if b.startswith("pub-"))
@@ -911,7 +979,7 @@ def main():
     # private fixtures for the tests (good and bad replies built from the references)
     write_fixtures(K, S, C, V)
     manifest = {
-        "version": CFG["version"], "seed": SEED, "status": "draft until G2",
+        "version": CFG["version"], "seed": SEED, "status": "draft until G2", "library_status": lib.get("status", "draft"),
         "config_sha256": hashlib.sha256((KIT / "config" / "sbbench.yaml").read_bytes()).hexdigest(),
         "sources_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SRC.glob("*.yaml"))},
         "registry": {"built": f.meta.get("built"),
@@ -921,9 +989,12 @@ def main():
     }
     (items_dir / "MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     agg = {
-        "stage": "E1", "step": "SB-Bench items (design 9.5), draft", "built": now(),
-        "version": CFG["version"], "seed": SEED, "status": "draft: references to be written by Stephane and an "
-                                                           "engineer before G2",
+        "stage": "E1", "step": "SB-Bench items (design 9.5)", "built": now(),
+        "version": CFG["version"], "seed": SEED,
+        "status": ("references reviewed 16 Dec by Claude Code on Stephane's delegation (not by a person); frozen at G2"
+                   if lib.get("status") == "reviewed" else
+                   "draft: references to be written by Stephane and an engineer before G2"),
+        "library_status": lib.get("status", "draft"),
         "counts": {
             "K": {"total": len(K), **Counter(i["split"] for i in K),
                   "by_family": {s: dict(Counter(i["family"] for i in K if i["split"] == s)) for s in ("trained", "heldout")},
@@ -944,7 +1015,17 @@ def main():
                   "needs_reference": sum(1 for v in V if v["reference"]["status"] == "needs_reference"),
                   **{f"split_{k}": n for k, n in Counter(v["split"] for v in V).items()},
                   "public_items": sum(v["public"] for v in V)},
-            "A": {"total": 0, "status": "needs the sandbox"}, "X": {"total": 0, "status": "needs the sandbox"},
+            "A": {"total": len(A), **{f"split_{k}": n for k, n in Counter(a["split"] for a in A).items()},
+                  "by_language": dict(Counter(a["language"] for a in A)),
+                  "blocks_covered": {s_: len({a["block"] for a in A if a["split"] == s_}) for s_ in ("trained", "heldout")},
+                  "tests_per_task": _range([a["n_tests"] for a in A]),
+                  "left_out": A_left, "status": "verified in the sandbox (scripts/sba_verify.py)"},
+            "X": {"total": len(X), "acceptance_tests": sum(x["n_acceptance_tests"] for x in X),
+                  "tests_per_case": _range([x["n_acceptance_tests"] for x in X]),
+                  "requirements_per_case": _range([len(x["sheet"]["requirements"]) for x in X]),
+                  "blocks_per_case": _range([len(x["blocks_expected"]) for x in X]),
+                  "cases_with_heldout_blocks": sum(1 for x in X if set(x["blocks_expected"]) & heldout),
+                  "left_out": X_left, "status": "verified in the sandbox (scripts/sbx_verify.py)"},
         },
         "heldout_blocks_count": len(heldout), "heldout_mismatch_with_registry": mismatch,
         "frontier_export_counts": fcounts,

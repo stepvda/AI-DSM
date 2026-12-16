@@ -4,6 +4,7 @@
     ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py sheet --teacher KEY [--protocol V] [--smoke] [--force]
     ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py heldout --teacher KEY [--protocol V] [--smoke] [--force]
     ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py score --teacher KEY [--protocol V] [--smoke]
+    ~/AIDSM-SWB1/env/bin/python scripts/g1a_review.py corrections --teacher KEY [--protocol V] [--smoke]
 
 G1a asks for the source list with licences, 30 random block cards checked against the code, and the secret-scan and
 decontamination reports. `sheet` draws the 30 cards (seeded, from every block card P5 wrote, held-out blocks too: the
@@ -22,7 +23,12 @@ time. Scored apart from the random draw, so the draw's error rate stays an estim
 `score` reads the filled sheet and writes counts only (no item text, rule 8) to results/G1a_cards_review.json:
 per field the items marked ok, wrong, unsure and blank, the error rate wrong / (ok + wrong) with a Wilson 95%
 interval, the cards with at least one wrong item and the cards that leave out a main function. The design sets no
-pass mark: the gate stays Stephane's.
+pass mark: the gate stays Stephane's (16 Dec: delegated to Claude Code; MARKED_BY.txt in the review folder says who
+marked, and `score` reports it).
+
+`corrections` (runbook Q93, 16 Dec) lists the items marked wrong on both sheets in the review folder's
+corrections.json (block, field, position and the item's SHA-256, no text); scripts/p5_install.py removes them from the
+cards it installs, and the F2 rows made from a removed function or entity, each removal in the install's manifest.
 """
 import argparse
 import collections
@@ -306,14 +312,21 @@ def cmd_heldout(a):
                       "sheet": str(csv_path)}, indent=1))
 
 
+def marked_by(out):
+    """Who marked the sheets: MARKED_BY.txt in the review folder, else Stephane (design 6.7)."""
+    p = out / "MARKED_BY.txt"
+    return p.read_text(encoding="utf-8").strip() if p.exists() else "Stephane"
+
+
 def cmd_score(a):
     out = review_root(a.teacher, a.protocol)
     csv_path = out / "cards_review.csv"
     rows = read_sheet(csv_path)
+    who = marked_by(out)
     res = {"stage": "G1a", "step": "30 block cards against the code (design 6.7)", "time": now(), "smoke": SMOKE,
            "teacher": a.teacher, "protocol_version": a.protocol, "sheet_sha256": sha256_file(csv_path),
-           "seed": P.KCFG["seed"], **score_rows(rows),
-           "note": "counts of Stephane's marks only; the design sets no pass mark, the gate is his"}
+           "seed": P.KCFG["seed"], **score_rows(rows), "marked_by": who,
+           "note": f"counts of the marks only ({who}); the design sets no pass mark"}
     held = out / HELD_CSV
     if held.exists():                    # Q93: the held-out cards outside the draw, never mixed into the draw's rates
         res["heldout_outside_draw"] = {"sheet_sha256": sha256_file(held), **score_rows(read_sheet(held))}
@@ -323,9 +336,46 @@ def cmd_score(a):
                      indent=1))
 
 
+def corrections_path(teacher, protocol):
+    return review_root(teacher, protocol) / "corrections.json"
+
+
+def corrections_from(sheets):
+    """The items marked wrong on the filled sheets ({sheet name: rows}): what scripts/p5_install.py removes from the
+    cards it installs (runbook Q93 for the held-out cards; the same for every reviewed card). Item text is kept only
+    as its SHA-256, which the install checks against the card before it removes anything."""
+    items = []
+    for sheet, rows in sheets.items():
+        for r in rows:
+            if r["field"] != "missing" and (r.get("verdict") or "").strip().lower() == "wrong":
+                items.append({"sheet": sheet, "row": int(r["row"]), "block": r["block"], "field": r["field"],
+                              "n": int(r["n"]), "item_sha256": sha256_text(r["item"])})
+    return items
+
+
+def cmd_corrections(a):
+    out = review_root(a.teacher, a.protocol)
+    sheets, hashes = {}, {}
+    for sheet, name in (("cards", "cards_review.csv"), ("heldout", HELD_CSV)):
+        p = out / name
+        if not p.exists():
+            continue
+        rows = read_sheet(p)
+        if filled(rows) != len(rows):
+            sys.exit(f"{name}: {len(rows) - filled(rows)} rows have no verdict yet")
+        sheets[sheet], hashes[name] = rows, sha256_file(p)
+    items = corrections_from(sheets)
+    doc = {"what": "G1a corrections: card items marked wrong, removed by scripts/p5_install.py", "made": now(),
+           "teacher": a.teacher, "protocol_version": a.protocol, "marked_by": marked_by(out), "sheets": hashes,
+           "items": items, "by_block": dict(collections.Counter(i["block"] for i in items).most_common())}
+    jdump(doc, corrections_path(a.teacher, a.protocol))
+    print(json.dumps({"items": len(items), "blocks": len(doc["by_block"]),
+                      "by_field": dict(collections.Counter(i["field"] for i in items))}))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["sheet", "heldout", "score"])
+    ap.add_argument("cmd", choices=["sheet", "heldout", "score", "corrections"])
     ap.add_argument("--teacher", default=P.KCFG["teacher"]["model"])
     ap.add_argument("--protocol", default=None, help="P5 protocol version (default: the current one)")
     ap.add_argument("--smoke", action="store_true")
@@ -334,7 +384,7 @@ def main():
     if not a.teacher:
         sys.exit("no teacher: give --teacher (decision 7 is open)")
     a.protocol = a.protocol or P.protocol_version()
-    {"sheet": cmd_sheet, "heldout": cmd_heldout, "score": cmd_score}[a.cmd](a)
+    {"sheet": cmd_sheet, "heldout": cmd_heldout, "score": cmd_score, "corrections": cmd_corrections}[a.cmd](a)
 
 
 if __name__ == "__main__":

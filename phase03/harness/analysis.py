@@ -782,8 +782,9 @@ class Items:
         if not hn or not tn:
             return {"value": None, "why": "no held-out (or no trained) needs"}
         th = tc / tn
+        # the counts travel with the ratio: since 16 Dec only 5 needs are held-out in the strict sense (low power)
         return {"value": (hc / hn) / th if th else None, "heldout_recall": hc / hn, "trained_recall": th,
-                "why": None if th else "trained recall is 0"}
+                "heldout_needs": hn, "trained_needs": tn, "why": None if th else "trained recall is 0"}
 
     # ------------------------------------------------------------------ SYC2 instruments
     def _syc2_dir(self, label, point):

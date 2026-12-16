@@ -251,6 +251,20 @@ class TestScoreS(unittest.TestCase):
                          (0.0, 1, ["pub-gamma"], 1))
         self.assertEqual(sb.score_s(S_ITEM, "no json here", CAT)["parsed"], False)
 
+    def test_heldout_only_needs(self):
+        """16 Dec: a need counts as held out only when every accepted block is held out."""
+        from unittest import mock
+        with mock.patch.object(sb, "HELDOUT", {"pub-alpha", "pub-gamma"}):
+            self.assertTrue(sb.heldout_only({"accept": ["pub-alpha"]}))
+            self.assertFalse(sb.heldout_only({"accept": ["pub-gamma", "pub-beta"]}))
+            self.assertFalse(sb.heldout_only({"accept": []}))
+            item = json.loads(json.dumps(S_ITEM))
+            item["reference"]["needs"][1]["accept"] = ["pub-gamma", "pub-beta"]    # invoicing: mixed, not held out
+            rep = {"selection": [{"need": "bookings", "requirements": ["R1"], "choice": "pub-alpha", "justification": "x"},
+                                 {"need": "invoicing", "requirements": ["R2"], "choice": "pub-beta", "justification": "x"}]}
+            s = sb.score_s(item, json.dumps(rep), CAT)
+            self.assertEqual((s["heldout_needs"], s["heldout_needs_covered"]), (1, 1))
+
 
 GOOD_PLAN = {
     "plan_version": "sbc-1",
@@ -432,6 +446,12 @@ class TestSchemasAndJudges(unittest.TestCase):
         self.assertEqual((e["recall"], e["traps"], e["precision"], e["relevance"]), (0.5, 1.0, 0.5, 0.5))
         self.assertEqual(sb.part_score("S", [{"f1": 1.0}], j["S"])[0], 0.75 * 1.0 + 0.25 * 3.5 / 4)
 
+    def test_smoke_subset_a_one_per_language(self):
+        items = [{"id": f"A-{i:03d}", "language": lang} for i, lang in
+                 enumerate(["python", "python", "ruby", "php", "ruby", "node", "python"], 1)]
+        got = [(i["id"], i["language"]) for i in sb.smoke_subset("A", items)]
+        self.assertEqual(got, [("A-001", "python"), ("A-003", "ruby"), ("A-004", "php"), ("A-006", "node")])
+
     def test_gold_plan(self):
         gs = sb.CFG["gold_set"]
         self.assertEqual(sum(gs["per_metric"].values()), gs["total"])
@@ -466,7 +486,9 @@ class TestBuiltItems(unittest.TestCase):
                 self.assertEqual(sb.validate_item(it), [], it["id"])
         held = set(sb.CFG["heldout_blocks"])
         self.assertTrue(all((i["block"] in held) == (i["split"] == "heldout") for i in k))
-        self.assertTrue(all(i["reference"]["status"] == "draft" for i in self.items["S"]))
+        # one status for every SB-S reference: the library's (draft, or reviewed since 16 Dec)
+        self.assertEqual(len({i["reference"]["status"] for i in self.items["S"]}), 1)
+        self.assertIn(self.items["S"][0]["reference"]["status"], ("draft", "reviewed"))
 
     def test_public_items_name_no_private_block(self):
         cat = sb.Catalogue()

@@ -68,8 +68,24 @@ class Parsed:
     error: str = None
 
 
-def _norm_args(name, args):
-    params = TOOLS[name]
+_RX_CACHE = {}
+
+
+def _tool_rx(tools):
+    """The two name-dependent patterns for a tool set (SB-X adds its own tools; 16 Dec)."""
+    key = tuple(tools)
+    if key not in _RX_CACHE:
+        alt = "|".join(map(re.escape, tools))
+        _RX_CACHE[key] = (re.compile(r"(?im)^[ \t`]*(" + alt + r")\s*(\(|\{)"),
+                          re.compile(r'(?is)\{\s*"(?:tool|name|function)"\s*:\s*"(' + alt + r')"'))
+    return _RX_CACHE[key]
+
+
+FENCE_AFTER_RX = re.compile(r"```[^\n]*\n(.*?)```", re.S)
+
+
+def _norm_args(name, args, tools=None):
+    params = (tools or TOOLS)[name]
     out = {}
     for k, v in (args or {}).items():
         k2 = ALIASES.get(str(k).strip().lower(), str(k).strip().lower())
@@ -78,10 +94,10 @@ def _norm_args(name, args):
     return out
 
 
-def _positional(name, raw):
+def _positional(name, raw, tools=None):
     """`a, b` or `"a", 'b'` or `a` -> the tool's parameters in order."""
     parts = [p.strip().strip("\"'`") for p in re.split(r",(?=(?:[^\"']*[\"'][^\"']*[\"'])*[^\"']*$)", raw) if p.strip()]
-    return {p: v for p, v in zip(TOOLS[name], parts)}
+    return {p: v for p, v in zip((tools or TOOLS)[name], parts)}
 
 
 def _kwargs(raw):
@@ -89,7 +105,7 @@ def _kwargs(raw):
     return {k: v.strip().strip("\"'") for k, v in pairs}
 
 
-def _args_after(text, start, name):
+def _args_after(text, start, name, tools=None):
     """Arguments that follow a tool name at text[start:]: a JSON object, a call in parentheses, or a bare value.
     Returns (args, end) or (None, error)."""
     rest = text[start:]
@@ -114,21 +130,25 @@ def _args_after(text, start, name):
         inner = rest[i + 1:j]
         if "=" in inner or re.search(r"\w+\s*:", inner) and not inner.strip().startswith(("'", '"')):
             return _kwargs(inner), start + j + 1
-        return _positional(name, inner), start + j + 1
+        return _positional(name, inner, tools), start + j + 1
     line = rest[i:].split("\n", 1)[0].strip().strip("`")
     if not line:
         return {}, start + i
-    return _positional(name, line), start + i + len(rest[i:].split("\n", 1)[0])
+    return _positional(name, line, tools), start + i + len(rest[i:].split("\n", 1)[0])
 
 
-def parse_reply(text):
-    """Find the first tool call or FINAL marker in a model reply (whichever comes first)."""
+def parse_reply(text, tools=None):
+    """Find the first tool call or FINAL marker in a model reply (whichever comes first). `tools`: another tool set
+    (name -> parameters; SB-X); a parameter named `content` left out of the call is taken from the first fenced block
+    after it, which then belongs to the call."""
     text = text or ""
+    tools = tools or TOOLS
+    bare_rx, json_rx = (BARE_CALL_RX, JSON_CALL_RX) if tools is TOOLS else _tool_rx(tools)
     cands = []
     m = FINAL_RX.search(text)
     if m:
         cands.append((m.start(), "final", m))
-    for rx, kind in ((TOOL_LINE_RX, "line"), (TOOL_CALL_TAG_RX, "tag"), (BARE_CALL_RX, "bare"), (JSON_CALL_RX, "json")):
+    for rx, kind in ((TOOL_LINE_RX, "line"), (TOOL_CALL_TAG_RX, "tag"), (bare_rx, "bare"), (json_rx, "json")):
         m = rx.search(text)
         if m:
             cands.append((m.start(), kind, m))
@@ -146,7 +166,7 @@ def parse_reply(text):
                 args = json.loads(args)
         except (json.JSONDecodeError, AttributeError) as e:
             return Parsed("error", call_text=text[:m.end()], error=f"the tool call is not valid JSON ({e})")
-        return _finish(name, args, text[:m.end()])
+        return _finish(name, args, text[:m.end()], tools, text)
     if kind == "json":
         try:
             obj, n = json.JSONDecoder().raw_decode(text[m.start():])
@@ -155,28 +175,34 @@ def parse_reply(text):
         name = obj.get("tool") or obj.get("name") or obj.get("function")
         args = obj.get("args") or obj.get("arguments") or obj.get("parameters") or \
             {k: v for k, v in obj.items() if k not in ("tool", "name", "function")}
-        return _finish(name, args, text[:m.start() + n])
+        return _finish(name, args, text[:m.start() + n], tools, text)
     name = m.group(1)
     start = m.end() if kind == "line" else m.start(2)
-    if name not in TOOLS:
+    if name not in tools:
         return Parsed("error", name=name, call_text=text[:m.end()].strip(),
-                      error=f"there is no tool {name!r}; the tools are {', '.join(TOOLS)}")
-    args, end = _args_after(text, start, name)
+                      error=f"there is no tool {name!r}; the tools are {', '.join(tools)}")
+    args, end = _args_after(text, start, name, tools)
     if args is None:
         return Parsed("error", name=name, call_text=text[:m.end()].strip(), error=end)
-    return _finish(name, args, text[:end])
+    return _finish(name, args, text[:end], tools, text)
 
 
-def _finish(name, args, call_text):
-    if name not in TOOLS:
+def _finish(name, args, call_text, tools=None, full=None):
+    tools = tools or TOOLS
+    if name not in tools:
         return Parsed("error", name=name, call_text=call_text.strip(),
-                      error=f"there is no tool {name!r}; the tools are {', '.join(TOOLS)}")
-    args = _norm_args(name, args if isinstance(args, dict) else {})
-    missing = [p for p in TOOLS[name] if not args.get(p)]
+                      error=f"there is no tool {name!r}; the tools are {', '.join(tools)}")
+    args = _norm_args(name, args if isinstance(args, dict) else {}, tools)
+    if "content" in tools[name] and not args.get("content") and full is not None:
+        m = FENCE_AFTER_RX.search(full, len(call_text))
+        if m:
+            args["content"] = m.group(1)
+            call_text = full[:m.end()]
+    missing = [p for p in tools[name] if not args.get(p)]
     if missing:
         return Parsed("error", name=name, args=args, call_text=call_text.strip(),
                       error=f"{name} needs {', '.join(missing)}, for example: TOOL: {name} " +
-                      json.dumps({p: "..." for p in TOOLS[name]}))
+                      json.dumps({p: "..." for p in tools[name]}))
     return Parsed("tool", name=name, args=args, call_text=call_text.strip())
 
 
@@ -354,7 +380,7 @@ def run_agent(gen, cell_prefix, convs, executor, budget, step_max, final_max, co
             r = rows.get(c.key) or {"text": "", "n_tokens": 0, "finish": "error"}
             text, finish = r.get("text", ""), r.get("finish")
             c.gen_tokens += r.get("n_tokens", 0)
-            p = parse_reply(text)
+            p = parse_reply(text, getattr(executor, "tools", None))
             rec = {"step": step, "finish": finish, "n_tokens": r.get("n_tokens", 0), "kind": p.kind}
             cut = finish == "length" and sent[c.key] < final_max and not c.retried
             if finish == "error":
