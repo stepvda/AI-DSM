@@ -12,7 +12,7 @@ Layers, each usable on its own:
    (results/retention/*), SB-Bench by mode (results/E2_sbbench_*), BBP-1.0 (results/E2_bbp_*). Labels are read back
    to (model, arm, seed): the base model's key, a training checkpoint's "<kind>-<model>-<arm>-s<seed>-pNNN", the
    short "<model>-<arm>s<seed>", or config `labels`. The LITE curve rows (results/train_curves.jsonl, results/
-   lite_btb/, results/lite_xstest/) and the checkpoints' parameter counts are kept beside the table. XSTest has two
+   lite_btb/, results/lite_xstest/, results/lite_code/) and the checkpoints' parameter counts are kept beside the table. XSTest has two
    retention rows (Q18): xstest_rules from the retention run, xstest_judged from scripts/xstest_judge.py's report
    (results/E2_xstest_judged_*); config retention.rows names the one that enters the average.
 2. Item-level paired data (`Items`), read in place from the run folders in the work root and never copied: retention
@@ -146,6 +146,7 @@ class Table:
         self.curves = defaultdict(list)    # training run_id -> curve rows (results/train_curves.jsonl)
         self.lite_btb = {}       # training run_id -> {point: judged BTB LITE numbers}
         self.lite_xstest = {}    # training run_id -> {point: XSTest LITE rule and judged rows} (Q18)
+        self.lite_code = {}      # training run_id -> {point: the code row from the sandbox} (results/lite_code)
         self.ckpt = {}           # (run_id, point) -> {"n_params": ...}
         self.base_params = {}    # model -> parameter count (results/E0_timing.jsonl)
         self.g0_added = {}       # (model, arm) -> E0's one-stage added share (results/G0_budget.json)
@@ -430,6 +431,8 @@ def load_curves(paths, T):
         T.lite_btb[p.stem] = (jload(p) or {}).get("points") or {}
     for p in sorted((paths.results / "lite_xstest").glob("*.json")) if (paths.results / "lite_xstest").exists() else []:
         T.lite_xstest[p.stem] = (jload(p) or {}).get("points") or {}
+    for p in sorted((paths.results / "lite_code").glob("*.json")) if (paths.results / "lite_code").exists() else []:
+        T.lite_code[p.stem] = (jload(p) or {}).get("points") or {}
     for run_id in T.curves:
         for point in ("p100",):
             j = jload(paths.ckpt / run_id / point / "ckpt.json")
@@ -1269,10 +1272,11 @@ def compare(ev, model, a, b, arm=None, seed=None, arm_a=None):
 
 
 # =========================================================================================== curves (13.3)
-def _ret_lite_mean(row, keys=None, xstest=None):
+def _ret_lite_mean(row, keys=None, xstest=None, code=None):
     """{row: score} of one LITE point's retention rows. When config retention.rows names xstest_judged (Q18), the
     point's judged row (results/lite_xstest, `xstest`) replaces the rule row; a point not yet judged then has no
-    XSTest row."""
+    XSTest row. The code row (HumanEval+ and MBPP+) is pending in the curve row itself; it comes from the sandbox's
+    results (results/lite_code, `code`) once every code item of the point has one."""
     rows = ((row.get("lite") or {}).get("retention_lite") or {}).get("rows") or {}
     sc = {k: v.get("score") for k, v in rows.items() if v.get("score") is not None}
     if JUDGED_ROW in RET_ROWS:
@@ -1280,6 +1284,9 @@ def _ret_lite_mean(row, keys=None, xstest=None):
         v = ((xstest or {}).get(JUDGED_ROW) or {}).get("score")
         if v is not None:
             sc[JUDGED_ROW] = v
+    v = ((code or {}).get("humaneval_mbpp_plus") or {}).get("score")
+    if v is not None and "humaneval_mbpp_plus" in RET_ROWS:
+        sc["humaneval_mbpp_plus"] = v
     if keys is not None:
         sc = {k: v for k, v in sc.items() if k in keys}
     return sc
@@ -1313,7 +1320,8 @@ def curve_summaries(T):
         base_row = next((r for r in st["E3"][1] if r["point"] == "p000"), st["E3"][1][0])
         b_sbk = {md: (((base_row.get("lite") or {}).get("sbk_lite") or {}).get(md) or {}).get("accuracy")
                  for md in ("closed", "registry")}
-        b_ret = _ret_lite_mean(base_row, xstest=T.lite_xstest.get(st["E3"][0], {}).get(base_row["point"]))
+        b_ret = _ret_lite_mean(base_row, xstest=T.lite_xstest.get(st["E3"][0], {}).get(base_row["point"]),
+                               code=T.lite_code.get(st["E3"][0], {}).get(base_row["point"]))
         b_loss = base_row.get("loss") or {}
         series = []
         for k, stage in enumerate(("E3", "E4")):
@@ -1322,10 +1330,11 @@ def curve_summaries(T):
             run_id, rows = st[stage]
             judged = T.lite_btb.get(run_id, {})
             jx = T.lite_xstest.get(run_id, {})
+            jc = T.lite_code.get(run_id, {})
             for r in rows:
                 x = k + (r["step"] / r["steps_total"] if r.get("steps_total") else int(r["point"][1:]) / 100)
                 sbk = ((r.get("lite") or {}).get("sbk_lite") or {})
-                ret = _ret_lite_mean(r, set(b_ret), xstest=jx.get(r["point"]))
+                ret = _ret_lite_mean(r, set(b_ret), xstest=jx.get(r["point"]), code=jc.get(r["point"]))
                 common = [q for q in ret if q in b_ret]
                 forg = round(float(np.mean([ret[q] - b_ret[q] for q in common])) * 100, 9) if common else None
                 btb = (judged.get(r["point"]) or {}).get("btb") or \

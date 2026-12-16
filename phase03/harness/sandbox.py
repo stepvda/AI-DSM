@@ -459,6 +459,42 @@ def run_jobs(jobs_path, image_id, parallel=None, limit=None, runner=run_job, mem
     return summary
 
 
+# ------------------------------------------------------------------------------------------------ one runner
+RUNNER_LOCK = WORK / "sandbox" / "runner.lock"
+
+
+class RunnerLock:
+    """One sandbox runner at a time (scripts/sandbox_run.py, scripts/e3_lite.py code): the container counter and the
+    clean-up of an earlier runner's containers rely on it."""
+
+    def __enter__(self):
+        RUNNER_LOCK.parent.mkdir(parents=True, exist_ok=True)
+        os.chmod(RUNNER_LOCK.parent, 0o700)
+        if RUNNER_LOCK.exists():
+            pid = int(RUNNER_LOCK.read_text().strip() or "0")
+            try:
+                os.kill(pid, 0)
+                raise RuntimeError(f"another sandbox runner is running (pid {pid})")
+            except ProcessLookupError:
+                pass
+        RUNNER_LOCK.write_text(str(os.getpid()))
+        return self
+
+    def __exit__(self, *exc):
+        if RUNNER_LOCK.exists() and RUNNER_LOCK.read_text().strip() == str(os.getpid()):
+            RUNNER_LOCK.unlink()                 # the runner's own lock file, not study output
+
+
+def remove_stale_containers(log=print, run=_run):
+    """Containers left by an earlier, crashed runner: this kit's label only, and only under the runner lock."""
+    r = run(docker("ps", "-aq", "--filter", f"label={LABEL}"), timeout=60)
+    ids = r.stdout.decode().split()
+    if ids:
+        log(f"removing {len(ids)} stale sandbox container(s) of an earlier run")
+        run(docker("rm", "-f", *ids), timeout=120)
+    return len(ids)
+
+
 # ------------------------------------------------------------------------------------------------ checks
 def canary_jobs(numpy_version):
     """Programs written by Claude Code (not by a model under test) that check the sandbox itself. Each has the status

@@ -40,7 +40,6 @@ from harness import sandbox as SB                                    # noqa: E40
 from harness.common import GEN, KIT, LOGS, WORK, jl_append, jl_read, now, sha256_text   # noqa: E402
 
 SANDBOX_WORK = WORK / "sandbox"
-LOCKFILE = SANDBOX_WORK / "runner.lock"
 
 
 def say(msg):
@@ -57,36 +56,6 @@ def sh(argv, timeout=1800, check=True):
         print(r.stderr.strip()[-4000:], file=sys.stderr)
         raise SystemExit(f"failed ({r.returncode}): {' '.join(argv[:4])} ...")
     return r
-
-
-# ------------------------------------------------------------------------------------------------ one runner
-class RunnerLock:
-    def __enter__(self):
-        SANDBOX_WORK.mkdir(parents=True, exist_ok=True)
-        os.chmod(SANDBOX_WORK, 0o700)
-        if LOCKFILE.exists():
-            pid = int((LOCKFILE.read_text().strip() or "0"))
-            try:
-                os.kill(pid, 0)
-                raise SystemExit(f"another sandbox runner is running (pid {pid})")
-            except ProcessLookupError:
-                pass
-        LOCKFILE.write_text(str(os.getpid()))
-        return self
-
-    def __exit__(self, *exc):
-        if LOCKFILE.exists() and LOCKFILE.read_text().strip() == str(os.getpid()):
-            LOCKFILE.unlink()                    # the lock file is the runner's own, not study output
-
-
-def remove_stale_containers():
-    """Containers of an earlier, crashed runner (this kit's label only; we hold the runner lock)."""
-    r = subprocess.run(SB.docker("ps", "-aq", "--filter", f"label={SB.LABEL}"), capture_output=True, text=True,
-                       timeout=60)
-    ids = r.stdout.split()
-    if ids:
-        say(f"removing {len(ids)} stale sandbox container(s) of an earlier run")
-        subprocess.run(SB.docker("rm", "-f", *ids), capture_output=True, timeout=120)
 
 
 # ------------------------------------------------------------------------------------------------ commands
@@ -156,8 +125,8 @@ def cmd_check(a):
     report = {"time": now(), "image_id": image_id, "runner": SB.protocol_version(), "python": lock["python"],
               "numpy": lock["numpy"], "canaries": {}, "canonical": {}}
     ok = True
-    with RunnerLock():
-        remove_stale_containers()
+    with SB.RunnerLock():
+        SB.remove_stale_containers(log=say)
         for job in SB.canary_jobs(lock["numpy"]):
             res, lg = SB.run_job(job, image_id)
             jl_append(d / "canaries.logs.jsonl", lg)
@@ -203,8 +172,8 @@ def cmd_run(a):
     image_id = SB.require_ready()
     files = [Path(p) for p in a.jobs] if a.jobs else retention_jobs(a)
     rc = 0
-    with RunnerLock():
-        remove_stale_containers()
+    with SB.RunnerLock():
+        SB.remove_stale_containers(log=say)
         for f in files:
             summ = SB.run_jobs(f, image_id, parallel=a.parallel, limit=a.limit, ack_incident=a.ack_incident, log=say)
             if summ["stopped_for_incident"]:

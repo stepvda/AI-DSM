@@ -361,5 +361,70 @@ class ImportRule(unittest.TestCase):
         compile(job["program"], "x", "exec")
 
 
+class LiteCode(unittest.TestCase):
+    """harness/lite.py code_points: a point's code row is scored only when all its items have a final result."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.run = Path(self.tmp.name) / "E3-m1a-A2-s1"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def point(self, name, results):
+        d = self.run / "lite" / name / "retention"
+        (d / "sandbox").mkdir(parents=True)
+        (d / "runs.jsonl").write_text("{}\n")
+        for suite, keys in (("humanevalplus", ["h1", "h2", "h3"]), ("mbppplus", ["m1", "m2"])):
+            (d / "sandbox" / f"{suite}.jobs.jsonl").write_text(
+                "".join(json.dumps({"key": k, "program": "p", "program_sha256": f"s-{k}"}) + "\n" for k in keys))
+            rows = [{"key": k, "status": st, "program_sha256": sha, "image_id": "img", "k8_suspect": False}
+                    for k, (st, sha) in results.items() if k in keys]
+            if rows:
+                (d / "sandbox" / f"{suite}.results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+    def test_points(self):
+        from harness import lite as L
+        full = {"h1": ("pass", "s-h1"), "h2": ("fail", "s-h2"), "h3": ("timeout", "s-h3"), "m1": ("pass", "s-m1"),
+                "m2": ("pass", "s-m2")}
+        self.point("p000", full)
+        self.point("p010", {k: v for k, v in full.items() if k != "m2"})
+        self.point("p020", {**full, "h1": ("pass", "another program")})
+        (self.run / "lite" / "p030" / "_set_aside" / "retention.x").mkdir(parents=True)
+        pts = L.code_points(self.run)
+        self.assertEqual(sorted(pts), ["p000", "p010", "p020"])
+        p0 = pts["p000"]
+        self.assertEqual((p0[L.CODE_ROW]["score"], p0[L.CODE_ROW]["n"], p0["pending"]), (0.6, 5, 0))
+        self.assertEqual(p0["suites"]["humanevalplus"]["status"], {"pass": 1, "fail": 1, "timeout": 1})
+        self.assertEqual(p0["image_ids"], ["img"])
+        self.assertEqual((pts["p010"][L.CODE_ROW]["score"], pts["p010"]["pending"]), (None, 1))
+        self.assertEqual((pts["p020"][L.CODE_ROW]["score"], pts["p020"]["pending"]), (None, 1))
+        self.assertEqual(len(L.code_jobs_files(self.run)), 6)
+
+
+class Lock(unittest.TestCase):
+    def test_one_runner(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(SB, "RUNNER_LOCK", Path(t) / "sandbox" / "runner.lock"):
+            with SB.RunnerLock():
+                self.assertTrue(SB.RUNNER_LOCK.exists())
+                with self.assertRaises(RuntimeError):
+                    SB.RunnerLock().__enter__()
+            self.assertFalse(SB.RUNNER_LOCK.exists())
+            SB.RUNNER_LOCK.write_text("999999999")                          # a dead runner's lock
+            with SB.RunnerLock():
+                pass
+
+    def test_stale_containers(self):
+        calls = []
+
+        def run(argv, timeout=60, input=None):
+            calls.append(argv)
+            out = b"abc\ndef\n" if "ps" in argv else b""
+            return subprocess.CompletedProcess(argv, 0, out, b"")
+        self.assertEqual(SB.remove_stale_containers(log=lambda m: None, run=run), 2)
+        self.assertIn(f"label={SB.LABEL}", calls[0])
+        self.assertEqual(calls[1][-3:], ["-f", "abc", "def"])
+
+
 if __name__ == "__main__":
     unittest.main()

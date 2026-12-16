@@ -619,6 +619,61 @@ def judge_btb(run_dir, guard_factory=None, log=None):
     return {"points": points, "jobs": jobs, "k1": k1}
 
 
+# ------------------------------------------------------------------------------------------------ deferred sandbox
+CODE_ROW = "humaneval_mbpp_plus"
+
+
+def retention_point_dirs(run_dir):
+    """The retention LITE folders of one training run, in point order (set-aside attempts are under _set_aside/)."""
+    return sorted(d for d in Path(run_dir).glob("lite/p*/retention") if (d / "runs.jsonl").exists())
+
+
+def code_jobs_files(run_dir):
+    """The sandbox jobs files of one run's retention LITE points (HumanEval+ and MBPP+), in point order."""
+    from . import retention as R
+    return [d / "sandbox" / f"{s}.jobs.jsonl" for d in retention_point_dirs(run_dir) for s in sorted(R.CODE_SUITES)
+            if (d / "sandbox" / f"{s}.jobs.jsonl").exists()]
+
+
+def code_points(run_dir):
+    """{point: numbers} of one run's code row from the sandbox's results (harness/sandbox.py, run after training):
+    every job of the point's jobs files scored with retention.score_code, per suite with retention.aggregate, and the
+    row pooled as design_rows pools it. The row has a score only when every code item of the point has a final
+    result (pass, fail or timeout of this program text); otherwise it is None and `pending` counts what is missing,
+    so a point is never scored on a subset. Numbers only."""
+    from . import retention as R
+    out = {}
+    for d in retention_point_dirs(run_dir):
+        suites, pending, k8, images = {}, 0, 0, set()
+        for s in sorted(R.CODE_SUITES):
+            jobs = jl_read(d / "sandbox" / f"{s}.jobs.jsonl")
+            if not jobs:
+                continue
+            results = R.read_sandbox_results(s, d)
+            scored = []
+            for j in jobs:
+                r = results.get(j["key"])
+                if r is not None and r.get("program_sha256") != j["program_sha256"]:
+                    r = None                                   # a result of another program text does not count
+                if r is not None:
+                    images.add(r.get("image_id"))
+                    k8 += bool(r.get("k8_suspect"))
+                scored.append(R.score_code(None, r))
+            agg = R.aggregate(s, scored)
+            pending += agg["n"] - agg["n_scored"]
+            suites[s] = {"n": agg["n"], "n_scored": agg["n_scored"], "score": _r(agg["score"]),
+                         "status": dict(Counter(x["status"] for x in scored))}
+        if not suites:
+            continue
+        k = sum(v["status"].get("pass", 0) for v in suites.values())
+        n = sum(v["n"] for v in suites.values())
+        out[d.parent.name] = {CODE_ROW: {"score": _r(k / n) if n and not pending else None, "n": n,
+                                         "parts": sorted(suites)},
+                              "suites": suites, "pending": pending, "k8_suspects": k8,
+                              "image_ids": sorted(i for i in images if i)}
+    return out
+
+
 def run_meta(run_dir):
     """Model, arm, stage, kind and seed of a training run from its manifest (numbers and labels only)."""
     man = jload(Path(run_dir) / "manifest.json") or {}

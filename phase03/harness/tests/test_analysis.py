@@ -638,6 +638,23 @@ class TestXstestJudged(Base):
         self.assertEqual(c["series"][5]["retention_rows"], 3)
 
 
+    def test_lite_curve_takes_the_code_row_from_the_sandbox(self):
+        W = self.W
+        W.curves("m1a", "A3", 1)
+        c = A.curve_summaries(A.collect(W.paths))["m1a|A3|s1"]
+        self.assertEqual(c["series"][5]["retention_rows"], 2)                    # pending in the curve rows
+        pts = {f"p{j * 10:03d}": {"humaneval_mbpp_plus": {"score": 0.5}} for j in range(11)}
+        for stage in ("E3", "E4"):
+            wj(W.results / "lite_code" / f"{stage}-m1a-A3-s1.json", {"points": pts})
+        c = A.curve_summaries(A.collect(W.paths))["m1a|A3|s1"]
+        self.assertAlmostEqual(c["summary"]["E3"]["auc_forgetting_retention"], -2 / 3)  # a flat third row
+        self.assertEqual(c["series"][5]["retention_rows"], 3)
+        pts["p050"] = {"humaneval_mbpp_plus": {"score": None}}                    # not every item has a result
+        wj(W.results / "lite_code" / "E3-m1a-A3-s1.json", {"points": pts})
+        c = A.curve_summaries(A.collect(W.paths))["m1a|A3|s1"]
+        self.assertEqual([c["series"][j]["retention_rows"] for j in (4, 5, 6)], [3, 2, 3])
+
+
 # =========================================================================================== curves and growth
 class TestCurvesGrowth(Base):
     def test_curve_summary(self):

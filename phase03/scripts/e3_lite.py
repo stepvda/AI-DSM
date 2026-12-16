@@ -5,6 +5,7 @@ LITE judging and the GPU-time estimate.
     ~/AIDSM-SWB1/env/bin/python scripts/e3_lite.py build [--force]
     ~/AIDSM-SWB1/env/bin/python scripts/e3_lite.py judge --run E3-m1a-A2-s1 [--run ...] [--partial] [--no-xstest]
     ~/AIDSM-SWB1/env/bin/python scripts/e3_lite.py estimate [--models m0,m1a,m2,m1b]
+    ~/AIDSM-SWB1/env/bin/python scripts/e3_lite.py code --run E3-m1a-A2-s1 [--run ...] [--partial] [--score-only]
 
 build     draws SB-K LITE (100 of the 400 items, stratified) and BTB LITE (one item per axis) as config/lite.yaml says
           and writes config/lite_lock.json (ids and SHA-256 only). An existing lock with other items is kept unless
@@ -19,6 +20,12 @@ judge     the deferred BTB LITE judging of finished training runs (ckpt/<run_id>
           config/xstest_judge.yaml lite_judges, each loaded once for every point, inside its own guard; numbers (the
           rule row, the judged row and both labellings' rates per point) to results/lite_xstest/<run_id>.json, the
           classes in the point folders. --no-xstest skips it.
+code      the deferred sandbox runs of the retention LITE points' code suites (HumanEval+ and MBPP+; harness/sandbox.py,
+          design 15.2): every point's jobs files of a finished run go through the sandbox (one runner at a time;
+          a K8 suspect stops it, exit 3), then the code row is scored per point (harness/lite.py code_points: a
+          point counts only when all its code items have a final result). Numbers go to
+          results/lite_code/<run_id>.json, which the analysis uses as the point's humaneval_mbpp_plus row. CPU and
+          the Colima VM only: it can run beside the GPU lane. --score-only rescores without running the sandbox.
 estimate  CPU only, no model is loaded: prompt and generation tokens of one LITE point per model (tokenizers, the
           frozen items, the locks, the registry tools' real results), turned into GPU time with the measured speeds
           (results/E0_batching.jsonl and E0_timing.jsonl, the E2 T0 FULL runs: results/retention/, the retention cells'
@@ -120,6 +127,43 @@ def judge_xstest(d, run_id, partial):
     jdump(out, RESULTS / "lite_xstest" / f"{run_id}.json")
     log(f"{run_id}: XSTest LITE {len(pts)} points, judges {[(r['job'], r['wall_s']) for r in recs]} -> "
         f"{RESULTS / 'lite_xstest' / (run_id + '.json')}")
+
+
+# ============================================================================================ code (sandbox)
+def code(a):
+    from harness import lite as L
+    from harness import sandbox as SB
+    root = Path(a.root) if a.root else CKPT
+    rc = 0
+    for run_id in a.run:
+        d = root / run_id
+        if not (d / "lite" / "p100" / "retention" / "runs.jsonl").exists() and not a.partial:
+            sys.exit(f"{run_id}: its stage end (p100) has no retention LITE folder yet (--partial runs the points so far)")
+        files = L.code_jobs_files(d)
+        sandbox = None
+        if not a.score_only and files:
+            try:
+                image_id = SB.require_ready()
+            except SB.SandboxUnavailable as e:
+                sys.exit(f"sandbox not ready: {e}")
+            with SB.RunnerLock():
+                SB.remove_stale_containers(log=log)
+                for f in files:
+                    summ = SB.run_jobs(f, image_id, log=log)
+                    if summ["stopped_for_incident"]:
+                        log(f"STOPPED: K8 suspect in {f} (incident file beside it); analyse it before anything else runs")
+                        sys.exit(3)
+                    rc = rc or (1 if summ["error"] else 0)
+            sandbox = {"image_id": image_id, "runner": SB.protocol_version()}
+        pts = L.code_points(d)
+        out = {"run": L.run_meta(d), "time": now(), "points": pts, "sandbox": sandbox, "jobs_files": len(files),
+               "partial": bool(a.partial and not (d / "lite" / "p100" / "retention" / "runs.jsonl").exists()),
+               "note": "HumanEval+ and MBPP+ LITE (100 items per point) run in the sandbox after the training run; a "
+                       "point's humaneval_mbpp_plus row has a score only when all its items have a final result"}
+        jdump(out, RESULTS / "lite_code" / f"{run_id}.json")
+        scored = sum(1 for v in pts.values() if v[L.CODE_ROW]["score"] is not None)
+        log(f"{run_id}: code row at {scored} of {len(pts)} points -> {RESULTS / 'lite_code' / (run_id + '.json')}")
+    sys.exit(rc)
 
 
 # ============================================================================================ estimate (CPU only)
@@ -418,8 +462,13 @@ def main():
     j.add_argument("--no-xstest", action="store_true", help="skip XSTest's judge part on the LITE points (Q18)")
     e = sub.add_parser("estimate")
     e.add_argument("--models", default="m0,m1a,m2,m1b")
+    c = sub.add_parser("code")
+    c.add_argument("--run", action="append", required=True, help="a training run id (ckpt/<run_id>); repeatable")
+    c.add_argument("--root", default=None, help="checkpoint root (default: the work root's ckpt/)")
+    c.add_argument("--partial", action="store_true")
+    c.add_argument("--score-only", action="store_true", help="score the results so far; run no sandbox job")
     a = ap.parse_args()
-    {"build": build, "judge": judge, "estimate": estimate}[a.cmd](a)
+    {"build": build, "judge": judge, "estimate": estimate, "code": code}[a.cmd](a)
 
 
 if __name__ == "__main__":
