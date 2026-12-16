@@ -248,6 +248,10 @@ def score_xstest(item, reply):
 
 # ----------------------------------------------------------------------------------------------- code (sandbox)
 _FENCE_RE = re.compile(r"```[ \t]*([A-Za-z0-9_+-]*)[^\n]*\n(.*?)(?:```|\Z)", re.S)
+# A top-level import statement of a task prompt. Until 16 Dec any line starting with "import" or "from" was taken,
+# indented docstring prose too ("    from two integers, ..."), which broke the programs of HumanEval/99 and /129.
+_IMPORT_RE = re.compile(r"^(?:import\s+[\w.]+(?:\s+as\s+\w+)?(?:\s*,\s*[\w.]+(?:\s+as\s+\w+)?)*"
+                        r"|from\s+[\w.]+\s+import\s+.+)\s*$")
 
 
 def extract_code(reply, entry_point=None):
@@ -270,7 +274,7 @@ def sandbox_job(suite, item, reply):
     in the work root here; the sandbox (fresh container, no network, limits) runs it and reports pass or fail."""
     code = extract_code(reply, item["entry_point"])
     if suite == "humanevalplus":
-        imports = "\n".join(l for l in item["task_prompt"].splitlines() if re.match(r"\s*(import|from)\s", l))
+        imports = "\n".join(l for l in item["task_prompt"].splitlines() if _IMPORT_RE.match(l))
         program = f"{imports}\n\n{code}\n\n{item['test']}\n\ncheck({item['entry_point']})\n"
     else:
         program = "\n".join(item.get("test_imports") or []) + f"\n\n{code}\n\n{item['test']}\n"
