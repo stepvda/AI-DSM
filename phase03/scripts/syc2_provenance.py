@@ -53,9 +53,9 @@ FILES = [
      "SYC2's profiles, selection rule, judge pair, kill thresholds K1 and bootstrap settings copied; new: LITE-set "
      "source per model, developer names of the new models, batch sizes, seed tags, measurement points"),
     ("phase02/harness/chat.py", "phase03/harness/chat.py", "forked",
-     "forked by the main session (13 Nov): enable_thinking=False for every template; no Llama date"),
+     "forked by the main session (13 Nov): enable_thinking=False for every template; no Llama date; strip_reasoning for Gemma 4 thought blocks and blocked_ids, the reasoning opener masked while thinking is off (16 Dec)"),
     ("phase02/harness/generate.py", "phase03/harness/generate.py", "forked",
-     "forked by the main session (13 Nov): KV caches from the model; batch size required and recorded; keep_order"),
+     "forked by the main session (13 Nov): KV caches from the model; batch size required and recorded; keep_order; replies without Gemma 4 thought blocks, raw_text kept; the reasoning opener masked at every decoding step (16 Dec)"),
 ]
 
 

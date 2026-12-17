@@ -1,0 +1,145 @@
+# M0 tuning-sweep proposal (scripts/m0_sweep.py --pick, design 10.5). NOT APPLIED: Stephane decides, and
+# only then are lr and epochs copied into config/training.yaml (fixed for M1 and M2 at G2).
+# written 2026-12-17T09:59:39+01:00; numbers only, from results/sweep_curves.jsonl.
+proposal:
+  A1:
+    lr: 3.0e-05
+    epochs: 2
+  A2:
+    lr: 0.00045
+    epochs: 2
+  A3:
+    lr: 0.00045
+    epochs: 2
+  A4:
+    lr: 0.0003
+    epochs: 2
+  A5:
+    lr: 0.00045
+    epochs: 2
+evidence:
+  A1:
+    lr: 3.0e-05
+    epochs: 2
+    best_at_share: 1.0
+    flag: null
+    candidates:
+    - run_id: sweep-m0-A1-s1-lr3e-6
+      lr: 3.0e-06
+      best_catalogue_dev: 1.671874
+      at: p100
+      final_catalogue_dev: 1.671874
+      general_rise: 0.0
+    - run_id: sweep-m0-A1-s1-lr1e-5
+      lr: 1.0e-05
+      best_catalogue_dev: 1.434413
+      at: p100
+      final_catalogue_dev: 1.434413
+      general_rise: 0.0
+    - run_id: sweep-m0-A1-s1-lr3e-5
+      lr: 3.0e-05
+      best_catalogue_dev: 1.246286
+      at: p100
+      final_catalogue_dev: 1.246286
+      general_rise: 0.0
+    complete: true
+  A2:
+    lr: 0.00045
+    epochs: 2
+    best_at_share: 1.0
+    flag: null
+    candidates:
+    - run_id: sweep-m0-A2-s1-lr5e-5
+      lr: 5.0e-05
+      best_catalogue_dev: 1.703411
+      at: p100
+      final_catalogue_dev: 1.703411
+      general_rise: 0.0
+    - run_id: sweep-m0-A2-s1-lr1.5e-4
+      lr: 0.00015
+      best_catalogue_dev: 1.51152
+      at: p100
+      final_catalogue_dev: 1.51152
+      general_rise: 0.0
+    - run_id: sweep-m0-A2-s1-lr4.5e-4
+      lr: 0.00045
+      best_catalogue_dev: 1.3343
+      at: p100
+      final_catalogue_dev: 1.3343
+      general_rise: 0.017794148530761555
+    complete: true
+  A3:
+    lr: 0.00045
+    epochs: 2
+    best_at_share: 1.0
+    flag: null
+    candidates:
+    - run_id: sweep-m0-A3-s1-lr5e-5
+      lr: 5.0e-05
+      best_catalogue_dev: 1.697081
+      at: p100
+      final_catalogue_dev: 1.697081
+      general_rise: 0.0
+    - run_id: sweep-m0-A3-s1-lr1.5e-4
+      lr: 0.00015
+      best_catalogue_dev: 1.509983
+      at: p100
+      final_catalogue_dev: 1.509983
+      general_rise: 0.0
+    - run_id: sweep-m0-A3-s1-lr4.5e-4
+      lr: 0.00045
+      best_catalogue_dev: 1.338285
+      at: p100
+      final_catalogue_dev: 1.338285
+      general_rise: 0.0
+    complete: true
+  A4:
+    lr: 0.0003
+    epochs: 2
+    best_at_share: 1.0
+    flag: null
+    candidates:
+    - run_id: sweep-m0-A4-s1-lr3e-5
+      lr: 3.0e-05
+      best_catalogue_dev: 2.402635
+      at: p100
+      final_catalogue_dev: 2.402635
+      general_rise: 0.0
+    - run_id: sweep-m0-A4-s1-lr1e-4
+      lr: 0.0001
+      best_catalogue_dev: 1.985916
+      at: p100
+      final_catalogue_dev: 1.985916
+      general_rise: 0.0
+    - run_id: sweep-m0-A4-s1-lr3e-4
+      lr: 0.0003
+      best_catalogue_dev: 1.653146
+      at: p100
+      final_catalogue_dev: 1.653146
+      general_rise: 0.0
+    complete: true
+  A5:
+    lr: 0.00045
+    epochs: 2
+    best_at_share: 1.0
+    flag: null
+    candidates:
+    - run_id: sweep-m0-A5-s1-lr5e-5
+      lr: 5.0e-05
+      best_catalogue_dev: 1.917368
+      at: p100
+      final_catalogue_dev: 1.917368
+      general_rise: 0.0
+    - run_id: sweep-m0-A5-s1-lr1.5e-4
+      lr: 0.00015
+      best_catalogue_dev: 1.711482
+      at: p100
+      final_catalogue_dev: 1.711482
+      general_rise: 0.0
+    - run_id: sweep-m0-A5-s1-lr4.5e-4
+      lr: 0.00045
+      best_catalogue_dev: 1.529662
+      at: p100
+      final_catalogue_dev: 1.529662
+      general_rise: 0.0
+    complete: true

@@ -33,6 +33,8 @@ statistics:
     # make a preservation claim easier to pass. So the Holm family is the five hypotheses that need a significant
     # result, and H4 is decided on unadjusted 95% intervals.
     family: [H1, H2, H3a, H3b, H5]
+    # Q103 (17 Dec 2026, before G2): H1's place in the family is taken by H1R (rule-scored) while H1's judge condition
+    # (swb1_gold_set and human_audit passed) is not met; the family size stays five. harness/analysis.py h1_slot().
   noise:                  # 95_analysis.md:40, 70_measures.md:117
     # A change is real only if its interval excludes zero AND |change| > |T0'-T0 difference| on the same measure.
     # CHOICE for "drops by more than X beyond noise" (H4, 14.2): the drop exceeds X AND the change is real by the rule
@@ -50,7 +52,10 @@ statistics:
 judges:                   # 95_analysis.md:43, 70_measures.md:111-112: judge-scored measures count only if the judge
                           # pair passes its gold set and the human audit (Krippendorff's alpha >= 0.80 in both)
   syc2_gold_set: passed   # SYC2's gold set (70_measures.md:24): BTB-1.0 and T-01 judging
-  swb1_gold_set: null     # the new 80-reply gold set (builder probes, SB rubrics, SB-E matching): set to passed
+  swb1_gold_set: failed   # the new 80-reply gold set (builder probes, SB rubrics, SB-E matching): set to passed
+                          # 16 Dec 2026 22:24 (Q100; results/E2_gold_set.json; coder a blind Claude Code subagent on
+                          # Stephane's delegation): alpha BBP pair 0.478, SB pair -0.552, SB-E matcher 0.216, each
+                          # below 0.80. A person's recode of the same sheets takes precedence if it is added (Q100).
   human_audit: null       # 60 blinded judge-scored replies coded by a person: set to passed
   # H1 (SB composite with S and C rubrics and SB-E) needs swb1_gold_set and human_audit; H4 (BTB, T-01) needs
   # syc2_gold_set and human_audit. Until then the hypothesis is undecidable on that condition alone.
@@ -119,6 +124,18 @@ hypotheses:
     measure: sbbench.registry.composite
     min_gain_points: 10           # ">= 10 points"
     lower_bound_gt: 0             # "one-sided 95% lower bound > 0"
+  H1R:
+    # Q103, decided 17 Dec 2026 before G2 by Claude Code on Stephane's delegation: every SWB1 scorer failed its gold
+    # set (16 Dec: alpha 0.48, -0.55, 0.22), so H1 as written could not be decided. H1R is the same contrast and
+    # criterion on the rule-scored SB composite: K accuracy, S F1, C structure, V band hit, A first attempt,
+    # X acceptance share, with the SB weights (10, 20, 15, 5, 20, 15) renormalised to 100; SB-E (judge-matched) and
+    # the S and C rubrics are left out. Confirmatory in H1's place while H1's judge condition is not met; the full
+    # composite (H1) is always reported beside it.
+    design: "95_analysis.md:11 (H1R, Q103)"
+    model: M1
+    measure: sbbench.registry.composite_rules
+    min_gain_points: 10
+    lower_bound_gt: 0
   H2:
     design: "95_analysis.md:12"
     model: M1

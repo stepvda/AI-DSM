@@ -1,15 +1,16 @@
 # AIDSM-SWB1 training settings for E3 (knowledge stage), E4 (skill stage) and the M0 tuning sweep (design 8.3, 8.4,
 # 9.1, 10.5, 10.6, 11.2). Read by harness/formats.py, harness/train.py, harness/checkpoints.py, harness/routing.py and
-# scripts/m0_sweep.py. Draft until G2, then frozen; the learning rates below are placeholders until the M0 sweep has
-# run and Stephane has accepted its proposal (config/sweep_proposal.yaml, written by scripts/m0_sweep.py, never
-# applied automatically). Settings only: no training text.
+# scripts/m0_sweep.py. Draft until G2, then frozen. The learning rates and lengths below are the M0 sweep's proposal
+# (config/sweep_proposal.yaml, 17 Dec 09:59), accepted and copied on 17 Dec by Claude Code on Stephane's delegation
+# (runbook). Settings only: no training text.
 
 version: train-0.1-draft
 
 # Gate switches (CLAUDE.md rule 5): harness/train.py refuses an E3 run while g2 is false and an E4 run while g1b is
 # false. Stephane sets them when the gate has passed. The M0 sweep (not an arm) needs neither: it runs on M0 and on
-# the development blocks only.
-gates: {g2: false, g1b: false}
+# the development blocks only. g2 set true on 17 Dec 2026 at the G2 freeze, by Claude Code on Stephane's delegation
+# (runbook); g1b stays false until G1b.
+gates: {g2: true, g1b: false}
 seed: 20261114                    # data order, loss-set samples and packing derive from this seed and the run's seed
 
 # ------------------------------------------------------------------------------------------------- sequences
@@ -52,9 +53,14 @@ schedule:
   warmup_min_steps: 10
   min_lr_ratio: 0.1
 
-# Peak learning rates: E0 placeholders until the M0 sweep (design 10.5) proposes values and they are fixed at G2.
-lr: {A1: 1.0e-5, A2: 1.0e-4, A3: 1.0e-4, A4: 1.0e-4, A5: 1.0e-4}
-epochs: {knowledge: 1, skill: 1}  # passes over the stage's training rows (the sweep proposes this "length" too)
+# Peak learning rates and length from the M0 sweep (design 10.5; E0 placeholders were A1 1e-5, A2-A5 1e-4, 1 epoch),
+# picked by its pre-set rule and fixed at G2. Every arm's pick is the highest rate of its factor-3 grid and its best
+# catalogue_dev loss came at the end of the second epoch, with the general loss up at most 1.8%: the optimum may lie
+# above the grid. Recorded as a limitation; the grid was not extended (rule set in advance). The sweep tunes E3's
+# length (design 10.5, the knowledge stage, development blocks); it says nothing about the skill stage (no skill data
+# before G1b), which keeps one pass.
+lr: {A1: 3.0e-5, A2: 4.5e-4, A3: 4.5e-4, A4: 3.0e-4, A5: 4.5e-4}
+epochs: {knowledge: 2, skill: 1}  # passes over the stage's training rows (knowledge: the sweep's "length")
 
 # ------------------------------------------------------------------------------------------------- arms and stages
 new_layers: {m0: 2, m1a: 4, m1b: 4, m2: 4}          # A4 inserted blocks (E0)

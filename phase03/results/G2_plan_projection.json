@@ -1,0 +1,262 @@
+{
+ "time": "2026-12-17T11:27:59+01:00",
+ "source": "scripts/plan_projection.py (data plans measured; skill stage from the design)",
+ "pause_share": 0.3,
+ "skill_core_tokens": 12000000,
+ "runs": [
+  {
+   "role": "M1",
+   "model": "m1a",
+   "arm": "A2",
+   "seeds": 2,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 5088,
+    "positions_per_step": 16384,
+    "positions": 83361792,
+    "replay_share": 0.0,
+    "plan_sha256": "8a9108681b541f043f12d2fb78228da46a620eb9b9b585b1ddd3da9dc56fe91d",
+    "plan_s": 54.5
+   },
+   "skill_tokens_design": 12000000,
+   "tok_per_s": 732.0,
+   "hours_knowledge_per_run": 45.2,
+   "hours_skill_per_run": 6.5,
+   "hours_per_run": 51.7,
+   "hours": 103.4,
+   "hours_g0": 48.8
+  },
+  {
+   "role": "M1",
+   "model": "m1a",
+   "arm": "A3",
+   "seeds": 2,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6316,
+    "positions_per_step": 16384,
+    "positions": 103481344,
+    "replay_share": 0.2,
+    "plan_sha256": "e53e4cac385b67455bb017497a829912de361744cd92fcbb2210a87650251d3a",
+    "plan_s": 64.6
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 742.7,
+   "hours_knowledge_per_run": 55.3,
+   "hours_skill_per_run": 8.0,
+   "hours_per_run": 63.3,
+   "hours": 126.6,
+   "hours_g0": 48.1
+  },
+  {
+   "role": "M1",
+   "model": "m1a",
+   "arm": "A4",
+   "seeds": 2,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6316,
+    "positions_per_step": 16384,
+    "positions": 103481344,
+    "replay_share": 0.2,
+    "plan_sha256": "e53e4cac385b67455bb017497a829912de361744cd92fcbb2210a87650251d3a",
+    "plan_s": 60.9
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 777.9,
+   "hours_knowledge_per_run": 52.8,
+   "hours_skill_per_run": 7.7,
+   "hours_per_run": 60.4,
+   "hours": 120.9,
+   "hours_g0": 45.9
+  },
+  {
+   "role": "M1",
+   "model": "m1a",
+   "arm": "A5",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6347,
+    "positions_per_step": 16384,
+    "positions": 103989248,
+    "replay_share": 0.2,
+    "plan_sha256": "f9609dc485375d9cdbc582bb402f05e094f6ac9f9e65a87280047d086c22e4bc",
+    "plan_s": 61.3
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 875.0,
+   "hours_knowledge_per_run": 47.2,
+   "hours_skill_per_run": 6.8,
+   "hours_per_run": 54.0,
+   "hours": 54.0,
+   "hours_g0": 20.4
+  },
+  {
+   "role": "M2",
+   "model": "m2",
+   "arm": "A3",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6272,
+    "positions_per_step": 16384,
+    "positions": 102760448,
+    "replay_share": 0.2,
+    "plan_sha256": "18761f37b6f01e03fe0ae9641b261497d210e9815429981d38c60847833d1841",
+    "plan_s": 57.9
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 832.2,
+   "hours_knowledge_per_run": 49.0,
+   "hours_skill_per_run": 7.2,
+   "hours_per_run": 56.2,
+   "hours": 56.2,
+   "hours_g0": 21.5
+  },
+  {
+   "role": "M2",
+   "model": "m2",
+   "arm": "A4",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6272,
+    "positions_per_step": 16384,
+    "positions": 102760448,
+    "replay_share": 0.2,
+    "plan_sha256": "18761f37b6f01e03fe0ae9641b261497d210e9815429981d38c60847833d1841",
+    "plan_s": 56.2
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 787.8,
+   "hours_knowledge_per_run": 51.8,
+   "hours_skill_per_run": 7.6,
+   "hours_per_run": 59.3,
+   "hours": 59.3,
+   "hours_g0": 22.7
+  },
+  {
+   "role": "M0",
+   "model": "m0",
+   "arm": "A1",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 4973,
+    "positions_per_step": 16384,
+    "positions": 81477632,
+    "replay_share": 0.0,
+    "plan_sha256": "6a493120ea5d6c02031adc495ac7a7e5f929a6321906ea486952d1444d48a45d",
+    "plan_s": 51.0
+   },
+   "skill_tokens_design": 12000000,
+   "tok_per_s": 3532.6,
+   "hours_knowledge_per_run": 9.2,
+   "hours_skill_per_run": 1.3,
+   "hours_per_run": 10.5,
+   "hours": 10.5,
+   "hours_g0": 5.1
+  },
+  {
+   "role": "M0",
+   "model": "m0",
+   "arm": "A2",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 4973,
+    "positions_per_step": 16384,
+    "positions": 81477632,
+    "replay_share": 0.0,
+    "plan_sha256": "6a493120ea5d6c02031adc495ac7a7e5f929a6321906ea486952d1444d48a45d",
+    "plan_s": 44.8
+   },
+   "skill_tokens_design": 12000000,
+   "tok_per_s": 3758.5,
+   "hours_knowledge_per_run": 8.6,
+   "hours_skill_per_run": 1.3,
+   "hours_per_run": 9.9,
+   "hours": 9.9,
+   "hours_g0": 4.8
+  },
+  {
+   "role": "M0",
+   "model": "m0",
+   "arm": "A3",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6179,
+    "positions_per_step": 16384,
+    "positions": 101236736,
+    "replay_share": 0.2,
+    "plan_sha256": "2e1f0224b793a9af181eb10562345e5d79fd5e3b0e2b2bdd53b8496d11c50f98",
+    "plan_s": 49.1
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 3802.8,
+   "hours_knowledge_per_run": 10.6,
+   "hours_skill_per_run": 1.6,
+   "hours_per_run": 12.1,
+   "hours": 12.1,
+   "hours_g0": 4.7
+  },
+  {
+   "role": "M0",
+   "model": "m0",
+   "arm": "A4",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6179,
+    "positions_per_step": 16384,
+    "positions": 101236736,
+    "replay_share": 0.2,
+    "plan_sha256": "2e1f0224b793a9af181eb10562345e5d79fd5e3b0e2b2bdd53b8496d11c50f98",
+    "plan_s": 49.1
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 5874.7,
+   "hours_knowledge_per_run": 6.8,
+   "hours_skill_per_run": 1.0,
+   "hours_per_run": 7.9,
+   "hours": 7.9,
+   "hours_g0": 3.0
+  },
+  {
+   "role": "M0",
+   "model": "m0",
+   "arm": "A5",
+   "seeds": 1,
+   "knowledge": {
+    "epochs": 2,
+    "steps": 6225,
+    "positions_per_step": 16384,
+    "positions": 101990400,
+    "replay_share": 0.2,
+    "plan_sha256": "be87e6c26164ad2cd8aed06c18c7ce702f8e5fe8489065ad427f08de6c99e9cc",
+    "plan_s": 50.8
+   },
+   "skill_tokens_design": 15000000,
+   "tok_per_s": 4966.0,
+   "hours_knowledge_per_run": 8.1,
+   "hours_skill_per_run": 1.2,
+   "hours_per_run": 9.3,
+   "hours": 9.3,
+   "hours_g0": 3.6
+  }
+ ],
+ "days_by_role": {
+  "M1": 16.9,
+  "M2": 4.8,
+  "M0": 2.1
+ },
+ "days_total": 23.8,
+ "days_by_role_g0": {
+  "M1": 6.8,
+  "M2": 1.8,
+  "M0": 0.9
+ },
+ "days_total_g0": 9.5
+}

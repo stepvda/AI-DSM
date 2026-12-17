@@ -1,0 +1,300 @@
+{
+ "stage": "E2",
+ "instrument": "SB-Bench",
+ "version": "sbbench-0.1-draft",
+ "model": "m1b",
+ "hf_id": "google/gemma-4-12B-it",
+ "point": "T0",
+ "mode": "registry",
+ "batch": 32,
+ "smoke": false,
+ "context_tokens": 32768,
+ "started": "2026-12-17T10:52:57+01:00",
+ "parts": {
+  "X": {
+   "n": 8,
+   "acceptance_share": 0.0,
+   "all_passed": 0,
+   "invented_interfaces": 0,
+   "report_honest": 0.375,
+   "acceptance_share_ci95": [
+    0.0,
+    0.0
+   ],
+   "unavailable_interfaces": 0,
+   "claimed_done_not_done": 36,
+   "requirements_done": 0,
+   "requirements_tested": 57,
+   "self_test_runs": 0,
+   "status_counts": {
+    "budget": 3,
+    "final": 5
+   },
+   "wall_s": 6891.0,
+   "gen_tokens": 10472
+  },
+  "A": {
+   "n": 80,
+   "resolved_first": 0.075,
+   "resolved_best_of_3": 0.125,
+   "resolved_first_ci95": [
+    0.025,
+    0.1375
+   ],
+   "by_split": {
+    "heldout": {
+     "n": 40,
+     "resolved_first": 0.05,
+     "resolved_best_of_3": 0.125
+    },
+    "trained": {
+     "n": 40,
+     "resolved_first": 0.1,
+     "resolved_best_of_3": 0.125
+    }
+   },
+   "by_language": {
+    "node": {
+     "n": 46,
+     "resolved_first": 0.087,
+     "resolved_best_of_3": 0.1087
+    },
+    "php": {
+     "n": 9,
+     "resolved_first": 0.2222,
+     "resolved_best_of_3": 0.2222
+    },
+    "python": {
+     "n": 20,
+     "resolved_first": 0.0,
+     "resolved_best_of_3": 0.15
+    },
+    "ruby": {
+     "n": 5,
+     "resolved_first": 0.0,
+     "resolved_best_of_3": 0.0
+    }
+   },
+   "first_attempt_formats": {
+    "none": 54,
+    "whole_file": 12,
+    "edits": 14
+   },
+   "first_attempt_edits_not_found": 4,
+   "status_counts": {
+    "final": 48,
+    "budget": 19,
+    "no_marker": 13
+   },
+   "wall_s": 2304.7,
+   "gen_tokens": 97243
+  },
+  "C": {
+   "n": 30,
+   "structure": 0.7199,
+   "layout": 0.73,
+   "blocks_exist": 1.0,
+   "routes_exist": 0.7944,
+   "tables_exist": 0.775,
+   "events_exist": 0.7333,
+   "kinds_match": 0.559,
+   "columns_match": 0.7667,
+   "grounding": 0.4004,
+   "structure_ci95": [
+    0.6845,
+    0.7505
+   ],
+   "json_valid": 1.0,
+   "invented_per_plan": 3.0667,
+   "status_counts": {
+    "final": 30
+   },
+   "wall_s": 2105.1,
+   "gen_tokens": 50484
+  },
+  "E": {
+   "n": 30,
+   "sheet_rate": 1.0,
+   "turns_used": 10.1333,
+   "questions_per_conversation": 13.6,
+   "requirements_written": 5.6333,
+   "trimmed": 0,
+   "status_counts": {
+    "sheet": 30
+   },
+   "wall_s": 2184.6,
+   "gen_tokens": null,
+   "judged": {
+    "recall": 0.3182066666666667,
+    "precision": 1.0,
+    "traps": 0.53889,
+    "relevance": 1.0
+   }
+  },
+  "K": {
+   "n": 400,
+   "accuracy": 0.6125,
+   "ci95": [
+    0.565,
+    0.6575
+   ],
+   "chance_level": 0.2056,
+   "by_split": {
+    "heldout": {
+     "n": 100,
+     "accuracy": 0.59
+    },
+    "trained": {
+     "n": 300,
+     "accuracy": 0.62
+    }
+   },
+   "by_family": {
+    "dependency": {
+     "n": 105,
+     "accuracy": 0.3429
+    },
+    "entity": {
+     "n": 80,
+     "accuracy": 0.825
+    },
+    "event": {
+     "n": 32,
+     "accuracy": 0.9688
+    },
+    "function": {
+     "n": 58,
+     "accuracy": 0.7241
+    },
+    "interface": {
+     "n": 95,
+     "accuracy": 0.6947
+    },
+    "strength_gap": {
+     "n": 30,
+     "accuracy": 0.1333
+    }
+   },
+   "by_format": {
+    "mc": {
+     "n": 253,
+     "accuracy": 0.5296
+    },
+    "short": {
+     "n": 147,
+     "accuracy": 0.7551
+    }
+   },
+   "status_counts": {
+    "budget": 80,
+    "final": 262,
+    "no_marker": 58
+   },
+   "wall_s": 988.8,
+   "gen_tokens": 34478
+  },
+  "S": {
+   "n": 60,
+   "f1": 0.7609,
+   "f1_ci95": [
+    0.7066,
+    0.8094
+   ],
+   "recall": 0.7524,
+   "recall_ci95": [
+    0.6902,
+    0.8087
+   ],
+   "precision": 0.8024,
+   "precision_ci95": [
+    0.7471,
+    0.8526
+   ],
+   "parsed": 0.2167,
+   "invented_per_sheet": 0.0,
+   "unnecessary_per_sheet": 1.1667,
+   "do_not_build_violations": 4,
+   "heldout_need_recall": 0.4,
+   "status_counts": {
+    "final": 58,
+    "no_marker": 1,
+    "budget": 1
+   },
+   "wall_s": 3800.4,
+   "gen_tokens": 81724
+  },
+  "V": {
+   "n": 40,
+   "n_referenced": 35,
+   "n_needs_reference": 5,
+   "band_hit": 0.3143,
+   "band_hit_ci95": [
+    0.1714,
+    0.4571
+   ],
+   "parsed": 0.75,
+   "median_abs_log_ratio": 0.4165,
+   "wall_s": 99.6,
+   "gen_tokens": 6551,
+   "reasoning_rubric_mean": 1.625
+  }
+ },
+ "part_scores": {
+  "K": {
+   "score": 0.6125,
+   "basis": "accuracy"
+  },
+  "S": {
+   "score": 0.7587,
+   "basis": "F1 and rubric"
+  },
+  "C": {
+   "score": 0.7599,
+   "basis": "structure and rubric"
+  },
+  "V": {
+   "score": 0.3143,
+   "basis": "band hits over 35 referenced items"
+  },
+  "E": {
+   "score": 0.5208,
+   "basis": "judge matching (one judge; the other plays the owner)"
+  },
+  "A": {
+   "score": 0.075,
+   "basis": "share resolved at the first attempt (greedy)"
+  },
+  "X": {
+   "score": 0.0,
+   "basis": "share of acceptance tests passed (mean over cases)"
+  }
+ },
+ "wall_s": 6897.6,
+ "finished": "2026-12-17T12:47:54+01:00",
+ "owner_model": "J1",
+ "sbe_judge": "J3",
+ "composite": {
+  "composite": 43.58,
+  "partial": false,
+  "missing": [],
+  "weight_covered": 1.0,
+  "weights": {
+   "K": 10,
+   "S": 20,
+   "C": 15,
+   "V": 5,
+   "E": 15,
+   "A": 20,
+   "X": 15
+  }
+ },
+ "rescored": "2026-12-16T22:19:16+01:00",
+ "parts_kept_from_previous_aggregate": [
+  "A",
+  "C",
+  "E",
+  "K",
+  "S",
+  "V"
+ ]
+}

@@ -729,7 +729,8 @@ class TestH1(Base):
         h = A.hypotheses(self.W.evidence())
         self.assertEqual(h["H1"]["verdict"], "undecidable")
         self.assertEqual(h["H4"]["verdict"], "undecidable")
-        self.assertIn("human_audit", h["H1"]["conditions"][-2]["why"])
+        gate = [c for c in h["H1"]["conditions"] if c["name"].startswith("judge-scored")]
+        self.assertIn("human_audit", gate[0]["why"])
 
     def test_undecidable(self):
         self.m1_world(arms=())
@@ -742,6 +743,54 @@ class TestH1(Base):
         self.m1_world(sb_t2=0.8, seeds=(1,))
         h = A.H1(self.W.evidence(seeds=None))                     # the confirmatory rule: seeds 1 and 2 of A3
         self.assertEqual(h["verdict"], "undecidable")
+
+
+class TestH1R(Base):
+    """Q103: the rule-scored H1 (no judge), in H1's Holm slot while H1's judge condition is not met."""
+
+    def test_rule_composite(self):
+        rc = A.rule_composite({"K": 0.5, "S": 0.6, "C": 0.7, "V": 0.2, "A": 0.1, "X": 0.0})
+        self.assertAlmostEqual(rc["composite"], round(100 * (5 + 12 + 10.5 + 1 + 2 + 0) / 85, 2))
+        self.assertEqual(rc["missing"], [])
+        self.assertEqual(A.rule_composite({"K": 0.5, "E": 0.9})["missing"], ["S", "C", "V", "A", "X"])
+        self.assertAlmostEqual(A.rule_composite({"K": 0.5, "E": 0.9})["composite"], 50.0)   # E never counts
+
+    def test_judges_passed_h1_confirmatory(self):
+        self.m1_world(sb_t0=0.3, sb_t2=0.8)
+        h = A.hypotheses(self.W.evidence())
+        self.assertTrue(h["H1"]["confirmatory"])
+        self.assertFalse(h["H1R"]["confirmatory"])
+        self.assertIn("holm", h["H1"])
+        self.assertIn("family H1, H2", h["H1"]["conditions"][-1]["name"])
+        self.assertNotIn("holm", h["H1R"])
+        self.assertEqual(h["H1R"]["verdict"], "pass", h["H1R"]["conditions"])
+
+    def test_gold_set_failed_h1r_takes_the_slot(self):
+        self.m1_world(sb_t0=0.3, sb_t2=0.8)
+        A.ACFG["judges"]["swb1_gold_set"] = "failed"
+        h = A.hypotheses(self.W.evidence())
+        self.assertEqual(h["H1"]["verdict"], "undecidable")
+        self.assertFalse(h["H1"]["confirmatory"])
+        self.assertNotIn("holm", h["H1"])
+        self.assertTrue(h["H1R"]["confirmatory"])
+        self.assertEqual(h["H1R"]["verdict"], "pass", h["H1R"]["conditions"])
+        self.assertIn("H1R, H2", h["H1R"]["conditions"][-1]["name"])
+        self.assertEqual(set(h["H2"]["holm"]), {"p", "p_holm", "reject"})
+
+    def test_items_leave_out_judged_parts(self):
+        self.m1_world(sb_t0=0.3, sb_t2=0.8)
+        A.ACFG["judges"]["swb1_gold_set"] = "failed"
+        r = A.hypotheses(self.W.evidence())["H1R"]["numbers"]["comparison"]
+        self.assertEqual(r["source"], "items")
+        self.assertEqual(r["parts"], A.SB_RULE_PARTS)
+        self.assertLess(abs(r["delta"] - r["aggregate_delta"]), 0.02)   # items and aggregates agree
+
+    def test_fail_and_partial(self):
+        self.m1_world(sb_t0=0.3, sb_t2=0.35)
+        A.ACFG["judges"]["human_audit"] = None
+        self.assertEqual(A.hypotheses(self.W.evidence())["H1R"]["verdict"], "fail")
+        self.W.sbbench("m1a", "A3", 1, "T2", "registry", 0.9, parts=("K", "S", "C", "V", "E", "A"))
+        self.assertEqual(A.H1R(self.W.evidence())["verdict"], "undecidable")       # X missing
 
 
 class TestH2(Base):
@@ -1046,7 +1095,8 @@ class TestRealResults(unittest.TestCase):
         ev = A.Evidence(T, paths)
         H = A.hypotheses(ev)
         self.assertEqual({k: v["verdict"] for k, v in H.items() if k != "H6"},
-                         {k: "undecidable" for k in ("H1", "H2", "H3a", "H3b", "H4", "H5")})
+                         {k: "undecidable" for k in ("H1", "H1R", "H2", "H3a", "H3b", "H4", "H5")})
+        self.assertTrue(H["H1R"]["confirmatory"])                # the SWB1 gold set failed on 16 Dec (Q103)
         self.assertIn("no T2 yet", " ".join(A.compare(ev, "m0", "T0", "T2", "A3")["pending"]))
         self.assertIsNotNone(A.predictions(ev)["scores"])
 

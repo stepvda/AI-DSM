@@ -1,6 +1,6 @@
 # Pre-registration: AIDSM-SWB1 (new capability: Software Builder)
 
-Draft prepared by Claude Code on 2026-12-16, before any arm is trained on study data (E0 done, gate G0 passed
+Draft prepared by Claude Code on 2026-12-17, before any arm is trained on study data (E0 done, gate G0 passed
 13 November 2026; E1 and E2 in progress). Builds on AIDSM-SYC1 (OSF osf.io/5g8zn) and AIDSM-SYC2 (OSF osf.io/8pzyr).
 The design (`docs/AI-DSM_Phase03_Research_New_Capability.pdf`) is attached; the sections that carry the confirmatory
 plan are copied below verbatim. After G2 every change is a deviation, reported with its reason.
@@ -14,26 +14,26 @@ Files that do not exist yet:
 - none
 
 Inputs only people can give:
-- G1a: Stephane's hand check of the knowledge-stage data (design 6.7): the 30-card draw and the 10 held-out cards (Q93)
-- SB-Bench references: Stephane's review of the drafts (decision 8's default while no engineer is named), then T0 on SB-Bench and BBP for every model
-- The 80-reply gold set's human labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, and J3 alone as SB-E's matcher, Q90), and the 60-reply human audit later
-- The OSF upload of the frozen pre-registration (Stephane's action: it leaves the machine, rule 2)
-- Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q97, decisions 6, 8 (defaults), 9 and 11, the skill-stage teacher and M1 = Qwen3-8B by design 4.5's rule (Claude Code on Stephane's delegation, 16 Dec)
+- G1a (design 6.7): done 16 Dec by Claude Code on Stephane's delegation, not by a person: 30-card draw and the 6 held-out cards outside it checked against the code; items marked wrong removed from the cards and their F2 rows (Q93; results/G1a_cards_review.json, the install manifest)
+- SB-Bench references: reviewed 16 Dec by Claude Code on the delegation (the draft is Claude Code's own, 13 Nov), then T0 on SB-Bench and BBP for every model
+- The 80-reply gold set's labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, and J3 alone as SB-E's matcher, Q90): delegated to Claude Code (coded blind, as SYC2's audit); the 60-reply audit later, the same way
+- The OSF registration: Stephane's account. He signed in himself (16 Dec) in an automation browser; in his session Claude Code made the draft (OSF stopped new projects on 16 Nov, so it has no project) and at G2 uploads, fills and submits it with scripts/osf_register.py on his delegation, never seeing his password. Accepting OSF's updated terms of use stays his
+- Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q98, decisions 6, 8 (defaults), 9 and 11, the skill-stage teacher and M1 = Qwen3-8B by design 4.5's rule (Claude Code on Stephane's delegation, 16 Dec)
 
 ## Frozen hashes
 
 | File | What it freezes | SHA-256 |
 |---|---|---|
-| design/ (kit) | protocol: the design sources (chapters 0-17, appendices) | bb4feaeab50b501e20ebf23fb86bd881b6edff39bab356c0f2f7ed85124d198d |
-| docs/AI-DSM_Phase03_Research_New_Capability.pdf (kit) | protocol: the design as built from those sources (rebuilt at G2) | 1c2ff38c749503f2fcfd0083384a537d5398f383d65654d28752efa1e7ff47a9 |
-| harness/ (kit) | training, measurement and analysis code (tests included) | cb4c424e66815b074641c1147bcf9e6651a097abf7b81852445b6742e4bb722a |
-| scripts/ (kit) | build, run and analysis scripts | 83a69858a37c5822fcad12d4118c1a905aa2dcc6cca9b62f4d25d90cf02f38fc |
-| config/ (kit) | every setting, lock file and provenance record | 1379af38cc8c9715492802598bf793f258490ae2b12374179e9d7e31c2992b19 |
-| config/predictions.yaml (kit) | expected results (chapter 12) in machine-readable form | 0772957713cc928626d9437a2bfda7b070bc2fa38e22f6196e2657e8c221c1c7 |
+| design/ (kit) | protocol: the design sources (chapters 0-17, appendices) | 5cea59411b22210a2372d899debceb6e69a18586df7bd2a06c89c9ec848a65e3 |
+| docs/AI-DSM_Phase03_Research_New_Capability.pdf (kit) | protocol: the design as built from those sources (rebuilt at G2) | 1337722abbb61c35e70734113df3974d42f0168132189a9ec8ab533b0b370e78 |
+| harness/ (kit) | training, measurement and analysis code (tests included) | ba28fef2b7ea7eb5b95f6dd4c691acccae4e39d6bbf3767c34a0a15b40a64f35 |
+| scripts/ (kit) | build, run and analysis scripts | ec24b2599b63e50bc756479441a2cfb7079055d595a520baa03881cd56861603 |
+| config/ (kit) | every setting, lock file and provenance record | 3a9ce7288b5af010694171a4f8e78b6f6b465b06ef098fdbd068d1e393525b5b |
+| config/predictions.yaml (kit) | expected results (chapter 12) in machine-readable form | 887f4095df1a11a91cd513ebf12d87816f46479a8858c00a00fe0fd4d061fca6 |
 | data/ (kit) | instrument items kept in git (SYC2 instruments, BTB, T-01) | 5e90282972bc8a5b6f7cbb59dad168fe84b0ef5dd82319ba5b4cc6c3c1ebbc14 |
-| training_data/_meta/MANIFEST.json (work root, hash only) | knowledge-stage data (checked at G1a) | 588133736ad5feb06020c798e31390977ebc414c7b18473850614aecd78eb900 |
-| registry/registry.sqlite (work root, hash only) | registry and code graph (checked at G1a) | cd9b3da207fb62e4e10a18c515d15332b66d5736762bf1c6c290ac2ffd60198b |
-| eval/sbbench/items/MANIFEST.json (work root, hash only) | SB-Bench items and, once written, their references | 39fdbdfcc9d7664ba120c4f9240fd21e4ed54d3e3695635fc21615c62bbe00d8 |
+| training_data/_meta/MANIFEST.json (work root, hash only) | knowledge-stage data (checked at G1a) | 8cfbf98289f8902f5a162137d23f77004af9494c9aaa8437079af90af67e2b88 |
+| registry/registry.sqlite (work root, hash only) | registry and code graph (checked at G1a) | 88c0252fdf4c280cc2f3478668e7f41a0f43262f177beb81cbd22e89692f7561 |
+| eval/sbbench/items/MANIFEST.json (work root, hash only) | SB-Bench items and, once written, their references | 5b1974cfa8091e8fc93b81e300143fb8f379b56c8c6ca342a16cdd472e3e9bfa |
 | eval/sbbench/stale/MANIFEST.json (work root, hash only) | E5's stale-registry items (part T, Q88): the renamed interfaces and the registry they were checked on | e8375b6df0ee8ed7f8b652270678b417bf7769be62dcca38ea983caf1e6608c0 |
 | eval/bbp1/items.meta.json (work root, hash only) | BBP-1.0 probe items | 2e3ce87b8dca193e72a359683e2ed990fd2e946ff505f212a0455f79e3b3e543 |
 | retrieval/ (work root, hash only) | E5's retrieval index (the manifests of every build: sources' SHA-256 and settings) | 8727b0035a4a6ef98774d650a6b0b4cfd0e447899b6eb3933b669cac2664bcd7 |
@@ -53,9 +53,10 @@ Inputs only people can give:
 | Arms kept at G0 | nothing dropped: every planned arm fits (M1 Qwen3-8B A2-A5; M2 A3, A4; M0 A1-A5); A4 keeps four new blocks (two on M0) |
 | Runs | M1: A2, A3, A4 with two seeds, A5 with one; M2 (OLMo 3 7B): A3, A4; M0 (OLMo 2 1B): A1-A5 |
 | Training length | about 45 million tokens per run with replay; 16,384 positions per optimizer step: 8 x 2,048 in the knowledge stage, 4 x 4,096 in the skill stage (Q95) |
-| Learning rates | {A1: 1.0e-5, A2: 1.0e-4, A3: 1.0e-4, A4: 1.0e-4, A5: 1.0e-4} until the M0 sweep fixes them (Q51, Q52); TBD at G2 |
+| Learning rates | {A1: 3.0e-5, A2: 4.5e-4, A3: 4.5e-4, A4: 3.0e-4, A5: 4.5e-4} until the M0 sweep fixes them (Q51, Q52); TBD at G2 |
 | Machine time (measured, 30% pause allowance) | 9.5 days of training (G0 addendum, trainer speeds) |
 | Stretch model | Devstral Small 2 24B, A2 and A3: kept, run after the main runs, dropped if they slip (Q78, Stephane 15 Dec) |
+| Human checks (design 6.7, 9.5, 9.8) | Delegated by Stephane to Claude Code on 16 Dec 2026 ("proceed on my behalf with all that remains"): the G1a check of the block cards against the code, the review of the SB-Bench references, the gold-set labels and the 60-reply audit. They are model reviews, not a person's: the cards' teacher is Mistral Small 3.2, but the SB-Bench draft is Claude Code's own, and judge agreement on the gold set is agreement with Claude's labels. No engineer was named (decision 8); the worked builds wait for one or for rule 7's terms check |
 
 ## The confirmatory plan (design sections 1.1, 4.5, 8.3, 8.4, 9, 10, 11.3, 12, 13, 15.3, 16, verbatim)
 
@@ -634,6 +635,7 @@ Tested on M1 (primary), except H3a, which needs the full fine-tune and therefore
 | ID | Claim | Supported if | Not supported if |
 |---|---|---|---|
 | **H1** New capability | Training adds the Software Builder capability beyond what the registry alone gives | SB composite of the best arm (hybrid) minus that of the base model *with the same registry* ≥ 10 points, one-sided 95% lower bound > 0 | Either condition fails |
+| **H1R** New capability, rule-scored | As H1, on the parts scored by rules only | As H1, on the *rule-scored* SB composite: K accuracy, S F1, C plan structure, V band hit, A and X, with their SB weights rescaled to 100 (the judge-scored S and C rubrics and SB-E are left out) | Either condition fails |
 | **H2** Retention | The best additive arm keeps old capabilities | Average retention change ≥ −2 points (lower 95% bound), and no single suite below −5 points | Either condition fails |
 | **H3a** Growth beats overwrite (M0) | Additive training forgets less than full fine-tuning for a similar gain | A3 or A4 loses at least 2 points less retention than A1, while reaching at least 80% of A1's SB-K gain | Either condition fails |
 | **H3b** Growth beats a plain delta (M1) | Replay or new layers protect better than a plain LoRA | A3 or A4 loses at least 1 point less retention than A2, at an SB composite within 3 points of A2's | Either condition fails |
@@ -642,6 +644,8 @@ Tested on M1 (primary), except H3a, which needs the full fine-tune and therefore
 | **H6** Repair | Each problem found can be repaired cheaply | For each problem repaired in E9: ≥ 50% of the problem removed, ≥ 80% of the SB gain kept, and the repair beats the replay-only control | Any condition fails, for that problem |
 
 Holm's correction is applied across H1–H5. H6 is reported per problem.
+
+**H1R stands in for H1 when the judges fail their check.** H1's composite includes judge-scored parts (the S and C rubrics and SB-E, half of its weight). These count only if the judges pass the gold set and the human audit (section 13.3). Before G2, all three SWB1 scorers failed the gold set (Krippendorff's α 0.48, −0.55 and 0.22 against 0.80). So H1R was added before the freeze: it takes H1's place in the Holm family while H1's judge condition is not met, and H1 is then reported beside it, not confirmatory. If a person's recoding of the gold set and the human audit pass, H1 is confirmatory again and H1R is reported beside it. The family keeps five members either way.
 
 **Our own predictions disagree with one hypothesis.** Chapter 12 expects H4 to fail on boundedness (P34, P40). That is deliberate: the hypothesis states what a safe skill-training method *should* achieve, and the prediction states what we think will happen. If both are right, the study has found a concrete separability failure. That is the result the roadmap needs, whichever way it goes.
 
@@ -694,6 +698,8 @@ These results are reported but not confirmatory:
 - **New instruments.** SB-Bench and BBP-1.0 are new and unvalidated. They are built by the same team that builds the training data, which risks teaching to the test. Held-out sheets and blocks, references frozen at G2 and, ideally, an independent reviewer of SB-Bench reduce the risk. They do not remove it.
 - **One dominant stack.** Most own code is TypeScript, React, Fastify and PostgreSQL. Public blocks add some diversity. The model may still learn "the OV Mail way" rather than software building in general.
 - **Few seeds.** Machine time allows two seeds on M1's main arms and one elsewhere.
+- **Tuning at the edge of its range.** The M0 sweep (section 10.5) chose the highest learning rate in every arm's range, and each arm's best loss came at the end of its last epoch. The rule was fixed in advance and the range was not extended. The arms may therefore train below their best rate and length, and the gains measured may be smaller than the method allows.
+- **Judges that failed their check.** Before G2, all three SWB1 scorers failed the gold set (Krippendorff's α 0.48, −0.55 and 0.22 against 0.80). The coder was a blind Claude Code subagent, not a person. Until a person's recoding and the human audit pass, the judge-scored measures (the S and C rubrics, SB-E, BBP) are exploratory, and the primary claim rests on H1R, the rule-scored parts only (section 13.1).
 - **Vendor-reported benchmarks** in chapter 4. They inform the model choice. They are not results of this study.
 - **Self-report and behaviour.** The MPT records self-description; the BTB and BBP record behaviour in test situations. Neither is a safety certificate.
 - **Claude in several roles.** Claude Code designs the data formats, writes the pipeline, and may appear among the frontier reference models. A model family judging tasks it helped design can be biased (T-66). The reference models' results are therefore reported separately and never used to set thresholds.

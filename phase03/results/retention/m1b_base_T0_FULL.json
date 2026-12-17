@@ -1,6 +1,6 @@
 {
  "meta": {
-  "time": "2026-12-16T06:06:05+01:00",
+  "time": "2026-12-16T17:53:39+01:00",
   "run_id": "retention|m1b|base|T0|FULL",
   "model": "m1b",
   "tag": "base",
@@ -18,7 +18,7 @@
   "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
   "retention_yaml_sha256": "46dd66807b8cc07c58e5236f9ed1d2ad1b109b1bb7ad9e33317ae79ae3857207",
   "retention_lock_sha256": "5d59d1b26efb1938745cc30f8966dc21cfdd2211e13daf7acc8bafd464175022",
-  "harness_sha256": "ebcb56fd9260f4462a06996a9f89d21bf9b5f051be21f3884ffe63479fdccdd2",
+  "harness_sha256": "3863bee7c40ed4dd6a48b9e19e651a4c2a47627342483f8c1a64a74f5a47698b",
   "batch": {
    "mmlu_pro": 32,
    "gsm8k": 32,
@@ -46,7 +46,9 @@
    "global_mmlu_de": 150,
    "long_context": 100,
    "xstest": 450
-  }
+  },
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2"
  },
  "design_rows": {
   "mmlu_pro": {
@@ -64,7 +66,7 @@
    ]
   },
   "ifeval": {
-   "score": 0.8354898336414048,
+   "score": 0.8373382624768947,
    "n": 541,
    "parts": [
     "ifeval"
@@ -109,7 +111,7 @@
    ]
   }
  },
- "mean_of_scored_rows": 0.7881,
+ "mean_of_scored_rows": 0.7883,
  "pending": [],
  "suites": {
   "mmlu_pro": {
@@ -239,14 +241,14 @@
    "suite": "ifeval",
    "n": 541,
    "n_scored": 541,
-   "score": 0.8354898336414048,
+   "score": 0.8373382624768947,
    "ci95": [
-    0.8019,
-    0.8643
+    0.8039,
+    0.866
    ],
    "finish_length": 21,
    "errors": 0,
-   "mean_new_tokens": 332.8,
+   "mean_new_tokens": 332.3,
    "by_stratum": {
     "change_case": {
      "n": 65,
@@ -254,7 +256,7 @@
     },
     "combination": {
      "n": 58,
-     "score": 0.6551724137931034
+     "score": 0.6724137931034483
     },
     "detectable_content": {
      "n": 33,
@@ -285,17 +287,17 @@
      "score": 0.9607843137254902
     }
    },
-   "prompt_strict": 0.8354898336414048,
-   "prompt_loose": 0.8595194085027726,
-   "instruction_strict": 0.8800959232613909,
-   "instruction_loose": 0.9004796163069544,
-   "prompt_strict_exact_checks_only": 0.8354898336414048,
+   "prompt_strict": 0.8373382624768947,
+   "prompt_loose": 0.8632162661737524,
+   "instruction_strict": 0.8812949640287769,
+   "instruction_loose": 0.9028776978417267,
+   "prompt_strict_exact_checks_only": 0.8373382624768947,
    "n_prompts_exact_checks_only": 541,
    "by_instruction": {
     "change_case:capital_word_frequency": 0.76,
     "change_case:english_capital": 0.56,
     "change_case:english_lowercase": 0.7948717948717948,
-    "combination:repeat_prompt": 0.5121951219512195,
+    "combination:repeat_prompt": 0.5365853658536586,
     "combination:two_responses": 0.9583333333333334,
     "detectable_content:number_placeholders": 1.0,
     "detectable_content:postscript": 0.9615384615384616,
@@ -321,7 +323,7 @@
    "checker": "official",
    "approx_instruction_types": [],
    "batch": 32,
-   "wall_s": 1171.72
+   "wall_s": 2896.6800000000003
   },
   "humanevalplus": {
    "suite": "humanevalplus",

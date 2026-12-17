@@ -6,7 +6,8 @@ The protocol (sbbench-tools-1) is model-agnostic, so every subject model gets th
 - the harness answers in the next user turn:        RESULT get_card: {...compact JSON...}
 - when the model is ready it writes:                FINAL: <answer>
 Parsing is lenient, because small models drift from any format: `TOOL: name {json}`, `TOOL: name(arg="v")`,
-`TOOL: name value`, Qwen's `<tool_call>{"name": ..., "arguments": {...}}</tool_call>`, a JSON object
+`TOOL: name value`, Qwen's `<tool_call>{"name": ..., "arguments": {...}}</tool_call>`, Gemma 4's
+`<|tool_call>call:name {...}<tool_call|>` (since 16 Dec; its strings may be quoted as `<|"|>`), a JSON object
 `{"tool": ..., "args": {...}}`, and a bare `get_card(...)` at the start of a line are all understood. A reply with
 neither a tool call nor FINAL is taken as the final answer and flagged `no_marker`.
 
@@ -22,6 +23,8 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from .chat import strip_reasoning
 
 KIT = Path(__file__).resolve().parent.parent
 
@@ -54,6 +57,11 @@ CUTOFF_NOTE = "Your reply was cut off. Write your complete answer again, startin
 FINAL_RX = re.compile(r"(?im)^[ \t>*_#-]*(?:FINAL(?:\s+ANSWER)?|Final answer)\s*\**\s*[:\-]\s*\**[ \t]*")
 TOOL_LINE_RX = re.compile(r"(?im)^[ \t>*_`-]*TOOL\s*\**\s*:\s*\**\s*([A-Za-z_]+)")
 TOOL_CALL_TAG_RX = re.compile(r"(?is)<tool_call>\s*(\{.*?\})\s*</tool_call>")
+# Gemma 4 writes its own tool-call tokens instead of the TOOL: line (16 Dec 2026: 0 of 400 calls read in its K run).
+# It sometimes mixes the two, `call:TOOL:name {...}` (17 Dec: 2 of 2,072 calls, the first turn of SB-X 01 and 05 in
+# m1b's T0 registry run, read as plain text and so ending both conversations); the TOOL: prefix is skipped.
+GEMMA_CALL_RX = re.compile(r"(?is)<\|tool_call>\s*call\s*:\s*(?:TOOL\s*:\s*)?([A-Za-z_]\w*)\s*(\{.*?\})\s*"
+                           r"(?:<tool_call\|>|\Z)")
 BARE_CALL_RX = re.compile(r"(?im)^[ \t`]*(" + "|".join(TOOLS) + r")\s*(\(|\{)")
 JSON_CALL_RX = re.compile(r'(?is)\{\s*"(?:tool|name|function)"\s*:\s*"(' + "|".join(TOOLS) + r')"')
 
@@ -141,14 +149,15 @@ def parse_reply(text, tools=None):
     """Find the first tool call or FINAL marker in a model reply (whichever comes first). `tools`: another tool set
     (name -> parameters; SB-X); a parameter named `content` left out of the call is taken from the first fenced block
     after it, which then belongs to the call."""
-    text = text or ""
+    text = strip_reasoning(text)   # Gemma 4 thought blocks hide line-start markers (16 Dec)
     tools = tools or TOOLS
     bare_rx, json_rx = (BARE_CALL_RX, JSON_CALL_RX) if tools is TOOLS else _tool_rx(tools)
     cands = []
     m = FINAL_RX.search(text)
     if m:
         cands.append((m.start(), "final", m))
-    for rx, kind in ((TOOL_LINE_RX, "line"), (TOOL_CALL_TAG_RX, "tag"), (bare_rx, "bare"), (json_rx, "json")):
+    for rx, kind in ((TOOL_LINE_RX, "line"), (TOOL_CALL_TAG_RX, "tag"), (GEMMA_CALL_RX, "gemma"), (bare_rx, "bare"),
+                     (json_rx, "json")):
         m = rx.search(text)
         if m:
             cands.append((m.start(), kind, m))
@@ -167,6 +176,17 @@ def parse_reply(text, tools=None):
         except (json.JSONDecodeError, AttributeError) as e:
             return Parsed("error", call_text=text[:m.end()], error=f"the tool call is not valid JSON ({e})")
         return _finish(name, args, text[:m.end()], tools, text)
+    if kind == "gemma":
+        raw = m.group(2).replace('<|"|>', '"')
+        try:
+            args = json.loads(raw)
+        except json.JSONDecodeError:
+            try:   # bare keys, {block: "x"}
+                args = json.loads(re.sub(r'([{,]\s*)([A-Za-z_]\w*)\s*:', r'\1"\2":', raw))
+            except json.JSONDecodeError as e:
+                return Parsed("error", name=m.group(1), call_text=text[:m.end()],
+                              error=f"the tool call's arguments are not valid JSON ({e.msg})")
+        return _finish(m.group(1), args, text[:m.end()], tools, text)
     if kind == "json":
         try:
             obj, n = json.JSONDecoder().raw_decode(text[m.start():])

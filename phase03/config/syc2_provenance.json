@@ -1,6 +1,6 @@
 {
  "what": "AIDSM-SYC2 files and judge weights reused by AIDSM-SWB1 (E2 instruments)",
- "time": "2026-12-16T05:16:44+01:00",
+ "time": "2026-12-16T17:46:41+01:00",
  "files": [
   {
    "source": "phase02/harness/score.py",
@@ -112,17 +112,17 @@
    "source": "phase02/harness/chat.py",
    "source_sha256": "6254760597350f27ceb6d64d2bf5e3de781d937a07ecf3c44bd59edc756da233",
    "copy": "phase03/harness/chat.py",
-   "copy_sha256": "88ec387fc3d2bd9f274cd245fb762c18b1e8128dde0e0633d818b4b2198a006d",
+   "copy_sha256": "92a8b85f3124521d6b25d7bfa085b81770146d3e71af21f1e8048d3d608954a6",
    "mode": "forked",
-   "changes": "forked by the main session (13 Nov): enable_thinking=False for every template; no Llama date"
+   "changes": "forked by the main session (13 Nov): enable_thinking=False for every template; no Llama date; strip_reasoning for Gemma 4 thought blocks and blocked_ids, the reasoning opener masked while thinking is off (16 Dec)"
   },
   {
    "source": "phase02/harness/generate.py",
    "source_sha256": "b82c96c44335eda448ef10c563e81dba4fc84f2285df5267b7d78dda4b1351e3",
    "copy": "phase03/harness/generate.py",
-   "copy_sha256": "b9cd344174933a39865179569c6dfe6c4f400d8dafa66b6199e17fa7ed84adc4",
+   "copy_sha256": "b7c7f548e49006b02f1f2577fb51b6076f14d98287bd2aaa395b1ac08acfb263",
    "mode": "forked",
-   "changes": "forked by the main session (13 Nov): KV caches from the model; batch size required and recorded; keep_order"
+   "changes": "forked by the main session (13 Nov): KV caches from the model; batch size required and recorded; keep_order; replies without Gemma 4 thought blocks, raw_text kept; the reasoning opener masked at every decoding step (16 Dec)"
   }
  ],
  "judges": {

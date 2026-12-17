@@ -1,0 +1,66 @@
+{
+ "time": "2026-12-17T13:01:08+01:00",
+ "state": "submitted",
+ "draft": "6b22324bc4bc8c3929ea9722",
+ "draft_node": "wdfx3",
+ "draft_url": "https://osf.io/registries/drafts/6b22324bc4bc8c3929ea9722/metadata",
+ "project": null,
+ "why_no_project": "OSF disabled project creation on 16 Nov 2026 (API 405); registrations unaffected",
+ "schema": {
+  "name": "Open-Ended Registration",
+  "version": 4,
+  "id": "6afb9b928dd335a001daa56c"
+ },
+ "license": {
+  "name": "CC-By Attribution 4.0 International",
+  "id": "563c1cf88c5e4a3877f9e96a",
+  "year": "2026",
+  "holder": "Stephane van der Aa"
+ },
+ "subjects": [
+  "Artificial Intelligence and Robotics",
+  "Computer Sciences",
+  "Physical Sciences and Mathematics"
+ ],
+ "tags": 9,
+ "contributors": 1,
+ "made_by": "Claude Code in Stephane's signed-in OSF session, on his request",
+ "osf_terms_accepted": true,
+ "related": [
+  "https://osf.io/zyktw",
+  "https://osf.io/5g8zn",
+  "https://osf.io/8pzyr"
+ ],
+ "osf_terms_checked": "2026-12-16T08:07:02+01:00",
+ "files": [
+  {
+   "file": "results/preregistration.md",
+   "what": "the pre-registration (design's confirmatory sections verbatim, choices made before the freeze, SHA-256 of every frozen file)",
+   "sha256": "20db9f7dcfd851f86b5be7f47ede2d111d67bddcc60280c2101fb5115f3973b5",
+   "osf_file_id": "6b23ced29370e5fb902b93d5"
+  },
+  {
+   "file": "results/freeze.json",
+   "what": "the G2 freeze record: time, how G2 passed, every frozen hash",
+   "sha256": "da536e54c16982effec2bf0f36414c17bb6922a7cff2e00f9fc64ec87dc490bf",
+   "osf_file_id": "6b23ced51dbde0e0b2f3dcc4"
+  },
+  {
+   "file": "docs/AI-DSM_Phase03_Research_New_Capability.pdf",
+   "what": "the full design",
+   "sha256": "9df30ff0bf3be2e402bf822b27f8b87c8624661b47b96b02252f6401fed04c8b",
+   "osf_file_id": "6b23ced8973dd26c5ffea406"
+  }
+ ],
+ "summary_sha256": "39f5af0c7acff99770ce1b3c381ed4f89547334348f95cdf781277a5fdde10c2",
+ "foreknowledge": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "registration": "5cq6m",
+ "url": "https://osf.io/5cq6m",
+ "date_registered": "2026-12-17T12:01:03.881097Z",
+ "pending": true,
+ "archiving": true,
+ "embargoed": false,
+ "embargo_end_date": null,
+ "public": false,
+ "submit_note": "submitted with API 2.20 without registration_choice (deprecated in 2.19); scripts/osf_register.py is frozen at G2 and was imported unchanged"
+}

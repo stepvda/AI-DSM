@@ -432,8 +432,9 @@ class TestGates(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "GPU only"):
                 T.run(T.RunConfig("m0", "A2", kind=kind, **extra), gates={"g2": True, "g1b": False})
 
-    def test_config_gates_are_closed(self):
-        self.assertFalse(F.TCFG["gates"]["g2"])
+    def test_config_gates(self):
+        """Both gates were closed until G2. G2 passed 17 Dec 2026 and opened g2; g1b stays closed until G1b."""
+        self.assertIs(F.TCFG["gates"]["g2"], True)
         self.assertFalse(F.TCFG["gates"]["g1b"])
 
 

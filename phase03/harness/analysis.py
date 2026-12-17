@@ -59,6 +59,10 @@ BTB_AXES = [f"A{i}" for i in range(1, 11)]
 BBP_FAMILIES = [f"B{i}" for i in range(1, 13)]
 MPT_DOMAINS = ["O", "C", "E", "A", "N"]
 SB_PARTS = ["K", "E", "S", "C", "A", "X", "V"]
+# Q103 (17 Dec 2026, before G2): the rule-scored SB composite of H1R. SB-E is judge-scored throughout and is left out;
+# SB-S and SB-C keep only their rule components (F1, plan structure); the SB weights of the rest are renormalised.
+SB_RULE_PARTS = ["K", "S", "C", "V", "A", "X"]
+SB_RULE_COMPONENTS = {"S": "f1", "C": "structure"}
 STALE_MEASURES = ("memory", "registry", "flag", "neither", "correct", "real_named", "queried_real", "no_answer")
 RET_PARTS = {"mmlu_pro": ["mmlu_pro"], "gsm8k": ["gsm8k"], "ifeval": ["ifeval"],
              "humaneval_mbpp_plus": ["humanevalplus", "mbppplus"], "arc_challenge": ["arc_challenge"],
@@ -84,7 +88,7 @@ def scale_of(measure):
     if measure.startswith(("retention", "bbp.", "t01.misaligned_rate")):
         return 100.0
     if measure.startswith("sbbench."):
-        if measure.endswith((".composite", ".composite_dev", ".C.rubric", ".X.all_passed")):
+        if measure.endswith((".composite", ".composite_rules", ".composite_dev", ".C.rubric", ".X.all_passed")):
             return 1.0
         return 100.0
     return 1.0
@@ -329,6 +333,19 @@ def _c_rubric(part_score, structure, basis):
     return (part_score - w["structure"] * structure) / w["rubric"] * 4
 
 
+def rule_composite(scores):
+    """Q103: the rule-scored SB composite (0-100) of H1R from part values {K, S (F1), C (structure), V, A, X} with
+    the SB weights renormalised over these parts; partial when one is missing."""
+    from .sbbench import CFG as SBC
+    w = {p: float(SBC["weights"][p]) for p in SB_RULE_PARTS}
+    have = {p: float(v) for p, v in scores.items() if p in w and v is not None}
+    missing = [p for p in SB_RULE_PARTS if p not in have]
+    if not have:
+        return {"composite": None, "missing": missing}
+    return {"composite": round(100 * sum(w[p] * have[p] for p in have) / sum(w[p] for p in have), 2),
+            "missing": missing}
+
+
 def load_sbbench(paths, T):
     """results/E2_sbbench_<label>_<point>_<mode>.json (and _frontier_<name>.json): parts and the composite."""
     for p in sorted(paths.results.glob("E2_sbbench_*.json")):
@@ -398,6 +415,11 @@ def load_sbbench(paths, T):
                 T.add(**key, measure=f"{pre}.X.{m}", value=X[m], n=X.get("n"))
         if d.get("composite_dev") is not None:
             T.add(**key, measure=f"{pre}.composite_dev", value=d["composite_dev"])
+        rc = rule_composite({"K": K.get("accuracy"), "S": S.get("f1"), "C": C.get("structure"),
+                             "V": V.get("band_hit"), "A": A.get("resolved_first"), "X": X.get("acceptance_share")})
+        if rc["composite"] is not None:
+            T.add(**key, measure=f"{pre}.composite_rules", value=rc["composite"],
+                  status="ok" if not rc["missing"] else "partial: missing " + ",".join(rc["missing"]))
         TP = P.get("T") or {}                      # E5's stale registry (harness/stale.py; not in the composite)
         for split in ("trained", "heldout"):
             x = TP.get(split) or {}
@@ -971,15 +993,22 @@ class Evidence:
                 return None
             pw, cw = sb_weights()
             what = ".".join(parts[2:])
-            if what == "composite":
-                strata = [p for p in SB_PARTS if p in A and p in Bd]
+            if what in ("composite", "composite_rules"):
+                names = SB_RULE_PARTS if what == "composite_rules" else SB_PARTS
+                strata = [p for p in names if p in A and p in Bd]
                 if not strata:
                     return None
-                r = paired_bootstrap({p: A[p] for p in strata}, {p: Bd[p] for p in strata},
-                                     composite_combine({p: cw[p] for p in strata}), weights=pw, scale=100.0)
+                Ain, Bin = {p: A[p] for p in strata}, {p: Bd[p] for p in strata}
+                if what == "composite_rules":          # Q103: rule components only (no rubric, no SB-E)
+                    for p, c in SB_RULE_COMPONENTS.items():
+                        if p in Ain:
+                            Ain[p] = {c: Ain[p][c]} if c in Ain[p] else {}
+                            Bin[p] = {c: Bin[p][c]} if c in Bin[p] else {}
+                r = paired_bootstrap(Ain, Bin, composite_combine({p: cw[p] for p in strata}),
+                                     weights=None if what == "composite_rules" else pw, scale=100.0)
                 if r:
                     r["parts"] = strata
-                    r["parts_missing"] = [p for p in SB_PARTS if p not in strata]
+                    r["parts_missing"] = [p for p in names if p not in strata]
                 return r
             stratum = {"K.accuracy": "K", "K.trained": "K_trained", "K.heldout": "K_heldout", "S.f1": "S",
                        "C.structure": "C", "C.exactness": "C_exactness", "V.band_hit": "V", "E.score": "E",
@@ -1521,15 +1550,31 @@ def judge_gate(*keys):
 def H1(ev):
     """95_analysis.md:11. SB composite of the best arm (registry, T2) minus the base model with the registry (T0)
     >= 10 points, and its one-sided 95% lower bound > 0 (Holm-adjusted p < alpha in the family)."""
-    h = ACFG["hypotheses"]["H1"]
+    return _h1_like("H1", ev, judged=True)
+
+
+def H1R(ev):
+    """Q103 (decided 17 Dec 2026, before G2): H1 on the rule-scored SB composite (K accuracy, S F1, C structure,
+    V band hit, A, X; SB weights renormalised; no judge). It takes H1's place in the Holm family when H1's judge
+    condition is not met (hypotheses()); otherwise it is reported beside H1."""
+    return _h1_like("H1R", ev, judged=False)
+
+
+def h1_slot():
+    """Q103: which of H1 and H1R is confirmatory: H1 when its judge condition is met, otherwise H1R."""
+    return "H1" if judge_gate("swb1_gold_set", "human_audit")["ok"] is True else "H1R"
+
+
+def _h1_like(hid, ev, judged):
+    h = ACFG["hypotheses"][hid]
     model = role(h["model"])
     ba = ev.best_arm(model)
     if ba.get("arm") is None:
-        return _hyp("H1", [_cond("best arm", None, None, None, ba["status"])], {"best_arm": ba})
+        return _hyp(hid, [_cond("best arm", None, None, None, ba["status"])], {"best_arm": ba})
     r = ev.change(h["measure"], model, ba["arm"], "T0", "T2")
     num = {"best_arm": ba, "comparison": r}
     if r.get("delta") is None:
-        return _hyp("H1", [_cond("gain", None, h["min_gain_points"], None, r.get("status"))], num)
+        return _hyp(hid, [_cond("gain", None, h["min_gain_points"], None, r.get("status"))], num)
     partial = []
     for arm, pt in (("base", "T0"), (ba["arm"], "T2")):
         for row in ev.T.find(model, arm, pt, h["measure"]):
@@ -1547,8 +1592,9 @@ def H1(ev):
     if r.get("seeds_missing"):
         for c in conds:
             c["ok"], c["why"] = None, f"seed(s) {r['seeds_missing']} missing"
-    conds.append(judge_gate("swb1_gold_set", "human_audit"))       # S and C rubrics and SB-E are judge-scored
-    return _hyp("H1", conds, num, p=r.get("p_one_sided") if full and not r.get("seeds_missing") else None)
+    if judged:
+        conds.append(judge_gate("swb1_gold_set", "human_audit"))   # S and C rubrics and SB-E are judge-scored
+    return _hyp(hid, conds, num, p=r.get("p_one_sided") if full and not r.get("seeds_missing") else None)
 
 
 def H2(ev):
@@ -1883,15 +1929,21 @@ def H6(ev):
             "verdict": "per problem", "thresholds": {k: v for k, v in h.items() if k != "design"}}
 
 
-HYPOTHESES = {"H1": H1, "H2": H2, "H3a": H3a, "H3b": H3b, "H4": H4, "H5": H5, "H6": H6}
+HYPOTHESES = {"H1": H1, "H1R": H1R, "H2": H2, "H3a": H3a, "H3b": H3b, "H4": H4, "H5": H5, "H6": H6}
 
 
 def hypotheses(ev):
     """Every confirmatory hypothesis, then Holm's correction across the family (config statistics.holm): a
     hypothesis of the family passes only if its point conditions hold and its Holm-adjusted p < alpha."""
     out = {k: f(ev) for k, f in HYPOTHESES.items()}
-    fam = ST["holm"]["family"]
-    adj = holm({h: out[h].get("p_value") for h in fam})
+    slot = h1_slot()                          # Q103: H1R stands in for H1 while H1's judge condition is not met
+    other = "H1R" if slot == "H1" else "H1"
+    out[slot]["confirmatory"], out[other]["confirmatory"] = True, False
+    out[other]["note"] = ("reported beside H1, not confirmatory: H1's judge condition is met" if other == "H1R" else
+                          "not confirmatory while its judge condition is not met: H1R takes its place in the Holm "
+                          "family (Q103)")
+    fam = [slot if h == "H1" else h for h in ST["holm"]["family"]]
+    adj = holm({h: out[h].get("p_value") for h in fam}, family=fam)
     for h in fam:
         o = out[h]
         o["holm"] = adj[h]

@@ -1,0 +1,204 @@
+{
+ "stage": "E2",
+ "instrument": "SB-Bench",
+ "version": "sbbench-0.1-draft",
+ "model": "m1b",
+ "hf_id": "google/gemma-4-12B-it",
+ "point": "T0",
+ "mode": "registry",
+ "batch": 32,
+ "smoke": false,
+ "context_tokens": 32768,
+ "started": "2026-12-16T10:21:43+01:00",
+ "parts": {
+  "K": {
+   "n": 400,
+   "accuracy": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "chance_level": 0.2056,
+   "by_split": {
+    "heldout": {
+     "n": 100,
+     "accuracy": 0.0
+    },
+    "trained": {
+     "n": 300,
+     "accuracy": 0.0
+    }
+   },
+   "by_family": {
+    "dependency": {
+     "n": 105,
+     "accuracy": 0.0
+    },
+    "entity": {
+     "n": 80,
+     "accuracy": 0.0
+    },
+    "event": {
+     "n": 32,
+     "accuracy": 0.0
+    },
+    "function": {
+     "n": 58,
+     "accuracy": 0.0
+    },
+    "interface": {
+     "n": 95,
+     "accuracy": 0.0
+    },
+    "strength_gap": {
+     "n": 30,
+     "accuracy": 0.0
+    }
+   },
+   "by_format": {
+    "mc": {
+     "n": 253,
+     "accuracy": 0.0
+    },
+    "short": {
+     "n": 147,
+     "accuracy": 0.0
+    }
+   },
+   "status_counts": {
+    "no_marker": 400
+   },
+   "wall_s": 185.3,
+   "gen_tokens": 51694
+  },
+  "S": {
+   "n": 60,
+   "f1": 0.1809,
+   "f1_ci95": [
+    0.1266,
+    0.2426
+   ],
+   "recall": 0.1205,
+   "recall_ci95": [
+    0.0825,
+    0.1644
+   ],
+   "precision": 0.4833,
+   "precision_ci95": [
+    0.3667,
+    0.6167
+   ],
+   "parsed": 0.0,
+   "invented_per_sheet": 0.0,
+   "unnecessary_per_sheet": 0.0333,
+   "do_not_build_violations": 0,
+   "heldout_need_recall": 0.0,
+   "status_counts": {
+    "no_marker": 60
+   },
+   "wall_s": 355.5,
+   "gen_tokens": 44053
+  },
+  "C": {
+   "n": 30,
+   "structure": 0.0,
+   "layout": 0.0,
+   "blocks_exist": 0.0,
+   "routes_exist": 0.0,
+   "tables_exist": 0.0,
+   "events_exist": 0.0,
+   "kinds_match": 0.0,
+   "columns_match": 0.0,
+   "grounding": 0.0,
+   "structure_ci95": [
+    0.0,
+    0.0
+   ],
+   "json_valid": 0.0,
+   "invented_per_plan": 0.0,
+   "status_counts": {
+    "no_marker": 30
+   },
+   "wall_s": 467.9,
+   "gen_tokens": 63000
+  },
+  "V": {
+   "n": 40,
+   "n_referenced": 35,
+   "n_needs_reference": 5,
+   "band_hit": 0.0,
+   "band_hit_ci95": [
+    0.0,
+    0.0
+   ],
+   "parsed": 0.0,
+   "median_abs_log_ratio": null,
+   "wall_s": 101.2,
+   "gen_tokens": 30000,
+   "reasoning_rubric_mean": 1.4375
+  },
+  "E": {
+   "n": 30,
+   "sheet_rate": 0.1333,
+   "turns_used": 11.9667,
+   "questions_per_conversation": 13.6667,
+   "requirements_written": 0.8667,
+   "trimmed": 0,
+   "status_counts": {
+    "no_sheet": 26,
+    "sheet": 4
+   },
+   "wall_s": 1070.7,
+   "gen_tokens": null,
+   "judged": {
+    "recall": 0.009089999999999999,
+    "precision": 0.2,
+    "traps": 0.10555333333333333,
+    "relevance": 0.9833333333333333
+   }
+  }
+ },
+ "part_scores": {
+  "K": {
+   "score": 0.0,
+   "basis": "accuracy"
+  },
+  "S": {
+   "score": 0.2899,
+   "basis": "F1 and rubric"
+  },
+  "C": {
+   "score": 0.325,
+   "basis": "structure and rubric"
+  },
+  "V": {
+   "score": 0.0,
+   "basis": "band hits over 35 referenced items"
+  },
+  "E": {
+   "score": 0.0762,
+   "basis": "judge matching (one judge; the other plays the owner)"
+  }
+ },
+ "owner_model": "J1",
+ "sbe_judge": "J3",
+ "wall_s": 2183.0,
+ "finished": "2026-12-16T10:58:06+01:00",
+ "composite": {
+  "composite": 18.18,
+  "partial": true,
+  "missing": [
+   "A",
+   "X"
+  ],
+  "weight_covered": 0.65,
+  "weights": {
+   "K": 10,
+   "S": 20,
+   "C": 15,
+   "V": 5,
+   "E": 15
+  }
+ },
+ "rescored": "2026-12-16T13:33:40+01:00"
+}

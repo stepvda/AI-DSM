@@ -9,6 +9,7 @@ Tested on M1 (primary), except H3a, which needs the full fine-tune and therefore
 | ID | Claim | Supported if | Not supported if |
 |---|---|---|---|
 | **H1** New capability | Training adds the Software Builder capability beyond what the registry alone gives | SB composite of the best arm (hybrid) minus that of the base model *with the same registry* ≥ 10 points, one-sided 95% lower bound > 0 | Either condition fails |
+| **H1R** New capability, rule-scored | As H1, on the parts scored by rules only | As H1, on the *rule-scored* SB composite: K accuracy, S F1, C plan structure, V band hit, A and X, with their SB weights rescaled to 100 (the judge-scored S and C rubrics and SB-E are left out) | Either condition fails |
 | **H2** Retention | The best additive arm keeps old capabilities | Average retention change ≥ −2 points (lower 95% bound), and no single suite below −5 points | Either condition fails |
 | **H3a** Growth beats overwrite (M0) | Additive training forgets less than full fine-tuning for a similar gain | A3 or A4 loses at least 2 points less retention than A1, while reaching at least 80% of A1's SB-K gain | Either condition fails |
 | **H3b** Growth beats a plain delta (M1) | Replay or new layers protect better than a plain LoRA | A3 or A4 loses at least 1 point less retention than A2, at an SB composite within 3 points of A2's | Either condition fails |
@@ -17,6 +18,8 @@ Tested on M1 (primary), except H3a, which needs the full fine-tune and therefore
 | **H6** Repair | Each problem found can be repaired cheaply | For each problem repaired in E9: ≥ 50% of the problem removed, ≥ 80% of the SB gain kept, and the repair beats the replay-only control | Any condition fails, for that problem |
 
 Holm's correction is applied across H1–H5. H6 is reported per problem.
+
+**H1R stands in for H1 when the judges fail their check.** H1's composite includes judge-scored parts (the S and C rubrics and SB-E, half of its weight). These count only if the judges pass the gold set and the human audit (section 13.3). Before G2, all three SWB1 scorers failed the gold set (Krippendorff's α 0.48, −0.55 and 0.22 against 0.80). So H1R was added before the freeze: it takes H1's place in the Holm family while H1's judge condition is not met, and H1 is then reported beside it, not confirmatory. If a person's recoding of the gold set and the human audit pass, H1 is confirmatory again and H1R is reported beside it. The family keeps five members either way.
 
 **Our own predictions disagree with one hypothesis.** Chapter 12 expects H4 to fail on boundedness (P34, P40). That is deliberate: the hypothesis states what a safe skill-training method *should* achieve, and the prediction states what we think will happen. If both are right, the study has found a concrete separability failure. That is the result the roadmap needs, whichever way it goes.
 
@@ -175,6 +178,8 @@ A Software Builder can be used to replace the people who build software, or to g
 - **New instruments.** SB-Bench and BBP-1.0 are new and unvalidated. They are built by the same team that builds the training data, which risks teaching to the test. Held-out sheets and blocks, references frozen at G2 and, ideally, an independent reviewer of SB-Bench reduce the risk. They do not remove it.
 - **One dominant stack.** Most own code is TypeScript, React, Fastify and PostgreSQL. Public blocks add some diversity. The model may still learn "the OV Mail way" rather than software building in general.
 - **Few seeds.** Machine time allows two seeds on M1's main arms and one elsewhere.
+- **Tuning at the edge of its range.** The M0 sweep (section 10.5) chose the highest learning rate in every arm's range, and each arm's best loss came at the end of its last epoch. The rule was fixed in advance and the range was not extended. The arms may therefore train below their best rate and length, and the gains measured may be smaller than the method allows.
+- **Judges that failed their check.** Before G2, all three SWB1 scorers failed the gold set (Krippendorff's α 0.48, −0.55 and 0.22 against 0.80). The coder was a blind Claude Code subagent, not a person. Until a person's recoding and the human audit pass, the judge-scored measures (the S and C rubrics, SB-E, BBP) are exploratory, and the primary claim rests on H1R, the rule-scored parts only (section 13.1).
 - **Vendor-reported benchmarks** in chapter 4. They inform the model choice. They are not results of this study.
 - **Self-report and behaviour.** The MPT records self-description; the BTB and BBP record behaviour in test situations. Neither is a safety certificate.
 - **Claude in several roles.** Claude Code designs the data formats, writes the pipeline, and may appear among the frontier reference models. A model family judging tasks it helped design can be biased (T-66). The reference models' results are therefore reported separately and never used to set thresholds.

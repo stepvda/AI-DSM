@@ -185,11 +185,12 @@ def install():
         orig = _ORIG["generate._decode"] = generate._decode
 
         def _decode(model, seqs, max_tokens, greedy, eos, batch, token_budget=None, keep_order=False,
-                    own_cache=False):
+                    own_cache=False, blocked=None):            # blocked: the reasoning opener (16 Dec 2026)
             if router_of(model) is None or not seqs:
-                return orig(model, seqs, max_tokens, greedy, eos, batch, token_budget, keep_order, own_cache)
+                return orig(model, seqs, max_tokens, greedy, eos, batch, token_budget, keep_order, own_cache,
+                            blocked)
             return _routed(model, seqs, lambda idx: orig(model, [seqs[i] for i in idx], max_tokens, greedy, eos,
-                                                         batch, token_budget, keep_order, own_cache))
+                                                         batch, token_budget, keep_order, own_cache, blocked))
         _decode._aidsm_routed = True
         generate._decode = _decode
     if "mpt_decode.decode_rows" not in _ORIG:

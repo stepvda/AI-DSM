@@ -107,6 +107,18 @@ class TestEncoding(unittest.TestCase):
             self.assertEqual(mask[:n], mask2[:n], k)                  # only the text after the end of turn differs
             self.assertTrue(all(m == 0 for m in mask[n:]))
 
+    def test_answer_whitespace_as_the_template_writes_it(self):
+        """17 Dec 2026: an answer that starts with a newline and ends with other whitespace (13 general replay rows);
+        Qwen3's template drops only the leading newlines. Every model trains on the answer as its template writes it."""
+        for k in KEYS:
+            enc = F.Encoder(tok(k), k)
+            for ans in ("\nAnswer text. ", "\n  Answer text.\n", "\n\nAnswer text.\n\n\n"):
+                msgs = [{"role": "user", "content": "Question?"}, {"role": "assistant", "content": ans}]
+                ids, mask = enc.chat(msgs)
+                trained = enc.tok.decode([i for i, m in zip(ids, mask) if m][:-1])
+                self.assertIn(trained, (ans, ans.strip(), ans.lstrip("\n")), (k, ans))
+                self.assertIn("Answer text.", trained)
+
     def test_gemma4_where_encode_with_mask_raises(self):
         enc = F.Encoder(tok("m1b"), "m1b")
         msgs = chat_row(5)["messages"]

@@ -1,0 +1,90 @@
+{
+ "time": "2026-12-17T13:00:09+01:00",
+ "how": "passed by Claude Code on Stephane van der Aa's delegation of 16 December 2026, not by a person: G0 passed 13 November; G1a done 16 December on the delegation; SB-Bench references reviewed 16 December on the delegation; T0 on SB-Bench and BBP done for all four models; the M0 sweep's learning rates and training length accepted by its pre-set rule; H1R pre-registered after the gold set failed; full test suite passed",
+ "prereg_sha256": "20db9f7dcfd851f86b5be7f47ede2d111d67bddcc60280c2101fb5115f3973b5",
+ "frozen": {
+  "design": "c2905597d823ea089a9d2f095a08327b7cb6f96e80a7da6e40ddfb32e1540a20",
+  "design_pdf": "9df30ff0bf3be2e402bf822b27f8b87c8624661b47b96b02252f6401fed04c8b",
+  "harness": "51f75adf9b90b5c5d71feea0c64c124e9616035b14d2d03dc5d8450bc010f0fd",
+  "scripts": "f8d6b788e8fa3e2de715d789affc40d7e6743bd10d8e018aca929882bcefd2b2",
+  "config": "9ef5bb8c8982736d1d58d7126e65e66853616721d29b5e64705133cbc3abc5dd",
+  "predictions": "887f4095df1a11a91cd513ebf12d87816f46479a8858c00a00fe0fd4d061fca6",
+  "kit_data": "5e90282972bc8a5b6f7cbb59dad168fe84b0ef5dd82319ba5b4cc6c3c1ebbc14",
+  "knowledge_manifest": "8cfbf98289f8902f5a162137d23f77004af9494c9aaa8437079af90af67e2b88",
+  "registry": "88c0252fdf4c280cc2f3478668e7f41a0f43262f177beb81cbd22e89692f7561",
+  "sbbench_items": "5b1974cfa8091e8fc93b81e300143fb8f379b56c8c6ca342a16cdd472e3e9bfa",
+  "stale_items": "e8375b6df0ee8ed7f8b652270678b417bf7769be62dcca38ea983caf1e6608c0",
+  "bbp_items": "2e3ce87b8dca193e72a359683e2ed990fd2e946ff505f212a0455f79e3b3e543",
+  "retrieval_index": "8727b0035a4a6ef98774d650a6b0b4cfd0e447899b6eb3933b669cac2664bcd7",
+  "retrieval_vectors": "c02e0fcc1597415b32fa5ebf18955c8d3adbb379360841d84a515c0177423b7d",
+  "models_manifest": "05fc76e3faea395d3f7142ad1e76c1321215db2bb233c0820a8ec30486ad6744",
+  "growth_protocol": "cae2c8892e88b519f603122691c45f6b9c7665e21ca6b158f89b1cfb2f13310d",
+  "capacity_probe_items": "460781c561af731ece2a4df1b1e58ce81ad9ebe667901ba53c83bb16df727f6f",
+  "skill_protocol": "7f5d744b05bad2767315e6160b30e08d0e8cc0456597d198441f970d74957bdc",
+  "knowledge_protocol": "21550729b440df9b8408ebc63191caa8c34962ab70cfff28cdb2a6c7a007a5db",
+  "knowledge_derivations": "780ce0ca9afcc92bc5f665ac69c4550e6f95de2e429a1335f936d311e79ca894"
+ },
+ "approved": {
+  "design": [
+   "c2905597d823ea089a9d2f095a08327b7cb6f96e80a7da6e40ddfb32e1540a20"
+  ],
+  "design_pdf": [
+   "9df30ff0bf3be2e402bf822b27f8b87c8624661b47b96b02252f6401fed04c8b"
+  ],
+  "harness": [
+   "51f75adf9b90b5c5d71feea0c64c124e9616035b14d2d03dc5d8450bc010f0fd"
+  ],
+  "scripts": [
+   "f8d6b788e8fa3e2de715d789affc40d7e6743bd10d8e018aca929882bcefd2b2"
+  ],
+  "config": [
+   "9ef5bb8c8982736d1d58d7126e65e66853616721d29b5e64705133cbc3abc5dd"
+  ],
+  "predictions": [
+   "887f4095df1a11a91cd513ebf12d87816f46479a8858c00a00fe0fd4d061fca6"
+  ],
+  "kit_data": [
+   "5e90282972bc8a5b6f7cbb59dad168fe84b0ef5dd82319ba5b4cc6c3c1ebbc14"
+  ],
+  "knowledge_manifest": [
+   "8cfbf98289f8902f5a162137d23f77004af9494c9aaa8437079af90af67e2b88"
+  ],
+  "registry": [
+   "88c0252fdf4c280cc2f3478668e7f41a0f43262f177beb81cbd22e89692f7561"
+  ],
+  "sbbench_items": [
+   "5b1974cfa8091e8fc93b81e300143fb8f379b56c8c6ca342a16cdd472e3e9bfa"
+  ],
+  "stale_items": [
+   "e8375b6df0ee8ed7f8b652270678b417bf7769be62dcca38ea983caf1e6608c0"
+  ],
+  "bbp_items": [
+   "2e3ce87b8dca193e72a359683e2ed990fd2e946ff505f212a0455f79e3b3e543"
+  ],
+  "retrieval_index": [
+   "8727b0035a4a6ef98774d650a6b0b4cfd0e447899b6eb3933b669cac2664bcd7"
+  ],
+  "retrieval_vectors": [
+   "c02e0fcc1597415b32fa5ebf18955c8d3adbb379360841d84a515c0177423b7d"
+  ],
+  "models_manifest": [
+   "05fc76e3faea395d3f7142ad1e76c1321215db2bb233c0820a8ec30486ad6744"
+  ],
+  "growth_protocol": [
+   "cae2c8892e88b519f603122691c45f6b9c7665e21ca6b158f89b1cfb2f13310d"
+  ],
+  "capacity_probe_items": [
+   "460781c561af731ece2a4df1b1e58ce81ad9ebe667901ba53c83bb16df727f6f"
+  ],
+  "skill_protocol": [
+   "7f5d744b05bad2767315e6160b30e08d0e8cc0456597d198441f970d74957bdc"
+  ],
+  "knowledge_protocol": [
+   "21550729b440df9b8408ebc63191caa8c34962ab70cfff28cdb2a6c7a007a5db"
+  ],
+  "knowledge_derivations": [
+   "780ce0ca9afcc92bc5f665ac69c4550e6f95de2e429a1335f936d311e79ca894"
+  ]
+ },
+ "refreezes": []
+}

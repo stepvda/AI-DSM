@@ -1,6 +1,6 @@
 {
- "version": "0.2",
- "date": "2026-11-12",
+ "version": "0.3",
+ "date": "2026-12-17",
  "changelog": [
   {
    "version": "0.1",
@@ -11,6 +11,11 @@
    "version": "0.2",
    "date": "2026-11-12",
    "change": "Plan reorganised into three parallel lanes (GPU, CPU and sandbox, people): section 11.1 rewritten with a dependency table, a week-by-week plan and Figure 6; gate G1 split into G1a (knowledge-stage data, before G2) and G1b (skill-stage data, before E4); E2 starts after E0 without waiting for G1; seed 1 of every arm first; E5 after seed 1; E10 and E11 do not wait for G3; batched generation and side-by-side light jobs (section 11.2); lab rule 5 and a limitation updated. About 10 weeks instead of 12"
+  },
+  {
+   "version": "0.3",
+   "date": "2026-12-17",
+   "change": "Before G2 (17 Dec 2026): H1R, the rule-scored H1, stands in for H1 while the judges fail their check (13.1, Q103); the M0 sweep's result in 10.5 (two passes, the highest rate of each range); machine time from the measured knowledge-stage plans (11.2: about 33-36 GPU days after G2, was 18.5-21.5); limitations on the sweep at the edge of its range and on the failed gold set (16)"
   }
  ]
 }

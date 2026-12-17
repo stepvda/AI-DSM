@@ -33,7 +33,7 @@ from pathlib import Path
 
 import yaml
 
-from . import ifeval_checks
+from . import chat, ifeval_checks
 from .common import KIT, WORK, jl_read, sha256_file, sha256_text
 
 RCFG = yaml.safe_load((KIT / "config" / "retention.yaml").read_text(encoding="utf-8"))
@@ -119,7 +119,7 @@ _SPECIAL = re.compile(r"<\|im_end\|>|<\|endoftext\|>|<turn\|>|<\|turn>|<end_of_t
 
 def clean_reply(text):
     """Remove an empty or leftover think block and end-of-turn markers that a template may leave in decoded text."""
-    t = _SPECIAL.sub("", text or "")
+    t = _SPECIAL.sub("", chat.strip_reasoning(text))   # Gemma 4 thought blocks (16 Dec)
     t = re.sub(r"\A\s*<think>.*?</think>", "", t, flags=re.S)
     return t.strip()
 

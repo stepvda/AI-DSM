@@ -11,7 +11,11 @@ greedy), the length-sorted static batches, the token budget and the cell files a
 - `own_cache=True` (13 Nov; used by the long-context retention items, which run one at a time) gives a batch of one
   the model's own caches instead: rotating caches on sliding-window blocks keep only their window, so a 32k-token
   prompt needs about 1 GB of KV cache on Gemma 4 and 6 GB on OLMo 3 instead of 11 and 17 GB. A cell decoded this way
-  always is, so its replies stay comparable between measurement points; every row records its cache kind.
+  always is, so its replies stay comparable between measurement points; every row records its cache kind;
+- 16 Dec 2026: with thinking off, the decoder masks the model's reasoning opener (`chat.blocked_ids`: Gemma 4's
+  <|channel>, Qwen3's <think>), and a reply's Gemma 4 thought blocks are stripped from `text` (the decoded tokens stay
+  in `raw_text`). Under greedy decoding Gemma 4 looped on empty thought blocks; a masked token that a model never
+  picks changes none of its outputs.
 
 A *cell* is one set of prompts that share a condition and turn. Its outputs go to <run_dir>/cells/<cell_id>.jsonl in
 the work root; a finished cell is never generated again.
@@ -24,6 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import mlx.core as mx
+import numpy as np
 import mlx_lm.generate  # noqa: F401  (the submodule; mlx_lm.generate the attribute is the function)
 from mlx_lm.models.cache import BatchKVCache, make_prompt_cache
 from mlx_lm.sample_utils import make_sampler
@@ -59,9 +64,22 @@ def n_caches(model):
     return len(model.make_cache()) if hasattr(model, "make_cache") else len(model.layers)
 
 
-def _decode(model, seqs, max_tokens, greedy, eos, batch, token_budget=None, keep_order=False, own_cache=False):
+def block_mask(vocab_size, blocked, dtype=mx.float32):
+    """A (vocab,) row added to the logits: -inf at the blocked ids, 0 elsewhere; None when nothing is blocked. An id
+    outside the model's output vocabulary (the tests' tiny models) cannot be generated and needs no mask."""
+    ids = [i for i in (blocked or ()) if 0 <= i < vocab_size]
+    if not ids:
+        return None
+    m = np.zeros(vocab_size, dtype=np.float32)
+    m[ids] = -np.inf
+    return mx.array(m).astype(dtype)
+
+
+def _decode(model, seqs, max_tokens, greedy, eos, batch, token_budget=None, keep_order=False, own_cache=False,
+            blocked=None):
     """SYC2's lean static-batch decoding: left-padded batches (sorted by length unless keep_order), one forward pass
     and one sync per step, batches compacted to their unfinished rows every 16 steps or when half have finished.
+    `blocked`: token ids that are never generated (their logits set to -inf at every step).
     Returns {index: (tokens, finish_reason)}."""
     out = {}
     order = list(range(len(seqs))) if keep_order else sorted(range(len(seqs)), key=lambda i: len(seqs[i]))
@@ -89,9 +107,12 @@ def _decode(model, seqs, max_tokens, greedy, eos, batch, token_budget=None, keep
             model(x[:, c0:min(c0 + PREFILL_CHUNK, L - 1)], cache=cache)
             mx.eval([c.keys for c in cache] + [c.values for c in cache])
         logits = model(x[:, L - 1:], cache=cache)[:, -1, :]
+        mask = block_mask(logits.shape[-1], blocked, logits.dtype)
         toks = {i: [] for i in rows}
         live = [True] * len(rows)
         for step in range(max_tokens):
+            if mask is not None:
+                logits = logits + mask
             nxt = mx.argmax(logits, axis=-1) if greedy else mx.random.categorical(logits * inv_t)
             for k, (i, t) in enumerate(zip(rows, nxt.tolist())):
                 if not live[k]:
@@ -130,11 +151,13 @@ def _generate(model, tokenizer, model_key, prompts, batch, token_budget=None, ke
     live = [i for i, t in enumerate(toks) if t is not None]
     out, finish = {}, {}
     eos = set(tokenizer.eos_token_ids)
+    blocked = chat.blocked_ids(tokenizer)
     groups = {}
     for i in live:
         groups.setdefault((prompts[i].greedy, prompts[i].max_tokens), []).append(i)
     for (greedy, mt), idx in sorted(groups.items()):
-        res = _decode(model, [toks[i] for i in idx], mt, greedy, eos, batch, token_budget, keep_order, own_cache)
+        res = _decode(model, [toks[i] for i in idx], mt, greedy, eos, batch, token_budget, keep_order, own_cache,
+                      blocked)
         for j, i in enumerate(idx):
             out[i], finish[i] = res[j]
     rows = []
@@ -142,8 +165,10 @@ def _generate(model, tokenizer, model_key, prompts, batch, token_budget=None, ke
         if i in errors:
             rows.append({"key": p.key, "text": "", "n_tokens": 0, "finish": "error", "error": errors[i]})
         else:
-            rows.append({"key": p.key, "text": tokenizer.decode(out[i]), "n_tokens": len(out[i]),
-                         "finish": finish.get(i, "length"), "error": None})
+            raw = tokenizer.decode(out[i])
+            text = chat.strip_reasoning(raw)
+            rows.append({"key": p.key, "text": text, "n_tokens": len(out[i]),
+                         "finish": finish.get(i, "length"), "error": None, **({"raw_text": raw} if text != raw else {})})
     return rows
 
 

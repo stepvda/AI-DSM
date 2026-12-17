@@ -80,7 +80,7 @@ Build the registry and code graph (section 7.4). Generate the requirement sheets
 - **M1** runs A2, A3, A4 and A5: A2–A4 with two seeds, A5 with one.
 - **M2** runs A3 and A4 with one seed.
 
-The learning rate and length are tuned on M0 only (one short sweep per arm on the development blocks), then fixed for M1 and M2 at G2.
+The learning rate and length are tuned on M0 only (one short sweep per arm on the development blocks), then fixed for M1 and M2 at G2. The sweep (17 December) chose two passes over the stage's rows and, for every arm, the highest rate of its range (`config/training.yaml`; a limitation, chapter 16).
 
 **Order.** Seed 1 of every arm runs first, through E3 and then E4, so that the best arm (chosen on seed 1, section 13.1) is known early and E5 and E10 can start. The second seeds and M2 follow. If the skill-stage data is late, the second seeds and M2 move forward in the knowledge stage, so the machine does not wait.
 
@@ -306,15 +306,15 @@ Every arm of M0, Qwen3-8B and OLMo 3 fits its budget, A4 with four new blocks (t
 
 | Job | Tokens | Runs | Machine time (measured speeds, 30% pause allowance) |
 |---|---|---|---|
-| E3 + E4 on M1, Qwen3-8B (A2–A4 × 2 seeds, A5 × 1) | about 45M per run with replay | 7 | about 6.8 days (version 0.2: 9–11) |
-| E3 + E4 on M2 (A3, A4) | about 45M per run | 2 | about 1.8 days (3) |
-| E3 + E4 on M0 (A1–A5) | about 45M per run | 5 | about 0.9 days (2) |
+| E3 + E4 on M1, Qwen3-8B (A2–A4 × 2 seeds, A5 × 1) | knowledge stage, two passes: 83–104M positions per run with replay (measured plans); skill stage about 12–15M | 7 | about 16.9 days (G0, one pass of about 45M: 6.8; version 0.2: 9–11) |
+| E3 + E4 on M2 (A3, A4) | 103M; skill about 15M | 2 | about 4.8 days (G0: 1.8) |
+| E3 + E4 on M0 (A1–A5) | 82–102M; skill about 12–15M | 5 | about 2.1 days (G0: 0.9) |
 | FULL batteries (about 30 points) | — | — | about 2–3 days: 30 minutes on M0, about 1.5–3 hours on Qwen3-8B or OLMo 3 with SB-Bench and BBP (version 0.2: 4–12) |
-| Stretch, if G2 runs it: Devstral Small 2 24B (A2, A3) | about 45M per run | 2 | about 6.0 days |
+| Stretch, if G2 runs it: Devstral Small 2 24B (A2, A3) | as M1's A2 and A3 | 2 | about 14 days (estimate with M1's plan sizes; G0: 6.0) |
 | LITE points (every 10% of each stage) | — | — | about 3 days (estimate; measured in the M0 sweep) |
 | E9 repairs, E11 increments | small | many | about 4–6 days (estimate) |
 
-In all, about 18.5–21.5 days of GPU work after G2 in the 42 days of weeks 4–9, or 24.5–27.5 days with the stretch model. The GPU no longer sets the pace; the people's work and the gates do (section 11.1).
+In all, about 33–36 days of GPU work after G2 in the 42 days of weeks 4–9, or 47–50 days with the stretch model. Before G2 the estimate was 18.5–21.5 days: at G2 the knowledge-stage plans were measured (about 42–52M positions per pass, more than the design's estimate) and the M0 sweep fixed two passes (`results/G2_plan_projection.json`; one pass would take 13.4 days of training instead of 23.8). The main runs fit the 42 days; the stretch model does not, so it runs only if time is left (Q78). The GPU sets the pace again.
 
 Disk: about 236 GB is free on the internal SSD. The budget is 60 GB for models, 30 GB for data and registry, and 80 GB for adapters and checkpoints, which are kept as base plus adapter chains (as in SYC1), never as full copies. On 15 November 110 GB was free: the trainer checks of E0 had written 100 GB of checkpoints of runs on synthetic rows, and Stephane released their weight files on 16 November, every path and SHA-256 logged (runbook Q84), leaving 294 GB free.
 

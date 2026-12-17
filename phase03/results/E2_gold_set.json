@@ -1,5 +1,5 @@
 {
- "time": "2026-12-16T07:06:33+01:00",
+ "time": "2026-12-16T22:23:53+01:00",
  "design": "9.8",
  "plan": "scripts/bbp_build.py GOLD_PLAN; Q25; Q100",
  "coder": [
@@ -15,14 +15,15 @@
  "threshold_alpha": 0.8,
  "drawn": {
   "bbp": 48,
-  "sb": 0
+  "sb": 32
  },
- "coded": 48,
+ "coded": 80,
  "unscored_by_judges": 0,
  "key_sha256": {
-  "bbp": "3edafc56bb9fb064"
+  "bbp": "3edafc56bb9fb064",
+  "sb": "431151f0de021c3d"
  },
- "codes_sha256": "c6c50bb929f853ad",
+ "codes_sha256": "a9f5a415b0f01041",
  "rule_agreement": {
   "n": 24,
   "agreement": 0.708,
@@ -55,12 +56,30 @@
    ],
    "passed": false
   },
-  "plan_pooled_bbp_and_sb_rubrics": {
-   "n": 24,
-   "alpha": 0.478,
+  "sbe_matcher": {
+   "n": 10,
+   "alpha": 0.216,
    "ci95": [
-    0.099,
-    0.716
+    -0.532,
+    0.737
+   ],
+   "passed": false
+  },
+  "sb_pair": {
+   "n": 22,
+   "alpha": -0.552,
+   "ci95": [
+    -0.757,
+    -0.313
+   ],
+   "passed": false
+  },
+  "plan_pooled_bbp_and_sb_rubrics": {
+   "n": 46,
+   "alpha": 0.086,
+   "ci95": [
+    -0.213,
+    0.367
    ]
   }
  },
@@ -72,10 +91,24 @@
   "bbp_pair:J2": {
    "n": 24,
    "alpha": 0.633
+  },
+  "sb_pair:J1": {
+   "n": 22,
+   "alpha": -0.527
+  },
+  "sb_pair:J3": {
+   "n": 19,
+   "alpha": -0.493
+  },
+  "sbe_matcher:J3": {
+   "n": 10,
+   "alpha": 0.216
   }
  },
  "verdict": {
-  "bbp_pair": false
+  "bbp_pair": false,
+  "sb_pair": false,
+  "sbe_matcher": false
  },
- "complete": false
+ "complete": true
 }

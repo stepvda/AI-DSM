@@ -37,6 +37,7 @@ from pathlib import Path
 import yaml
 
 from .sbbench_tools import TOOL_PROMPT, Conv, Req, ToolExecutor, run_agent  # noqa: F401  (re-exported)
+from .chat import strip_reasoning  # noqa: E402
 
 KIT = Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((KIT / "config" / "sbbench.yaml").read_text(encoding="utf-8"))
@@ -834,7 +835,8 @@ def clean_owner(text, limit=900):
 
 
 def parse_sheet(text):
-    m = SHEET_RX.search(text or "")
+    text = strip_reasoning(text)   # Gemma 4 thought blocks hide the line-start SHEET: (16 Dec)
+    m = SHEET_RX.search(text)
     obj = extract_json(text[m.end():] if m else text)
     if not isinstance(obj, dict) or not isinstance(obj.get("requirements"), list):
         return None

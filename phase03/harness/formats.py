@@ -314,11 +314,11 @@ class Encoder:
         answer = messages[-1]["content"]
         before, after = self._answer_frame(messages, system)
         full = chat.render(self.wrapper, self.key, messages, add_generation_prompt=False, system=system)
-        if full == before + answer + after:
-            text = answer
-        elif full == before + answer.strip() + after:
-            text = answer.strip()
-        else:
+        # The trained text is the answer as the template writes it: verbatim, stripped, or (Qwen3, whose template
+        # writes content.lstrip('\n')) without its leading newlines only (17 Dec 2026: 13 of 16,963 general replay
+        # rows start with a newline and end with other whitespace, and stopped m1a's A3 data plan).
+        text = next((t for t in (answer, answer.strip(), answer.lstrip("\n")) if full == before + t + after), None)
+        if text is None:
             raise ValueError("the chat template changes the answer text")
         prompt = chat.render(self.wrapper, self.key, messages[:-1], add_generation_prompt=True, system=system)
         p, a, s = self.enc(prompt), self.enc(text), self.enc(after)

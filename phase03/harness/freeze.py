@@ -88,8 +88,10 @@ HUMAN = [
     "The 80-reply gold set's labels, so that each judge pair's alpha can be checked (J1 + J2; on SB-Bench J1 + J3, "
     "and J3 alone as SB-E's matcher, Q90): delegated to Claude Code (coded blind, as SYC2's audit); the 60-reply audit "
     "later, the same way",
-    "The OSF upload of the frozen pre-registration: Stephane's account (rule 2); as in SYC2, Claude Code can register "
-    "through the OSF API when he gives his password at the time (never stored)",
+    "The OSF registration: Stephane's account. He signed in himself (16 Dec) in an automation browser; in his session "
+    "Claude Code made the draft (OSF stopped new projects on 16 Nov, so it has no project) and at G2 uploads, fills and "
+    "submits it with scripts/osf_register.py on his delegation, never seeing his password. Accepting OSF's updated "
+    "terms of use stays his",
     "Decided, recorded in the runbook: the open questions Q1-Q89 keep their defaults (Stephane, 15 Dec); Q90-Q98, "
     "decisions 6, 8 (defaults), 9 and 11, the skill-stage teacher and M1 = Qwen3-8B by design 4.5's rule (Claude "
     "Code on Stephane's delegation, 16 Dec)",
@@ -144,16 +146,28 @@ def choices():
     g0 = jload(RESULTS / "G0_record.json", {}) or {}
     dec = {d["n"]: d["decision"] for d in g0.get("decisions", [])}
     ad = (g0.get("addendum_trainer_speed") or {}).get("projection_m1_qwen3_8b") or {}
+    pp = jload(RESULTS / "G2_plan_projection.json", {}) or {}
     lr = re.search(r"^lr: (.*)$", tcfg, re.M)
+    ep = re.search(r"^epochs: (\{[^}]*\})", tcfg, re.M)
+    kpos = sorted({round(r["knowledge"]["positions"] / 1e6) for r in pp.get("runs", []) if r["role"] == "M1"})
     return [
         ("M1 (design 4.5)", "Qwen3-8B (G0: Gemma 4 12B does not fit 16 GB in A2/A3; decided by design 4.5's rule on "
                             "Stephane's delegation, 16 Dec)"),
         ("Arms kept at G0", dec.get(2, "TBD at G2")),
         ("Runs", "M1: A2, A3, A4 with two seeds, A5 with one; M2 (OLMo 3 7B): A3, A4; M0 (OLMo 2 1B): A1-A5"),
-        ("Training length", "about 45 million tokens per run with replay; 16,384 positions per optimizer step: 8 x "
-                            "2,048 in the knowledge stage, 4 x 4,096 in the skill stage (Q95)"),
-        ("Learning rates", f"{lr.group(1) if lr else 'TBD'} until the M0 sweep fixes them (Q51, Q52); TBD at G2"),
-        ("Machine time (measured, 30% pause allowance)",
+        ("Training length", f"passes over the stage's rows {ep.group(1) if ep else 'TBD'}: the knowledge stage's length "
+                            "from the M0 sweep (design 10.5; the skill stage keeps one pass); M1's knowledge-stage "
+                            f"plans measure {'-'.join(str(x) for x in kpos) or 'TBD'} million positions per run with "
+                            "replay (results/G2_plan_projection.json; the design's estimate was about 45 million for "
+                            "both stages); 16,384 positions per optimizer step: 8 x 2,048 in the knowledge stage, "
+                            "4 x 4,096 in the skill stage (Q95)"),
+        ("Learning rates", f"{lr.group(1) if lr else 'TBD'}: the M0 sweep's proposal by its pre-set rule (design "
+                           "10.5; config/sweep_proposal.yaml, 17 Dec), accepted on Stephane's delegation; every arm's "
+                           "pick is the highest rate of its grid (a limitation, chapter 16)"),
+        ("Machine time (30% pause allowance)",
+         (f"{pp['days_total']} days of training (M1 {pp['days_by_role'].get('M1')}, M2 {pp['days_by_role'].get('M2')}, "
+          f"M0 {pp['days_by_role'].get('M0')}): measured knowledge-stage plans, the skill stage from the design, G0's "
+          f"trainer speeds (results/G2_plan_projection.json; G0: {pp['days_total_g0']} days)") if pp else
          f"{ad.get('total_days', 'TBD')} days of training (G0 addendum, trainer speeds)"),
         ("Stretch model", "Devstral Small 2 24B, A2 and A3: kept, run after the main runs, dropped if they slip "
                           "(Q78, Stephane 15 Dec)"),
@@ -193,7 +207,7 @@ Inputs only people can give:
     md = f"""# Pre-registration: AIDSM-SWB1 (new capability: Software Builder)
 
 {'Draft prepared' if draft else 'Prepared'} by Claude Code on {now()[:10]}, before any arm is trained on study data (E0 done, gate G0 passed
-13 November 2026; E1 and E2 in progress). Builds on AIDSM-SYC1 (OSF osf.io/5g8zn) and AIDSM-SYC2 (OSF osf.io/8pzyr).
+13 November 2026; E2's T0 measurements done for all four models; E1's skill-stage data in progress, before G1b). Builds on AIDSM-SYC1 (OSF osf.io/5g8zn) and AIDSM-SYC2 (OSF osf.io/8pzyr).
 The design (`docs/AI-DSM_Phase03_Research_New_Capability.pdf`) is attached; the sections that carry the confirmatory
 plan are copied below verbatim. After G2 every change is a deviation, reported with its reason.
 {status}
